@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_blue_plus/flutter_blue_plus.dart';
+import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/src/adapter/koi_printer_adapter.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
@@ -63,8 +64,62 @@ class KoiBleAdapter implements KoiPrinterAdapter {
 
   @override
   Future<KoiPrinterHardwareState> queryHardwareState() async {
-    // TODO(maxlee): 发送 DLE EOT 状态查询指令并解析响应。
-    return KoiPrinterHardwareState.unknown;
+    if (_characteristic == null) return KoiPrinterHardwareState.unknown;
+
+    try {
+      final response = await sendAndReceive(
+        KoiEscPosStatusQuery.queryOfflineCause().toList(),
+      );
+      if (response.isEmpty) return KoiPrinterHardwareState.unknown;
+
+      final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
+      if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
+      if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
+      return KoiPrinterHardwareState.ready;
+    } on Object catch (e) {
+      debugPrint('KoiBleAdapter: queryHardwareState error: $e');
+      return KoiPrinterHardwareState.unknown;
+    }
+  }
+
+  @override
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    if (_characteristic == null) return [];
+
+    try {
+      // 启用 notify 以读回响应
+      if (_characteristic!.properties.notify && !_characteristic!.isNotifying) {
+        await _characteristic!.setNotifyValue(true);
+      }
+
+      // 发送指令
+      await _characteristic!.write(
+        bytes,
+        withoutResponse: _characteristic!.properties.writeWithoutResponse,
+      );
+
+      // 等待通知响应
+      if (_characteristic!.properties.notify) {
+        final result = await _characteristic!.onValueReceived.first.timeout(
+          timeout,
+          onTimeout: () => [],
+        );
+        return result;
+      }
+
+      // 回退: 尝试直接读取
+      if (_characteristic!.properties.read) {
+        return _characteristic!.read();
+      }
+
+      return [];
+    } on Object catch (e) {
+      debugPrint('KoiBleAdapter: sendAndReceive error: $e');
+      return [];
+    }
   }
 
   @override

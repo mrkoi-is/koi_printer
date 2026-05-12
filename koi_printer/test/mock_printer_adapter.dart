@@ -79,6 +79,14 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
   }
 
   @override
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    return [];
+  }
+
+  @override
   Future<KoiPrinterHardwareState> queryHardwareState() async {
     return KoiPrinterHardwareState.ready;
   }

@@ -94,5 +94,85 @@ void main() {
 
       await server.close();
     });
+
+    test('queryHardwareState coverOpen', () async {
+      final server = await ServerSocket.bind('127.0.0.1', 0);
+      server.listen((socket) {
+        socket.listen((data) {
+          socket.add([0x04]);
+        });
+      });
+      final config = KoiConnectionConfig(
+        deviceId: '127.0.0.1',
+        deviceName: 'LocalPrinter',
+        port: server.port,
+        connectionTimeout: const Duration(milliseconds: 100),
+      );
+      await adapter.connect(config);
+      final state = await adapter.queryHardwareState();
+      expect(state, KoiPrinterHardwareState.coverOpen);
+      await adapter.disconnect();
+      await server.close();
+    });
+
+    test('queryHardwareState outOfPaper', () async {
+      final server = await ServerSocket.bind('127.0.0.1', 0);
+      server.listen((socket) {
+        socket.listen((data) {
+          socket.add([0x20]);
+        });
+      });
+      final config = KoiConnectionConfig(
+        deviceId: '127.0.0.1',
+        deviceName: 'LocalPrinter',
+        port: server.port,
+        connectionTimeout: const Duration(milliseconds: 100),
+      );
+      await adapter.connect(config);
+      final state = await adapter.queryHardwareState();
+      expect(state, KoiPrinterHardwareState.outOfPaper);
+      await adapter.disconnect();
+      await server.close();
+    });
+
+    test('queryHardwareState ready', () async {
+      final server = await ServerSocket.bind('127.0.0.1', 0);
+      server.listen((socket) {
+        socket.listen((data) {
+          socket.add([0x00]);
+        });
+      });
+      final config = KoiConnectionConfig(
+        deviceId: '127.0.0.1',
+        deviceName: 'LocalPrinter',
+        port: server.port,
+        connectionTimeout: const Duration(milliseconds: 100),
+      );
+      await adapter.connect(config);
+      final state = await adapter.queryHardwareState();
+      expect(state, KoiPrinterHardwareState.ready);
+      await adapter.disconnect();
+      await server.close();
+    });
+
+    test('sendAndReceive timeout returns empty', () async {
+      final server = await ServerSocket.bind('127.0.0.1', 0);
+      server.listen((socket) {
+        // Do not respond
+      });
+      final config = KoiConnectionConfig(
+        deviceId: '127.0.0.1',
+        deviceName: 'LocalPrinter',
+        port: server.port,
+        connectionTimeout: const Duration(milliseconds: 100),
+      );
+      await adapter.connect(config);
+      final res = await adapter.sendAndReceive([
+        0x01,
+      ], timeout: const Duration(milliseconds: 10));
+      expect(res, isEmpty);
+      await adapter.disconnect();
+      await server.close();
+    });
   });
 }

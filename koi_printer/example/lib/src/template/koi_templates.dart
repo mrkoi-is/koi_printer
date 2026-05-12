@@ -6,6 +6,7 @@ export 'ticket/koi_sender_ticket_template.dart';
 export 'ticket/koi_test_ticket_template.dart';
 export 'ticket/koi_refund_ticket_template.dart';
 export 'ticket/koi_payment_request_template.dart';
+export 'ticket/koi_shipment_template.dart';
 
 export 'label/koi_sender_label_template.dart';
 

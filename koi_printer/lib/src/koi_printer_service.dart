@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/koi_template_engine.dart';
+import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
@@ -10,11 +11,14 @@ import 'package:koi_printer_connection/koi_printer_connection.dart';
 /// High-level printer service combining rendering, connection, and template
 /// expansion into a single API.
 ///
+/// 适合单机场景。双机管理请使用 `KoiPrinterManager`。
+///
 /// 使用方式:
 /// ```dart
 /// final service = KoiPrinterService(
 ///   protocol: KoiCommandProtocol.escPos,
 ///   connectionType: KoiConnectionType.ble,
+///   profileDb: profileDb, // 可选: 自动识别型号
 /// );
 ///
 /// await service.connect(config);
@@ -32,24 +36,42 @@ class KoiPrinterService {
   ///
   /// [protocol] 指令协议。
   /// [connectionType] 连接类型。
-  /// [qrStrategy] QR 码渲染策略 (仅 ESC/POS)。
+  /// [profileDb] 可选, 传入后连接时自动识别型号并调整 QR 策略。
+  /// [qrStrategy] QR 码渲染策略 (仅 ESC/POS, 若传了 profileDb 会被覆盖)。
   /// [renderer] 可选, 自定义渲染器 (覆盖 protocol 默认值)。
   /// [adapter] 可选, 自定义适配器 (覆盖 connectionType 默认值)。
   KoiPrinterService({
     required KoiCommandProtocol protocol,
     required KoiConnectionType connectionType,
+    this.profileDb,
     KoiQrRenderStrategy qrStrategy = KoiQrRenderStrategy.normal,
     KoiCommandRenderer? renderer,
     KoiPrinterAdapter? adapter,
-  }) : _renderer =
-           renderer ??
-           KoiPrinterFactory.createRenderer(protocol, qrStrategy: qrStrategy),
+  }) : _protocol = protocol,
+       _qrStrategy = qrStrategy,
+       _customRenderer = renderer,
        _adapter = adapter ?? KoiPrinterFactory.createAdapter(connectionType),
        _templateEngine = const KoiTemplateEngine();
 
-  final KoiCommandRenderer _renderer;
+  final KoiCommandProtocol _protocol;
+  KoiQrRenderStrategy _qrStrategy;
+  final KoiCommandRenderer? _customRenderer;
   final KoiPrinterAdapter _adapter;
   final KoiTemplateEngine _templateEngine;
+
+  /// 打印机能力数据库 (可选)。
+  final KoiPrinterProfileDb? profileDb;
+
+  /// 当前已匹配到的 Profile (只读)。
+  KoiPrinterProfile? _matchedProfile;
+
+  /// 当前已匹配的打印机 Profile。
+  KoiPrinterProfile? get matchedProfile => _matchedProfile;
+
+  /// 当前实际使用的渲染器。
+  KoiCommandRenderer get _renderer =>
+      _customRenderer ??
+      KoiPrinterFactory.createRenderer(_protocol, qrStrategy: _qrStrategy);
 
   /// 当前连接状态。
   KoiConnectionState get connectionState => _adapter.state;
@@ -61,13 +83,42 @@ class KoiPrinterService {
   bool get isReady => _adapter.isReady;
 
   /// 连接到打印机。
+  ///
+  /// 如果设置了 [profileDb], 连接成功后会自动识别打印机型号,
+  /// 并调整 QR 策略和其他能力参数。
   Future<bool> connect(KoiConnectionConfig config) async {
-    return _adapter.connect(config);
+    final success = await _adapter.connect(config);
+
+    // 连接成功后自动识别 Profile
+    if (success && profileDb != null) {
+      _matchedProfile =
+          profileDb!.findByName(config.deviceName) ??
+          (config.characteristicUuid != null
+              ? profileDb!.findByCharacteristic(config.characteristicUuid!)
+              : null);
+
+      if (_matchedProfile != null) {
+        _qrStrategy = _matchedProfile!.bestQrStrategy;
+        debugPrint(
+          'KoiPrinterService: auto-matched profile '
+          '"${_matchedProfile!.name}" '
+          '(qr=${_qrStrategy.name})',
+        );
+      }
+    }
+
+    return success;
   }
 
   /// 断开连接。
   Future<void> disconnect() async {
     await _adapter.disconnect();
+    _matchedProfile = null;
+  }
+
+  /// 查询打印机硬件状态。
+  Future<KoiPrinterHardwareState> queryHardwareState() {
+    return _adapter.queryHardwareState();
   }
 
   /// 打印文档。

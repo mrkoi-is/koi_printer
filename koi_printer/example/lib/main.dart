@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
+import 'package:koi_printer_example/src/screens/koi_shipment_screen.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -29,6 +30,7 @@ final _mockData = <String, dynamic>{
   ],
 };
 
+/// 示例应用入口点
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -87,9 +89,10 @@ class _MainScreenState extends State<MainScreen> {
         children: [
           PreviewScreen(
             onNavigateToDeviceManagement: () =>
-                setState(() => _currentIndex = 2),
+                setState(() => _currentIndex = 3),
           ),
           const EditorDemoScreen(),
+          const KoiShipmentScreen(),
           const KoiDeviceManagementScreen(),
         ],
       ),
@@ -99,6 +102,7 @@ class _MainScreenState extends State<MainScreen> {
         destinations: const [
           NavigationDestination(icon: Icon(Icons.preview), label: '预览与模板'),
           NavigationDestination(icon: Icon(Icons.edit), label: '编辑器'),
+          NavigationDestination(icon: Icon(Icons.local_shipping), label: '发货'),
           NavigationDestination(icon: Icon(Icons.settings), label: '设置'),
         ],
       ),

@@ -56,13 +56,14 @@ void main() {
 
   group('KoiConnectionType', () {
     test('has 4 expected values', () {
-      expect(KoiConnectionType.values.length, 3);
+      expect(KoiConnectionType.values.length, 4);
       expect(
         KoiConnectionType.values,
         containsAll([
           KoiConnectionType.ble,
           KoiConnectionType.classicBluetooth,
           KoiConnectionType.network,
+          KoiConnectionType.usb,
         ]),
       );
     });

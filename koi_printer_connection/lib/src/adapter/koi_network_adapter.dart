@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
+import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/src/adapter/koi_printer_adapter.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
@@ -55,30 +56,40 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     }
 
     try {
-      // 发送 DLE EOT n=2 (离线原因查询: 开盖/缺纸)
-      _socket!.add([0x10, 0x04, 0x02]);
-      await _socket!.flush();
-
-      // 等待响应 (最多 2 秒)
-      final response = await _socket!.first.timeout(
-        const Duration(seconds: 2),
+      final response = await sendAndReceive(
+        KoiEscPosStatusQuery.queryOfflineCause().toList(),
       );
-
       if (response.isEmpty) return KoiPrinterHardwareState.unknown;
 
-      final status = response.first;
-      // bit 2: 开盖
-      if ((status & 0x04) != 0) return KoiPrinterHardwareState.coverOpen;
-      // bit 5: 缺纸
-      if ((status & 0x20) != 0) return KoiPrinterHardwareState.outOfPaper;
-
+      final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
+      if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
+      if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
       return KoiPrinterHardwareState.ready;
-    } on TimeoutException {
-      debugPrint('KoiNetworkAdapter: status query timeout');
-      return KoiPrinterHardwareState.unknown;
     } on Object catch (e) {
-      debugPrint('KoiNetworkAdapter: status query error: $e');
+      debugPrint('KoiNetworkAdapter: queryHardwareState error: $e');
       return KoiPrinterHardwareState.unknown;
+    }
+  }
+
+  @override
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    if (_socket == null) return [];
+
+    try {
+      _socket!.add(bytes);
+      await _socket!.flush();
+
+      final response = await _socket!.first.timeout(
+        timeout,
+        onTimeout: () => Uint8List(0),
+      );
+      return response.toList();
+    } on Object catch (e) {
+      debugPrint('KoiNetworkAdapter: sendAndReceive error: $e');
+      return [];
     }
   }
 

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
+import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/src/adapter/koi_printer_adapter.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
@@ -56,30 +57,40 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
     }
 
     try {
-      // 发送 DLE EOT n=2 (离线原因查询: 开盖/缺纸)
-      _connection!.output.add(Uint8List.fromList([0x10, 0x04, 0x02]));
-      await _connection!.output.allSent;
-
-      // 等待响应 (最多 2 秒)
-      final response = await _connection!.input!.first.timeout(
-        const Duration(seconds: 2),
+      final response = await sendAndReceive(
+        KoiEscPosStatusQuery.queryOfflineCause().toList(),
       );
-
       if (response.isEmpty) return KoiPrinterHardwareState.unknown;
 
-      final status = response.first;
-      // bit 2: 开盖
-      if ((status & 0x04) != 0) return KoiPrinterHardwareState.coverOpen;
-      // bit 5: 缺纸
-      if ((status & 0x20) != 0) return KoiPrinterHardwareState.outOfPaper;
-
+      final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
+      if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
+      if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
       return KoiPrinterHardwareState.ready;
-    } on TimeoutException {
-      debugPrint('KoiClassicBtAdapter: status query timeout');
-      return KoiPrinterHardwareState.unknown;
     } on Object catch (e) {
-      debugPrint('KoiClassicBtAdapter: status query error: $e');
+      debugPrint('KoiClassicBtAdapter: queryHardwareState error: $e');
       return KoiPrinterHardwareState.unknown;
+    }
+  }
+
+  @override
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+  }) async {
+    if (_connection == null || !_connection!.isConnected) return [];
+
+    try {
+      _connection!.output.add(Uint8List.fromList(bytes));
+      await _connection!.output.allSent;
+
+      final response = await _connection!.input!.first.timeout(
+        timeout,
+        onTimeout: () => Uint8List(0),
+      );
+      return response.toList();
+    } on Object catch (e) {
+      debugPrint('KoiClassicBtAdapter: sendAndReceive error: $e');
+      return [];
     }
   }
 

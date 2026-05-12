@@ -59,6 +59,15 @@ abstract interface class KoiPrinterAdapter {
   /// BLE 实现会进一步按 MTU 分块。
   Future<void> sendChunks(List<List<int>> chunks);
 
+  /// 发送指令并读取响应 (用于状态查询)。
+  ///
+  /// 发送 [bytes] 后等待最多 [timeout] 时间读取响应。
+  /// 返回原始响应字节, 如果超时或不支持则返回空列表。
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+  });
+
   /// 主动查询打印机硬件状态 (会发送 ESC/POS 状态查询指令)。
   Future<KoiPrinterHardwareState> queryHardwareState();
 

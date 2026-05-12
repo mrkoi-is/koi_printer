@@ -1,3 +1,5 @@
+import 'package:koi_printer/src/config/koi_user_preferences.dart';
+import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 
 /// 渲染器配置 — 从旧 XIIPrinterConfig 中拆出的渲染层字段。
@@ -42,6 +44,38 @@ class KoiPrintConfig {
     this.headerEmptyLines = 0,
     this.copies = 1,
   });
+
+  /// 从用户偏好设置构建打印配置。
+  /// Reads persisted user choices from [KoiUserPreferences] and applies them.
+  ///
+  /// ```dart
+  /// final prefs = KoiUserPreferences(sharedPrefs);
+  /// final config = KoiPrintConfig.fromPreferences(prefs);
+  /// ```
+  factory KoiPrintConfig.fromPreferences(
+    KoiUserPreferences prefs, {
+    KoiDeviceRole deviceRole = KoiDeviceRole.ticketDesktop,
+    KoiPaperSize paperSize = KoiPaperSize.mm80,
+    KoiRendererConfig renderer = const KoiRendererConfig(),
+    KoiDelayProfile delayProfile = KoiDelayProfile.normal,
+    int copies = 1,
+  }) {
+    return KoiPrintConfig(
+      deviceRole: deviceRole,
+      paperSize: paperSize,
+      renderer: renderer,
+      cutBehavior:
+          prefs.isCutEnabled(KoiCutBehavior.cutPerCopy)
+              ? KoiCutBehavior.cutPerCopy
+              : KoiCutBehavior.noCut,
+      printStyle: prefs.printStyle,
+      labelStyle: prefs.labelStyle,
+      delayProfile: delayProfile,
+      stubType: prefs.stubType,
+      headerEmptyLines: prefs.headerEmptyLines,
+      copies: copies,
+    );
+  }
 
   /// 设备角色 (小票台式/便携, 标签台式/便携)。
   final KoiDeviceRole deviceRole;
@@ -97,6 +131,25 @@ class KoiPrintConfig {
       stubType: stubType ?? this.stubType,
       headerEmptyLines: headerEmptyLines ?? this.headerEmptyLines,
       copies: copies ?? this.copies,
+    );
+  }
+
+  /// 将打印机能力配置覆盖到当前配置上。
+  /// Overlays hardware-specific settings from [KoiPrinterProfile].
+  ///
+  /// ```dart
+  /// final profile = profileDb.findByName('芯烨 XT-423');
+  /// final config = baseConfig.applyProfile(profile);
+  /// ```
+  KoiPrintConfig applyProfile(KoiPrinterProfile? profile) {
+    if (profile == null) return this;
+    return copyWith(
+      renderer: renderer.copyWith(qrStrategy: profile.bestQrStrategy),
+      delayProfile: profile.delayProfile,
+      paperSize: KoiPaperSize(
+        widthDots: profile.dotsPerLine,
+        widthMm: profile.paperWidthMm,
+      ),
     );
   }
 }
