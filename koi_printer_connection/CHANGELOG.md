@@ -1,16 +1,15 @@
 ## 0.2.0
 
-* Replaced BLE transport with `universal_ble` 2.3.0.
-* Replaced Classic Bluetooth transport with `flutter_classic_bluetooth` 1.2.0.
-* Added typed BLE, Classic Bluetooth, and TCP connection configurations.
-* Added structured `KoiConnectionException` error codes and adapter-owned reconnect policies.
-* Added one-input-stream response coordination, BLE notification-before-write ordering, MTU fragmentation, and independent multi-printer connections.
-* Classified transport input closure as `disconnected`, made BLE scan cancellation explicit, and filtered Android Classic discovery to SPP.
-* Added iOS MFi-only handling for Classic Bluetooth and documented that USB is unsupported.
-* Added the 0.1.x to 0.2.0 migration contract; unknown persisted transport types are rejected.
+* 将底层 BLE 传输迁移至 `universal_ble` 2.3.0，实现更全面的跨平台覆盖。
+* 将底层经典蓝牙传输迁移至 `flutter_classic_bluetooth` 1.2.0（Android SPP / iOS MFi）。
+* 引入强类型连接配置体系：`KoiBleConnectionConfig`、`KoiClassicBluetoothConnectionConfig`、`KoiNetworkConnectionConfig`。
+* 引入统一结构化异常模型 `KoiConnectionException`，支持错误码分级分类与自动重试标记。
+* 实现单输入流协调器 `KoiByteStreamRouter` 与串行执行器，规范半双工请求响应时序。
+* 在适配器中引入代际计数器（Generation 机制），彻底解决重连延时与手动断开的竞态冲突。
+* 明确 USB 连接在 0.2.0 中暂不实现，建立向后兼容的 0.1.x 存储数据迁移保护。
 
 ## 0.1.0
 
-* Initial open-source release.
-* Added support for BLE (Bluetooth Low Energy) and Classic Bluetooth.
-* Added generic `KoiPrinterConnection` interface for seamless protocol swapping.
+* 首次开源版本发布。
+* 提供低功耗蓝牙（BLE）与经典蓝牙适配器基础实现。
+* 提供通用物理硬件扫码枪键盘事件拦截器 `KoiKeyboardScanner`。

@@ -1,17 +1,48 @@
-# koi_printer_example
+# Koi Printer 完整示例应用 (Example)
 
-A new Flutter project.
+本目录为 `koi_printer` 生态系统的官方示例应用，展示了如何在真实 Flutter 业务项目中集成与使用 Koi Printer 的全套能力。
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## 包含的功能演示
 
-A few resources to get you started if this is your first Flutter project:
+1. **双机独立绑定与管理 (`KoiDeviceManagementScreen`)**：
+   - 支持独立绑定一台 **小票打印机 (Ticket)** 与一台 **标签打印机 (Label)**；
+   - 实时展示连接状态（未连接、连接中、已就绪、出错）；
+   - 支持解绑、重新连接与切换设备。
+2. **设备发现与扫描 (`KoiScannerScreen`)**：
+   - 扫描周围的低功耗蓝牙（BLE）打印机；
+   - 查询已配对的经典蓝牙（Classic Bluetooth SPP / iOS MFi）设备；
+   - 自动探测局域网网段内的 TCP 网络打印机（端口 9100）。
+3. **内置业务模板库演示**：
+   - **寄存凭条 (`KoiDepositTemplate`)**：包含大字号取件码、居中二维码与全切刀；
+   - **原返取货单 (`KoiDeliveryNoteTemplate`)**：演示带客户联与存根联的复合多联小票；
+   - **提货单 (`KoiReceiverTicketTemplate`)**：演示根据业务配置动态决定是否打印存根联；
+   - **面单标签 (`KoiSenderLabelTemplate`)**：演示 TSPL 绝对坐标排版。
+4. **所见即所得模板编辑器集成 (`KoiTemplateEditorScreen`)**：
+   - 支持在移动端/桌面端直接编辑小票元素；
+   - 实时在屏幕上 1:1 预览热敏渲染效果；
+   - 支持导入与导出 JSON 格式模板。
+5. **硬件扫码枪全局监听**：
+   - 演示如何使用 `KoiKeyboardScanner` 在后台监听物理 USB/蓝牙扫码枪的高速键入并捕获条形码。
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 快速运行
+
+### 1. 启动应用
+
+在项目根目录或本目录下执行：
+
+```bash
+# 进入示例目录
+cd koi_printer/example
+
+# 启动至连接的手机或桌面模拟器
+flutter run
+```
+
+### 2. 原生工程配置说明
+
+- **Android**：已配置蓝牙扫描与定位权限（`BLUETOOTH_SCAN`、`BLUETOOTH_CONNECT`、`ACCESS_FINE_LOCATION`），支持 Android 12+ 动态权限申请。
+- **iOS**：基于 iOS 15.0+ 部署目标，使用 Swift Package Manager 原生工程结构；已在 `Info.plist` 中声明 `NSBluetoothAlwaysUsageDescription` 与局域网本地网络权限。

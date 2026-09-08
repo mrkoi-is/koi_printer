@@ -1,77 +1,134 @@
 # koi_printer_connection
 
-![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)
-![Coverage](https://img.shields.io/badge/coverage-91.12%25-brightgreen.svg)
-The connection layer for the `koi_printer` ecosystem.
+[![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
+[![Coverage](https://img.shields.io/badge/coverage-91.12%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
+[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
-The current release is `0.2.0`, targeting Flutter `3.47.2` / Dart `3.13.2`
-and managed by the Pub Workspace at the repository root.
+`koi_printer_connection` 是 Koi Printer 生态系统的底层硬件连接适配与设备交互层。向下屏蔽不同物理传输通道的细节与碎片化，向上为业务层提供统一、强类型且线程安全的字节通信接口。
 
-## Features
+---
 
-This package acts as an abstraction layer for various printer hardware connections. It shields the upper business layers from the complexities of managing physical connections, MTU chunking, and auto-reconnection logic.
+## 核心特性
 
-Supported Adapters:
-* **`KoiBleAdapter`**: Bluetooth Low Energy (BLE) using `universal_ble` 2.3.0.
-* **`KoiClassicBtAdapter`**: Classic Bluetooth RFCOMM/SPP on Android using `flutter_classic_bluetooth` 1.2.0. On iOS it only supports MFi ExternalAccessory devices and requires `mfiProtocol`.
-* **`KoiNetworkAdapter`**: TCP/IP Network printing via raw Dart Sockets.
+- **传输层接口抽象（Port-Adapter 架构）**：
+  将第三方插件（`universal_ble`、`flutter_classic_bluetooth`、`dart:io Socket`）隔离在抽象 Transport 接口之后，业务适配器与原生通道彻底解耦，保障单元测试可在脱机环境下确定性执行。
+- **全物理介质适配**：
+  - **低功耗蓝牙（BLE）**：基于 `universal_ble` 2.3.0，支持自动 MTU 协商、ATT 分片发送、先订阅通知后写入时序保障与代际重连。
+  - **经典蓝牙（Classic Bluetooth）**：基于 `flutter_classic_bluetooth` 1.2.0，在 Android 上支持标准 SPP/RFCOMM 配对通信；在 iOS 上支持 MFi ExternalAccessory 协议设备。
+  - **网络打印（Network/TCP）**：基于原生 TCP Socket，支持端口探测、长连接保活与自动断线重连。
+  *(注：USB 传输适配计划在后续版本发布，当前 0.2.0 暂不实现)*。
+- **并发与代际安全（Generation 保护）**：
+  在适配器内部引入递增代际计数器，彻底解决重连延时回调与手动断开/重连之间的时序竞争冲突。
+- **单输入流响应路由器 (`KoiByteStreamRouter`)**：
+  为半双工硬件状态查询（如 ESC/POS 纸尽、开盖状态查询）提供串行执行队列与统一的请求/响应匹配协调。
+- **结构化异常模型 (`KoiConnectionException`)**：
+  将各平台零散的原生报错映射为稳定的错误码枚举（如 `permissionDenied`、`bluetoothOff`、`timeout` 等），并自动计算 `retryable` 可重试标记。
+- **设备扫描与扫码枪劫持**：
+  - 内置 `KoiBleScanner`、`KoiClassicBtScanner`、`KoiNetworkScanner` 统一扫描流；
+  - 提供 `KoiKeyboardScanner`，在全局拦截物理 POS 扫码枪的键盘高速连击输入并提取条形码。
 
-USB is not implemented in 0.2.0. The `usb` enum value is reserved for a
-future adapter and is rejected by the factory.
+---
 
-Supported Scanners:
-* **`KoiKeyboardScanner`**: Global hardware keyboard interceptor for physical POS Barcode/QR scanners.
-* **`KoiBleScanner` / `KoiClassicBtScanner` / `KoiNetworkScanner`**: Discover nearby printers.
+## 快速使用
 
-## Usage
-
-This package is intended to be used with `koi_printer`. You do not need to construct adapters manually unless you are building a custom implementation.
+### 1. BLE 打印机连接与通信
 
 ```dart
+import 'package:koi_printer_connection/koi_printer_connection.dart';
+
+// 1. 创建 BLE 适配器
 final adapter = KoiBleAdapter();
-await adapter.connect(
-  const KoiBleConnectionConfig(
-    deviceName: 'Printer',
-    deviceId: '00:11:22:33:44:55',
-    serviceUuid: '0000ff00-0000-1000-8000-00805f9b34fb',
-    writeCharacteristicUuid: '0000ff01-0000-1000-8000-00805f9b34fb',
-    notifyCharacteristicUuid: '0000ff02-0000-1000-8000-00805f9b34fb',
+
+// 2. 监听连接状态
+adapter.stateStream.listen((state) {
+  print('当前连接状态: $state');
+});
+
+// 3. 使用强类型配置发起连接
+try {
+  await adapter.connect(
+    const KoiBleConnectionConfig(
+      deviceName: '热敏打印机-01',
+      deviceId: 'AA:BB:CC:DD:EE:FF',
+      // 可选指定服务与特征 UUID，不填则自动探测最佳可写特征
+      autoReconnect: true,
+      connectionTimeout: Duration(seconds: 5),
+    ),
+  );
+
+  // 4. 发送指令分片数据
+  await adapter.sendChunks([
+    [0x1B, 0x40], // ESC @ (初始化打印机)
+  ]);
+} on KoiConnectionException catch (e) {
+  print('连接失败 [${e.code.name}]: ${e.message}, 是否可重试: ${e.retryable}');
+}
+```
+
+### 2. 经典蓝牙（SPP / iOS MFi）连接
+
+```dart
+final classicAdapter = KoiClassicBtAdapter();
+
+// Android 连接已配对的 SPP 设备：
+await classicAdapter.connect(
+  const KoiClassicBluetoothConnectionConfig(
+    deviceName: 'BT-Printer',
+    address: '00:11:22:33:44:55',
   ),
 );
-await adapter.sendChunks([[0x1B, 0x40]]); // ESC @ (Initialize printer)
+
+// iOS 连接 MFi 配件设备：
+await classicAdapter.connect(
+  const KoiClassicBluetoothConnectionConfig(
+    deviceName: 'MFi-Printer',
+    address: 'EAAccessory-ID',
+    mfiProtocol: 'com.printer.protocol', // iOS 必须提供 MFi 协议字符串
+  ),
+);
 ```
 
-Other transports use their own typed configuration:
+### 3. TCP/IP 局域网网络打印机
 
 ```dart
-const classic = KoiClassicBluetoothConnectionConfig(
-  deviceName: 'SPP printer',
-  address: '00:11:22:33:44:55',
-);
-const network = KoiNetworkConnectionConfig(
-  deviceName: 'Network printer',
-  host: '192.168.1.50',
-  port: 9100,
+final networkAdapter = KoiNetworkAdapter();
+
+await networkAdapter.connect(
+  const KoiNetworkConnectionConfig(
+    deviceName: '后厨票据机',
+    host: '192.168.1.200',
+    port: 9100, // 默认 RAW 打印端口为 9100
+    autoReconnect: true,
+  ),
 );
 ```
 
-`KoiConnectionConfig` is deliberately sealed. A failed connection throws
-`KoiConnectionException`, whose `code`, `operation`, `retryable`, and `cause`
-fields can be used by the host app to decide whether to retry.
+### 4. 扫描周边设备
 
-### iOS
+```dart
+// 扫描周边 BLE 打印机
+final bleScanner = KoiBleScanner();
+final subscription = bleScanner.scan().listen((device) {
+  print('发现设备: ${device.name} (${device.deviceId})');
+});
 
-The checked-in example uses the Flutter 3.47.2 Swift Package Manager template,
-has an iOS deployment target of 15.0, and builds device artifacts for arm64.
-It does not require CocoaPods for the BLE/TCP path. Classic Bluetooth on iOS
-is only valid for MFi ExternalAccessory hardware; the host app must register
-the printer's protocol string and pass the same value as `mfiProtocol`.
+// 5 秒后停止
+await Future.delayed(const Duration(seconds: 5));
+await bleScanner.stopScan();
+await subscription.cancel();
+```
 
-## Migration from 0.1.x to 0.2.0
+---
 
-Update all four Koi Printer ecosystem packages to `0.2.0`, then run
-`flutter pub get` once from the workspace root. Replace the legacy generic
-connection configuration with `KoiBleConnectionConfig`,
-`KoiClassicBluetoothConnectionConfig`, or `KoiNetworkConnectionConfig`.
-Network endpoints now use separate `host` and `port` fields, and failed
-connections throw `KoiConnectionException` with a typed error code.
+## 0.1.x → 0.2.0 升级指南
+
+1. **依赖升级**：将各包更新为 `0.2.0`，从工作区根目录执行 `flutter pub get`。
+2. **连接配置变迁**：
+   - 移除原松散的通用 `KoiConnectionConfig` 构造函数；
+   - 改为显式使用强类型配置：`KoiBleConnectionConfig`、`KoiClassicBluetoothConnectionConfig` 或 `KoiNetworkConnectionConfig`；
+   - 网络打印配置的 `host` 与 `port` 字段分离，不再使用拼接字符串。
+3. **异常处理变迁**：
+   - `adapter.connect(...)` 返回值由 `Future<bool>` 调整为 `Future<void>`；
+   - 失败时将统一抛出强类型 `KoiConnectionException`，调用方可通过 `e.code` 和 `e.retryable` 制定针对性重试策略。

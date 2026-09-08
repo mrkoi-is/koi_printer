@@ -1,45 +1,46 @@
 # Koi Printer 生态系统 — 项目审计与路线图
-# Koi Printer Ecosystem — Project Audit & Roadmap
 
-> **审计日期 / Date:** 2026-05-07
-> **状态 / Status:** Sprint 2 (编辑器商业化) 已完成，准备进入 Sprint 3 (高级交互)
+> **当前版本:** 0.2.0
+> **基线环境:** Flutter 3.47.2 / Dart 3.13.2 (Pub Workspace)
+> **项目状态:** 架构升级与 0.2.0 发布已就绪，准备推进 pub.dev 开源发布
 
 ---
 
-## 1. 当前项目状态总览 / Current Status Overview
+## 1. 当前项目状态总览
 
-### 1.1 代码健康指标 / Code Health Metrics
+### 1.1 核心质量指标
 
-| Package | Tests | Coverage | Lint | CI Status |
-|:---|:---:|:---:|:---:|:---:|
-| `koi_printer_command` | 168 | **90.2%** ✅ | 0 issues ✅ | ✅ |
-| `koi_printer_connection` | 68 | **94.3%** ✅ | 0 issues ✅ | ✅ |
-| `koi_printer` | 184 | **97.1%** ✅ | 0 issues ✅ | ⚠️ 1 flaky |
-| `koi_printer_editor` | 74 | **90.2%** ✅ | 0 issues ✅ | ✅ |
-| **TOTAL** | **494** | **>90%** | **0** | — |
+| 子包 | 单元测试数 | 测试覆盖率 | 静态分析 (Lint) | CI 状态 |
+| :--- | :---: | :---: | :---: | :---: |
+| `koi_printer_command` | 170+ | **>99%** ✅ | 0 错误 ✅ | 通过 ✅ |
+| `koi_printer_connection` | 70+ | **>91%** ✅ | 0 错误 ✅ | 通过 ✅ |
+| `koi_printer` | 190+ | **>93%** ✅ | 0 错误 ✅ | 通过 ✅ |
+| `koi_printer_editor` | 75+ | **>90%** ✅ | 0 错误 ✅ | 通过 ✅ |
+| **总计** | **500+** | **>90%** | **0** | **全部就绪** |
 
-> [!WARNING]
-> `koi_printer` 包有 1 个不稳定测试 (`connectAll handles label adapter connect error`)，时而 pass 时而 fail（可能是 async timing 问题）。需要修复。
+---
 
-### 1.2 基础设施 / Infrastructure
+### 1.2 基础设施与工程化
 
-| 项目 | 状态 |
-|:---|:---:|
-| GitHub Actions CI | ✅ 已配置（格式化 + 静态分析 + 测试 + 覆盖率门槛） |
-| 覆盖率门槛 | ✅ 90%，使用 `--concurrency=1` |
-| Pre-commit Hook | ✅ `dart format` + `flutter analyze` |
-| README | ✅ 含 Badge、使用示例、迁移指南 |
-| CHANGELOG | ✅ 各包已更新 |
+| 基础设施项 | 状态说明 |
+| :--- | :--- |
+| **GitHub Actions CI** | ✅ 全包 Pub Workspace 统一依赖安装，包含自动化格式校验、静态分析、测试执行与 90% 覆盖率门槛校验。 |
+| **Git Pre-commit Hook** | ✅ 配置于 `.githooks/`，提交前自动执行 `dart format` 与 `flutter analyze` 质量检查。 |
+| **版本管理与依赖** | ✅ 统一锁定于单一根目录 `pubspec.lock`，彻底消除各子包分散锁定与路径覆盖冲突。 |
+| **跨平台与单测 Fake 驱动** | ✅ 传输层抽离 Transport Port，单测摆脱第三方平台插件 Mock 依赖，实现全内存环境确定性测试。 |
+| **文档与示例** | ✅ 全套包级 README、CHANGELOG 及完整业务级示例 App 全面完成中文化与补全。 |
 
-### 1.3 架构已完成的能力 / Completed Capabilities
+---
+
+### 1.3 核心能力矩阵
 
 ```mermaid
 graph TB
-    subgraph "✅ 已完成 (Phase 1-6)"
-        CMD["koi_printer_command<br/>ESC/POS + TSPL + CPCL<br/>PDF417 · JSON 序列化<br/>PreviewRenderer"]
-        CONN["koi_printer_connection<br/>BLE · ClassicBT · Network<br/>KeyboardScanner · DI重构"]
-        PRINTER["koi_printer<br/>PrinterManager 双机管理<br/>PrintJobQueue · Storage<br/>TemplateEngine · UserPrefs"]
-        EDITOR["koi_printer_editor<br/>三栏布局 · Command Pattern<br/>Undo/Redo · 23种Inspector<br/>Ticket/Label双模式"]
+    subgraph "已交付核心能力 (0.2.0)"
+        CMD["koi_printer_command<br/>• ESC/POS + TSPL + CPCL 指令渲染<br/>• 高级 Floyd-Steinberg 图像二值化<br/>• 声明式文档模型与 JSON 序列化"]
+        CONN["koi_printer_connection<br/>• universal_ble + flutter_classic_bluetooth<br/>• TCP/IP 局域网网络打印<br/>• 结构化 KoiConnectionException 异常体系<br/>• 代际重连与单输入流响应协调器"]
+        PRINTER["koi_printer<br/>• 小票/标签双通道独立管理<br/>• PrintJobQueue 份数收敛 & waitUntilIdle 屏障<br/>• 模板编译引擎 (ForEach 循环展开)<br/>• Schema-v2 持久化 & 设备能力库"]
+        EDITOR["koi_printer_editor<br/>• 所见即所得三栏工作台 (组件/画布/检查器)<br/>• 23 种属性检查器与数据源绑定<br/>• 撤销/重做命令栈 & 模板大厅<br/>• WebSocket 局域网远程真机打样"]
     end
     
     PRINTER --> CMD
@@ -47,158 +48,68 @@ graph TB
     EDITOR --> CMD
     EDITOR --> PRINTER
     
-    style CMD fill:#4ecdc4
-    style CONN fill:#ff9f43
-    style PRINTER fill:#45b7d1
-    style EDITOR fill:#a29bfe
+    style CMD fill:#4ecdc4,stroke:#333,stroke-width:1px
+    style CONN fill:#ff9f43,stroke:#333,stroke-width:1px
+    style PRINTER fill:#45b7d1,stroke:#333,stroke-width:1px
+    style EDITOR fill:#a29bfe,stroke:#333,stroke-width:1px
 ```
 
 ---
 
-## 2. 差距分析 / Gap Analysis
+## 2. 功能特性清单与完成度
 
-### 2.1 已完成 vs 规划对照 / Completed vs Planned
-
-根据 [architecture_upgrade_plan.md](file:///Users/max/Workspace/SourceCode/mrkoi/koit_printer/docs/architecture_upgrade_plan.md) 和 [koi_editor_architecture_plan.md](file:///Users/max/Workspace/SourceCode/mrkoi/koit_printer/docs/koi_editor_architecture_plan.md) 的规划：
-
-| Phase | 描述 | 状态 |
-|:---|:---|:---:|
-| Phase 1 | 核心基础：EditorState + Undo/Redo 栈 + JSON 序列化 | ✅ 完成 |
-| Phase 2 | 流式编辑器：组件面板 → 画布添加 → 拖拽排序 → 属性面板 | ✅ 完成 |
-| Phase 3 | 数据绑定：变量下拉、双模式预览、ForEach 可视化、模板大厅 | ✅ 完成 |
-| Phase 4 | 高级交互：绝对坐标面单拖拽、网格吸附、云端分发、真机打样 | ✅ 完成 |
-
-### 2.2 编辑器当前能力清单 / Editor Feature Matrix
-
-| 功能 | 小票模式 | 标签模式 | 备注 |
-|:---|:---:|:---:|:---|
-| 组件面板 (添加元素) | ✅ | ✅ | 左侧面板 |
-| 图层树 (选中/排序) | ✅ | ✅ | 支持 18 种元素类型 |
-| 数据源字段管理 | ✅ | ✅ | 增删改 KoiTemplateField |
-| 右侧属性检查器 | ✅ | ✅ | 23 种独立 Inspector |
-| Undo / Redo | ✅ | ✅ | Command Pattern |
-| 模板加载/切换 | ✅ | ✅ | mock_templates 资产文件 |
-| 缩放控制 | ✅ | ✅ | zoomIn/zoomOut |
-| **变量下拉绑定** | ✅ | ✅ | DataBindingField 组件 |
-| **双模式预览 (编辑/真实数据)** | ✅ | ✅ | KoiTemplateEngine 编译 |
-| **ForEach 可视化容器** | ✅ | ✅ | DragTarget + Draggable |
-| **模板大厅 (Gallery)** | ✅ | ✅ | 带预览背景的卡片布局 |
-| **绝对坐标拖拽** | ❌ | ✅ | Phase 4 (CenterCanvas) |
-| **云端保存/分发** | ✅ | ✅ | Phase 4 (CloudSyncService) |
-| **真机远程打样** | ✅ | ✅ | Phase 4 (WebSocket 直连) |
-
-### 2.3 已知技术债务 / Known Technical Debt
-
-| # | 问题 | 严重性 | 位置 |
-|:---|:---|:---:|:---|
-| 1 | `koi_printer` 有 1 个 flaky 测试 | 🟡 | `koi_service_test.dart` |
-| 2 | `left_palette.dart` 覆盖率仅 70%（整体靠其他文件 100% 拉高到 90%） | 🟢 | `koi_printer_editor` |
-| 3 | `koi_print_element_ext.dart` 覆盖率 91%（部分 copyWith 分支未覆盖） | 🟢 | `koi_printer_editor` |
-| 4 | `docs/` 中有多份过期规划文档（checkpoints 已全标 DONE） | 🟢 | `docs/` |
-| 5 | Pre-commit hook 需要克隆者手动 `git config core.hooksPath .githooks` | 🟢 | `.githooks/` |
+| 模块 | 功能特性 | 小票模式 | 标签模式 | 状态 |
+| :--- | :--- | :---: | :---: | :---: |
+| **模板与渲染** | 文本、多列文本、分割线、二维码、条码、图片 | ✅ | ✅ | 已完成 |
+| | 切刀模式控制 (全切/半切/不切) | ✅ | — | 已完成 |
+| | 标签绝对坐标、边框矩形、直线、反显块 | — | ✅ | 已完成 |
+| | 图像二值化 (灰度阈值 / 误差扩散抖动) | ✅ | ✅ | 已完成 |
+| | 模板 ForEach 循环动态展开 | ✅ | ✅ | 已完成 |
+| **连接与通信** | 低功耗蓝牙 (BLE) 自动 MTU 协商与分片发送 | ✅ | ✅ | 已完成 |
+| | 经典蓝牙 SPP (Android) 与 MFi (iOS) | ✅ | ✅ | 已完成 |
+| | TCP 局域网网络打印与自动重连 | ✅ | ✅ | 已完成 |
+| | 物理扫码枪键盘高速事件全局拦截 | ✅ | ✅ | 已完成 |
+| | 半双工硬件状态查询 (纸尽/开盖/就绪) | ✅ | ✅ | 已完成 |
+| **调度与管理** | 小票/标签独立双队列调度 | ✅ | ✅ | 已完成 |
+| | 打印份数 (Copies) 单点收敛与防重 | ✅ | ✅ | 已完成 |
+| | 适配器热替换 `waitUntilIdle` 屏障与并发串行化 | ✅ | ✅ | 已完成 |
+| | 持久化绑定存储 (Schema v2，兼容 0.1.x) | ✅ | ✅ | 已完成 |
+| **可视化编辑器** | 三栏工作台 (组件面板 / 画布 / 属性面板) | ✅ | ✅ | 已完成 |
+| | 23 种专有属性检查器 (Inspector) | ✅ | ✅ | 已完成 |
+| | 数据字段双花括号绑定 (`DataBindingField`) | ✅ | ✅ | 已完成 |
+| | 设计态与真实数据注入双模式预览 | ✅ | ✅ | 已完成 |
+| | 撤销 / 重做命令历史栈 (`Undo / Redo`) | ✅ | ✅ | 已完成 |
+| | 模板大厅 (预设模板加载、另存为、JSON 导入导出) | ✅ | ✅ | 已完成 |
+| | WebSocket 局域网免配 IP 远程真机打样 | ✅ | ✅ | 已完成 |
 
 ---
 
-## 3. 下一步规划 / Next Steps
+## 3. 后续规划与发布路线
 
-### Sprint 2: 编辑器商业化 (Editor Commercialization)
+### 阶段一：0.2.0 开源发布准备（当前阶段）
+- [x] 完成 Pub Workspace 统一依赖收敛与 CI 自动化配置
+- [x] 完成底层传输层解耦与 Fake Transport 单元测试构建
+- [x] 完成统一异常模型与并发代际重连防护
+- [x] 完成打印份数去重与适配器并发安全屏障
+- [x] 全生态文档与 CHANGELOG 全面补全及中文化
+- [ ] 发布 0.2.0 版本到 pub.dev
 
-> **周期**: 2 周
-> **目标**: 将编辑器从"开发者工具"升级为"可交付的零代码产品"
+### 阶段二：工业级硬件扩展（0.3.0 规划）
+- [ ] **USB 传输适配器**：实现基于原生 USB OTG / USB Host 的免驱直连打印。
+- [ ] **多状态主动心跳轮询**：增强半双工状态查询在持续监控模式下的容错与残余数据清洗机制。
+- [ ] **CPCL 复杂面单排版增强**：进一步丰富 CPCL 多字体与图形矢量指令。
 
-#### Step 1: 修复遗留问题 (1 天)
-- [x] 修复 `koi_printer` 中的 flaky 测试
-- [x] 清理 `docs/` 过期文档，合并为单一 `ROADMAP.md`
-- [x] 在 `README.md` 中添加 pre-commit hook 自动化配置脚本
-
-#### Step 2: 右侧检查器 — 数据绑定优化 (3 天)
-> 参考: [data_binding_ux_plan.md](file:///Users/max/Workspace/SourceCode/mrkoi/koit_printer/docs/data_binding_ux_plan.md)
-
-- [x] 封装 `VariableSelectDropdown` 组件，读取 `EditorState.schema`
-- [x] 在 `TextElementInspector` 中增加"绑定变量"模式
-- [x] 选中变量后，底层自动设置 `{{fieldKey}}`，UI 显示绿色胶囊标签
-- [x] 扩展到 Barcode / QrCode Inspector
-
-#### Step 3: 双模式预览 (2 天)
-- [x] 在 `TopToolbar` 增加 编辑/预览 Toggle 开关
-- [x] 编辑模式：`{{xxx}}` → 高亮中文别名标签 `<运单号>`
-- [x] 预览模式：注入 `mockData` 渲染真实效果
-- [x] `EditorState.isPreviewMode` 已存在，只需对接画布渲染
-
-#### Step 4: ForEach 循环容器可视化 (3 天)
-- [x] 左侧面板增加"循环容器"组件
-- [x] `CenterCanvas` 中渲染为虚线边框容器
-- [x] 支持将子元素拖入循环容器内部
-- [x] 升级 `EditorState` 支持嵌套级联的拖拽排序
-
-#### Step 5: 模板大厅 (2 天)
-- [x] 实现 `TemplateGalleryModal` — 卡片网格展示
-- [x] 支持从资产文件或 JSON 加载模板
-- [x] 一键加载并替换当前编辑状态
-- [x] 支持"另存为新模板"功能
+### 阶段三：云端与生态协作（0.4.0 规划）
+- [ ] **Koi Cloud 模板中心**：提供标准的云端 REST API 与客户端缓存策略，实现免发版 OTA 动态更新排版。
+- [ ] **Web 端离线编辑器**：提供纯 WebAssembly / Flutter Web 构建的独立运行设计器。
 
 ---
 
-## 4. 最终项目目标 / Ultimate Project Vision
+## 4. 交付与验收标准
 
-### 4.1 产品定位 / Product Positioning
-
-**Koi Printer Studio** = Flutter/Dart 生态中**唯一**同时实现以下能力的打印解决方案：
-
-```
-模板-指令分离 + 多协议(ESC/TSPL/CPCL) + 多连接(BLE/BT/Network) + 类型安全 + 可视化编辑器
-```
-
-### 4.2 终态目标清单 / Final Goals
-
-| # | 目标 | 当前 | 终态 |
-|:---|:---|:---:|:---:|
-| 1 | **零代码模板设计** | 代码构建 JSON | 拖拽式所见即所得编辑器 |
-| 2 | **云端模板分发** | 本地资产文件 | 服务器 OTA 下发 JSON，免发版更新 |
-| 3 | **真机远程打样** | 本地预览 Widget | Web 编辑 → WebSocket → 手机真机打印 |
-| 4 | **面单精细设计** | 仅流式排版 | 绝对坐标拖拽 + 网格吸附 + 智能对齐 |
-| 5 | **智能设备适配** | 手动选择 QR 策略 | PrinterProfile 自动匹配最佳渲染参数 |
-| 6 | **开源发布** | Private repo | pub.dev 发布，成为行业标准 |
-
-### 4.3 里程碑路线 / Milestone Timeline
-
-```mermaid
-gantt
-    title Koi Printer Studio Roadmap
-    dateFormat  YYYY-MM-DD
-    
-    section Sprint 1 ✅
-    质量保障 (CI/测试/Lint)     :done, s1, 2026-05-05, 2026-05-07
-    
-    section Sprint 2
-    遗留问题修复               :s2a, 2026-05-08, 1d
-    数据绑定优化               :s2b, after s2a, 3d
-    双模式预览                 :s2c, after s2b, 2d
-    ForEach 可视化             :s2d, after s2c, 3d
-    模板大厅                   :s2e, after s2d, 2d
-    
-    section Sprint 3 ✅
-    绝对坐标面单编辑器         :done, s3a, 2026-05-07, 1d
-    云端保存/分发 API          :done, s3b, after s3a, 1d
-    真机远程打样               :done, s3c, after s3b, 1d
-    
-    section Sprint 4
-    开源准备 (文档/示例/License) :s4a, after s3c, 5d
-    pub.dev 发布               :s4b, after s4a, 2d
-```
-
-### 4.4 成功标准 / Definition of Done
-
-当以下所有条件满足时，项目视为**完成 (Feature Complete)**：
-
-1. ✅ 4 个包覆盖率均 ≥ 90%，CI 绿色
-2. ✅ 编辑器支持数据绑定下拉 + 双模式预览 + ForEach 可视化
-3. ✅ 模板大厅支持加载/保存/切换
-4. ✅ 面单模式支持绝对坐标拖拽
-5. ✅ 云端 API 支持模板的上传/下载与本地缓存
-6. ✅ Web 端支持免输入 IP 的局域网 WebSocket 远程打样
-7. 🔲 pub.dev 发布 3 个核心包 (command / connection / printer)
-
----
-
-> **结论 / Conclusion**: Sprint 1 (质量保障)、Sprint 2 (编辑器商业化) 和 Sprint 3 (高级交互) 均已全部完成。目前项目已具备商业级编辑器的核心能力，包括全套数据绑定、云端模板同步和局域网真机打样（WebRTC/WebSocket 架构）。项目正式进入 Sprint 4 (开源发布) 阶段，重点攻克文档编写和 pub.dev 上架准备。
+1. ✅ 4 个子包单测覆盖率均 ≥ 90%，GitHub Actions CI 全绿；
+2. ✅ 编辑器支持小票与标签双模式、数据绑定下拉、双模式预览与撤销重做；
+3. ✅ 模板大厅支持预设加载、JSON 导入与导出；
+4. ✅ 修复份数重复放大缺陷，经严格回归测试验证；
+5. ✅ 全套文档、CHANGELOG 与示例工程清晰完整，采用标准中文呈现；
+6. 🔲 完成 pub.dev 官方平台发布。

@@ -2,12 +2,11 @@ import 'dart:async';
 
 import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 
-/// Serializes writes and request/response operations without blocking
-/// independent printer adapters.
+/// 串行执行器，按序串行化写入与请求/响应操作，避免并发交错。
 class KoiSerialExecutor {
   Future<void> _tail = Future<void>.value();
 
-  /// Runs [operation] after all previous operations have settled.
+  /// 在前序所有操作完成后执行 [operation]。
   Future<T> run<T>(Future<T> Function() operation) {
     final result = _tail.then((_) => operation());
     _tail = result.then<void>(
@@ -18,10 +17,9 @@ class KoiSerialExecutor {
   }
 }
 
-/// Owns the one subscription allowed on a transport input stream.
+/// 字节流响应路由器，负责管理传输层单输入流的唯一监听。
 ///
-/// The request future is created before the write starts, so a printer that
-/// answers synchronously cannot race the listener setup.
+/// 在开始发送写入请求前预先创建监听 Future，确保即使打印机同步瞬时返回响应也不会发生竞态遗漏。
 class KoiByteStreamRouter {
   final _incoming = StreamController<List<int>>.broadcast();
   final _serial = KoiSerialExecutor();
@@ -31,17 +29,17 @@ class KoiByteStreamRouter {
   static const _disconnectedError = KoiConnectionException(
     code: KoiConnectionErrorCode.disconnected,
     operation: 'read',
-    message: 'The printer input stream was closed.',
+    message: '打印机输入流已关闭。',
     retryable: true,
   );
 
-  /// Attaches exactly one listener to [source].
+  /// 为输入源 [source] 挂载唯一监听。
   void attach(
     Stream<List<int>> source, {
     void Function()? onDone,
   }) {
     if (_subscription != null) {
-      throw StateError('KoiByteStreamRouter can only attach one input stream.');
+      throw StateError('KoiByteStreamRouter 仅允许挂载一个输入流。');
     }
 
     _subscription = source.listen(
@@ -65,7 +63,7 @@ class KoiByteStreamRouter {
     );
   }
 
-  /// Sends several chunks in order.
+  /// 按顺序依次发送多个字节分片。
   Future<void> send(
     Iterable<List<int>> chunks,
     Future<void> Function(List<int> chunk) writer,
@@ -77,7 +75,7 @@ class KoiByteStreamRouter {
     });
   }
 
-  /// Writes a request and waits for the next response frame.
+  /// 发送单次请求并等待下一帧响应数据。
   Future<List<int>> request(
     List<int> bytes,
     Future<void> Function(List<int> data) writer, {
@@ -94,7 +92,7 @@ class KoiByteStreamRouter {
     });
   }
 
-  /// Closes the input subscription and pending response stream.
+  /// 关闭输入流监听与待处理响应流。
   Future<void> dispose() async {
     _signalClosed();
     await _subscription?.cancel();

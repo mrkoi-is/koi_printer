@@ -1,19 +1,18 @@
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:universal_ble/universal_ble.dart' show BleUuidParser;
 
-/// A typed connection configuration.
+/// 强类型连接配置基类。
 ///
-/// A configuration is deliberately tied to one transport. This prevents a
-/// stored TCP endpoint from being silently interpreted as a BLE identifier.
+/// 配置与具体的物理传输介质严格绑定，防止持久化保存的 TCP 端点被误用作 BLE 标识符。
 sealed class KoiConnectionConfig {
-  /// Creates a base connection configuration.
+  /// 创建基础连接配置。
   const KoiConnectionConfig({
     required this.deviceName,
     this.autoReconnect = false,
     this.connectionTimeout = const Duration(seconds: 5),
   });
 
-  /// Restores a typed configuration from a schema-v2 map.
+  /// 从 Schema-v2 Map 数据反序列化强类型连接配置。
   factory KoiConnectionConfig.fromMap(
     Map<String, dynamic> map, {
     String? defaultDeviceName,
@@ -56,32 +55,32 @@ sealed class KoiConnectionConfig {
           connectionTimeout: timeout,
         );
       default:
-        throw FormatException('Unknown connection config type: $type');
+        throw FormatException('未知连接配置类型: $type');
     }
   }
 
-  /// Display name of the printer.
+  /// 打印机显示名称。
   final String deviceName;
 
-  /// Whether the adapter should reconnect after an unexpected disconnect.
+  /// 是否在非预期断开时自动重连。
   final bool autoReconnect;
 
-  /// Maximum duration of one connection attempt.
+  /// 单次连接尝试的最大超时时间。
   final Duration connectionTimeout;
 
-  /// The transport represented by this configuration.
+  /// 该配置所对应的传输类型。
   KoiConnectionType get connectionType;
 
-  /// Stable device identifier used for storage and diagnostics.
+  /// 用于存储与诊断的稳定设备唯一标识。
   String get deviceId;
 
-  /// Serializes the typed configuration for persistent storage.
+  /// 将配置序列化为 Map 以供持久化存储。
   Map<String, dynamic> toMap();
 }
 
-/// BLE connection configuration.
+/// 低功耗蓝牙 (BLE) 连接配置。
 final class KoiBleConnectionConfig extends KoiConnectionConfig {
-  /// Creates a BLE configuration.
+  /// 创建 BLE 配置。
   const KoiBleConnectionConfig({
     required super.deviceName,
     required this.deviceId,
@@ -93,29 +92,29 @@ final class KoiBleConnectionConfig extends KoiConnectionConfig {
     super.connectionTimeout,
   });
 
-  /// The platform BLE identifier (UUID on Apple, platform address elsewhere).
+  /// 平台 BLE 设备标识符（Apple 平台为 UUID，Android 等其他平台为 MAC 地址）。
   @override
   final String deviceId;
 
-  /// Requested ATT MTU. The negotiated value is treated as best effort.
+  /// 请求协商的 ATT MTU（协商结果遵循尽力而为原则）。
   final int mtu;
 
-  /// Optional service UUID restriction.
+  /// 可选限定的目标服务 UUID。
   final String? serviceUuid;
 
-  /// Optional characteristic used to send printer bytes.
+  /// 可选限定的写入特征 UUID。
   final String? writeCharacteristicUuid;
 
-  /// Optional characteristic used for notifications/status responses.
+  /// 可选限定的通知/状态响应特征 UUID。
   final String? notifyCharacteristicUuid;
 
-  /// Compatibility alias for code that used the 0.1.x single characteristic.
+  /// 针对 0.1.x 单特征代码的向后兼容别名。
   String? get characteristicUuid => writeCharacteristicUuid;
 
   @override
   KoiConnectionType get connectionType => KoiConnectionType.ble;
 
-  /// Returns a copy with selected values replaced.
+  /// 返回替换指定字段后的副本。
   KoiBleConnectionConfig copyWith({
     String? deviceName,
     String? deviceId,
@@ -156,9 +155,9 @@ final class KoiBleConnectionConfig extends KoiConnectionConfig {
   };
 }
 
-/// Bluetooth Classic RFCOMM/SPP or iOS MFi connection configuration.
+/// 经典蓝牙 RFCOMM/SPP 或 iOS MFi 连接配置。
 final class KoiClassicBluetoothConnectionConfig extends KoiConnectionConfig {
-  /// Creates a Classic Bluetooth configuration.
+  /// 创建经典蓝牙配置。
   const KoiClassicBluetoothConnectionConfig({
     required super.deviceName,
     required this.address,
@@ -168,14 +167,13 @@ final class KoiClassicBluetoothConnectionConfig extends KoiConnectionConfig {
     super.connectionTimeout,
   });
 
-  /// MAC address on Android/desktop, or the opaque accessory identifier on
-  /// iOS.
+  /// Android/桌面平台的 MAC 地址，或 iOS 平台的不透明配件标识符。
   final String address;
 
-  /// RFCOMM service UUID. The adapter uses SPP when this is omitted.
+  /// RFCOMM 服务 UUID。若缺省则适配器默认使用标准 SPP UUID。
   final String? serviceUuid;
 
-  /// MFi protocol string. Required when running on iOS.
+  /// MFi 协议字符串。在 iOS 平台上运行且连接 MFi 配件时必填。
   final String? mfiProtocol;
 
   @override
@@ -184,7 +182,7 @@ final class KoiClassicBluetoothConnectionConfig extends KoiConnectionConfig {
   @override
   KoiConnectionType get connectionType => KoiConnectionType.classicBluetooth;
 
-  /// Returns a copy with selected values replaced.
+  /// 返回替换指定字段后的副本。
   KoiClassicBluetoothConnectionConfig copyWith({
     String? deviceName,
     String? address,
@@ -215,9 +213,9 @@ final class KoiClassicBluetoothConnectionConfig extends KoiConnectionConfig {
   };
 }
 
-/// TCP RAW printing connection configuration.
+/// TCP RAW 网络打印连接配置。
 final class KoiNetworkConnectionConfig extends KoiConnectionConfig {
-  /// Creates a TCP configuration.
+  /// 创建 TCP 网络配置。
   const KoiNetworkConnectionConfig({
     required super.deviceName,
     required this.host,
@@ -226,10 +224,10 @@ final class KoiNetworkConnectionConfig extends KoiConnectionConfig {
     super.connectionTimeout,
   });
 
-  /// DNS name or IP address. It must not contain the port suffix.
+  /// 打印机域名或 IP 地址（请勿携带端口后缀）。
   final String host;
 
-  /// RAW printing port.
+  /// RAW 打印端口（标准热敏网络打印默认为 9100）。
   final int port;
 
   @override
@@ -238,10 +236,10 @@ final class KoiNetworkConnectionConfig extends KoiConnectionConfig {
   @override
   KoiConnectionType get connectionType => KoiConnectionType.network;
 
-  /// A displayable endpoint without changing the structured fields.
+  /// 便于调试显示的端点字符串（格式为 host:port）。
   String get endpoint => '$host:$port';
 
-  /// Returns a copy with selected values replaced.
+  /// 返回替换指定字段后的副本。
   KoiNetworkConnectionConfig copyWith({
     String? deviceName,
     String? host,

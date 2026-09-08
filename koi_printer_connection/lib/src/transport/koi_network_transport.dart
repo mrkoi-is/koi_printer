@@ -1,29 +1,29 @@
 // coverage:ignore-file
-// This file only wraps dart:io Socket. Host integration/build checks cover the
-// OS socket path; network adapter policy is covered through a fake port.
+// 本文件仅包装 dart:io Socket。
+// 操作系统 Socket 通信由集成/构建验证；网络适配器逻辑则通过 Fake 端口进行单测。
 
 import 'dart:async';
 import 'dart:io';
 
-/// A TCP connection independent of `dart:io`'s Socket type.
+/// 独立于 `dart:io` 具体 Socket 类型的 TCP 抽象连接。
 abstract interface class KoiNetworkConnection {
-  /// Incoming TCP chunks.
+  /// 接收到的 TCP 字节流。
   Stream<List<int>> get input;
 
-  /// Writes one chunk.
+  /// 写入单个分片。
   Future<void> write(List<int> bytes);
 
-  /// Flushes pending bytes.
+  /// 刷新缓冲区中的待发送字节。
   Future<void> flush();
 
-  /// Closes the connection.
+  /// 关闭网络连接。
   Future<void> close();
 }
 
-/// TCP connection factory used by the network adapter.
+/// 网络适配器使用的 TCP 连接工厂接口。
 // ignore: one_member_abstracts
 abstract interface class KoiNetworkTransport {
-  /// Connects to a structured host/port endpoint.
+  /// 连接到结构化的 host/port 端点。
   Future<KoiNetworkConnection> connect(
     String host,
     int port, {
@@ -31,9 +31,9 @@ abstract interface class KoiNetworkTransport {
   });
 }
 
-/// Production TCP transport.
+/// 生产环境 TCP 网络传输实现。
 class SocketNetworkTransport implements KoiNetworkTransport {
-  /// Creates a socket transport.
+  /// 创建套接字传输实例。
   const SocketNetworkTransport();
 
   @override

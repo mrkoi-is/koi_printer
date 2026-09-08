@@ -1,57 +1,56 @@
 // coverage:ignore-file
-// This file is a thin universal_ble platform-channel bridge. Its concrete
-// calls are verified by the Android and iOS host builds; adapter behaviour is
-// covered through the injected transport port.
+// 本文件为 universal_ble 平台通道的精简桥接层。其具体原生调用由
+// Android 与 iOS 构建进行校验，适配器业务逻辑则通过注入 Transport 接口进行单元测试。
 
 import 'dart:typed_data';
 
 import 'package:universal_ble/universal_ble.dart';
 
-/// BLE calls used by the adapter. Keeping the plugin behind this port
-/// makes protocol behaviour testable without a platform channel.
+/// 适配器使用的 BLE 操作抽象接口。
+/// 将第三方插件封装在此端口后，使协议行为无需依赖平台通道即可进行单元测试。
 abstract interface class KoiBleTransport {
-  /// Device advertisements.
+  /// 扫描到的设备广播流。
   Stream<BleDevice> get scanStream;
 
-  /// Starts scanning.
+  /// 开始扫描。
   Future<void> startScan({Duration? timeout});
 
-  /// Stops scanning.
+  /// 停止扫描。
   Future<void> stopScan();
 
-  /// Connects with plugin auto-reconnect disabled.
+  /// 发起连接（禁用插件自带的自动重连，由 Koi 自行接管）。
   Future<void> connect(String deviceId, {required Duration timeout});
 
-  /// Disconnects a device.
+  /// 断开设备连接。
   Future<void> disconnect(String deviceId);
 
-  /// Connection state updates.
+  /// 连接状态流。
   Stream<bool> connectionStream(String deviceId);
 
-  /// Discovers GATT services.
+  /// 发现 GATT 服务。
   Future<List<BleService>> discoverServices(String deviceId);
 
-  /// Enables notifications.
+  /// 订阅特征通知。
   Future<void> subscribeNotifications(
     String deviceId,
     String serviceUuid,
     String characteristicUuid,
   );
 
-  /// Notification values.
+  /// 特征值通知流。
   Stream<Uint8List> characteristicValueStream(
     String deviceId,
     String characteristicUuid,
   );
 
-  /// Reads a characteristic.
+  /// 读取特征值。
   Future<Uint8List> read(
     String deviceId,
     String serviceUuid,
     String characteristicUuid,
   );
 
-  /// Writes a characteristic.
+  /// 写入特征值。
   Future<void> write(
     String deviceId,
     String serviceUuid,
@@ -60,13 +59,13 @@ abstract interface class KoiBleTransport {
     required bool withoutResponse,
   });
 
-  /// Requests a larger MTU where the platform allows it.
+  /// 在平台允许的情况下请求更大 MTU。
   Future<int> requestMtu(String deviceId, int expectedMtu);
 }
 
-/// Production BLE transport backed by `universal_ble`.
+/// 基于 `universal_ble` 的生产环境 BLE 传输实现。
 class UniversalBleTransport implements KoiBleTransport {
-  /// Creates the transport and enables per-device plugin queueing.
+  /// 创建传输实例并启用按设备隔离的队列调度。
   UniversalBleTransport() {
     UniversalBle.queueType = QueueType.perDevice;
   }
@@ -85,7 +84,7 @@ class UniversalBleTransport implements KoiBleTransport {
     return UniversalBle.connect(
       deviceId,
       timeout: timeout,
-      // Koi owns reconnect timing instead of relying on plugin auto-connect.
+      // Koi 自行接管重连时机，不依赖插件自带的自动重连。
       // ignore: avoid_redundant_argument_values
       autoConnect: false,
     );

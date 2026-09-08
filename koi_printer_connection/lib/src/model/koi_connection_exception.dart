@@ -1,48 +1,48 @@
-/// Stable error categories exposed by the connection package.
+/// 连接包暴露的稳定错误分类枚举。
 enum KoiConnectionErrorCode {
-  /// The caller supplied a malformed or incomplete configuration.
+  /// 调用方提供了格式错误或不完整的配置。
   invalidConfiguration,
 
-  /// The platform denied a required permission.
+  /// 系统平台拒绝了所需权限（如蓝牙或定位权限）。
   permissionDenied,
 
-  /// Bluetooth is disabled or unavailable.
+  /// 蓝牙已被关闭或不可用。
   bluetoothOff,
 
-  /// The requested device could not be found.
+  /// 未找到请求的目标设备。
   notFound,
 
-  /// A Classic Bluetooth device has not been paired.
+  /// 经典蓝牙设备尚未完成系统配对。
   notPaired,
 
-  /// The requested service is unavailable.
+  /// 目标 GATT 服务不可用。
   serviceNotFound,
 
-  /// The requested characteristic is unavailable.
+  /// 目标 GATT 特征不可用。
   characteristicNotFound,
 
-  /// The operation exceeded its deadline.
+  /// 操作超时。
   timeout,
 
-  /// The link was closed while the operation was running.
+  /// 在操作执行期间连接链路被关闭或断开。
   disconnected,
 
-  /// The current platform or device cannot provide the capability.
+  /// 当前平台或设备不支持该项功能。
   unsupported,
 
-  /// A caller-initiated cancellation.
+  /// 调用方主动发起的取消。
   cancelled,
 
-  /// A transport-specific failure without a more precise category.
+  /// 传输通道特定异常（无更精确的分类）。
   transport,
 
-  /// An unexpected failure.
+  /// 未预期的异常。
   unknown,
 }
 
-/// Error thrown by a Koi connection adapter.
+/// Koi 打印机连接适配器抛出的强类型异常。
 class KoiConnectionException implements Exception {
-  /// Creates a typed connection error.
+  /// 创建强类型连接异常。
   const KoiConnectionException({
     required this.code,
     required this.operation,
@@ -52,10 +52,9 @@ class KoiConnectionException implements Exception {
     this.stackTrace,
   });
 
-  /// Converts an arbitrary platform error to the stable Koi taxonomy.
+  /// 将任意平台或底层插件异常转换为稳定的 Koi 异常分类。
   ///
-  /// Adapters pass plugin errors through this helper so callers never need to
-  /// depend on a transport plugin's exception classes.
+  /// 适配器通过此工厂方法规范化异常，调用方无需依赖底层插件的原生异常类型。
   factory KoiConnectionException.from(
     Object error, {
     required String operation,
@@ -87,22 +86,22 @@ class KoiConnectionException implements Exception {
     );
   }
 
-  /// Stable category suitable for UI and retry decisions.
+  /// 稳定的错误分类，适用于 UI 提示和重试决策。
   final KoiConnectionErrorCode code;
 
-  /// Operation that failed, such as `connect` or `write`.
+  /// 发生故障的操作名称（如 `connect`、`write`、`sendAndReceive`）。
   final String operation;
 
-  /// Human-readable description of the failure.
+  /// 异常的易读描述信息。
   final String message;
 
-  /// Whether retrying the same operation may succeed without user action.
+  /// 是否可在无需用户干预的情况下安全重试该操作。
   final bool retryable;
 
-  /// Original plugin/platform exception, when available.
+  /// 底层原始插件/平台抛出的异常对象（若有）。
   final Object? cause;
 
-  /// Original stack trace, when available.
+  /// 原始堆栈追踪信息（若有）。
   final StackTrace? stackTrace;
 
   @override
