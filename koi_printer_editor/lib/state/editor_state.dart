@@ -51,7 +51,7 @@ class EditorState extends ChangeNotifier
     if (_elements.isNotEmpty) {
       return _elements.first.element is KoiTicketElement;
     }
-    return _isExplicitLabelMode == true ? false : true;
+    return _isExplicitLabelMode != true;
   }
 
   bool get isModeExplicitlySet => _isExplicitLabelMode != null;

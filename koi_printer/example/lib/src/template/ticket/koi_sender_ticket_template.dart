@@ -109,8 +109,8 @@ class KoiSenderTicketTemplate
       // 运单号 + 流水号 双列
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '运单号:$ticketSn', ratio: 1),
-          KoiTextColumn(text: '流水号:$sequnceId', ratio: 1),
+          KoiTextColumn(text: '运单号:$ticketSn'),
+          KoiTextColumn(text: '流水号:$sequnceId'),
         ],
       ),
 
@@ -120,8 +120,8 @@ class KoiSenderTicketTemplate
       // 操作员 + 日期
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '操作员:$operatorId[$operatorName]', ratio: 1),
-          KoiTextColumn(text: startDate, ratio: 1),
+          KoiTextColumn(text: '操作员:$operatorId[$operatorName]'),
+          KoiTextColumn(text: startDate),
         ],
       ),
 
@@ -157,9 +157,9 @@ class KoiSenderTicketTemplate
       // 应收 / 现付 / 结算方式
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '应收运费:$freightFee', ratio: 1),
-          KoiTextColumn(text: '现付运费:$preFreightFee', ratio: 1),
-          KoiTextColumn(text: '结算:$settlementMethod', ratio: 1),
+          KoiTextColumn(text: '应收运费:$freightFee'),
+          KoiTextColumn(text: '现付运费:$preFreightFee'),
+          KoiTextColumn(text: '结算:$settlementMethod'),
         ],
       ),
     ];
@@ -171,9 +171,9 @@ class KoiSenderTicketTemplate
       elements.add(
         KoiTextRowElement(
           columns: [
-            KoiTextColumn(text: '保额:$insureTotal', ratio: 1),
-            KoiTextColumn(text: '保费:$insureFee', ratio: 1),
-            const KoiTextColumn(text: '', ratio: 1),
+            KoiTextColumn(text: '保额:$insureTotal'),
+            KoiTextColumn(text: '保费:$insureFee'),
+            const KoiTextColumn(text: ''),
           ],
         ),
       );
@@ -184,9 +184,9 @@ class KoiSenderTicketTemplate
       ..add(
         KoiTextRowElement(
           columns: [
-            KoiTextColumn(text: '接货费:$pickFee', ratio: 1),
-            KoiTextColumn(text: '派送费:$psFee', ratio: 1),
-            const KoiTextColumn(text: '', ratio: 1),
+            KoiTextColumn(text: '接货费:$pickFee'),
+            KoiTextColumn(text: '派送费:$psFee'),
+            const KoiTextColumn(text: ''),
           ],
         ),
       )
@@ -194,9 +194,9 @@ class KoiSenderTicketTemplate
       ..add(
         KoiTextRowElement(
           columns: [
-            KoiTextColumn(text: '代收:$behalfFee', ratio: 1),
-            KoiTextColumn(text: '分拨费:$transFee', ratio: 1),
-            KoiTextColumn(text: '垫付费:$extFee', ratio: 1),
+            KoiTextColumn(text: '代收:$behalfFee'),
+            KoiTextColumn(text: '分拨费:$transFee'),
+            KoiTextColumn(text: '垫付费:$extFee'),
           ],
         ),
       )

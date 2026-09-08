@@ -83,13 +83,13 @@ class KoiDeliveryNoteTemplate
       // 操作员 + 运单号
       KoiTextRowElement(
         columns: [
-          const KoiTextColumn(text: '操作员', ratio: 1),
+          const KoiTextColumn(text: '操作员'),
           KoiTextColumn(text: operatorId, ratio: 4),
         ],
       ),
       KoiTextRowElement(
         columns: [
-          const KoiTextColumn(text: '运单号', ratio: 1),
+          const KoiTextColumn(text: '运单号'),
           KoiTextColumn(text: ticketSn, ratio: 2),
           KoiTextColumn(text: startDate, ratio: 3),
         ],
@@ -98,7 +98,7 @@ class KoiDeliveryNoteTemplate
       // 发货人 (w1h2 大号)
       KoiTextRowElement(
         columns: [
-          const KoiTextColumn(text: '发货人', ratio: 1),
+          const KoiTextColumn(text: '发货人'),
           KoiTextColumn(text: senderInfo, ratio: 5),
         ],
       ),
@@ -106,7 +106,7 @@ class KoiDeliveryNoteTemplate
       // 收货人 (w1h2 大号)
       KoiTextRowElement(
         columns: [
-          const KoiTextColumn(text: '收货人', ratio: 1),
+          const KoiTextColumn(text: '收货人'),
           KoiTextColumn(text: recieverName, ratio: 5),
         ],
       ),

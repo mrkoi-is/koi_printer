@@ -5,7 +5,7 @@ mixin EditorManifestMixin on ChangeNotifier {
   String _currentManifestName = '';
   String _currentManifestCategory = '';
   String _currentManifestDescription = '';
-  double _paperWidthPx = 380.0;
+  double _paperWidthPx = 380;
 
   String get currentManifestId => _currentManifestId;
   String get currentManifestName => _currentManifestName;

@@ -26,7 +26,7 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
 
     // TMS 标签纸尺寸: 80mm x 50mm
     // 203dpi: 宽 ≈ 640 dots, 高 ≈ 400 dots
-    const setup = KoiLabelSetupElement(widthMm: 80, heightMm: 50, gapMm: 2);
+    const setup = KoiLabelSetupElement(widthMm: 80, heightMm: 50);
 
     return KoiLabelDocument(
       name: 'TMS货物标签-$waybillNo',
@@ -69,7 +69,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 420,
           y: 60,
           text: '区位: $location',
-          fontSize: 24,
         ),
 
         // ── 中间区域: 条码 ──
@@ -105,7 +104,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 500,
           y: 280,
           text: '件数',
-          fontSize: 24,
         ),
         KoiPositionedTextElement(
           x: 500,
@@ -116,7 +114,7 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
         ),
 
         // ── 出纸 ──
-        const KoiLabelPrintElement(copies: 1),
+        const KoiLabelPrintElement(),
       ],
     );
   }

@@ -91,21 +91,21 @@ class KoiReceiverTicketTemplate
       const KoiDividerElement(),
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '现付运费:$preFreightFee', ratio: 1),
-          KoiTextColumn(text: '到付运费:$unpaidFreight', ratio: 1),
+          KoiTextColumn(text: '现付运费:$preFreightFee'),
+          KoiTextColumn(text: '到付运费:$unpaidFreight'),
         ],
       ),
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '接货费:$pickFee', ratio: 1),
-          KoiTextColumn(text: '派送费:$psFee', ratio: 1),
+          KoiTextColumn(text: '接货费:$pickFee'),
+          KoiTextColumn(text: '派送费:$psFee'),
         ],
       ),
       KoiTextRowElement(
         columns: [
-          KoiTextColumn(text: '代收:$behalfFee', ratio: 1),
-          KoiTextColumn(text: '分拨费:$transFee', ratio: 1),
-          KoiTextColumn(text: '垫付费:$extFee', ratio: 1),
+          KoiTextColumn(text: '代收:$behalfFee'),
+          KoiTextColumn(text: '分拨费:$transFee'),
+          KoiTextColumn(text: '垫付费:$extFee'),
         ],
       ),
       KoiTextElement(text: '结算方式:$settlementMethod', size: KoiTextSize.size2),

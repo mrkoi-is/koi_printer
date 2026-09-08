@@ -2,10 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
 import 'package:koi_printer_example/src/screens/koi_shipment_screen.dart';
+import 'package:koi_printer_example/src/template/koi_templates.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import 'src/template/koi_templates.dart';
 
 // Mock Data for the templates
 final _mockData = <String, dynamic>{
@@ -111,7 +110,7 @@ class _MainScreenState extends State<MainScreen> {
 }
 
 class PreviewScreen extends StatefulWidget {
-  const PreviewScreen({super.key, required this.onNavigateToDeviceManagement});
+  const PreviewScreen({required this.onNavigateToDeviceManagement, super.key});
 
   final VoidCallback onNavigateToDeviceManagement;
 
@@ -123,14 +122,14 @@ class _PreviewScreenState extends State<PreviewScreen> {
   KoiPrintConfig _config = const KoiPrintConfig();
   int _templateIndex = 0;
 
-  final _templates = [
+  final List<(String, KoiPrintTemplate<dynamic>)> _templates = [
     ('TMS 动态模板 (JSON+Engine)', const KoiDynamicTemplateDemo()),
     ('寄件小票 (多联)', const KoiSenderTicketTemplate()),
     ('到件小票', const KoiReceiverTicketTemplate()),
     ('交接单', const KoiDeliveryNoteTemplate()),
     ('寄存凭条', const KoiDepositTemplate()),
     ('退款凭证', const KoiFinanceTicketTemplate(isPayment: true)),
-    ('收款凭证', const KoiFinanceTicketTemplate(isPayment: false)),
+    ('收款凭证', const KoiFinanceTicketTemplate()),
     ('功能测试页', const KoiTestTicketTemplate()),
     ('寄件标签 (6种样式)', const KoiSenderLabelTemplate()),
   ];
@@ -144,12 +143,10 @@ class _PreviewScreenState extends State<PreviewScreen> {
     final effectiveConfig = _config;
 
     // Generate documents from template
-    // We pass dynamic map or void depending on the generic constraint, safely casted.
-    final dynamicTemplate = templateTuple.$2 as dynamic;
+    final template = templateTuple.$2;
     final docs = (templateTuple.$1 == '功能测试页')
-        ? dynamicTemplate.build(null, effectiveConfig) as List<KoiPrintDocument>
-        : dynamicTemplate.build(_mockData, effectiveConfig)
-              as List<KoiPrintDocument>;
+        ? template.build(null, effectiveConfig)
+        : template.build(_mockData, effectiveConfig);
 
     return Scaffold(
       appBar: AppBar(
@@ -246,7 +243,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
               const Text('顶部空行:'),
               Slider(
                 value: effectiveConfig.headerEmptyLines.toDouble(),
-                min: 0,
                 max: 10,
                 divisions: 10,
                 label: effectiveConfig.headerEmptyLines.toString(),
@@ -337,7 +333,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
           const Divider(height: 1),
           // 渲染预览区
           Expanded(
-            child: Container(
+            child: ColoredBox(
               color: Colors.grey.shade200,
               child: ListView.separated(
                 padding: const EdgeInsets.only(
@@ -363,7 +359,6 @@ class _PreviewScreenState extends State<PreviewScreen> {
                         ),
                         const SizedBox(height: 8),
                         FittedBox(
-                          fit: BoxFit.contain,
                           alignment: Alignment.topCenter,
                           child: KoiPreviewRenderer.build(
                             document: docs[i],
@@ -439,7 +434,6 @@ class _EditorDemoScreenState extends State<EditorDemoScreen> {
               child: SingleChildScrollView(
                 child: KoiPreviewRenderer.build(
                   document: KoiTicketDocument(
-                    paperSize: KoiPaperSize.mm80,
                     elements: [_element as KoiTicketElement],
                   ),
                   paperWidthPx: 384,

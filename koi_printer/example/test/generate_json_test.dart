@@ -1,8 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/template/ticket/koi_sender_ticket_template.dart';
-
-import 'dart:io';
 
 void main() {
   test('Generate JSON template', () {
@@ -31,7 +31,7 @@ void main() {
       'waybillNo': '{{waybillNo}}',
     };
 
-    final tpl = const KoiSenderTicketTemplate();
+    const tpl = KoiSenderTicketTemplate();
     final docs = tpl.build(d, const KoiPrintConfig());
     final doc = docs.first;
 

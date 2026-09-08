@@ -23,48 +23,51 @@ class KoiRefundTicketTemplate
             bold: true,
             size: KoiTextSize.size2,
           ),
-          const KoiSpacerElement(lines: 1),
+          const KoiSpacerElement(),
           const KoiDividerElement(),
 
           // 公司信息
-          KoiTextElement(text: '{{company_name}}', align: KoiTextAlign.center),
-          KoiTextElement(
+          const KoiTextElement(
+            text: '{{company_name}}',
+            align: KoiTextAlign.center,
+          ),
+          const KoiTextElement(
             text: '{{company_address}}',
             align: KoiTextAlign.center,
           ),
           const KoiDividerElement(),
 
           // 退款信息
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '原单号', ratio: 4),
+              KoiTextColumn(text: '原单号', ratio: 4),
               KoiTextColumn(text: '{{original_sn}}', ratio: 8),
             ],
           ),
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '退款单号', ratio: 4),
+              KoiTextColumn(text: '退款单号', ratio: 4),
               KoiTextColumn(text: '{{refund_sn}}', ratio: 8),
             ],
           ),
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '退款原因', ratio: 4),
+              KoiTextColumn(text: '退款原因', ratio: 4),
               KoiTextColumn(text: '{{reason}}', ratio: 8),
             ],
           ),
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '退款时间', ratio: 4),
+              KoiTextColumn(text: '退款时间', ratio: 4),
               KoiTextColumn(text: '{{refund_time}}', ratio: 8),
             ],
           ),
           const KoiDividerElement(),
 
           // 金额
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '原金额', ratio: 6),
+              KoiTextColumn(text: '原金额', ratio: 6),
               KoiTextColumn(
                 text: '¥{{original_amount}}',
                 ratio: 6,
@@ -72,9 +75,9 @@ class KoiRefundTicketTemplate
               ),
             ],
           ),
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '退款金额', ratio: 6, bold: true),
+              KoiTextColumn(text: '退款金额', ratio: 6, bold: true),
               KoiTextColumn(
                 text: '¥{{refund_amount}}',
                 ratio: 6,
@@ -85,13 +88,13 @@ class KoiRefundTicketTemplate
           const KoiDividerElement(),
 
           // 操作员
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '经手人', ratio: 4),
+              KoiTextColumn(text: '经手人', ratio: 4),
               KoiTextColumn(text: '{{operator}}', ratio: 8),
             ],
           ),
-          const KoiSpacerElement(lines: 1),
+          const KoiSpacerElement(),
 
           // 声明
           const KoiTextElement(

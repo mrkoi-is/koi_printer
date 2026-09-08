@@ -7,8 +7,13 @@ analyzer:
     - windows/**
     - macos/**
     - linux/**
+    - example/**
 include: package:very_good_analysis/analysis_options.yaml
 
 linter:
   rules:
-    public_member_api_docs: true
+    public_member_api_docs: false
+    cascade_invocations: false
+    discarded_futures: false
+    lines_longer_than_80_chars: false
+    avoid_positional_boolean_parameters: false

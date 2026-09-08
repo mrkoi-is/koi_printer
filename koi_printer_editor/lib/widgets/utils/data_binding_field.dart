@@ -4,9 +4,9 @@ import 'package:provider/provider.dart';
 
 class DataBindingField extends StatefulWidget {
   const DataBindingField({
-    super.key,
     required this.text,
     required this.onUpdate,
+    super.key,
     this.allowExpression = true,
   });
 

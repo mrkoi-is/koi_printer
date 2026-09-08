@@ -30,46 +30,46 @@ class KoiSimpleReceiptTemplate
           const KoiDividerElement(),
 
           // 商品列表
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '商品', ratio: 6),
-              const KoiTextColumn(
+              KoiTextColumn(text: '商品', ratio: 6),
+              KoiTextColumn(
                 text: '数量',
                 ratio: 2,
                 align: KoiTextAlign.center,
               ),
-              const KoiTextColumn(
+              KoiTextColumn(
                 text: '金额',
                 ratio: 4,
                 align: KoiTextAlign.right,
               ),
             ],
           ),
-          const KoiDividerElement(char: '-'),
-          KoiTextRowElement(
+          const KoiDividerElement(),
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: 'Koi Premium', ratio: 6),
-              const KoiTextColumn(
+              KoiTextColumn(text: 'Koi Premium', ratio: 6),
+              KoiTextColumn(
                 text: '1',
                 ratio: 2,
                 align: KoiTextAlign.center,
               ),
-              const KoiTextColumn(
+              KoiTextColumn(
                 text: '¥99.00',
                 ratio: 4,
                 align: KoiTextAlign.right,
               ),
             ],
           ),
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: 'Koi Basic', ratio: 6),
-              const KoiTextColumn(
+              KoiTextColumn(text: 'Koi Basic', ratio: 6),
+              KoiTextColumn(
                 text: '2',
                 ratio: 2,
                 align: KoiTextAlign.center,
               ),
-              const KoiTextColumn(
+              KoiTextColumn(
                 text: '¥39.00',
                 ratio: 4,
                 align: KoiTextAlign.right,
@@ -79,22 +79,21 @@ class KoiSimpleReceiptTemplate
           const KoiDividerElement(),
 
           // 合计
-          KoiTextRowElement(
+          const KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '合计', ratio: 8, bold: true),
-              const KoiTextColumn(
+              KoiTextColumn(text: '合计', ratio: 8, bold: true),
+              KoiTextColumn(
                 text: '¥177.00',
                 ratio: 4,
                 align: KoiTextAlign.right,
               ),
             ],
           ),
-          const KoiSpacerElement(lines: 1),
+          const KoiSpacerElement(),
 
           // QR 码
           const KoiQrCodeElement(
             data: 'https://github.com/mrkoi-is/koi_printer',
-            align: KoiTextAlign.center,
             size: KoiQrSize.size5,
           ),
           const KoiTextElement(

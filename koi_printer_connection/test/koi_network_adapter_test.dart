@@ -186,6 +186,75 @@ void main() {
     );
     expect(adapter.state, KoiConnectionState.disconnected);
   });
+
+  test('sendChunks and sendAndReceive throw when not ready', () async {
+    await expectLater(
+      adapter.sendChunks([
+        [1, 2],
+      ]),
+      throwsA(isA<KoiConnectionException>()),
+    );
+    await expectLater(
+      adapter.sendAndReceive([1]),
+      throwsA(isA<KoiConnectionException>()),
+    );
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+  });
+
+  test('disconnect closes link and sets disconnected state', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    expect(adapter.isReady, isTrue);
+    await adapter.disconnect();
+    expect(adapter.isReady, isFalse);
+    expect(adapter.state, KoiConnectionState.disconnected);
+  });
+
+  test('queryHardwareState covers coverOpen and empty response', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    final connection = transport.connections.first;
+
+    // coverOpen: 0x04
+    connection.onWrite = (_) async {
+      connection.responses.add([0x04]);
+    };
+    expect(
+      await adapter.queryHardwareState(),
+      KoiPrinterHardwareState.coverOpen,
+    );
+
+    // empty response
+    connection.onWrite = (_) async {
+      connection.responses.add([]);
+    };
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+  });
+
+  test('sendChunks writes all chunks', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    await adapter.sendChunks([
+      [10, 20],
+      [30, 40],
+    ]);
+    expect(transport.connections.first.writes, [
+      [10, 20],
+      [30, 40],
+    ]);
+  });
 }
 
 class FakeNetworkTransport implements KoiNetworkTransport {

@@ -1,54 +1,52 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
-
-import '../template/ticket/koi_shipment_template.dart';
-import 'koi_device_management_screen.dart';
+import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
+import 'package:koi_printer_example/src/template/ticket/koi_shipment_template.dart';
 
 // ═══════════════════════════════════════════════════════════
 // 数据源 — 来自表格截图的襄阳批次
 // ═══════════════════════════════════════════════════════════
 
 /// 襄阳批次数据 (从截图中提取)。
-final xiangYangBatch = ShipmentBatch(
+const xiangYangBatch = ShipmentBatch(
   province: '襄阳云校',
-  tabletsPerBox: 10,
   entries: [
-    const ShipmentEntry(
+    ShipmentEntry(
       schoolName: '兴山一中 24级28班',
       tabletCount: 20,
       recipientName: '陈秀雄',
       phone: '15629376229',
       address: '湖北省宜昌市兴山县第一中学（门卫室）',
     ),
-    const ShipmentEntry(
+    ShipmentEntry(
       schoolName: '襄阳24中29班',
       tabletCount: 18,
       recipientName: '勾莹莹',
       phone: '15971812523',
       address: '湖北省襄阳市第二十四中门卫室',
     ),
-    const ShipmentEntry(
+    ShipmentEntry(
       schoolName: '文理附中24级30班',
       tabletCount: 14,
       recipientName: '魏冉',
       phone: '17807202824',
       address: '湖北省襄阳市襄城区环城路西巷口盛丰路9号湖北文理学院附属中学-东北门',
     ),
-    const ShipmentEntry(schoolName: '黄陂六中24级2个班', tabletCount: 30),
-    const ShipmentEntry(
+    ShipmentEntry(schoolName: '黄陂六中24级2个班', tabletCount: 30),
+    ShipmentEntry(
       schoolName: '枣阳二中25级3个班',
       tabletCount: 25,
       recipientName: '魏雅琪',
       phone: '18727067289',
       address: '湖北省襄阳市枣阳市第二中学',
     ),
-    const ShipmentEntry(
+    ShipmentEntry(
       schoolName: '黄陂六中25级1个班',
       tabletCount: 16,
       recipientName: '王书冉',
       phone: '19721362113',
     ),
-    const ShipmentEntry(
+    ShipmentEntry(
       schoolName: '兴山一中25级25班',
       tabletCount: 15,
       recipientName: '张婵娟',
@@ -150,7 +148,7 @@ class KoiShipmentScreen extends StatefulWidget {
 }
 
 class _KoiShipmentScreenState extends State<KoiShipmentScreen> {
-  final _batch = xiangYangBatch;
+  final ShipmentBatch _batch = xiangYangBatch;
   bool _isPrinting = false;
 
   @override
@@ -396,7 +394,6 @@ class _KoiShipmentScreenState extends State<KoiShipmentScreen> {
         globalTicketDevices.first,
         docs,
         false,
-        config: config,
       );
     } finally {
       if (mounted) setState(() => _isPrinting = false);

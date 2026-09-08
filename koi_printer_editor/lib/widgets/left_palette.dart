@@ -67,7 +67,7 @@ class _ComponentsTab extends StatelessWidget {
     }
 
     final selected = state.selectedElement;
-    final String? parentId = (selected?.element is KoiTicketForEachElement)
+    final parentId = (selected?.element is KoiTicketForEachElement)
         ? selected!.id
         : null;
     state.execute(
@@ -103,11 +103,10 @@ class _ComponentsTab extends StatelessWidget {
             label: '文本 (Text)',
             dragElement: const KoiTextElement(
               text: '默认文本',
-              size: KoiTextSize.size1,
             ),
             onAdd: () => _addNode(
               context,
-              const KoiTextElement(text: '默认文本', size: KoiTextSize.size1),
+              const KoiTextElement(text: '默认文本'),
             ),
           ),
           _PaletteItem(
@@ -154,8 +153,8 @@ class _ComponentsTab extends StatelessWidget {
           _PaletteItem(
             icon: Icons.space_bar,
             label: '空白行 (Spacer)',
-            dragElement: const KoiSpacerElement(lines: 1),
-            onAdd: () => _addNode(context, const KoiSpacerElement(lines: 1)),
+            dragElement: const KoiSpacerElement(),
+            onAdd: () => _addNode(context, const KoiSpacerElement()),
           ),
           _PaletteItem(
             icon: Icons.code,
@@ -257,7 +256,7 @@ class _ComponentsTab extends StatelessWidget {
             label: '触发打印 (Print)',
             onAdd: () => _addNode(
               context,
-              const KoiLabelPrintElement(copies: 1, sets: 1),
+              const KoiLabelPrintElement(),
             ),
           ),
           _PaletteItem(
@@ -535,7 +534,7 @@ class _DataSchemaTab extends StatelessWidget {
 
     final keyCtrl = TextEditingController(text: initialField?.key ?? '');
     final labelCtrl = TextEditingController(text: initialField?.label ?? '');
-    KoiFieldType type = initialField?.type ?? KoiFieldType.string;
+    var type = initialField?.type ?? KoiFieldType.string;
 
     showDialog<void>(
       context: context,
@@ -701,7 +700,6 @@ class _DataSchemaTab extends StatelessWidget {
                             id: _genId(),
                             element: KoiTextElement(
                               text: '{{${field.key}}}',
-                              size: KoiTextSize.size1,
                             ),
                           ),
                         ),

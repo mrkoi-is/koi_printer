@@ -24,7 +24,7 @@ class CloudSyncService {
         final map = jsonDecode(str) as Map<String, dynamic>;
         return KoiTemplateManifest.fromJson(map);
       }).toList();
-    } catch (e) {
+    } on Object catch (e) {
       debugPrint('Failed to parse cloud templates: $e');
       return [];
     }
@@ -39,11 +39,11 @@ class CloudSyncService {
     final jsonStringList = prefs.getStringList(_kCloudTemplatesKey) ?? [];
 
     // 解析已有的列表，检查是否存在同 ID 模板，覆盖或追加
-    final List<Map<String, dynamic>> existing = [];
+    final existing = <Map<String, dynamic>>[];
     for (final str in jsonStringList) {
       try {
         existing.add(jsonDecode(str) as Map<String, dynamic>);
-      } catch (_) {}
+      } on Object catch (_) {}
     }
 
     final index = existing.indexWhere((m) => m['id'] == manifest.id);
@@ -56,7 +56,7 @@ class CloudSyncService {
 
     await prefs.setStringList(
       _kCloudTemplatesKey,
-      existing.map((m) => jsonEncode(m)).toList(),
+      existing.map(jsonEncode).toList(),
     );
   }
 
@@ -66,18 +66,18 @@ class CloudSyncService {
     final prefs = await SharedPreferences.getInstance();
     final jsonStringList = prefs.getStringList(_kCloudTemplatesKey) ?? [];
 
-    final List<Map<String, dynamic>> existing = [];
+    final existing = <Map<String, dynamic>>[];
     for (final str in jsonStringList) {
       try {
         existing.add(jsonDecode(str) as Map<String, dynamic>);
-      } catch (_) {}
+      } on Object catch (_) {}
     }
 
     existing.removeWhere((m) => m['id'] == id);
 
     await prefs.setStringList(
       _kCloudTemplatesKey,
-      existing.map((m) => jsonEncode(m)).toList(),
+      existing.map(jsonEncode).toList(),
     );
   }
 }

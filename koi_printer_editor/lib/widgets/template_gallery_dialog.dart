@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_editor/mock_templates.dart';
 import 'package:koi_printer_editor/services/cloud_sync_service.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
-import 'package:koi_printer_editor/mock_templates.dart';
 import 'package:provider/provider.dart';
 
 class TemplateGalleryDialog extends StatefulWidget {
@@ -64,16 +64,17 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
                 child: TabBarView(
                   children: [
                     _buildGrid(templateManifests, false),
-                    _isLoading
-                        ? const Center(child: CircularProgressIndicator())
-                        : _cloudTemplates.isEmpty
-                        ? const Center(
-                            child: Text(
-                              '无云端模板，请使用"保存到云端"功能上传。',
-                              style: TextStyle(color: Colors.grey),
-                            ),
-                          )
-                        : _buildGrid(_cloudTemplates, true),
+                    if (_isLoading)
+                      const Center(child: CircularProgressIndicator())
+                    else if (_cloudTemplates.isEmpty)
+                      const Center(
+                        child: Text(
+                          '无云端模板，请使用"保存到云端"功能上传。',
+                          style: TextStyle(color: Colors.grey),
+                        ),
+                      )
+                    else
+                      _buildGrid(_cloudTemplates, true),
                   ],
                 ),
               ),
@@ -128,7 +129,6 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
                           opacity: 0.15,
                           child: IgnorePointer(
                             child: FittedBox(
-                              fit: BoxFit.contain,
                               alignment: Alignment.topCenter,
                               child: KoiPreviewRenderer.build(
                                 document: m.document,

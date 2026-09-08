@@ -158,8 +158,8 @@ class ReorderElementsCommand extends EditorCommand {
 
   @override
   void undo(EditorState state) {
-    int reverseOldIndex = newIndex;
-    int reverseNewIndex = oldIndex;
+    var reverseOldIndex = newIndex;
+    var reverseNewIndex = oldIndex;
     if (oldIndex < newIndex) {
       reverseOldIndex -= 1;
     } else {
@@ -171,7 +171,7 @@ class ReorderElementsCommand extends EditorCommand {
   void _move(EditorState state, int from, int to) {
     final elements = List<EditorElement>.from(state.elements);
     final element = elements.removeAt(from);
-    int target = to;
+    var target = to;
     if (from < to) target -= 1;
     elements.insert(target, element);
     state.updateElements(elements);

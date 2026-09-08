@@ -121,7 +121,7 @@ void main() {
       expect(state.currentManifestCategory, 'Cat2');
       expect(state.currentManifestDescription, 'Desc2');
 
-      state.updatePaperWidthPx(400.0);
+      state.updatePaperWidthPx(400);
       expect(state.paperWidthPx, 400.0);
     });
 
@@ -131,7 +131,7 @@ void main() {
       state.updateMockData({'key': 'value'});
       expect(state.mockData['key'], 'value');
 
-      final field = KoiTemplateField(
+      const field = KoiTemplateField(
         key: 'price',
         label: 'Price',
         type: KoiFieldType.number,
@@ -142,10 +142,9 @@ void main() {
       // Duplicate key exception
       expect(() => state.addSchemaField(field), throwsException);
 
-      final field2 = KoiTemplateField(
+      const field2 = KoiTemplateField(
         key: 'price',
         label: 'Price2',
-        type: KoiFieldType.string,
       );
       state.updateSchemaField(0, field2);
       expect(state.schema[0].type, KoiFieldType.string);

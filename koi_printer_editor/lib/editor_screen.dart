@@ -9,16 +9,16 @@ class EditorScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return const Scaffold(
       body: Column(
         children: [
-          const TopToolbar(),
+          TopToolbar(),
           Expanded(
             child: Row(
               children: [
-                const LeftPalette(),
-                const Expanded(child: CenterCanvas()),
-                const RightInspector(),
+                LeftPalette(),
+                Expanded(child: CenterCanvas()),
+                RightInspector(),
               ],
             ),
           ),

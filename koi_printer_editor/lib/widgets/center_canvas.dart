@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
-import 'package:koi_printer/koi_printer.dart';
 import 'package:provider/provider.dart';
 
 class CenterCanvas extends StatelessWidget {
@@ -242,11 +242,11 @@ class CenterCanvas extends StatelessWidget {
 
 class _EditableElementWrap extends StatelessWidget {
   const _EditableElementWrap({
-    super.key,
     required this.element,
     required this.isSelected,
     required this.onSelect,
     required this.onDelete,
+    super.key,
   });
 
   final EditorElement element;
@@ -259,16 +259,16 @@ class _EditableElementWrap extends StatelessWidget {
     List<KoiTemplateField> fields,
   ) {
     if (e is KoiTextElement) {
-      String t = e.text;
-      for (var f in fields) {
+      var t = e.text;
+      for (final f in fields) {
         t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
       }
       return e.copyWith(text: t);
     } else if (e is KoiTextRowElement) {
       return KoiTextRowElement(
         columns: e.columns.map((c) {
-          String t = c.text;
-          for (var f in fields) {
+          var t = c.text;
+          for (final f in fields) {
             t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
           }
           return KoiTextColumn(
@@ -317,10 +317,10 @@ class _EditableElementWrap extends StatelessWidget {
       fontFamily: 'SarasaMono',
     );
 
-    Widget child = renderWidget;
+    var child = renderWidget;
     // 提取单个元素的渲染结果（去除外层 Document 容器）
     if (renderWidget is Container && renderWidget.child is Column) {
-      final col = renderWidget.child as Column;
+      final col = renderWidget.child! as Column;
       if (col.children.isNotEmpty) {
         child = col.children.first;
       }
@@ -349,7 +349,6 @@ class _EditableElementWrap extends StatelessWidget {
             decoration: BoxDecoration(
               border: Border.all(
                 color: isHovering ? Colors.blue : Colors.orange,
-                style: BorderStyle.solid,
                 width: isHovering ? 2 : 1,
               ),
               color: (isHovering ? Colors.blue : Colors.orange).withValues(
@@ -380,7 +379,7 @@ class _EditableElementWrap extends StatelessWidget {
                     fontFamily: 'SarasaMono',
                   );
                   if (innerRender is Container && innerRender.child is Column) {
-                    final col = innerRender.child as Column;
+                    final col = innerRender.child! as Column;
                     if (col.children.isNotEmpty) return col.children.first;
                   }
                   return innerRender;
@@ -420,7 +419,7 @@ class _EditableElementWrap extends StatelessWidget {
         ),
         child: Stack(
           children: [
-            Padding(padding: const EdgeInsets.all(4.0), child: child),
+            Padding(padding: const EdgeInsets.all(4), child: child),
             if (isSelected)
               Positioned(
                 top: 0,
@@ -445,12 +444,12 @@ class _EditableElementWrap extends StatelessWidget {
 
 class _EditableLabelElementWrap extends StatefulWidget {
   const _EditableLabelElementWrap({
-    super.key,
     required this.element,
     required this.isSelected,
     required this.scale,
     required this.onSelect,
     required this.onDelete,
+    super.key,
   });
 
   final EditorElement element;
@@ -472,14 +471,14 @@ class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
     List<KoiTemplateField> fields,
   ) {
     if (e is KoiPositionedTextElement) {
-      String t = e.text;
-      for (var f in fields) {
+      var t = e.text;
+      for (final f in fields) {
         t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
       }
       return e.copyWith(text: t);
     } else if (e is KoiPositionedQrCodeElement) {
-      String t = e.data;
-      for (var f in fields) {
+      var t = e.data;
+      for (final f in fields) {
         t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
       }
       return e.copyWith(data: t);

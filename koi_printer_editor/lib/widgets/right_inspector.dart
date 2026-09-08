@@ -1,33 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:koi_printer/koi_printer.dart'; // 需要导出相关模型类
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
-import 'package:provider/provider.dart';
-
-// 引入具体的 Inspector Builders
-import 'package:koi_printer_editor/widgets/inspectors/text_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/qr_code_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/barcode_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/text_row_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/ticket_for_each_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_beep_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_block_text_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/label_box_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_circle_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_diagonal_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_ellipse_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_feed_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_for_each_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_image_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_line_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_pdf417_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_print_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/label_reverse_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/label_setup_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/positioned_text_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/positioned_barcode_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/positioned_qr_code_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_line_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_reverse_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_print_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/positioned_text_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/qr_code_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/raw_command_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_image_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_for_each_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_block_text_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_circle_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_ellipse_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_diagonal_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_beep_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_feed_element_inspector.dart';
-import 'package:koi_printer_editor/widgets/inspectors/label_pdf417_element_inspector.dart';
-import 'package:koi_printer/koi_printer.dart'; // 需要导出相关模型类
+// 引入具体的 Inspector Builders
+import 'package:koi_printer_editor/widgets/inspectors/text_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/text_row_element_inspector.dart';
+import 'package:koi_printer_editor/widgets/inspectors/ticket_for_each_element_inspector.dart';
+import 'package:provider/provider.dart';
 
 class RightInspector extends StatefulWidget {
   const RightInspector({super.key});

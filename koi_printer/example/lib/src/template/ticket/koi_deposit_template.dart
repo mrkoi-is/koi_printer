@@ -22,7 +22,7 @@ class KoiDepositTemplate implements KoiTicketTemplate<Map<String, dynamic>> {
         align: KoiTextAlign.center,
         bold: true,
       ),
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
 
       KoiTextElement(
         text: '取件码: $code',
@@ -30,19 +30,17 @@ class KoiDepositTemplate implements KoiTicketTemplate<Map<String, dynamic>> {
         bold: true,
         align: KoiTextAlign.center,
       ),
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
       KoiQrCodeElement(
         data: code,
         size: KoiQrSize.size8,
-        align: KoiTextAlign.center,
       ),
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
 
       KoiTextElement(text: '寄存位置: $location'),
       const KoiDividerElement(),
 
-      if (config.cutBehavior != KoiCutBehavior.noCut)
-        const KoiCutElement(mode: KoiCutMode.full),
+      if (config.cutBehavior != KoiCutBehavior.noCut) const KoiCutElement(),
     ];
 
     return [

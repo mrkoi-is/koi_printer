@@ -43,34 +43,16 @@ void main() {
 
       final items = [
         '文本 (Text)',
+        '多列排版 (TextRow)',
         '分割线 (Divider)',
         '二维码 (QR Code)',
         '条形码 (Barcode)',
         '空白行 (Spacer)',
-        '原始指令 (Raw)',
-      ];
-      for (final item in items) {
-        final finder = find.text(item);
-        if (finder.evaluate().isNotEmpty) {
-          await tester.tap(finder);
-          await tester.pumpAndSettle();
-        }
-      }
-
-      expect(state.elements.length, greaterThan(1));
-    });
-
-    testWidgets('Adds label elements in label mode', (tester) async {
-      final state = EditorState();
-      state.setExplicitLabelMode(true);
-      await tester.pumpWidget(buildTestApp(state));
-
-      final items = [
-        '绝对文本 (Text)',
-        '绝对条码 (Barcode)',
-        '绝对二维码 (QR)',
-        '矩形框 (Box)',
-        '直线 (Line)',
+        '图片 (Image)',
+        '切纸 (Cut)',
+        '蜂鸣器 (Beep)',
+        '走纸 (Feed)',
+        '循环列表容器 (ForEach)',
         '原始指令 (Raw)',
       ];
       for (final item in items) {
@@ -82,7 +64,44 @@ void main() {
         }
       }
 
-      expect(state.elements.length, greaterThan(2));
+      expect(state.elements.length, greaterThan(5));
+    });
+
+    testWidgets('Adds label elements in label mode', (tester) async {
+      final state = EditorState();
+      state.setExplicitLabelMode(true);
+      await tester.pumpWidget(buildTestApp(state));
+
+      final items = [
+        '纸张设置 (Setup)',
+        '绝对文本 (Text)',
+        '绝对条码 (Barcode)',
+        '绝对二维码 (QR)',
+        '矩形框 (Box)',
+        '反白区域 (Reverse)',
+        '循环列表容器 (ForEach)',
+        '绝对图片 (Image)',
+        '触发打印 (Print)',
+        '直线 (Line)',
+        '圆形 (Circle)',
+        '椭圆 (Ellipse)',
+        '对角线 (Diagonal)',
+        '蜂鸣器 (Beep)',
+        '走纸 (Feed)',
+        'PDF417 (二维)',
+        '切纸 (Cut)',
+        '原始指令 (Raw)',
+      ];
+      for (final item in items) {
+        final finder = find.text(item);
+        if (finder.evaluate().isNotEmpty) {
+          await tester.ensureVisible(finder);
+          await tester.tap(finder);
+          await tester.pumpAndSettle();
+        }
+      }
+
+      expect(state.elements.length, greaterThan(5));
     });
   });
 
@@ -100,7 +119,6 @@ void main() {
             id: '1',
             element: const KoiTextElement(
               text: 'Hello',
-              size: KoiTextSize.size1,
             ),
           ),
           EditorElement(
@@ -123,7 +141,7 @@ void main() {
             id: '6',
             element: const KoiTextRowElement(columns: []),
           ),
-          EditorElement(id: '7', element: const KoiSpacerElement(lines: 1)),
+          EditorElement(id: '7', element: const KoiSpacerElement()),
           EditorElement(
             id: '8',
             element: const KoiLabelSetupElement(widthMm: 10, heightMm: 10),
@@ -182,7 +200,7 @@ void main() {
           ),
           EditorElement(
             id: '16',
-            element: const KoiLabelPrintElement(copies: 1),
+            element: const KoiLabelPrintElement(),
           ),
           EditorElement(
             id: '17',
@@ -203,6 +221,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(state.selectedElementId, '1');
     });
+
+    testWidgets('Renders empty message when canvas is empty', (tester) async {
+      final state = EditorState();
+      await tester.pumpWidget(buildTestApp(state));
+      await tester.tap(find.text('图层'));
+      await tester.pumpAndSettle();
+      expect(find.text('画布为空'), findsOneWidget);
+    });
   });
 
   group('LeftPalette Data Schema Tab Tests', () {
@@ -217,7 +243,6 @@ void main() {
             KoiTemplateField(
               key: 'price',
               label: 'Price',
-              type: KoiFieldType.string,
             ),
           ],
         ),
@@ -229,6 +254,15 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('{{price}}'), findsOneWidget);
+
+      // Edit field
+      await tester.tap(find.byIcon(Icons.edit).first);
+      await tester.pumpAndSettle();
+      expect(find.text('编辑字段'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).last, 'Updated Price');
+      await tester.tap(find.text('保存'));
+      await tester.pumpAndSettle();
+      expect(state.schema.first.label, 'Updated Price');
 
       // Delete field
       await tester.tap(find.byIcon(Icons.delete).first);

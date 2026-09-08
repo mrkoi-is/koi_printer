@@ -38,7 +38,7 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
     await prefs.setString('koi_last_remote_ip', ip);
   }
 
-  void _connectAndPrint() async {
+  Future<void> _connectAndPrint() async {
     final ipText = _ipController.text.trim();
     if (ipText.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -90,9 +90,10 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
       });
       ScaffoldMessenger.of(context)
           .showSnackBar(const SnackBar(content: Text('发送成功！请在手机端查看打印结果。')));
-      _channel!.sink.close();
+      await _channel!.sink.close();
+      if (!mounted) return;
       Navigator.pop(context);
-    } catch (e) {
+    } on Object catch (e) {
       if (!mounted) return;
       setState(() {
         _isConnecting = false;
@@ -158,7 +159,7 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
           child: const Text('取消'),
         ),
         FilledButton.icon(
-          onPressed: _isConnecting ? null : () => _connectAndPrint(),
+          onPressed: _isConnecting ? null : _connectAndPrint,
           icon: const Icon(Icons.send_to_mobile, size: 18),
           label: const Text('发送打样'),
         ),

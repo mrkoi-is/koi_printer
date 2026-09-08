@@ -149,8 +149,8 @@ class KoiPrintJobQueue {
       }
 
       return KoiPrintSuccess(bytesSent: totalBytes);
-    } on Object catch (e) {
-      debugPrint('KoiPrintJobQueue: job error: $e');
+    } on Object catch (e, st) {
+      debugPrint('KoiPrintJobQueue: job error: $e\n$st');
       return KoiPrintFailure(error: e.toString());
     }
   }

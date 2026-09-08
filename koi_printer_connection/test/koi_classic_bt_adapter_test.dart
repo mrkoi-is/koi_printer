@@ -161,6 +161,97 @@ void main() {
       [3, 4],
     ]);
   });
+
+  test('rejects non-classic configuration', () async {
+    await expectLater(
+      adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'BLE',
+          deviceId: '00:11',
+        ),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (e) => e.code,
+          'code',
+          KoiConnectionErrorCode.invalidConfiguration,
+        ),
+      ),
+    );
+  });
+
+  test('sendChunks and sendAndReceive throw when not ready', () async {
+    await expectLater(
+      adapter.sendChunks([
+        [1, 2],
+      ]),
+      throwsA(isA<KoiConnectionException>()),
+    );
+    await expectLater(
+      adapter.sendAndReceive([1]),
+      throwsA(isA<KoiConnectionException>()),
+    );
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+  });
+
+  test('queryHardwareState covers paperEnd and empty response', () async {
+    await adapter.connect(
+      const KoiClassicBluetoothConnectionConfig(
+        deviceName: 'SPP',
+        address: 'AA:BB',
+      ),
+    );
+    final connection = transport.connections.first;
+
+    // paperEnd: 0x20
+    connection.onWrite = (_) async {
+      connection.responses.add([0x20]);
+    };
+    expect(
+      await adapter.queryHardwareState(),
+      KoiPrinterHardwareState.outOfPaper,
+    );
+
+    // empty response
+    connection.onWrite = (_) async {
+      connection.responses.add([]);
+    };
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+  });
+
+  test('disconnect closes link and sets disconnected state', () async {
+    await adapter.connect(
+      const KoiClassicBluetoothConnectionConfig(
+        deviceName: 'SPP',
+        address: 'AA:BB',
+      ),
+    );
+    expect(adapter.isReady, isTrue);
+    await adapter.disconnect();
+    expect(adapter.isReady, isFalse);
+    expect(adapter.state, KoiConnectionState.disconnected);
+  });
+
+  test('reconnect triggers on connection input stream close', () async {
+    adapter = KoiClassicBtAdapter.withPolicy(
+      transport: transport,
+      policy: const KoiConnectionPolicy(
+        autoReconnectInterval: Duration.zero,
+        maxRetries: 1,
+        retryDelay: Duration.zero,
+      ),
+    );
+    await adapter.connect(
+      const KoiClassicBluetoothConnectionConfig(
+        deviceName: 'SPP',
+        address: 'AA:BB',
+        autoReconnect: true,
+      ),
+    );
+    await transport.connections.first.responses.close();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(transport.connectCalls, 2);
+  });
 }
 
 class FakeClassicTransport implements KoiClassicTransport {

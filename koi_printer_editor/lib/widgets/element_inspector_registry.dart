@@ -54,7 +54,7 @@ class InspectorRegistry {
       return builder(context, elementId, element);
     }
     return const Padding(
-      padding: EdgeInsets.all(16.0),
+      padding: EdgeInsets.all(16),
       child: Text('暂无可用属性配置', style: TextStyle(color: Colors.grey)),
     );
   }

@@ -23,7 +23,7 @@ void main() {
   // 辅助: 把 manifest 转成 EditorElement 列表
   List<EditorElement> toEditorElements(KoiTemplateManifest m) {
     final doc = m.document as KoiTicketDocument;
-    int counter = 0;
+    var counter = 0;
     return doc.elements
         .map((e) => EditorElement(id: 'e_${counter++}', element: e))
         .toList();
@@ -128,7 +128,7 @@ void main() {
 
     test('空 schema 保持空列表', () {
       final state = EditorState();
-      final manifest = makeManifest(schema: const []);
+      final manifest = makeManifest();
 
       state.loadManifest(manifest, []);
 
@@ -137,7 +137,7 @@ void main() {
 
     test('空 mockData 保持空 map', () {
       final state = EditorState();
-      final manifest = makeManifest(mockData: const {});
+      final manifest = makeManifest();
 
       state.loadManifest(manifest, []);
 

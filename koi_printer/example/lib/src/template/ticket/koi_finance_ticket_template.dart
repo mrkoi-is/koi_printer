@@ -65,24 +65,24 @@ class KoiFinanceTicketTemplate
         ..add(
           KoiTextRowElement(
             columns: [
-              KoiTextColumn(text: '开户行:$bankName', ratio: 1),
-              KoiTextColumn(text: '委托代收:$totalPrice', ratio: 1),
+              KoiTextColumn(text: '开户行:$bankName'),
+              KoiTextColumn(text: '委托代收:$totalPrice'),
             ],
           ),
         )
         ..add(
           KoiTextRowElement(
             columns: [
-              KoiTextColumn(text: '户名:$bankAccount', ratio: 1),
-              KoiTextColumn(text: '实收金额:$issuedFee', ratio: 1),
+              KoiTextColumn(text: '户名:$bankAccount'),
+              KoiTextColumn(text: '实收金额:$issuedFee'),
             ],
           ),
         )
         ..add(
           KoiTextRowElement(
             columns: [
-              KoiTextColumn(text: '电话:$phone', ratio: 1),
-              KoiTextColumn(text: '减手续费:$procedureFee', ratio: 1),
+              KoiTextColumn(text: '电话:$phone'),
+              KoiTextColumn(text: '减手续费:$procedureFee'),
             ],
           ),
         );
@@ -136,14 +136,14 @@ class KoiFinanceTicketTemplate
         ..add(
           KoiTextRowElement(
             columns: [
-              KoiTextColumn(text: '合计:$totalCount单', ratio: 1),
-              KoiTextColumn(text: '代收款:$totalPrice', ratio: 1),
-              KoiTextColumn(text: '手续费:$procedureFee', ratio: 1),
-              KoiTextColumn(text: '抵扣:$deductibleFee', ratio: 1),
+              KoiTextColumn(text: '合计:$totalCount单'),
+              KoiTextColumn(text: '代收款:$totalPrice'),
+              KoiTextColumn(text: '手续费:$procedureFee'),
+              KoiTextColumn(text: '抵扣:$deductibleFee'),
             ],
           ),
         )
-        ..add(const KoiSpacerElement(lines: 1))
+        ..add(const KoiSpacerElement())
         ..add(KoiTextElement(text: '结算:$issuedFee', size: KoiTextSize.size2));
     }
 

@@ -61,14 +61,14 @@ class KoiDynamicTemplateDemo
     if (data == null) return [];
 
     // 1. 将服务器下发的 JSON 字符串，反序列化为文档对象
-    final KoiTicketDocument templateDoc =
+    final templateDoc =
         koiPrintDocumentFromJsonString(serverResponseJson) as KoiTicketDocument;
 
     // 2. 实例化模板绑定引擎
     const engine = KoiTemplateEngine();
 
     // 3. 将真实业务数据喂给引擎，替换掉所有的 {{xxx}} 和 <ForEach>
-    final KoiTicketDocument finalDoc = engine.expandTicket(templateDoc, data);
+    final finalDoc = engine.expandTicket(templateDoc, data);
 
     return [finalDoc];
   }

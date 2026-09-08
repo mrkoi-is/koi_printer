@@ -22,7 +22,6 @@ class KoiPrinterEditorApp extends StatelessWidget {
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.blueAccent,
-          brightness: Brightness.light,
         ),
         useMaterial3: true,
         textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
@@ -35,7 +34,6 @@ class KoiPrinterEditorApp extends StatelessWidget {
         useMaterial3: true,
         textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
       ),
-      themeMode: ThemeMode.system,
       home: const _BootstrapScreen(),
     );
   }

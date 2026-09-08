@@ -35,7 +35,7 @@ void main() {
       final doc = manifest.document;
       final elements = manifestToEditorElements(manifest);
 
-      for (int i = 0; i < elements.length; i++) {
+      for (var i = 0; i < elements.length; i++) {
         final originalElement = doc is KoiTicketDocument
             ? doc.elements[i]
             : (doc as KoiLabelDocument).elements[i];
@@ -50,14 +50,12 @@ void main() {
 
     test('Label 文档转换出正确数量的 EditorElement', () {
       // 构造一个 Label 类型的 manifest
-      final labelManifest = KoiTemplateManifest(
+      const labelManifest = KoiTemplateManifest(
         id: 'label',
         name: 'Label',
         category: 'test',
         description: 'test label',
-        schema: const [],
-        mockData: const {},
-        document: const KoiLabelDocument(
+        document: KoiLabelDocument(
           elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
         ),
       );

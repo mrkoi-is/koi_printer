@@ -15,7 +15,7 @@ class QrCodeElementInspector extends ElementInspectorBuilder<KoiQrCodeElement> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -39,7 +39,7 @@ class QrCodeElementInspector extends ElementInspectorBuilder<KoiQrCodeElement> {
         ),
         const Divider(),
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -91,7 +91,6 @@ class QrCodeElementInspector extends ElementInspectorBuilder<KoiQrCodeElement> {
               ),
               Slider(
                 value: element.size.index.toDouble(),
-                min: 0,
                 max: 15,
                 divisions: 15,
                 label: 'Size ${element.size.index + 1}',

@@ -16,7 +16,7 @@ class TextRowElementInspector
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -169,7 +169,7 @@ class TextRowElementInspector
               OutlinedButton.icon(
                 onPressed: () {
                   final newCols = List<KoiTextColumn>.from(element.columns)
-                    ..add(const KoiTextColumn(text: '新列', ratio: 1));
+                    ..add(const KoiTextColumn(text: '新列'));
                   update(
                     context,
                     elementId,

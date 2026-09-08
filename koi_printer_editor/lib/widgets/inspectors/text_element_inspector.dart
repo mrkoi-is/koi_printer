@@ -23,7 +23,7 @@ class TextElementInspector extends ElementInspectorBuilder<KoiTextElement> {
     KoiTextElement element,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -52,7 +52,7 @@ class TextElementInspector extends ElementInspectorBuilder<KoiTextElement> {
     KoiTextElement element,
   ) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8.0),
+      padding: const EdgeInsets.symmetric(vertical: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -133,7 +133,6 @@ class TextElementInspector extends ElementInspectorBuilder<KoiTextElement> {
           ),
           Slider(
             value: element.size.index.toDouble(),
-            min: 0,
             max: 7,
             divisions: 7,
             label: '${element.size.index + 1}x',

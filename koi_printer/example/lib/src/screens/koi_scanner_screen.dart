@@ -10,7 +10,7 @@ import 'package:koi_printer/koi_printer.dart';
 ///         xii_bluetooth_serial_discover_screen (SPP) +
 ///         xii_network_discover_screen (TCP)
 class KoiScannerScreen extends StatefulWidget {
-  const KoiScannerScreen({super.key, required this.connectionType});
+  const KoiScannerScreen({required this.connectionType, super.key});
 
   /// 扫描类型 (BLE / 经典蓝牙 / 网络；USB 当前不支持)。
   final KoiConnectionType connectionType;

@@ -2,10 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
-
-import '../template/koi_templates.dart';
-import 'koi_scanner_screen.dart';
-
+import 'package:koi_printer_example/src/screens/koi_scanner_screen.dart';
+import 'package:koi_printer_example/src/template/koi_templates.dart';
 import 'package:provider/provider.dart';
 
 /// 设备管理主界面 — 合并旧 XIIDeviceMainScreen + XIIBoundDeviceScreen。

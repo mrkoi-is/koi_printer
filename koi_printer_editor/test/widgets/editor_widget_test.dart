@@ -18,7 +18,7 @@ void main() {
 
   group('LeftPalette Widget Tests', () {
     testWidgets('Renders 3 tabs and can switch between them', (
-      WidgetTester tester,
+      tester,
     ) async {
       final state = EditorState();
 
@@ -45,7 +45,7 @@ void main() {
     });
 
     testWidgets('Tapping on a component adds it to the EditorState', (
-      WidgetTester tester,
+      tester,
     ) async {
       final state = EditorState();
 

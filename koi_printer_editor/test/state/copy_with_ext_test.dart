@@ -55,7 +55,6 @@ void main() {
   group('KoiQrCodeElement.copyWith', () {
     const original = KoiQrCodeElement(
       data: 'https://example.com',
-      size: KoiQrSize.size6,
       correction: KoiQrCorrection.quartile,
       align: KoiTextAlign.right,
     );
@@ -78,11 +77,8 @@ void main() {
   group('KoiBarcodeElement.copyWith', () {
     const original = KoiBarcodeElement(
       data: '123',
-      type: KoiBarcodeType.code128,
       height: 80,
       width: 3,
-      align: KoiTextAlign.center,
-      textPosition: KoiBarcodeTextPosition.below,
       font: KoiFontType.fontB,
     );
 
@@ -126,7 +122,7 @@ void main() {
 
   group('KoiTextRowElement.copyWith', () {
     const original = KoiTextRowElement(
-      columns: [KoiTextColumn(text: 'A', ratio: 1)],
+      columns: [KoiTextColumn(text: 'A')],
     );
 
     test('只改 columns', () {
@@ -142,8 +138,6 @@ void main() {
   group('KoiTextColumn.copyWith', () {
     const original = KoiTextColumn(
       text: 'A',
-      ratio: 1,
-      align: KoiTextAlign.left,
       bold: true,
     );
 
@@ -168,7 +162,6 @@ void main() {
       y: 10,
       width: 100,
       height: 100,
-      thickness: 2,
     );
     test('copyWith', () {
       final copy = original.copyWith(thickness: 5);

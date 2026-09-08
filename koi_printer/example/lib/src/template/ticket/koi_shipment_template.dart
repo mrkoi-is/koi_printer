@@ -70,7 +70,7 @@ class ShipmentBatch {
 /// Shipment ticket template that prints one receipt per school entry.
 ///
 /// 打印布局 (80mm 小票):
-/// ```
+/// ```text
 /// ═══════════════════════════
 ///        湖 北 省          ← 省份 (大字居中)
 ///    兴山一中 24级28班      ← 学校名 (居中)
@@ -129,7 +129,7 @@ class KoiShipmentTemplate implements KoiTicketTemplate<ShipmentBatch> {
   }) {
     final elements = <KoiTicketElement>[
       // ── 顶部空行 ──
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
 
       // ── 双线分隔 ──
       const KoiDividerElement(char: '═'),
@@ -142,7 +142,7 @@ class KoiShipmentTemplate implements KoiTicketTemplate<ShipmentBatch> {
         bold: true,
       ),
 
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
 
       // ── 学校名 (居中) ──
       KoiTextElement(
@@ -159,14 +159,14 @@ class KoiShipmentTemplate implements KoiTicketTemplate<ShipmentBatch> {
         if (entry.recipientName != null)
           KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '收件人:', ratio: 1, bold: true),
+              const KoiTextColumn(text: '收件人:', bold: true),
               KoiTextColumn(text: entry.recipientName!, ratio: 2),
             ],
           ),
         if (entry.phone != null)
           KoiTextRowElement(
             columns: [
-              const KoiTextColumn(text: '电  话:', ratio: 1, bold: true),
+              const KoiTextColumn(text: '电  话:', bold: true),
               KoiTextColumn(text: entry.phone!, ratio: 2),
             ],
           ),
@@ -186,15 +186,14 @@ class KoiShipmentTemplate implements KoiTicketTemplate<ShipmentBatch> {
         bold: true,
       ),
 
-      const KoiSpacerElement(lines: 1),
+      const KoiSpacerElement(),
 
       // ── 平板数量 ──
       KoiTextRowElement(
         columns: [
-          const KoiTextColumn(text: '平板数量:', ratio: 1, bold: true),
+          const KoiTextColumn(text: '平板数量:', bold: true),
           KoiTextColumn(
             text: '$tabletsInThisBox/${entry.tabletCount} 台',
-            ratio: 1,
             align: KoiTextAlign.right,
           ),
         ],

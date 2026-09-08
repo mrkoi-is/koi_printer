@@ -54,9 +54,9 @@ class TopToolbar extends StatelessWidget {
             value: state.paperWidthPx,
             underline: const SizedBox(),
             items: const [
-              DropdownMenuItem(value: 280.0, child: Text('58mm 小票')),
-              DropdownMenuItem(value: 380.0, child: Text('80mm 小票')),
-              DropdownMenuItem(value: 500.0, child: Text('100x150 面单')),
+              DropdownMenuItem(value: 280, child: Text('58mm 小票')),
+              DropdownMenuItem(value: 380, child: Text('80mm 小票')),
+              DropdownMenuItem(value: 500, child: Text('100x150 面单')),
             ],
             onChanged: (val) {
               if (val != null) {
@@ -234,7 +234,7 @@ class TopToolbar extends StatelessWidget {
     final descCtrl = TextEditingController(
       text: state.currentManifestDescription,
     );
-    bool isSaving = false;
+    var isSaving = false;
 
     showDialog<void>(
       context: context,
@@ -313,7 +313,7 @@ class TopToolbar extends StatelessWidget {
                                 const SnackBar(content: Text('已成功保存到云端！')),
                               );
                             }
-                          } catch (e) {
+                          } on Object catch (e) {
                             if (ctx.mounted) {
                               setState(() => isSaving = false);
                               ScaffoldMessenger.of(ctx).showSnackBar(
@@ -451,7 +451,7 @@ class TopToolbar extends StatelessWidget {
                       ),
                     );
                   }
-                } catch (e) {
+                } on Object catch (e) {
                   ScaffoldMessenger.of(ctx)
                       .showSnackBar(SnackBar(content: Text('JSON 语法错误: $e')));
                 }

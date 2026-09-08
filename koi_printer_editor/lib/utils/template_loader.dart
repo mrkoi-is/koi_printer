@@ -5,7 +5,7 @@ import 'package:koi_printer/koi_printer.dart';
 class KoiTemplateLoader {
   /// 从 package assets 中异步加载所有的 JSON 模板
   static Future<List<KoiTemplateManifest>> loadAllTemplates() async {
-    final AssetManifest manifest = await AssetManifest.loadFromAssetBundle(
+    final manifest = await AssetManifest.loadFromAssetBundle(
       rootBundle,
     );
 
@@ -16,14 +16,14 @@ class KoiTemplateLoader {
       return path.contains('assets/templates/') && path.endsWith('.json');
     }).toList();
 
-    final List<KoiTemplateManifest> templates = [];
+    final templates = <KoiTemplateManifest>[];
 
     for (final path in templatePaths) {
       try {
         final jsonStr = await rootBundle.loadString(path);
         final manifest = KoiTemplateManifest.fromJsonString(jsonStr);
         templates.add(manifest);
-      } catch (e) {
+      } on Object catch (e) {
         debugPrint('Error loading template $path: $e');
       }
     }

@@ -110,7 +110,7 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
               _insert(const KoiDividerElement());
             }),
             _addTile('空行', Icons.space_bar, () {
-              _insert(const KoiSpacerElement(lines: 1));
+              _insert(const KoiSpacerElement());
             }),
             _addTile('条码', Icons.qr_code_scanner, () {
               _insert(const KoiBarcodeElement(data: '0000000000'));
@@ -151,7 +151,6 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
   Future<void> _exportJson() async {
     final doc = KoiTicketDocument(
       name: _docName,
-      paperSize: KoiPaperSize.mm80,
       elements: _elements,
     );
 
@@ -205,10 +204,10 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
 
 class _ElementTile extends StatelessWidget {
   const _ElementTile({
-    super.key,
     required this.index,
     required this.element,
     required this.onDelete,
+    super.key,
   });
 
   final int index;
