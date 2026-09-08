@@ -1,13 +1,17 @@
 # koi_printer 生态系统 (Ecosystem)
 
 ![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)
-![Coverage](https://img.shields.io/badge/coverage-90%25-brightgreen.svg)
+![Coverage](https://img.shields.io/badge/coverage-92.97%25-brightgreen.svg)
 全新架构的 V4 打印机聚合防腐层门面包。彻底替代旧版 `xii_bluetooth`。
+
+当前版本为 0.2.0，基于 Flutter 3.47.2 / Dart 3.13.2。连接层使用
+`universal_ble` 2.3.0、`flutter_classic_bluetooth` 1.2.0 和结构化 TCP
+`host + port` 配置；USB 仍未实现。
 
 ## 架构组成
 
 - **`koi_printer_command`** (纯 Dart): 打印指令集、数据模型 (`KoiPrintElement` / `KoiPrintDocument`)、以及各协议渲染器 (`ESC/POS`, `TSPL`, `CPCL`) 和 JSON 序列化功能。
-- **`koi_printer_connection`** (Plugin): 硬件通信聚合层，支持蓝牙 (`KoiBleAdapter`, `KoiClassicBtAdapter`)、局域网 (`KoiNetworkAdapter`) 以及全局扫码枪键盘监听 (`KoiKeyboardScanner`)，自带自动分发大包延迟与心跳重连。
+- **`koi_printer_connection`** (Plugin): 硬件通信聚合层，支持 BLE (`KoiBleAdapter`)、Classic Bluetooth (`KoiClassicBtAdapter`)、局域网 (`KoiNetworkAdapter`) 以及全局扫码枪键盘监听 (`KoiKeyboardScanner`)，自带 MTU 分片、单输入流响应协调和可取消重连。
 - **`koi_printer`** (当前包): 面向业务开发的终极门面。
 
 ## 核心能力 (Phase 1-6)
@@ -38,35 +42,44 @@ git config core.hooksPath .githooks
 final String jsonStr = await fetchTemplateFromJson('SENDER_TICKET');
 final KoiTicketDocument templateDoc = koiPrintDocumentFromJsonString(jsonStr) as KoiTicketDocument;
 
-// 2. 将真实业务数据喂给模板引擎，替换 {{waybillNo}} 等占位符
-final engine = KoiTemplateEngine();
+// 2. 将真实业务数据喂给模板引擎，替换 ForEach 内的 {{name}} 等占位符
+const engine = KoiTemplateEngine();
 final KoiTicketDocument finalDoc = engine.expandTicket(templateDoc, {
-  "waybillNo": "YT123456",
-  "items": [{"name": "商品A", "count": 2}]
+  'items': [
+    {'name': '商品A', 'count': '2'},
+  ],
 });
 
 // 3. 安全打印并进队列
-await manager.printDocument(finalDoc);
+await manager.printTicketDocument(
+  finalDoc,
+  config: const KoiPrintConfig(),
+);
 ```
 
 ### 扫描并连接
 
 ```dart
+import 'package:shared_preferences/shared_preferences.dart';
+
 // 1. 初始化存储 (用于记录绑定过的硬件设备)
-final storage = KoiPrinterStorage();
-await storage.init();
+final prefs = await SharedPreferences.getInstance();
+final storage = KoiPrinterStorage(prefs);
 
 // 2. 注入建立管理器
 final manager = KoiPrinterManager(
   storage: storage,
-  ticketAdapter: KoiBleAdapter(), 
+  ticketAdapter: KoiBleAdapter(),
   labelAdapter: KoiBleAdapter(),
 );
-await manager.init();
 
-// 3. 扫描并自动连接 (会自动根据 PrinterProfile 连接到对应通道)
-// 提供设备地址和类型进行绑定:
-await manager.connectTicketPrinter('XX:XX:XX:XX:XX', KoiConnectionType.ble);
+// 3. 使用与传输匹配的强类型配置进行连接
+await manager.connectTicketPrinter(
+  const KoiBleConnectionConfig(
+    deviceName: 'Ticket printer',
+    deviceId: 'XX:XX:XX:XX:XX',
+  ),
+);
 ```
 
 ### 3. 所见即所得的预览
@@ -77,11 +90,25 @@ await manager.connectTicketPrinter('XX:XX:XX:XX:XX', KoiConnectionType.ble);
 // 在 Widget 的 build 方法中直接预览
 @override
 Widget build(BuildContext context) {
-  return KoiPreviewRenderer.build(finalDoc, paperWidthPx: 380);
+  return KoiPreviewRenderer.build(
+    document: finalDoc,
+    paperWidthPx: 380,
+  );
 }
 ```
 
-## TMS 系统升级指南 (Migration from xii_bluetooth)
+## 0.1.x → 0.2.0 迁移指南
+
+1. 四个包统一升级到 `0.2.0`，并从 Pub Workspace 根目录执行一次 `flutter pub get`。
+2. 将 `KoiConnectionConfig` 替换为 `KoiBleConnectionConfig`、
+   `KoiClassicBluetoothConnectionConfig` 或 `KoiNetworkConnectionConfig`。
+3. `connect` / `connectTicketPrinter` / `connectLabelPrinter` 成功时返回
+   `void`；失败抛出包含错误分类的 `KoiConnectionException`。
+4. 网络连接把 `host` 与 `port` 分开传入；不要再把 `host:port` 作为主机名。
+5. `KoiDeviceInfo` 持久化使用 schema v2，并拒绝未知连接类型，不会默认降级为 BLE。
+6. 打印份数由队列统一执行一次；模板只构建业务文档，不要自行按 `copies` 展开。
+
+## 从 xii_bluetooth 迁移
 
 1. **依赖替换**: 在 `pubspec.yaml` 中移除 `xii_bluetooth`，引入 `koi_printer` 及其对应生态包。
 2. **初始化方式替换**:
@@ -92,4 +119,4 @@ Widget build(BuildContext context) {
     新: `KoiUserPreferences()` 并在打印时传入 `KoiPrintConfig` (包含全局参数配置)。
 4. **小票创建方式颠覆**:
     旧: 拼接使用 `List<int> bytes = []`、`generator.text()`。
-    新: 使用声明式对象 `KoiPrintDocument.ticket(elements: [ KoiTextElement(text: 'ABC') ])`。通过 `KoiPreviewRenderer.build()` 可直接上屏看效果。
+    新: 使用声明式对象 `KoiTicketDocument(elements: [KoiTextElement(text: 'ABC')])`。通过 `KoiPreviewRenderer.build()` 可直接上屏看效果。

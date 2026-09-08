@@ -100,9 +100,8 @@ class _BootstrapScreenState extends State<_BootstrapScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Koi Printer Studio',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.bold,
-                    ),
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 24),
                   const SizedBox(width: 200, child: LinearProgressIndicator()),

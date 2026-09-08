@@ -10,7 +10,7 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
     Map<String, dynamic> data,
     KoiPrintConfig config,
   ) {
-    return [for (var i = 0; i < config.copies; i++) _buildLabel(data, config)];
+    return [_buildLabel(data, config)];
   }
 
   KoiLabelDocument _buildLabel(

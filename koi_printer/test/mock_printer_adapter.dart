@@ -8,17 +8,29 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
     this.shouldConnect = true,
     this.shouldThrowOnSend = false,
     this.shouldThrowOnConnect = false,
+    this.sendGate,
+    this.onSendStarted,
+    KoiConnectionType connectionType = KoiConnectionType.ble,
     KoiConnectionState initialState = KoiConnectionState.disconnected,
-  }) : _state = initialState;
+  }) : // private field keeps the public constructor name stable
+       // ignore: prefer_initializing_formals // public connection type parameter
+       _connectionType = connectionType,
+       _state = initialState;
 
   final bool shouldConnect;
   final bool shouldThrowOnSend;
   final bool shouldThrowOnConnect;
+  final Completer<void>? sendGate;
+  final void Function(int attempt)? onSendStarted;
+  final KoiConnectionType _connectionType;
 
   KoiConnectionState _state;
   KoiConnectionConfig? _config;
+  int connectCallCount = 0;
+  int disposeCallCount = 0;
   int sendCallCount = 0;
   int totalBytesSent = 0;
+  final sentChunks = <List<List<int>>>[];
 
   final _stateCtrl = StreamController<KoiConnectionState>.broadcast();
   final _hwCtrl = StreamController<KoiPrinterHardwareState>.broadcast();
@@ -33,7 +45,7 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
   Stream<KoiPrinterHardwareState> get hardwareStateStream => _hwCtrl.stream;
 
   @override
-  KoiConnectionType get connectionType => KoiConnectionType.ble;
+  KoiConnectionType get connectionType => _connectionType;
 
   @override
   KoiConnectionConfig? get config => _config;
@@ -45,7 +57,8 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
   bool get isReady => _state == KoiConnectionState.ready;
 
   @override
-  Future<bool> connect(KoiConnectionConfig config) async {
+  Future<void> connect(KoiConnectionConfig config) async {
+    connectCallCount++;
     await Future<void>.delayed(Duration.zero);
     if (shouldThrowOnConnect) {
       throw Exception('模拟连接失败');
@@ -54,9 +67,7 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
     if (shouldConnect) {
       _state = KoiConnectionState.ready;
       _stateCtrl.add(_state);
-      return true;
     }
-    return false;
   }
 
   @override
@@ -69,10 +80,15 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
   @override
   Future<void> sendChunks(List<List<int>> chunks) async {
     await Future<void>.delayed(Duration.zero);
+    onSendStarted?.call(sendCallCount + 1);
+    if (sendGate != null) {
+      await sendGate!.future;
+    }
     if (shouldThrowOnSend) {
       throw Exception('模拟发送失败');
     }
     sendCallCount++;
+    sentChunks.add(chunks.map(List<int>.from).toList());
     for (final chunk in chunks) {
       totalBytesSent += chunk.length;
     }
@@ -93,7 +109,8 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
 
   @override
   Future<void> dispose() async {
-    await _stateCtrl.close();
-    await _hwCtrl.close();
+    disposeCallCount++;
+    if (!_stateCtrl.isClosed) await _stateCtrl.close();
+    if (!_hwCtrl.isClosed) await _hwCtrl.close();
   }
 }

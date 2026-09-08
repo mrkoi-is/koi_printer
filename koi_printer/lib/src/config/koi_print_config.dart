@@ -64,10 +64,9 @@ class KoiPrintConfig {
       deviceRole: deviceRole,
       paperSize: paperSize,
       renderer: renderer,
-      cutBehavior:
-          prefs.isCutEnabled(KoiCutBehavior.cutPerCopy)
-              ? KoiCutBehavior.cutPerCopy
-              : KoiCutBehavior.noCut,
+      cutBehavior: prefs.isCutEnabled(KoiCutBehavior.cutPerCopy)
+          ? KoiCutBehavior.cutPerCopy
+          : KoiCutBehavior.noCut,
       printStyle: prefs.printStyle,
       labelStyle: prefs.labelStyle,
       delayProfile: delayProfile,

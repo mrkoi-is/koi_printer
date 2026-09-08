@@ -118,9 +118,13 @@ class CenterCanvas extends StatelessWidget {
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
         itemCount: elements.length,
-        onReorder: (oldIndex, newIndex) {
+        onReorderItem: (oldIndex, newIndex) {
           context.read<EditorState>().execute(
-            ReorderElementsCommand(oldIndex: oldIndex, newIndex: newIndex),
+            ReorderElementsCommand(
+              oldIndex: oldIndex,
+              // ReorderElementsCommand retains the legacy raw-index contract.
+              newIndex: newIndex > oldIndex ? newIndex + 1 : newIndex,
+            ),
           );
         },
         itemBuilder: (context, index) {

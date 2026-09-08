@@ -423,6 +423,132 @@ void main() {
       expect(restored.templates.length, 1);
       expect(restored.templates[0], isA<KoiPositionedTextElement>());
     });
+
+    test('round-trips all label element variants and non-default fields', () {
+      final elements = <KoiLabelElement>[
+        const KoiLabelSetupElement(
+          widthMm: 80,
+          heightMm: 50,
+          gapMm: 4,
+          dpi: 300,
+          density: 8,
+          speed: 4.5,
+          referenceX: 3,
+          referenceY: 5,
+          codepage: 'UTF-8',
+          direction: KoiLabelDirection.forward,
+          paperType: KoiLabelPaperType.blackMark,
+          blackMarkMm: 2,
+        ),
+        const KoiPositionedTextElement(
+          x: 1,
+          y: 2,
+          text: 'text',
+          fontSize: 30,
+          font: 'FONT',
+          rotation: 90,
+          xScale: 2,
+          yScale: 3,
+          bold: true,
+        ),
+        const KoiPositionedBarcodeElement(
+          x: 3,
+          y: 4,
+          data: '123',
+          height: 70,
+          type: 'EAN13',
+          readable: 0,
+          rotation: 180,
+          narrow: 3,
+          wide: 5,
+        ),
+        const KoiPositionedQrCodeElement(
+          x: 5,
+          y: 6,
+          data: 'qr',
+          cellSize: 8,
+          eccLevel: 'H',
+          rotation: 270,
+        ),
+        const KoiLabelBoxElement(
+          x: 7,
+          y: 8,
+          width: 90,
+          height: 40,
+          thickness: 4,
+        ),
+        const KoiLabelReverseElement(x: 9, y: 10, width: 30, height: 20),
+        const KoiLabelLineElement(x: 11, y: 12, width: 40, height: 3),
+        KoiLabelImageElement(
+          x: 13,
+          y: 14,
+          imageBytes: Uint8List.fromList([0xAA, 0xBB]),
+          width: 60,
+          ditherMode: KoiImageDitherMode.floydSteinberg,
+        ),
+        const KoiLabelPrintElement(copies: 2, sets: 3),
+        const KoiRawCommandElement('CLS'),
+        const KoiLabelForEachElement(
+          listKey: 'items',
+          templates: [KoiLabelCircleElement(x: 0, y: 0, diameter: 5)],
+        ),
+        const KoiLabelBlockTextElement(
+          x: 15,
+          y: 16,
+          width: 100,
+          height: 40,
+          text: 'block',
+          font: 'FONT',
+          rotation: 180,
+          xScale: 2,
+          yScale: 3,
+          space: 4,
+          align: 1,
+          fit: 1,
+        ),
+        const KoiLabelCircleElement(
+          x: 17,
+          y: 18,
+          diameter: 20,
+          thickness: 3,
+        ),
+        const KoiLabelEllipseElement(
+          x: 19,
+          y: 20,
+          width: 30,
+          height: 15,
+          thickness: 3,
+        ),
+        const KoiLabelDiagonalElement(
+          x: 21,
+          y: 22,
+          xEnd: 31,
+          yEnd: 32,
+          thickness: 3,
+        ),
+        const KoiLabelBeepElement(level: 2, interval: 250),
+        const KoiLabelCutElement(),
+        const KoiLabelFeedElement(dots: 150),
+        const KoiLabelPdf417Element(
+          x: 23,
+          y: 24,
+          data: 'pdf',
+          width: 300,
+          height: 150,
+          rotation: 90,
+          errorLevel: 5,
+          columns: 8,
+          rows: 20,
+          option: 'E2',
+        ),
+      ];
+
+      for (final original in elements) {
+        final json = koiLabelElementToJson(original);
+        final restored = koiLabelElementFromJson(json);
+        expect(restored.runtimeType, original.runtimeType);
+      }
+    });
   });
 
   group('KoiPrintDocument JSON 序列化', () {

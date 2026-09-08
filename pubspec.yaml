@@ -1,0 +1,12 @@
+name: koi_printer_workspace
+description: Workspace for the Koi Printer ecosystem packages.
+publish_to: none
+
+environment:
+  sdk: ^3.13.2
+
+workspace:
+  - koi_printer_command
+  - koi_printer_connection
+  - koi_printer
+  - koi_printer_editor

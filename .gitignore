@@ -5,6 +5,7 @@ build/
 .flutter-plugins
 .flutter-plugins-dependencies
 pubspec.lock
+!/pubspec.lock
 
 # IDE
 .idea/
@@ -40,3 +41,21 @@ test_output.log
 **/example/macos/
 **/example/windows/
 **/example/web/
+
+# The main package example is the checked-in native build smoke app.
+!koi_printer/example/android/
+!koi_printer/example/android/**
+!koi_printer/example/ios/
+!koi_printer/example/ios/**
+
+# Generated files inside the checked-in Android/iOS smoke app
+koi_printer/example/android/.gradle/
+koi_printer/example/android/build/
+koi_printer/example/android/local.properties
+koi_printer/example/android/*.iml
+koi_printer/example/ios/build/
+koi_printer/example/ios/Pods/
+koi_printer/example/ios/.symlinks/
+koi_printer/example/ios/Flutter/ephemeral/
+koi_printer/example/ios/Flutter/Generated.xcconfig
+koi_printer/example/ios/Flutter/flutter_export_environment.sh

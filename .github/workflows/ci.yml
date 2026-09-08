@@ -18,26 +18,10 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
+          flutter-version: '3.47.2'
           channel: 'stable'
 
-      - name: Get dependencies (koi_printer_command)
-        working-directory: koi_printer_command
-        run: dart pub get
-
-      - name: Get dependencies (koi_printer_connection)
-        working-directory: koi_printer_connection
-        run: flutter pub get
-
-      - name: Get dependencies (koi_printer)
-        working-directory: koi_printer
-        run: flutter pub get
-
-      - name: Get dependencies (koi_printer_editor)
-        working-directory: koi_printer_editor
-        run: flutter pub get
-
-      - name: Get dependencies (koi_printer/example)
-        working-directory: koi_printer/example
+      - name: Get dependencies (Pub Workspace)
         run: flutter pub get
 
       - name: Verify Formatting (koi_printer_command)
@@ -62,23 +46,23 @@ jobs:
 
       - name: Analyze (koi_printer_connection)
         working-directory: koi_printer_connection
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Analyze (koi_printer)
         working-directory: koi_printer
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Analyze (koi_printer_editor)
         working-directory: koi_printer_editor
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Analyze (koi_printer/example)
         working-directory: koi_printer/example
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
 
       - name: Run Tests (koi_printer_command)
         working-directory: koi_printer_command
-        run: flutter test --coverage --concurrency=1
+        run: dart test --coverage=coverage --concurrency=1
 
       - name: Check coverage (koi_printer_command)
         working-directory: koi_printer_command

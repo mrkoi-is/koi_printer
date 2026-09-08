@@ -2,29 +2,29 @@ name: koi_printer_connection
 description: >
   Printer connection adapters for koi_printer.
   Supports BLE, Classic Bluetooth, and TCP/IP.
-version: 0.1.0
+version: 0.2.0
+resolution: workspace
+
+workspace:
+  - example
 repository: https://github.com/mrkoi-is/koi_printer/tree/main/koi_printer_connection
 homepage: https://github.com/mrkoi-is/koi_printer
 issue_tracker: https://github.com/mrkoi-is/koi_printer/issues
 
 environment:
-  sdk: ^3.7.0
-  flutter: ">=3.27.0"
+  sdk: ^3.13.2
+  flutter: ">=3.47.2"
 
 dependencies:
   flutter:
     sdk: flutter
-  flutter_blue_plus: ^1.35.0
-  flutter_bluetooth_serial: ^0.4.0
-  koi_printer_command: ^0.1.0
+  flutter_classic_bluetooth: 1.2.0
+  koi_printer_command: ^0.2.0
   meta: ^1.17.0
+  universal_ble: 2.3.0
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   mocktail: ^1.0.5
   very_good_analysis: ^10.2.0
-
-dependency_overrides:
-  koi_printer_command:
-    path: ../koi_printer_command

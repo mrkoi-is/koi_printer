@@ -40,8 +40,13 @@ class KoiPrinterManager extends ChangeNotifier {
     this.preferences,
     KoiPrinterAdapter? ticketAdapter,
     KoiPrinterAdapter? labelAdapter,
-  }) : _ticketAdapter = ticketAdapter,
-       _labelAdapter = labelAdapter {
+    KoiPrinterAdapter Function(KoiConnectionType)? adapterFactory,
+  }) : // private fields keep public constructor names stable
+       // ignore: prefer_initializing_formals // public ticket adapter parameter
+       _ticketAdapter = ticketAdapter,
+       // ignore: prefer_initializing_formals // public label adapter parameter
+       _labelAdapter = labelAdapter,
+       _adapterFactory = adapterFactory ?? KoiPrinterFactory.createAdapter {
     _ticketQueue = KoiPrintJobQueue(adapter: _ticketAdapter);
     _labelQueue = KoiPrintJobQueue(adapter: _labelAdapter);
   }
@@ -57,8 +62,10 @@ class KoiPrinterManager extends ChangeNotifier {
 
   KoiPrinterAdapter? _ticketAdapter;
   KoiPrinterAdapter? _labelAdapter;
+  final KoiPrinterAdapter Function(KoiConnectionType) _adapterFactory;
   late final KoiPrintJobQueue _ticketQueue;
   late final KoiPrintJobQueue _labelQueue;
+  Future<void> _bindingTail = Future<void>.value();
 
   Timer? _autoConnectTimer;
 
@@ -102,26 +109,55 @@ class KoiPrinterManager extends ChangeNotifier {
   /// 断开所有打印机。
   Future<void> disconnectAll() async {
     stopAutoConnect();
-    await Future.wait([
-      if (_ticketAdapter != null) _ticketAdapter!.disconnect(),
-      if (_labelAdapter != null) _labelAdapter!.disconnect(),
-    ]);
+    await Future.wait([disconnectTicketPrinter(), disconnectLabelPrinter()]);
+  }
+
+  /// 取消小票队列并断开小票打印机。
+  Future<void> disconnectTicketPrinter() async {
+    await _ticketQueue.clear();
+    await _ticketQueue.waitUntilIdle();
+    await _ticketAdapter?.disconnect();
+    _ticketProfile = null;
+    notifyListeners();
+  }
+
+  /// 取消标签队列并断开标签打印机。
+  Future<void> disconnectLabelPrinter() async {
+    await _labelQueue.clear();
+    await _labelQueue.waitUntilIdle();
+    await _labelAdapter?.disconnect();
+    _labelProfile = null;
+    notifyListeners();
   }
 
   /// 连接小票打印机。
-  Future<bool> connectTicketPrinter(KoiConnectionConfig config) async {
-    if (_ticketAdapter == null) return false;
-    final success = await _ticketAdapter!.connect(config);
+  Future<void> connectTicketPrinter(KoiConnectionConfig config) async {
+    final adapter = _ticketAdapter;
+    if (adapter == null) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'connectTicketPrinter',
+        message: 'Ticket printer adapter is not configured.',
+      );
+    }
+    await _ticketQueue.waitUntilIdle();
+    await adapter.connect(config);
     _ticketQueue.adapter = _ticketAdapter;
-    return success;
   }
 
   /// 连接标签打印机。
-  Future<bool> connectLabelPrinter(KoiConnectionConfig config) async {
-    if (_labelAdapter == null) return false;
-    final success = await _labelAdapter!.connect(config);
+  Future<void> connectLabelPrinter(KoiConnectionConfig config) async {
+    final adapter = _labelAdapter;
+    if (adapter == null) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'connectLabelPrinter',
+        message: 'Label printer adapter is not configured.',
+      );
+    }
+    await _labelQueue.waitUntilIdle();
+    await adapter.connect(config);
     _labelQueue.adapter = _labelAdapter;
-    return success;
   }
 
   /// 绑定小票打印机适配器。
@@ -170,14 +206,13 @@ class KoiPrinterManager extends ChangeNotifier {
     KoiDeviceRole deviceRole = KoiDeviceRole.ticketDesktop,
     int copies = 1,
   }) {
-    final base =
-        preferences != null
-            ? KoiPrintConfig.fromPreferences(
-              preferences!,
-              deviceRole: deviceRole,
-              copies: copies,
-            )
-            : KoiPrintConfig(deviceRole: deviceRole, copies: copies);
+    final base = preferences != null
+        ? KoiPrintConfig.fromPreferences(
+            preferences!,
+            deviceRole: deviceRole,
+            copies: copies,
+          )
+        : KoiPrintConfig(deviceRole: deviceRole, copies: copies);
     return base.applyProfile(profile);
   }
 
@@ -213,10 +248,9 @@ class KoiPrinterManager extends ChangeNotifier {
     required KoiPrintConfig config,
     Map<String, List<Map<String, String>>>? templateData,
   }) async {
-    final expanded =
-        templateData != null
-            ? _templateEngine.expandTicket(document, templateData)
-            : document;
+    final expanded = templateData != null
+        ? _templateEngine.expandTicket(document, templateData)
+        : document;
     return _enqueueTicket([expanded], config);
   }
 
@@ -262,26 +296,13 @@ class KoiPrinterManager extends ChangeNotifier {
     final device = storage.getTicketPrinter();
     if (device == null) return;
 
-    if (_ticketAdapter == null) {
-      _ticketAdapter = KoiPrinterFactory.createAdapter(device.connectionType);
-      _ticketQueue.adapter = _ticketAdapter;
-      notifyListeners();
-    }
-
-    if (_ticketAdapter!.isReady ||
-        _ticketAdapter!.state == KoiConnectionState.connecting ||
-        _ticketAdapter!.state == KoiConnectionState.discovering) {
-      return;
-    }
-
     try {
-      final success = await _ticketAdapter!.connect(
-        KoiConnectionConfig(deviceName: device.name, deviceId: device.address),
-      );
+      final adapter = await _ticketAdapterFor(device, ticket: true);
+      if (_isConnectingOrReady(adapter)) return;
+
+      await adapter.connect(device.config);
       // 连接成功后自动识别型号
-      if (success) {
-        _ticketProfile = resolveProfile(device);
-      }
+      _ticketProfile = resolveProfile(device);
     } on Object catch (e) {
       debugPrint('KoiPrinterManager: ticket connect error: $e');
     }
@@ -291,37 +312,133 @@ class KoiPrinterManager extends ChangeNotifier {
     final device = storage.getLabelPrinter();
     if (device == null) return;
 
-    if (_labelAdapter == null) {
-      _labelAdapter = KoiPrinterFactory.createAdapter(device.connectionType);
-      _labelQueue.adapter = _labelAdapter;
-      notifyListeners();
-    }
-
-    if (_labelAdapter!.isReady ||
-        _labelAdapter!.state == KoiConnectionState.connecting ||
-        _labelAdapter!.state == KoiConnectionState.discovering) {
-      return;
-    }
-
     try {
-      final success = await _labelAdapter!.connect(
-        KoiConnectionConfig(deviceName: device.name, deviceId: device.address),
-      );
+      final adapter = await _ticketAdapterFor(device, ticket: false);
+      if (_isConnectingOrReady(adapter)) return;
+
+      await adapter.connect(device.config);
       // 连接成功后自动识别型号
-      if (success) {
-        _labelProfile = resolveProfile(device);
-      }
+      _labelProfile = resolveProfile(device);
     } on Object catch (e) {
       debugPrint('KoiPrinterManager: label connect error: $e');
     }
   }
 
+  /// Ensures an automatic reconnect cannot reuse an adapter for a stale
+  /// binding. A disconnected adapter with the same transport may safely be
+  /// reconfigured by [KoiPrinterAdapter.connect], but an active connection to
+  /// a different endpoint must be released first.
+  Future<KoiPrinterAdapter> _ticketAdapterFor(
+    KoiDeviceInfo device, {
+    required bool ticket,
+  }) => _serializeBinding(
+    () => _resolveAdapterFor(device, ticket: ticket),
+  );
+
+  Future<KoiPrinterAdapter> _resolveAdapterFor(
+    KoiDeviceInfo device, {
+    required bool ticket,
+  }) async {
+    var current = ticket ? _ticketAdapter : _labelAdapter;
+    if (!_needsAdapterReplacement(current, device)) return current!;
+
+    final queue = ticket ? _ticketQueue : _labelQueue;
+    await queue.waitUntilIdle();
+    current = ticket ? _ticketAdapter : _labelAdapter;
+    if (!_needsAdapterReplacement(current, device)) return current!;
+
+    await current?.dispose();
+    final replacement = _adapterFactory(device.connectionType);
+    if (ticket) {
+      _ticketAdapter = replacement;
+      _ticketQueue.adapter = replacement;
+    } else {
+      _labelAdapter = replacement;
+      _labelQueue.adapter = replacement;
+    }
+    notifyListeners();
+    return replacement;
+  }
+
+  bool _needsAdapterReplacement(
+    KoiPrinterAdapter? current,
+    KoiDeviceInfo device,
+  ) {
+    return current == null ||
+        current.connectionType != device.connectionType ||
+        (_isConnectingOrReady(current) &&
+            current.config != null &&
+            !_sameConnectionConfig(current.config!, device.config));
+  }
+
+  Future<T> _serializeBinding<T>(Future<T> Function() operation) {
+    final result = _bindingTail.then((_) => operation());
+    _bindingTail = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return result;
+  }
+
+  bool _isConnectingOrReady(KoiPrinterAdapter adapter) {
+    return switch (adapter.state) {
+      KoiConnectionState.connecting ||
+      KoiConnectionState.connected ||
+      KoiConnectionState.discovering ||
+      KoiConnectionState.ready => true,
+      KoiConnectionState.disconnected ||
+      KoiConnectionState.disconnecting => false,
+    };
+  }
+
+  bool _sameConnectionConfig(
+    KoiConnectionConfig left,
+    KoiConnectionConfig right,
+  ) {
+    if (left.connectionType != right.connectionType ||
+        left.autoReconnect != right.autoReconnect ||
+        left.connectionTimeout != right.connectionTimeout) {
+      return false;
+    }
+    if (left is KoiBleConnectionConfig && right is KoiBleConnectionConfig) {
+      return left.deviceName == right.deviceName &&
+          left.deviceId == right.deviceId &&
+          left.mtu == right.mtu &&
+          _sameNullableText(left.serviceUuid, right.serviceUuid) &&
+          _sameNullableText(
+            left.writeCharacteristicUuid,
+            right.writeCharacteristicUuid,
+          ) &&
+          _sameNullableText(
+            left.notifyCharacteristicUuid,
+            right.notifyCharacteristicUuid,
+          );
+    }
+    if (left is KoiClassicBluetoothConnectionConfig &&
+        right is KoiClassicBluetoothConnectionConfig) {
+      return left.deviceName == right.deviceName &&
+          left.address == right.address &&
+          _sameNullableText(left.serviceUuid, right.serviceUuid) &&
+          left.mfiProtocol == right.mfiProtocol;
+    }
+    if (left is KoiNetworkConnectionConfig &&
+        right is KoiNetworkConnectionConfig) {
+      return left.deviceName == right.deviceName &&
+          left.host == right.host &&
+          left.port == right.port;
+    }
+    return false;
+  }
+
+  bool _sameNullableText(String? left, String? right) =>
+      left?.trim().toLowerCase() == right?.trim().toLowerCase();
+
   /// 释放资源。
   @override
   void dispose() {
     stopAutoConnect();
-    _ticketQueue.clear();
-    _labelQueue.clear();
+    unawaited(_ticketQueue.clear());
+    unawaited(_labelQueue.clear());
     _ticketAdapter?.dispose().ignore();
     _labelAdapter?.dispose().ignore();
     super.dispose();

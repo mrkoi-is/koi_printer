@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
@@ -38,7 +39,7 @@ class TopToolbar extends StatelessWidget {
             icon: const Icon(Icons.grid_view, size: 18),
             label: const Text('模板大厅'),
             onPressed: () {
-              showDialog(
+              showDialog<void>(
                 context: context,
                 builder: (_) => const TemplateGalleryDialog(),
               );
@@ -133,7 +134,7 @@ class TopToolbar extends StatelessWidget {
             icon: const Icon(Icons.send_to_mobile),
             label: const Text('真机打样'),
             onPressed: () {
-              showDialog(
+              showDialog<void>(
                 context: context,
                 builder: (_) => const RemotePrintDialog(),
               );
@@ -158,7 +159,7 @@ class TopToolbar extends StatelessWidget {
               );
               final jsonStr = manifest.toJsonString();
 
-              showDialog(
+              showDialog<void>(
                 context: context,
                 builder: (ctx) {
                   return AlertDialog(
@@ -235,7 +236,7 @@ class TopToolbar extends StatelessWidget {
     );
     bool isSaving = false;
 
-    showDialog(
+    showDialog<void>(
       context: context,
       barrierDismissible: false,
       builder: (ctx) {
@@ -341,7 +342,7 @@ class TopToolbar extends StatelessWidget {
       text: state.currentManifestDescription,
     );
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (ctx) {
         return AlertDialog(
@@ -412,7 +413,7 @@ class TopToolbar extends StatelessWidget {
       text: const JsonEncoder.withIndent('  ').convert(state.mockData),
     );
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (ctx) {
         return AlertDialog(
@@ -451,9 +452,8 @@ class TopToolbar extends StatelessWidget {
                     );
                   }
                 } catch (e) {
-                  ScaffoldMessenger.of(
-                    ctx,
-                  ).showSnackBar(SnackBar(content: Text('JSON 语法错误: $e')));
+                  ScaffoldMessenger.of(ctx)
+                      .showSnackBar(SnackBar(content: Text('JSON 语法错误: $e')));
                 }
               },
               child: const Text('应用'),

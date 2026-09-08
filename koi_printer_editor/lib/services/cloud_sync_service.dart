@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -8,7 +9,9 @@ class CloudSyncService {
 
   // 获取云端模板列表
   Future<List<KoiTemplateManifest>> fetchCloudTemplates() async {
-    await Future.delayed(const Duration(milliseconds: 800)); // 模拟网络延迟
+    await Future<void>.delayed(
+      const Duration(milliseconds: 800),
+    ); // 模拟网络延迟
     final prefs = await SharedPreferences.getInstance();
     final jsonStringList = prefs.getStringList(_kCloudTemplatesKey);
 
@@ -29,7 +32,9 @@ class CloudSyncService {
 
   // 上传模板到云端
   Future<void> uploadTemplate(KoiTemplateManifest manifest) async {
-    await Future.delayed(const Duration(milliseconds: 600)); // 模拟网络延迟
+    await Future<void>.delayed(
+      const Duration(milliseconds: 600),
+    ); // 模拟网络延迟
     final prefs = await SharedPreferences.getInstance();
     final jsonStringList = prefs.getStringList(_kCloudTemplatesKey) ?? [];
 
@@ -57,7 +62,7 @@ class CloudSyncService {
 
   // 从云端删除模板
   Future<void> deleteTemplate(String id) async {
-    await Future.delayed(const Duration(milliseconds: 500));
+    await Future<void>.delayed(const Duration(milliseconds: 500));
     final prefs = await SharedPreferences.getInstance();
     final jsonStringList = prefs.getStringList(_kCloudTemplatesKey) ?? [];
 

@@ -93,4 +93,4 @@ When Gemini completes the development, the architect node will verify against th
 ## 💡 给 Gemini 的执行提示 (Tips for Gemini)
 1. **小步提交 (Small Commits):** 建议分步骤执行。先完成 Editor UI 并写好测试，提交一次；再处理 API 文档和 Lint，提交一次；最后完成 Example，提交一次。
 2. **复用现成组件 (Reuse Components):** 优先使用 Material 3 自带的组件，不需要引入庞大的第三方状态管理库，Example 中可以使用简单的 `ValueNotifier` 或 `setState` 来驱动实时预览。
-3. **遇到平台报错时 (Handling Platform Errors):** 由于 `flutter_blue_plus` 等原生插件在桌面端模拟器上可能不支持，如果在运行 Widget Test 时遇到 MethodChannel 异常，请使用 `MockPrinterAdapter` 进行隔离。
+3. **遇到平台报错时 (Handling Platform Errors):** 由于原生蓝牙插件在桌面端模拟器上可能不支持，如果在运行 Widget Test 时遇到 MethodChannel 异常，请使用 `MockPrinterAdapter` 进行隔离。

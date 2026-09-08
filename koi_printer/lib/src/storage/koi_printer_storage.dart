@@ -4,55 +4,121 @@ import 'package:flutter/foundation.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// 打印机设备信息 — 用于持久化已绑定的设备。
-/// 来源: 旧 XIIDeviceInfo
+/// Persisted printer identity and its complete typed endpoint.
 class KoiDeviceInfo {
-  /// 构造设备信息。
+  /// Creates device information.
   const KoiDeviceInfo({
     required this.name,
-    required this.address,
-    required this.connectionType,
+    required this.config,
   });
 
-  /// 从 Map 数据构造设备信息。
+  /// Restores schema-v2 data, while accepting the 0.1.x numeric format.
   factory KoiDeviceInfo.fromMap(Map<String, dynamic> map) {
-    return KoiDeviceInfo(
-      name: map['name'] as String,
-      address: map['address'] as String,
-      connectionType:
-          KoiConnectionType.values[map['connectionType'] as int? ?? 0],
-    );
+    final name = map['name'] as String? ?? 'Unknown printer';
+    final rawConfig = map['config'];
+    if (rawConfig is Map) {
+      final config = KoiConnectionConfig.fromMap(
+        Map<String, dynamic>.from(rawConfig),
+        defaultDeviceName: name,
+      );
+      return KoiDeviceInfo(name: name, config: config);
+    }
+
+    return _fromLegacyMap(map, name);
   }
 
-  /// 从 JSON 字符串构造设备信息。
+  /// Creates device information from JSON.
   factory KoiDeviceInfo.fromJson(String source) =>
       KoiDeviceInfo.fromMap(json.decode(source) as Map<String, dynamic>);
 
-  /// 设备名称。
+  /// User-facing printer name.
   final String name;
 
-  /// 设备地址 (BLE UUID / MAC / IP:Port)。
-  final String address;
+  /// The typed transport configuration.
+  final KoiConnectionConfig config;
 
-  /// 连接类型。
-  final KoiConnectionType connectionType;
+  /// Stable connection type.
+  KoiConnectionType get connectionType => config.connectionType;
 
-  /// 将设备信息序列化为 Map。
-  Map<String, dynamic> toMap() => {
-    'name': name,
-    'address': address,
-    'connectionType': connectionType.index,
+  /// Legacy-compatible address view.
+  ///
+  /// TCP returns `host:port` for display only; the adapter still consumes the
+  /// structured [KoiNetworkConnectionConfig] fields.
+  String get address => switch (config) {
+    KoiBleConnectionConfig(:final deviceId) => deviceId,
+    KoiClassicBluetoothConnectionConfig(:final address) => address,
+    KoiNetworkConnectionConfig(:final endpoint) => endpoint,
   };
 
-  /// 将设备信息序列化为 JSON 字符串。
+  /// Serializes using stable type names and schema version 2.
+  Map<String, dynamic> toMap() => {
+    'schemaVersion': 2,
+    'name': name,
+    'connectionType': connectionType.name,
+    'config': config.toMap(),
+  };
+
+  /// Serializes to JSON.
   String toJson() => json.encode(toMap());
+
+  static KoiConnectionType _legacyType(Object? value) {
+    if (value is String) {
+      for (final type in KoiConnectionType.values) {
+        if (type.name == value) return type;
+      }
+    }
+    if (value is int && value >= 0 && value < KoiConnectionType.values.length) {
+      return KoiConnectionType.values[value];
+    }
+    throw FormatException('Unknown legacy connection type: $value');
+  }
+
+  static KoiNetworkConnectionConfig _legacyNetworkConfig(
+    String name,
+    String address,
+  ) {
+    final separator = address.lastIndexOf(':');
+    final host = separator > 0 ? address.substring(0, separator) : address;
+    final parsedPort = separator > 0
+        ? int.tryParse(address.substring(separator + 1))
+        : null;
+    return KoiNetworkConnectionConfig(
+      deviceName: name,
+      host: host,
+      port: parsedPort ?? 9100,
+    );
+  }
 }
 
-/// 打印机存储 — 持久化已绑定设备 + 设备配置。
-/// 来源: 旧 XIIPrinterStorage (216 LOC, Singleton)
-/// 改进: 构造函数注入 SharedPreferences (无 Singleton)。
+KoiDeviceInfo _fromLegacyMap(Map<String, dynamic> map, String name) {
+  final address = map['address'];
+  if (address is! String || address.trim().isEmpty) {
+    throw const FormatException('Legacy printer address is missing.');
+  }
+  final type = KoiDeviceInfo._legacyType(map['connectionType']);
+  final config = switch (type) {
+    KoiConnectionType.ble => KoiBleConnectionConfig(
+      deviceName: name,
+      deviceId: address,
+    ),
+    KoiConnectionType.classicBluetooth => KoiClassicBluetoothConnectionConfig(
+      deviceName: name,
+      address: address,
+    ),
+    KoiConnectionType.network => KoiDeviceInfo._legacyNetworkConfig(
+      name,
+      address,
+    ),
+    KoiConnectionType.usb => throw const FormatException(
+      'USB printer configuration is not supported.',
+    ),
+  };
+  return KoiDeviceInfo(name: name, config: config);
+}
+
+/// Persistent storage for the two printer roles.
 class KoiPrinterStorage {
-  /// 构造打印机存储实例。
+  /// Creates storage backed by [SharedPreferences].
   KoiPrinterStorage(this._prefs);
 
   final SharedPreferences _prefs;
@@ -60,46 +126,31 @@ class KoiPrinterStorage {
   static const _ticketKey = 'koi_bind_ticket_printer';
   static const _labelKey = 'koi_bind_label_printer';
 
-  // ── 小票打印机绑定 ──
-
-  /// 保存小票打印机信息。
+  /// Saves or removes the ticket printer.
   Future<bool> saveTicketPrinter(KoiDeviceInfo? device) async {
-    if (device == null) {
-      return _prefs.remove(_ticketKey);
-    }
+    if (device == null) return _prefs.remove(_ticketKey);
     return _prefs.setString(_ticketKey, device.toJson());
   }
 
-  /// 读取已绑定的小票打印机。
-  KoiDeviceInfo? getTicketPrinter() {
-    final json = _prefs.getString(_ticketKey);
-    if (json == null) return null;
-    try {
-      return KoiDeviceInfo.fromJson(json);
-    } on Object catch (e) {
-      debugPrint('KoiPrinterStorage: parse ticket printer error: $e');
-      return null;
-    }
-  }
+  /// Reads the ticket printer.
+  KoiDeviceInfo? getTicketPrinter() => _read(_ticketKey);
 
-  // ── 标签打印机绑定 ──
-
-  /// 保存标签打印机信息。
+  /// Saves or removes the label printer.
   Future<bool> saveLabelPrinter(KoiDeviceInfo? device) async {
-    if (device == null) {
-      return _prefs.remove(_labelKey);
-    }
+    if (device == null) return _prefs.remove(_labelKey);
     return _prefs.setString(_labelKey, device.toJson());
   }
 
-  /// 读取已绑定的标签打印机。
-  KoiDeviceInfo? getLabelPrinter() {
-    final json = _prefs.getString(_labelKey);
-    if (json == null) return null;
+  /// Reads the label printer.
+  KoiDeviceInfo? getLabelPrinter() => _read(_labelKey);
+
+  KoiDeviceInfo? _read(String key) {
+    final source = _prefs.getString(key);
+    if (source == null) return null;
     try {
-      return KoiDeviceInfo.fromJson(json);
-    } on Object catch (e) {
-      debugPrint('KoiPrinterStorage: parse label printer error: $e');
+      return KoiDeviceInfo.fromJson(source);
+    } on Object catch (error) {
+      debugPrint('KoiPrinterStorage: parse $key error: $error');
       return null;
     }
   }

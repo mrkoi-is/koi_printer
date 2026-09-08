@@ -12,38 +12,62 @@ void main() {
     test('toMap returns correct map', () {
       const device = KoiDeviceInfo(
         name: 'Printer-1',
-        address: 'AA:BB:CC:DD:EE:FF',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Printer-1',
+          deviceId: 'AA:BB:CC:DD:EE:FF',
+        ),
       );
       final map = device.toMap();
       expect(map['name'], 'Printer-1');
-      expect(map['address'], 'AA:BB:CC:DD:EE:FF');
-      expect(map['connectionType'], KoiConnectionType.ble.index);
+      expect(map['schemaVersion'], 2);
+      expect(map['connectionType'], 'ble');
+      expect((map['config'] as Map)['deviceId'], 'AA:BB:CC:DD:EE:FF');
     });
 
     test('fromMap restores device', () {
       final map = {
         'name': 'Printer-2',
-        'address': '192.168.1.1',
-        'connectionType': KoiConnectionType.network.index,
+        'schemaVersion': 2,
+        'connectionType': 'network',
+        'config': {
+          'type': 'network',
+          'deviceName': 'Printer-2',
+          'host': '192.168.1.1',
+          'port': 9200,
+        },
       };
       final device = KoiDeviceInfo.fromMap(map);
       expect(device.name, 'Printer-2');
-      expect(device.address, '192.168.1.1');
+      expect(device.address, '192.168.1.1:9200');
       expect(device.connectionType, KoiConnectionType.network);
+      expect((device.config as KoiNetworkConnectionConfig).port, 9200);
     });
 
-    test('fromMap handles null connectionType', () {
-      final map = {'name': 'Printer', 'address': 'addr'};
-      final device = KoiDeviceInfo.fromMap(map);
-      expect(device.connectionType, KoiConnectionType.ble); // index 0
+    test('legacy data is migrated without changing the transport', () {
+      final device = KoiDeviceInfo.fromMap({
+        'name': 'Printer',
+        'address': '192.168.1.1:9101',
+        'connectionType': KoiConnectionType.network.index,
+      });
+      final config = device.config as KoiNetworkConnectionConfig;
+      expect(config.host, '192.168.1.1');
+      expect(config.port, 9101);
+    });
+
+    test('unknown legacy transport is rejected', () {
+      expect(
+        () => KoiDeviceInfo.fromMap({'name': 'Printer', 'address': 'addr'}),
+        throwsFormatException,
+      );
     });
 
     test('toJson and fromJson roundtrip', () {
       const original = KoiDeviceInfo(
         name: 'Label Printer',
-        address: '11:22:33:44',
-        connectionType: KoiConnectionType.classicBluetooth,
+        config: KoiClassicBluetoothConnectionConfig(
+          deviceName: 'Label Printer',
+          address: '11:22:33:44',
+        ),
       );
       final json = original.toJson();
       final restored = KoiDeviceInfo.fromJson(json);
@@ -74,8 +98,10 @@ void main() {
     test('saveTicketPrinter and getTicketPrinter roundtrip', () async {
       const device = KoiDeviceInfo(
         name: 'Ticket-1',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Ticket-1',
+          deviceId: 'AA:BB',
+        ),
       );
       await storage.saveTicketPrinter(device);
       final loaded = storage.getTicketPrinter();
@@ -87,8 +113,10 @@ void main() {
     test('saveTicketPrinter with null removes entry', () async {
       const device = KoiDeviceInfo(
         name: 'Ticket-1',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Ticket-1',
+          deviceId: 'AA:BB',
+        ),
       );
       await storage.saveTicketPrinter(device);
       expect(storage.getTicketPrinter(), isNotNull);
@@ -109,8 +137,10 @@ void main() {
     test('saveLabelPrinter and getLabelPrinter roundtrip', () async {
       const device = KoiDeviceInfo(
         name: 'Label-1',
-        address: '192.168.1.100',
-        connectionType: KoiConnectionType.network,
+        config: KoiNetworkConnectionConfig(
+          deviceName: 'Label-1',
+          host: '192.168.1.100',
+        ),
       );
       await storage.saveLabelPrinter(device);
       final loaded = storage.getLabelPrinter();
@@ -122,8 +152,10 @@ void main() {
     test('saveLabelPrinter with null removes entry', () async {
       const device = KoiDeviceInfo(
         name: 'Label-1',
-        address: '192.168.1.100',
-        connectionType: KoiConnectionType.network,
+        config: KoiNetworkConnectionConfig(
+          deviceName: 'Label-1',
+          host: '192.168.1.100',
+        ),
       );
       await storage.saveLabelPrinter(device);
       expect(storage.getLabelPrinter(), isNotNull);

@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koi_printer_connection/koi_printer_connection.dart';
 import 'package:koi_printer_connection/src/scanner/koi_network_scanner.dart';
 
 void main() {
@@ -33,7 +34,7 @@ void main() {
       await sub.cancel();
       await server.close();
 
-      expect(results, contains('127.0.0.1:$port'));
+      expect(results, contains('127.0.0.1'));
     });
 
     test('scan ignores unreachable IPs', () async {

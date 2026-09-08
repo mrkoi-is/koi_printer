@@ -1,4 +1,5 @@
 import 'dart:async';
+
 // ignore_for_file: public_member_api_docs, discarded_futures // rationale: example
 import 'package:flutter/material.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
@@ -55,13 +56,25 @@ class _KoiConnectionExampleState extends State<KoiConnectionExample> {
   Future<void> _connect(KoiDiscoveredDevice device) async {
     await _connection?.disconnect();
     _connection = KoiBleAdapter();
-    final success = await _connection!.connect(
-      KoiConnectionConfig(deviceId: device.deviceId, deviceName: device.name),
-    );
-    if (success && mounted) {
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('Connected to ${device.name}')));
+    final config =
+        device.config ??
+        KoiBleConnectionConfig(
+          deviceId: device.deviceId,
+          deviceName: device.name,
+        );
+    try {
+      await _connection!.connect(config);
+      if (mounted) {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Connected to ${device.name}')));
+      }
+    } on KoiConnectionException catch (error) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Connect failed: ${error.code.name}')),
+        );
+      }
     }
   }
 

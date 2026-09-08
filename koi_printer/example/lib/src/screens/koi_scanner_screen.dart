@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 
 /// 统一设备扫描界面 — 合并旧 4 个 Discover Screen。
-/// Unified scanner screen that supports BLE, Classic BT, Network, and USB.
+/// Unified scanner screen for BLE, Classic BT, and Network.
 ///
 /// 迁移自: xii_bluetooth_discover_screen (BLE) +
 ///         xii_bluetooth_serial_discover_screen (SPP) +
@@ -12,7 +12,7 @@ import 'package:koi_printer/koi_printer.dart';
 class KoiScannerScreen extends StatefulWidget {
   const KoiScannerScreen({super.key, required this.connectionType});
 
-  /// 扫描类型 (BLE / 经典蓝牙 / 网络 / USB)。
+  /// 扫描类型 (BLE / 经典蓝牙 / 网络；USB 当前不支持)。
   final KoiConnectionType connectionType;
 
   @override
@@ -73,7 +73,7 @@ class _KoiScannerScreenState extends State<KoiScannerScreen> {
       KoiConnectionType.ble => '扫描 BLE 设备',
       KoiConnectionType.classicBluetooth => '扫描经典蓝牙',
       KoiConnectionType.network => '扫描网络打印机',
-      KoiConnectionType.usb => '扫描 USB 打印机',
+      KoiConnectionType.usb => 'USB 打印机（暂不支持）',
     };
 
     return Scaffold(

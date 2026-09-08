@@ -28,11 +28,13 @@ class InspectorRegistry {
 
   static final InspectorRegistry instance = InspectorRegistry._();
 
-  final Map<Type, ElementInspectorBuilder> _builders = {};
+  final Map<Type, Widget Function(BuildContext, String, KoiPrintElement)>
+  _builders = {};
   bool _initialized = false;
 
   void register<T extends KoiPrintElement>(ElementInspectorBuilder<T> builder) {
-    _builders[T] = builder;
+    _builders[T] = (context, elementId, element) =>
+        builder.build(context, elementId, element as T);
   }
 
   /// 确保注册只执行一次，防止热重载时重复创建 Builder 实例。
@@ -49,8 +51,7 @@ class InspectorRegistry {
   ) {
     final builder = _builders[element.runtimeType];
     if (builder != null) {
-      // 这里的 dynamic 强转是因为 Map<Type, ...> 擦除了泛型，但我们在 register 时保证了类型对应
-      return builder.build(context, elementId, element as dynamic);
+      return builder(context, elementId, element);
     }
     return const Padding(
       padding: EdgeInsets.all(16.0),

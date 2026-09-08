@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 
 import '../template/koi_templates.dart';
 import 'koi_scanner_screen.dart';
+
 import 'package:provider/provider.dart';
 
 /// 设备管理主界面 — 合并旧 XIIDeviceMainScreen + XIIBoundDeviceScreen。
@@ -32,20 +35,12 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
       setState(() {
         if (ticket != null && globalTicketDevices.isEmpty) {
           globalTicketDevices.add(
-            KoiBoundDevice(
-              name: ticket.name,
-              deviceId: ticket.address,
-              connectionType: ticket.connectionType,
-            ),
+            KoiBoundDevice(name: ticket.name, config: ticket.config),
           );
         }
         if (label != null && globalLabelDevices.isEmpty) {
           globalLabelDevices.add(
-            KoiBoundDevice(
-              name: label.name,
-              deviceId: label.address,
-              connectionType: label.connectionType,
-            ),
+            KoiBoundDevice(name: label.name, config: label.config),
           );
         }
       });
@@ -66,7 +61,7 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
             _DeviceTile(
               device: device,
               isLabel: false,
-              onDelete: () => _removeDevice(device, isLabel: false),
+              onDelete: () => unawaited(_removeDevice(device, isLabel: false)),
             ),
           _AddDeviceButton(
             onSelected: (type) => _addDevice(type, isLabel: false),
@@ -82,7 +77,7 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
             _DeviceTile(
               device: device,
               isLabel: true,
-              onDelete: () => _removeDevice(device, isLabel: true),
+              onDelete: () => unawaited(_removeDevice(device, isLabel: true)),
             ),
           _AddDeviceButton(
             onSelected: (type) => _addDevice(type, isLabel: true),
@@ -112,16 +107,11 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
 
     final bound = KoiBoundDevice(
       name: device.name,
-      deviceId: device.deviceId,
-      connectionType: type,
+      config: device.config ?? _defaultConfig(device, type),
     );
 
     setState(() {
-      final info = KoiDeviceInfo(
-        name: bound.name,
-        address: bound.deviceId,
-        connectionType: bound.connectionType,
-      );
+      final info = KoiDeviceInfo(name: bound.name, config: bound.config);
       if (isLabel) {
         globalLabelDevices.clear(); // Only allow 1 label printer in example
         globalLabelDevices.add(bound);
@@ -134,16 +124,26 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
     });
   }
 
-  void _removeDevice(KoiBoundDevice device, {required bool isLabel}) {
+  Future<void> _removeDevice(
+    KoiBoundDevice device, {
+    required bool isLabel,
+  }) async {
+    final storage = context.read<KoiPrinterStorage>();
+    final manager = context.read<KoiPrinterManager>();
     setState(() {
       if (isLabel) {
         globalLabelDevices.remove(device);
-        context.read<KoiPrinterStorage>().saveLabelPrinter(null);
       } else {
         globalTicketDevices.remove(device);
-        context.read<KoiPrinterStorage>().saveTicketPrinter(null);
       }
     });
+    if (isLabel) {
+      await storage.saveLabelPrinter(null);
+      await manager.disconnectLabelPrinter();
+    } else {
+      await storage.saveTicketPrinter(null);
+      await manager.disconnectTicketPrinter();
+    }
   }
 }
 
@@ -294,15 +294,38 @@ class _AddDeviceButton extends StatelessWidget {
 // ── 数据模型 ──
 
 class KoiBoundDevice {
-  KoiBoundDevice({
-    required this.name,
-    required this.deviceId,
-    required this.connectionType,
-  });
+  KoiBoundDevice({required this.name, required this.config});
 
   final String name;
-  final String deviceId;
-  final KoiConnectionType connectionType;
+  final KoiConnectionConfig config;
+
+  String get deviceId => config.deviceId;
+  KoiConnectionType get connectionType => config.connectionType;
+}
+
+KoiConnectionConfig _defaultConfig(
+  KoiDiscoveredDevice device,
+  KoiConnectionType type,
+) {
+  return switch (type) {
+    KoiConnectionType.ble => KoiBleConnectionConfig(
+      deviceName: device.name,
+      deviceId: device.deviceId,
+    ),
+    KoiConnectionType.classicBluetooth => KoiClassicBluetoothConnectionConfig(
+      deviceName: device.name,
+      address: device.deviceId,
+    ),
+    KoiConnectionType.network => KoiNetworkConnectionConfig(
+      deviceName: device.name,
+      host: device.deviceId,
+    ),
+    KoiConnectionType.usb => throw const KoiConnectionException(
+      code: KoiConnectionErrorCode.unsupported,
+      operation: 'saveDevice',
+      message: 'USB printer connections are not implemented.',
+    ),
+  };
 }
 
 Future<void> executePrintJob(
@@ -321,68 +344,24 @@ Future<void> executePrintJob(
       const SnackBar(content: Text('打印机未连接，已加入后台队列，一旦上线将自动打出...')),
     );
   } else {
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('已发送打印任务')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('已发送打印任务')));
   }
 
   try {
-    for (int copyIndex = 1; copyIndex <= config.copies; copyIndex++) {
+    if (isLabel) {
       for (final doc in docs) {
-        KoiPrintDocument modifiedDoc = doc;
-
-        if (config.copies > 1) {
-          final pageText = '=== 批量测试: 第 $copyIndex / ${config.copies} 份 ===';
-
-          if (doc is KoiTicketDocument) {
-            final elements = List<KoiTicketElement>.from(doc.elements);
-            final last = elements.isNotEmpty ? elements.last : null;
-            final injection = [
-              const KoiTextElement(text: '\n'),
-              KoiTextElement(
-                text: pageText,
-                align: KoiTextAlign.center,
-                bold: true,
-              ),
-              const KoiTextElement(text: '\n'),
-            ];
-
-            if (last is KoiCutElement) {
-              elements.insertAll(elements.length - 1, injection);
-            } else {
-              elements.addAll(injection);
-            }
-
-            modifiedDoc = KoiTicketDocument(
-              name: doc.name,
-              paperSize: doc.paperSize,
-              codePage: doc.codePage,
-              elements: elements,
-            );
-          } else if (doc is KoiLabelDocument) {
-            modifiedDoc = KoiLabelDocument(
-              name: doc.name,
-              elements: [
-                ...doc.elements,
-                KoiPositionedTextElement(text: pageText, x: 10, y: 10),
-              ],
-            );
-          }
-        }
-
-        final singleCopyConfig = config.copyWith(copies: 1);
-
-        if (isLabel) {
-          await manager.printLabelDocument(
-            modifiedDoc as KoiLabelDocument,
-            config: singleCopyConfig,
-          );
-        } else {
-          await manager.printTicketDocument(
-            modifiedDoc as KoiTicketDocument,
-            config: singleCopyConfig,
-          );
-        }
+        await manager.printLabelDocument(
+          doc as KoiLabelDocument,
+          config: config,
+        );
+      }
+    } else {
+      for (final doc in docs) {
+        await manager.printTicketDocument(
+          doc as KoiTicketDocument,
+          config: config,
+        );
       }
     }
   } on Object catch (e, st) {

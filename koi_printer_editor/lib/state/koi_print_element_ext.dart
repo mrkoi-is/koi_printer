@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:koi_printer/koi_printer.dart';
 
 /// 为打印元素提供局部 copyWith 方法，避免在编辑属性时手动重写所有字段导致漏参。

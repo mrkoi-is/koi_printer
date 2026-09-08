@@ -197,8 +197,8 @@ class KoiCpclRenderer implements KoiCommandRenderer {
       // 根据 ditherMode 选择二值化算法
       final binaryPixels =
           element.ditherMode == KoiImageDitherMode.floydSteinberg
-              ? _floydSteinbergDither(image, element.threshold)
-              : _thresholdDither(image, element.threshold);
+          ? _floydSteinbergDither(image, element.threshold)
+          : _thresholdDither(image, element.threshold);
 
       final widthBytes = (image.width + 7) ~/ 8;
       final heightPx = image.height;

@@ -118,6 +118,99 @@ void main() {
       expect(adapter.sendCallCount, 3);
     });
 
+    test('clear completes pending job futures', () async {
+      final sendGate = Completer<void>();
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+        sendGate: sendGate,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      const doc = KoiTicketDocument(
+        elements: [KoiTextElement(text: 'blocked')],
+      );
+
+      final first = queue.enqueue(
+        KoiPrintJob(documents: [doc], config: const KoiPrintConfig()),
+      );
+      await Future<void>.delayed(Duration.zero);
+      final second = queue.enqueue(
+        KoiPrintJob(documents: [doc], config: const KoiPrintConfig()),
+      );
+      final idle = queue.waitUntilIdle();
+
+      final cancelled = await queue.clear();
+      expect(cancelled, hasLength(1));
+      expect(await second, isA<KoiPrintFailure>());
+
+      sendGate.complete();
+      expect(await first, isA<KoiPrintSuccess>());
+      await idle;
+      expect(queue.length, 0);
+    });
+
+    test('keeps one adapter snapshot for every document in a job', () async {
+      final sendGate = Completer<void>();
+      late KoiPrintJobQueue queue;
+      final replacement = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final original = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+        sendGate: sendGate,
+        onSendStarted: (attempt) {
+          if (attempt == 1) queue.adapter = replacement;
+        },
+      );
+      queue = KoiPrintJobQueue(adapter: original);
+
+      final result = queue.enqueue(
+        KoiPrintJob(
+          documents: const [
+            KoiTicketDocument(elements: [KoiTextElement(text: 'A')]),
+            KoiTicketDocument(elements: [KoiTextElement(text: 'B')]),
+          ],
+          config: const KoiPrintConfig(),
+        ),
+      );
+      await Future<void>.delayed(Duration.zero);
+      sendGate.complete();
+
+      expect(await result, isA<KoiPrintSuccess>());
+      expect(original.sendCallCount, 2);
+      expect(replacement.sendCallCount, 0);
+    });
+
+    test('high-level label queue owns copies exactly once', () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      const document = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiLabelPrintElement(copies: 3, sets: 2),
+        ],
+      );
+
+      final result = await queue.enqueue(
+        KoiPrintJob(
+          documents: const [document],
+          config: const KoiPrintConfig(
+            renderer: KoiRendererConfig(protocol: KoiCommandProtocol.tspl),
+          ),
+          copies: 2,
+        ),
+      );
+
+      expect(result, isA<KoiPrintSuccess>());
+      expect(adapter.sendCallCount, 2);
+      for (final send in adapter.sentChunks) {
+        final payload = String.fromCharCodes(send.expand((chunk) => chunk));
+        expect(payload, contains('PRINT 1'));
+        expect(payload, isNot(contains('PRINT 3')));
+      }
+    });
+
     test('onComplete callback invoked', () async {
       final adapter = MockPrinterAdapter(
         initialState: KoiConnectionState.ready,
@@ -136,6 +229,33 @@ void main() {
       await queue.enqueue(job);
       expect(callbackResult, isNotNull);
       expect(callbackResult, isA<KoiPrintSuccess>());
+    });
+
+    test('a throwing completion callback does not stall later jobs', () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      const doc = KoiTicketDocument(elements: [KoiTextElement(text: 'X')]);
+
+      final first = queue.enqueue(
+        KoiPrintJob(
+          documents: [doc],
+          config: const KoiPrintConfig(),
+          onComplete: (_) => throw StateError('callback failure'),
+        ),
+      );
+      final second = queue.enqueue(
+        KoiPrintJob(documents: [doc], config: const KoiPrintConfig()),
+      );
+
+      final results = await Future.wait([first, second]).timeout(
+        const Duration(seconds: 1),
+      );
+      expect(results, everyElement(isA<KoiPrintSuccess>()));
+      await Future<void>.delayed(Duration.zero);
+      expect(queue.isProcessing, isFalse);
+      expect(adapter.sendCallCount, 2);
     });
 
     test('queue processes multiple sequential jobs', () async {
@@ -362,12 +482,11 @@ void main() {
         adapter: adapter,
       );
 
-      const config = KoiConnectionConfig(
+      const config = KoiBleConnectionConfig(
         deviceName: 'Test',
         deviceId: 'test-id',
       );
-      final result = await service.connect(config);
-      expect(result, true);
+      await service.connect(config);
       expect(service.isReady, true);
     });
 
@@ -480,6 +599,34 @@ void main() {
       );
       expect(result, isA<KoiPrintSuccess>());
     });
+
+    test('high-level label service owns copies exactly once', () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final service = KoiPrinterService(
+        protocol: KoiCommandProtocol.tspl,
+        connectionType: KoiConnectionType.ble,
+        adapter: adapter,
+      );
+      const document = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiLabelPrintElement(copies: 4, sets: 2),
+        ],
+      );
+
+      final result = await service.print(document, copies: 2);
+
+      expect(result, isA<KoiPrintSuccess>());
+      expect(adapter.sendCallCount, 2);
+      for (final send in adapter.sentChunks) {
+        final payload = String.fromCharCodes(send.expand((chunk) => chunk));
+        expect(payload, contains('PRINT 1'));
+        expect(payload, isNot(contains('PRINT 4')));
+      }
+      await service.dispose();
+    });
   });
 
   // ════════════════════════════════════════════════════════════
@@ -524,8 +671,11 @@ void main() {
 
     test('connectTicketPrinter returns false without adapter', () async {
       final manager = KoiPrinterManager(storage: storage);
-      const config = KoiConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(await manager.connectTicketPrinter(config), false);
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      expect(
+        manager.connectTicketPrinter(config),
+        throwsA(isA<KoiConnectionException>()),
+      );
       manager.dispose();
     });
 
@@ -535,15 +685,19 @@ void main() {
         storage: storage,
         ticketAdapter: adapter,
       );
-      const config = KoiConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(await manager.connectTicketPrinter(config), true);
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      await manager.connectTicketPrinter(config);
+      expect(adapter.isReady, true);
       manager.dispose();
     });
 
     test('connectLabelPrinter returns false without adapter', () async {
       final manager = KoiPrinterManager(storage: storage);
-      const config = KoiConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(await manager.connectLabelPrinter(config), false);
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      expect(
+        manager.connectLabelPrinter(config),
+        throwsA(isA<KoiConnectionException>()),
+      );
       manager.dispose();
     });
 
@@ -553,8 +707,9 @@ void main() {
         storage: storage,
         labelAdapter: adapter,
       );
-      const config = KoiConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(await manager.connectLabelPrinter(config), true);
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      await manager.connectLabelPrinter(config);
+      expect(adapter.isReady, true);
       manager.dispose();
     });
 
@@ -591,8 +746,10 @@ void main() {
       // 先存设备
       const device = KoiDeviceInfo(
         name: 'Printer-1',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Printer-1',
+          deviceId: 'AA:BB',
+        ),
       );
       await storage.saveTicketPrinter(device);
       await storage.saveLabelPrinter(device);
@@ -615,8 +772,11 @@ void main() {
     test('connectAll dynamically creates adapters if null', () async {
       const device = KoiDeviceInfo(
         name: 'Printer-1',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.network,
+        config: KoiNetworkConnectionConfig(
+          deviceName: 'Printer-1',
+          host: '127.0.0.1',
+          port: 19100,
+        ),
       );
       await storage.saveTicketPrinter(device);
       await storage.saveLabelPrinter(device);
@@ -643,8 +803,10 @@ void main() {
       );
       const device = KoiDeviceInfo(
         name: 'Printer-1',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Printer-1',
+          deviceId: 'AA:BB',
+        ),
       );
       await storage.saveTicketPrinter(device);
       final manager = KoiPrinterManager(
@@ -654,6 +816,98 @@ void main() {
       await manager.connectAll();
       // Adapter was already ready, no need to reconnect
       expect(manager.ticketState, KoiConnectionState.ready);
+      manager.dispose();
+    });
+
+    test(
+      'connectAll replaces an active adapter after a binding changes',
+      () async {
+        const previousConfig = KoiBleConnectionConfig(
+          deviceName: 'Old ticket printer',
+          deviceId: 'ble-old',
+        );
+        const replacementConfig = KoiBleConnectionConfig(
+          deviceName: 'New ticket printer',
+          deviceId: 'ble-new',
+        );
+        final previousAdapter = MockPrinterAdapter();
+        await previousAdapter.connect(previousConfig);
+        final replacementAdapter = MockPrinterAdapter();
+        KoiConnectionType? createdFor;
+        final manager = KoiPrinterManager(
+          storage: storage,
+          ticketAdapter: previousAdapter,
+          adapterFactory: (type) {
+            createdFor = type;
+            return replacementAdapter;
+          },
+        );
+        await storage.saveTicketPrinter(
+          const KoiDeviceInfo(
+            name: 'New ticket printer',
+            config: replacementConfig,
+          ),
+        );
+
+        await manager.connectAll();
+
+        expect(createdFor, KoiConnectionType.ble);
+        expect(previousAdapter.disposeCallCount, 1);
+        expect(manager.ticketAdapter, same(replacementAdapter));
+        expect(
+          (replacementAdapter.config! as KoiBleConnectionConfig).deviceId,
+          'ble-new',
+        );
+        manager.dispose();
+      },
+    );
+
+    test('waits for an active print before replacing its adapter', () async {
+      const previousConfig = KoiBleConnectionConfig(
+        deviceName: 'Old ticket printer',
+        deviceId: 'ble-old',
+      );
+      const replacementConfig = KoiBleConnectionConfig(
+        deviceName: 'New ticket printer',
+        deviceId: 'ble-new',
+      );
+      final sendGate = Completer<void>();
+      final sendStarted = Completer<void>();
+      final previousAdapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+        sendGate: sendGate,
+        onSendStarted: (_) {
+          if (!sendStarted.isCompleted) sendStarted.complete();
+        },
+      );
+      await previousAdapter.connect(previousConfig);
+      final replacementAdapter = MockPrinterAdapter();
+      final manager = KoiPrinterManager(
+        storage: storage,
+        ticketAdapter: previousAdapter,
+        adapterFactory: (_) => replacementAdapter,
+      );
+      await storage.saveTicketPrinter(
+        const KoiDeviceInfo(
+          name: 'New ticket printer',
+          config: replacementConfig,
+        ),
+      );
+
+      final print = manager.printTicketDocument(
+        const KoiTicketDocument(elements: [KoiTextElement(text: 'blocked')]),
+        config: const KoiPrintConfig(),
+      );
+      await sendStarted.future;
+      final reconnect = manager.connectAll();
+      await Future<void>.delayed(Duration.zero);
+      expect(previousAdapter.disposeCallCount, 0);
+
+      sendGate.complete();
+      expect(await print, isA<KoiPrintSuccess>());
+      await reconnect;
+      expect(previousAdapter.disposeCallCount, 1);
+      expect(manager.ticketAdapter, same(replacementAdapter));
       manager.dispose();
     });
 
@@ -745,6 +999,40 @@ void main() {
       manager.dispose();
     });
 
+    test('ticket and label template copies are applied once', () async {
+      final ticketAdapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final labelAdapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final manager = KoiPrinterManager(
+        storage: storage,
+        ticketAdapter: ticketAdapter,
+        labelAdapter: labelAdapter,
+      );
+
+      final ticketResult = await manager.printTicket(
+        template: _TestTicketTemplate(),
+        data: 'ticket',
+        config: const KoiPrintConfig(copies: 2),
+      );
+      final labelResult = await manager.printLabel(
+        template: _TestLabelTemplate(),
+        data: 'label',
+        config: const KoiPrintConfig(
+          copies: 2,
+          renderer: KoiRendererConfig(protocol: KoiCommandProtocol.tspl),
+        ),
+      );
+
+      expect(ticketResult, isA<KoiPrintSuccess>());
+      expect(labelResult, isA<KoiPrintSuccess>());
+      expect(ticketAdapter.sendCallCount, 2);
+      expect(labelAdapter.sendCallCount, 2);
+      manager.dispose();
+    });
+
     test('printLabel with template builds and enqueues', () async {
       final adapter = MockPrinterAdapter(
         initialState: KoiConnectionState.ready,
@@ -770,8 +1058,10 @@ void main() {
       final adapter = MockPrinterAdapter(shouldThrowOnConnect: true);
       const device = KoiDeviceInfo(
         name: 'Ticket',
-        address: 'AA:BB',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Ticket',
+          deviceId: 'AA:BB',
+        ),
       );
       await storage.saveTicketPrinter(device);
       final manager = KoiPrinterManager(
@@ -787,8 +1077,10 @@ void main() {
       final adapter = MockPrinterAdapter(shouldThrowOnConnect: true);
       const device = KoiDeviceInfo(
         name: 'Label',
-        address: 'CC:DD',
-        connectionType: KoiConnectionType.ble,
+        config: KoiBleConnectionConfig(
+          deviceName: 'Label',
+          deviceId: 'CC:DD',
+        ),
       );
       await storage.saveLabelPrinter(device);
       final manager = KoiPrinterManager(

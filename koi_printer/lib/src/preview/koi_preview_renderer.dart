@@ -70,12 +70,11 @@ class KoiPreviewRenderer {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
-        children:
-            document.elements
-                .map(
-                  (e) => _flowElement(e, textColor, paperWidthPx, fontFamily),
-                )
-                .toList(),
+        children: document.elements
+            .map(
+              (e) => _flowElement(e, textColor, paperWidthPx, fontFamily),
+            )
+            .toList(),
       ),
     );
   }
@@ -125,8 +124,9 @@ class KoiPreviewRenderer {
         fontSize: fontSize,
         fontWeight: e.bold ? FontWeight.bold : FontWeight.normal,
         letterSpacing: fontFamily == 'monospace' ? -0.5 : 0,
-        decoration:
-            e.underline ? TextDecoration.underline : TextDecoration.none,
+        decoration: e.underline
+            ? TextDecoration.underline
+            : TextDecoration.none,
         color: e.reverse ? Colors.white : color,
         backgroundColor: e.reverse ? color : null,
       ),
@@ -162,24 +162,23 @@ class KoiPreviewRenderer {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1),
       child: Row(
-        children:
-            e.columns.map((col) {
-              return Expanded(
-                flex: col.ratio,
-                child: Text(
-                  col.text,
-                  textAlign: _textAlign(col.align),
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontFamily: fontFamily,
-                    fontSize: 24, // 与底层 1 倍字体 (24 dots) 的点阵精确对齐
-                    fontWeight: col.bold ? FontWeight.bold : FontWeight.normal,
-                    letterSpacing: fontFamily == 'monospace' ? -0.5 : 0,
-                    color: color,
-                  ),
-                ),
-              );
-            }).toList(),
+        children: e.columns.map((col) {
+          return Expanded(
+            flex: col.ratio,
+            child: Text(
+              col.text,
+              textAlign: _textAlign(col.align),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: fontFamily,
+                fontSize: 24, // 与底层 1 倍字体 (24 dots) 的点阵精确对齐
+                fontWeight: col.bold ? FontWeight.bold : FontWeight.normal,
+                letterSpacing: fontFamily == 'monospace' ? -0.5 : 0,
+                color: color,
+              ),
+            ),
+          );
+        }).toList(),
       ),
     );
   }
@@ -230,14 +229,13 @@ class KoiPreviewRenderer {
             color: color,
           ),
           textPadding: 4,
-          errorBuilder:
-              (context, error) => Center(
-                child: Text(
-                  '条码数据错误:\n${e.data}',
-                  style: const TextStyle(color: Colors.red, fontSize: 12),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+          errorBuilder: (context, error) => Center(
+            child: Text(
+              '条码数据错误:\n${e.data}',
+              style: const TextStyle(color: Colors.red, fontSize: 12),
+              textAlign: TextAlign.center,
+            ),
+          ),
         ),
       ),
     );
@@ -346,10 +344,9 @@ class KoiPreviewRenderer {
         ],
       ),
       child: Stack(
-        children:
-            document.elements
-                .map((e) => renderPositionedElement(e, textColor, scale))
-                .toList(),
+        children: document.elements
+            .map((e) => renderPositionedElement(e, textColor, scale))
+            .toList(),
       ),
     );
   }
@@ -450,14 +447,13 @@ class KoiPreviewRenderer {
             fontSize: 10 * scale,
             color: color,
           ),
-          errorBuilder:
-              (context, error) => Center(
-                child: Text(
-                  '条码错误: ${e.data}',
-                  style: TextStyle(color: Colors.red, fontSize: 10 * scale),
-                  textAlign: TextAlign.center,
-                ),
-              ),
+          errorBuilder: (context, error) => Center(
+            child: Text(
+              '条码错误: ${e.data}',
+              style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+              textAlign: TextAlign.center,
+            ),
+          ),
         ),
       ),
     );

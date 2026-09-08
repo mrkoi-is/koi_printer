@@ -166,13 +166,12 @@ class _KoiElementEditorState<T extends Object>
             vertical: 8,
           ),
         ),
-        items:
-            items.map((item) {
-              return DropdownMenuItem(
-                value: item,
-                child: Text(labelBuilder(item)),
-              );
-            }).toList(),
+        items: items.map((item) {
+          return DropdownMenuItem(
+            value: item,
+            child: Text(labelBuilder(item)),
+          );
+        }).toList(),
         onChanged: onChanged,
       ),
     );
@@ -198,14 +197,13 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('文本内容 (Text)', _textController, (val) {
           widget.onChanged(
             KoiTextElement(
-                  text: val,
-                  bold: e.bold,
-                  reverse: e.reverse,
-                  size: e.size,
-                  font: e.font,
-                  align: e.align,
-                )
-                as T,
+              text: val,
+              bold: e.bold,
+              reverse: e.reverse,
+              size: e.size,
+              font: e.font,
+              align: e.align,
+            ) as T,
           );
         }),
         _buildDropdown<KoiTextAlign>(
@@ -217,14 +215,13 @@ class _KoiElementEditorState<T extends Object>
             if (val != null) {
               widget.onChanged(
                 KoiTextElement(
-                      text: e.text,
-                      bold: e.bold,
-                      reverse: e.reverse,
-                      size: e.size,
-                      font: e.font,
-                      align: val,
-                    )
-                    as T,
+                  text: e.text,
+                  bold: e.bold,
+                  reverse: e.reverse,
+                  size: e.size,
+                  font: e.font,
+                  align: val,
+                ) as T,
               );
             }
           },
@@ -238,14 +235,13 @@ class _KoiElementEditorState<T extends Object>
             if (val != null) {
               widget.onChanged(
                 KoiTextElement(
-                      text: e.text,
-                      bold: e.bold,
-                      reverse: e.reverse,
-                      size: val,
-                      font: e.font,
-                      align: e.align,
-                    )
-                    as T,
+                  text: e.text,
+                  bold: e.bold,
+                  reverse: e.reverse,
+                  size: val,
+                  font: e.font,
+                  align: e.align,
+                ) as T,
               );
             }
           },
@@ -253,27 +249,25 @@ class _KoiElementEditorState<T extends Object>
         _buildSwitch('加粗 (Bold)', e.bold, (val) {
           widget.onChanged(
             KoiTextElement(
-                  text: e.text,
-                  bold: val,
-                  reverse: e.reverse,
-                  size: e.size,
-                  font: e.font,
-                  align: e.align,
-                )
-                as T,
+              text: e.text,
+              bold: val,
+              reverse: e.reverse,
+              size: e.size,
+              font: e.font,
+              align: e.align,
+            ) as T,
           );
         }),
         _buildSwitch('反白 (Reverse)', e.reverse, (val) {
           widget.onChanged(
             KoiTextElement(
-                  text: e.text,
-                  bold: e.bold,
-                  reverse: val,
-                  size: e.size,
-                  font: e.font,
-                  align: e.align,
-                )
-                as T,
+              text: e.text,
+              bold: e.bold,
+              reverse: val,
+              size: e.size,
+              font: e.font,
+              align: e.align,
+            ) as T,
           );
         }),
       ],
@@ -288,15 +282,14 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('条码数据 (Data)', _dataController, (val) {
           widget.onChanged(
             KoiBarcodeElement(
-                  data: val,
-                  type: e.type,
-                  height: e.height,
-                  width: e.width,
-                  align: e.align,
-                  textPosition: e.textPosition,
-                  font: e.font,
-                )
-                as T,
+              data: val,
+              type: e.type,
+              height: e.height,
+              width: e.width,
+              align: e.align,
+              textPosition: e.textPosition,
+              font: e.font,
+            ) as T,
           );
         }),
         _buildDropdown<KoiTextAlign>(
@@ -308,15 +301,14 @@ class _KoiElementEditorState<T extends Object>
             if (val != null) {
               widget.onChanged(
                 KoiBarcodeElement(
-                      data: e.data,
-                      type: e.type,
-                      height: e.height,
-                      width: e.width,
-                      align: val,
-                      textPosition: e.textPosition,
-                      font: e.font,
-                    )
-                    as T,
+                  data: e.data,
+                  type: e.type,
+                  height: e.height,
+                  width: e.width,
+                  align: val,
+                  textPosition: e.textPosition,
+                  font: e.font,
+                ) as T,
               );
             }
           },
@@ -333,12 +325,11 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('QR数据 (Data)', _dataController, (val) {
           widget.onChanged(
             KoiQrCodeElement(
-                  data: val,
-                  size: e.size,
-                  align: e.align,
-                  correction: e.correction,
-                )
-                as T,
+              data: val,
+              size: e.size,
+              align: e.align,
+              correction: e.correction,
+            ) as T,
           );
         }),
         _buildDropdown<KoiTextAlign>(
@@ -350,12 +341,11 @@ class _KoiElementEditorState<T extends Object>
             if (val != null) {
               widget.onChanged(
                 KoiQrCodeElement(
-                      data: e.data,
-                      size: e.size,
-                      align: val,
-                      correction: e.correction,
-                    )
-                    as T,
+                  data: e.data,
+                  size: e.size,
+                  align: val,
+                  correction: e.correction,
+                ) as T,
               );
             }
           },
@@ -375,17 +365,16 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
                   KoiPositionedTextElement(
-                        x: _parseInt(val, e.x),
-                        y: e.y,
-                        text: e.text,
-                        fontSize: e.fontSize,
-                        font: e.font,
-                        rotation: e.rotation,
-                        xScale: e.xScale,
-                        yScale: e.yScale,
-                        bold: e.bold,
-                      )
-                      as T,
+                    x: _parseInt(val, e.x),
+                    y: e.y,
+                    text: e.text,
+                    fontSize: e.fontSize,
+                    font: e.font,
+                    rotation: e.rotation,
+                    xScale: e.xScale,
+                    yScale: e.yScale,
+                    bold: e.bold,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -394,17 +383,16 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
                   KoiPositionedTextElement(
-                        x: e.x,
-                        y: _parseInt(val, e.y),
-                        text: e.text,
-                        fontSize: e.fontSize,
-                        font: e.font,
-                        rotation: e.rotation,
-                        xScale: e.xScale,
-                        yScale: e.yScale,
-                        bold: e.bold,
-                      )
-                      as T,
+                    x: e.x,
+                    y: _parseInt(val, e.y),
+                    text: e.text,
+                    fontSize: e.fontSize,
+                    font: e.font,
+                    rotation: e.rotation,
+                    xScale: e.xScale,
+                    yScale: e.yScale,
+                    bold: e.bold,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -413,33 +401,31 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('文本内容 (Text)', _textController, (val) {
           widget.onChanged(
             KoiPositionedTextElement(
-                  x: e.x,
-                  y: e.y,
-                  text: val,
-                  fontSize: e.fontSize,
-                  font: e.font,
-                  rotation: e.rotation,
-                  xScale: e.xScale,
-                  yScale: e.yScale,
-                  bold: e.bold,
-                )
-                as T,
+              x: e.x,
+              y: e.y,
+              text: val,
+              fontSize: e.fontSize,
+              font: e.font,
+              rotation: e.rotation,
+              xScale: e.xScale,
+              yScale: e.yScale,
+              bold: e.bold,
+            ) as T,
           );
         }),
         _buildSwitch('加粗 (Bold)', e.bold, (val) {
           widget.onChanged(
             KoiPositionedTextElement(
-                  x: e.x,
-                  y: e.y,
-                  text: e.text,
-                  fontSize: e.fontSize,
-                  font: e.font,
-                  rotation: e.rotation,
-                  xScale: e.xScale,
-                  yScale: e.yScale,
-                  bold: val,
-                )
-                as T,
+              x: e.x,
+              y: e.y,
+              text: e.text,
+              fontSize: e.fontSize,
+              font: e.font,
+              rotation: e.rotation,
+              xScale: e.xScale,
+              yScale: e.yScale,
+              bold: val,
+            ) as T,
           );
         }),
       ],
@@ -457,13 +443,12 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
                   KoiPositionedBarcodeElement(
-                        x: _parseInt(val, e.x),
-                        y: e.y,
-                        data: e.data,
-                        height: e.height,
-                        type: e.type,
-                      )
-                      as T,
+                    x: _parseInt(val, e.x),
+                    y: e.y,
+                    data: e.data,
+                    height: e.height,
+                    type: e.type,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -472,13 +457,12 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
                   KoiPositionedBarcodeElement(
-                        x: e.x,
-                        y: _parseInt(val, e.y),
-                        data: e.data,
-                        height: e.height,
-                        type: e.type,
-                      )
-                      as T,
+                    x: e.x,
+                    y: _parseInt(val, e.y),
+                    data: e.data,
+                    height: e.height,
+                    type: e.type,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -487,13 +471,12 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('条码数据 (Data)', _dataController, (val) {
           widget.onChanged(
             KoiPositionedBarcodeElement(
-                  x: e.x,
-                  y: e.y,
-                  data: val,
-                  height: e.height,
-                  type: e.type,
-                )
-                as T,
+              x: e.x,
+              y: e.y,
+              data: val,
+              height: e.height,
+              type: e.type,
+            ) as T,
           );
         }),
       ],
@@ -511,12 +494,11 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
                   KoiPositionedQrCodeElement(
-                        x: _parseInt(val, e.x),
-                        y: e.y,
-                        data: e.data,
-                        cellSize: e.cellSize,
-                      )
-                      as T,
+                    x: _parseInt(val, e.x),
+                    y: e.y,
+                    data: e.data,
+                    cellSize: e.cellSize,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -525,12 +507,11 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
                   KoiPositionedQrCodeElement(
-                        x: e.x,
-                        y: _parseInt(val, e.y),
-                        data: e.data,
-                        cellSize: e.cellSize,
-                      )
-                      as T,
+                    x: e.x,
+                    y: _parseInt(val, e.y),
+                    data: e.data,
+                    cellSize: e.cellSize,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -539,12 +520,11 @@ class _KoiElementEditorState<T extends Object>
         _buildTextField('QR数据 (Data)', _dataController, (val) {
           widget.onChanged(
             KoiPositionedQrCodeElement(
-                  x: e.x,
-                  y: e.y,
-                  data: val,
-                  cellSize: e.cellSize,
-                )
-                as T,
+              x: e.x,
+              y: e.y,
+              data: val,
+              cellSize: e.cellSize,
+            ) as T,
           );
         }),
       ],
@@ -562,13 +542,12 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
                   KoiLabelBoxElement(
-                        x: _parseInt(val, e.x),
-                        y: e.y,
-                        width: e.width,
-                        height: e.height,
-                        thickness: e.thickness,
-                      )
-                      as T,
+                    x: _parseInt(val, e.x),
+                    y: e.y,
+                    width: e.width,
+                    height: e.height,
+                    thickness: e.thickness,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -577,13 +556,12 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
                   KoiLabelBoxElement(
-                        x: e.x,
-                        y: _parseInt(val, e.y),
-                        width: e.width,
-                        height: e.height,
-                        thickness: e.thickness,
-                      )
-                      as T,
+                    x: e.x,
+                    y: _parseInt(val, e.y),
+                    width: e.width,
+                    height: e.height,
+                    thickness: e.thickness,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -604,12 +582,11 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
                   KoiLabelReverseElement(
-                        x: _parseInt(val, e.x),
-                        y: e.y,
-                        width: e.width,
-                        height: e.height,
-                      )
-                      as T,
+                    x: _parseInt(val, e.x),
+                    y: e.y,
+                    width: e.width,
+                    height: e.height,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),
@@ -618,12 +595,11 @@ class _KoiElementEditorState<T extends Object>
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
                   KoiLabelReverseElement(
-                        x: e.x,
-                        y: _parseInt(val, e.y),
-                        width: e.width,
-                        height: e.height,
-                      )
-                      as T,
+                    x: e.x,
+                    y: _parseInt(val, e.y),
+                    width: e.width,
+                    height: e.height,
+                  ) as T,
                 );
               }, keyboardType: TextInputType.number),
             ),

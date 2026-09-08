@@ -431,8 +431,9 @@ void main() {
       expect(failure.error, contains('未连接'));
     });
 
-    test('clear empties queue', () {
-      final queue = KoiPrintJobQueue()..clear();
+    test('clear empties queue', () async {
+      final queue = KoiPrintJobQueue();
+      await queue.clear();
       expect(queue.length, 0);
     });
   });

@@ -13,15 +13,11 @@ class KoiDeliveryNoteTemplate
     Map<String, dynamic> data,
     KoiPrintConfig config,
   ) {
-    final docs = <KoiTicketDocument>[];
     final titles = ['原返取货客户联', '原返取货存根联'];
-
-    for (var i = 0; i < config.copies; i++) {
-      for (final title in titles) {
-        docs.add(_buildCopy(data, config, title, isStub: title == titles.last));
-      }
-    }
-    return docs;
+    return [
+      for (final title in titles)
+        _buildCopy(data, config, title, isStub: title == titles.last),
+    ];
   }
 
   KoiTicketDocument _buildCopy(

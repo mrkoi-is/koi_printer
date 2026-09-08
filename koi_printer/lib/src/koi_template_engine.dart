@@ -95,18 +95,17 @@ class KoiTemplateEngine {
         font: element.font,
       ),
       KoiTextRowElement() => KoiTextRowElement(
-        columns:
-            element.columns
-                .map(
-                  (col) => KoiTextColumn(
-                    text: _substitute(col.text, item),
-                    ratio: col.ratio,
-                    align: col.align,
-                    bold: col.bold,
-                    containsChinese: col.containsChinese,
-                  ),
-                )
-                .toList(),
+        columns: element.columns
+            .map(
+              (col) => KoiTextColumn(
+                text: _substitute(col.text, item),
+                ratio: col.ratio,
+                align: col.align,
+                bold: col.bold,
+                containsChinese: col.containsChinese,
+              ),
+            )
+            .toList(),
       ),
       KoiBarcodeElement() => KoiBarcodeElement(
         data: _substitute(element.data, item),

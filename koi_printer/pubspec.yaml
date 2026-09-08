@@ -3,31 +3,27 @@ description: >-
   Flutter printer SDK for ESC/POS, TSPL, CPCL protocols.
   Supports BLE, Classic Bluetooth, and TCP/IP connections
   with template engine and WYSIWYG preview.
-version: 0.1.0
+version: 0.2.0
+resolution: workspace
+
+workspace:
+  - example
 repository: https://github.com/mrkoi-is/koi_printer/tree/main/koi_printer
 homepage: https://github.com/mrkoi-is/koi_printer
 issue_tracker: https://github.com/mrkoi-is/koi_printer/issues
 
 environment:
-  sdk: ^3.7.0
-  flutter: ">=3.27.0"
+  sdk: ^3.13.2
+  flutter: ">=3.47.2"
 
 dependencies:
   barcode_widget: ^2.0.4
   flutter:
     sdk: flutter
-  koi_printer_command: ^0.1.0
-  koi_printer_connection: ^0.1.0
+  koi_printer_command: ^0.2.0
+  koi_printer_connection: ^0.2.0
   qr_flutter: ^4.1.0
   shared_preferences: ^2.5.4
-
-dependency_overrides:
-  koi_printer_command:
-    path: ../koi_printer_command
-  koi_printer_connection:
-    path: ../koi_printer_connection
-  qr_flutter: ^4.1.0
-  shared_preferences: ^2.5.0
 
 dev_dependencies:
   flutter_test:

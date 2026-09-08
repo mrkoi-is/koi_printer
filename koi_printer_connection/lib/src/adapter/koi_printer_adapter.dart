@@ -1,4 +1,5 @@
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
+import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 
@@ -27,7 +28,8 @@ enum KoiPrinterHardwareState {
 /// - KoiBleAdapter — BLE (Bluetooth Low Energy)
 /// - KoiNetworkAdapter — TCP/IP 网络
 /// - KoiClassicBtAdapter — 经典蓝牙 SPP
-/// - KoiUsbAdapter — USB
+///
+/// USB is intentionally not implemented in 0.2.0.
 abstract interface class KoiPrinterAdapter {
   /// 当前连接状态。
   KoiConnectionState get state;
@@ -48,7 +50,9 @@ abstract interface class KoiPrinterAdapter {
   KoiConnectionPolicy get policy;
 
   /// 连接到打印机。
-  Future<bool> connect(KoiConnectionConfig config);
+  ///
+  /// 成功返回；失败抛出 [KoiConnectionException]。
+  Future<void> connect(KoiConnectionConfig config);
 
   /// 断开连接。
   Future<void> disconnect();
@@ -62,7 +66,7 @@ abstract interface class KoiPrinterAdapter {
   /// 发送指令并读取响应 (用于状态查询)。
   ///
   /// 发送 [bytes] 后等待最多 [timeout] 时间读取响应。
-  /// 返回原始响应字节, 如果超时或不支持则返回空列表。
+  /// 返回原始响应字节；超时或不支持时抛出 [KoiConnectionException]。
   Future<List<int>> sendAndReceive(
     List<int> bytes, {
     Duration timeout = const Duration(seconds: 2),

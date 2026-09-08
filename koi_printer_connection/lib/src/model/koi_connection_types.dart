@@ -32,6 +32,6 @@ enum KoiConnectionType {
   /// TCP/IP 网络连接。
   network,
 
-  /// USB OTG 连接。
+  /// USB OTG 连接（0.2.0 保留枚举值，但当前未实现）。
   usb,
 }

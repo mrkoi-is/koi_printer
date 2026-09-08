@@ -1,1109 +1,689 @@
-// ignore_for_file: avoid_redundant_argument_values, avoid_catches_without_on_clauses // rationale: test strings and values
 import 'dart:async';
+import 'dart:typed_data';
 
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
-import 'package:mocktail/mocktail.dart';
-
-class MockBluetoothDevice extends Mock implements BluetoothDevice {}
-
-class MockBluetoothService extends Mock implements BluetoothService {}
-
-class MockBluetoothCharacteristic extends Mock
-    implements BluetoothCharacteristic {}
+import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
+import 'package:universal_ble/universal_ble.dart';
 
 void main() {
-  setUpAll(() {
-    registerFallbackValue(const Duration(seconds: 1));
+  late FakeBleTransport transport;
+  late KoiBleAdapter adapter;
+
+  setUp(() {
+    transport = FakeBleTransport();
+    adapter = KoiBleAdapter(transport: transport);
   });
 
-  group('KoiBleAdapter', () {
-    late KoiBleAdapter adapter;
-    late MockBluetoothDevice mockDevice;
+  tearDown(() async {
+    await adapter.dispose();
+    await transport.dispose();
+  });
 
-    setUp(() {
-      mockDevice = MockBluetoothDevice();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => Stream.value(BluetoothConnectionState.disconnected));
-      when(() => mockDevice.mtu).thenAnswer((_) => Stream.value(512));
-      when(() => mockDevice.disconnect()).thenAnswer((_) async {});
-
-      adapter = KoiBleAdapter(
-        deviceFactory: (id) => mockDevice,
-      );
-    });
-
-    tearDown(() async {
-      await adapter.dispose();
-    });
-
-    test('initial state is correct', () {
-      expect(adapter.state, KoiConnectionState.disconnected);
-      expect(adapter.connectionType, KoiConnectionType.ble);
-      expect(adapter.isReady, false);
-      expect(adapter.config, null);
-    });
-
-    test(
-      'queryHardwareState returns unknown when characteristic is null',
-      () async {
-        final state = await adapter.queryHardwareState();
-        expect(state, KoiPrinterHardwareState.unknown);
-      },
+  test('requires a typed BLE configuration', () async {
+    await expectLater(
+      adapter.connect(
+        const KoiNetworkConnectionConfig(
+          deviceName: 'printer',
+          host: '192.168.1.20',
+        ),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.invalidConfiguration,
+        ),
+      ),
     );
+  });
 
-    test('queryHardwareState coverOpen', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(mockChar.read).thenAnswer((_) async => [0x04]);
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.coverOpen);
-      await connectionStateController.close();
-    });
-
-    test('queryHardwareState outOfPaper', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(mockChar.read).thenAnswer((_) async => [0x20]);
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.outOfPaper);
-      await connectionStateController.close();
-    });
-
-    test('queryHardwareState ready', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(mockChar.read).thenAnswer((_) async => [0x00]);
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.ready);
-      await connectionStateController.close();
-    });
-
-    test('sendAndReceive uses notify', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          notify: true,
-        ),
-      );
-      when(() => mockChar.isNotifying).thenReturn(false);
-      when(() => mockChar.setNotifyValue(true)).thenAnswer((_) async => true);
-      when(
-        () => mockChar.onValueReceived,
-      ).thenAnswer((_) => Stream.value([0x05]));
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      final result = await adapter.sendAndReceive([0x01]);
-      expect(result, [0x05]);
-      await connectionStateController.close();
-    });
-
-    test('sendAndReceive read error', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-      when(mockChar.read).thenThrow(Exception('Read error'));
-
-      final result = await adapter.sendAndReceive([0x01]);
-      expect(result, isEmpty);
-      await connectionStateController.close();
-    });
-
-    test('sendAndReceive no read no notify returns empty', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: false,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final result = await adapter.sendAndReceive([0x01]);
-      expect(result, isEmpty);
-      await connectionStateController.close();
-    });
-
-    test('queryHardwareState catches exception', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenThrow(Exception('Send error'));
-
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.unknown);
-      await connectionStateController.close();
-    });
-
-    test('sendAndReceive catches general error', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-          read: true,
-          notify: false,
-        ),
-      );
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenThrow(Exception('Send error'));
-
-      final result = await adapter.sendAndReceive([0x01]);
-      expect(result, isEmpty);
-      await connectionStateController.close();
-    });
-
-    test('dispose catches disconnect error', () async {
-      when(() => mockDevice.disconnect()).thenThrow(Exception('Dispose error'));
-      await expectLater(adapter.dispose(), completes);
-    });
-
-    test('connect without deviceFactory uses BluetoothDevice.fromId', () async {
+  test(
+    'exposes connection state and rejects operations before connect',
+    () async {
       final defaultAdapter = KoiBleAdapter();
-      try {
-        await defaultAdapter.connect(
-          const KoiConnectionConfig(
-            deviceId: '00:11:22:33:44:55',
-            deviceName: 'A',
-          ),
-        );
-      } catch (_) {}
-    });
+      addTearDown(defaultAdapter.dispose);
 
-    test(
-      'discoverServices skips non-matching config service and uses fallback',
-      () async {
-        const config = KoiConnectionConfig(
-          deviceId: '00',
-          deviceName: 'A',
-          serviceUuid: '0000aaaa-0000-1000-8000-00805f9b34fb',
-        );
-        final mockService = MockBluetoothService();
-        when(
-          () => mockService.uuid,
-        ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-
-        final mockChar = MockBluetoothCharacteristic();
-        when(
-          () => mockChar.uuid,
-        ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-        when(() => mockChar.properties).thenReturn(
-          const CharacteristicProperties(
-            writeWithoutResponse: true,
-            write: true,
-          ),
-        );
-        when(() => mockService.characteristics).thenReturn([mockChar]);
-
-        when(
-          () => mockDevice.discoverServices(),
-        ).thenAnswer((_) async => [mockService]);
-        when(
-          () => mockDevice.connect(
-            timeout: any(named: 'timeout'),
-            autoConnect: any(named: 'autoConnect'),
-            mtu: any(named: 'mtu'),
-          ),
-        ).thenAnswer((_) async {});
-
-        final connectionStateController =
-            StreamController<BluetoothConnectionState>();
-        when(
-          () => mockDevice.connectionState,
-        ).thenAnswer((_) => connectionStateController.stream);
-
-        final connectFuture = adapter.connect(config);
-        await Future<void>.delayed(const Duration(milliseconds: 50));
-        connectionStateController.add(BluetoothConnectionState.connected);
-        await connectFuture;
-
-        expect(adapter.isReady, isTrue);
-        await connectionStateController.close();
-      },
-    );
-
-    test('discoverServices catches error', () async {
-      const config = KoiConnectionConfig(deviceId: '00', deviceName: 'A');
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenThrow(Exception('Discover error'));
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      expect(adapter.state, KoiConnectionState.connected);
-      await connectionStateController.close();
-    });
-
-    test('getters return correct streams and policy', () {
+      expect(adapter.state, KoiConnectionState.disconnected);
+      expect(adapter.stateStream, isA<Stream<KoiConnectionState>>());
       expect(
         adapter.hardwareStateStream,
         isA<Stream<KoiPrinterHardwareState>>(),
       );
-      expect(adapter.stateStream, isA<Stream<KoiConnectionState>>());
-      expect(adapter.policy, KoiConnectionPolicy.aggressive);
+      expect(adapter.policy, isA<KoiConnectionPolicy>());
       expect(adapter.connectionType, KoiConnectionType.ble);
-    });
-
-    test('connect matches specific service and characteristic UUIDs', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-        serviceUuid: '000018f0-0000-1000-8000-00805f9b34fb',
-        characteristicUuid: '00002af1-0000-1000-8000-00805f9b34fb',
-      );
-
-      final mockService1 = MockBluetoothService();
-      final mockService2 = MockBluetoothService();
-      final mockChar1 = MockBluetoothCharacteristic();
-      final mockChar2 = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService1.uuid,
-      ).thenReturn(Guid('00001800-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockService2.uuid,
-      ).thenReturn(Guid('000018f0-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar1.uuid,
-      ).thenReturn(Guid('00002a00-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar1.properties).thenReturn(
-        const CharacteristicProperties(
-          read: true,
-        ),
-      );
-      when(
-        () => mockChar2.uuid,
-      ).thenReturn(Guid('00002af1-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar2.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-        ),
-      );
-
-      when(() => mockService1.characteristics).thenReturn([mockChar1]);
-      when(() => mockService2.characteristics).thenReturn([mockChar2]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService1, mockService2]);
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>.broadcast();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {
-        Future.delayed(const Duration(milliseconds: 50), () {
-          if (!connectionStateController.isClosed) {
-            connectionStateController.add(BluetoothConnectionState.connected);
-          }
-        });
-      });
-
-      final connectFuture = adapter.connect(config);
-      final result = await connectFuture;
-
-      expect(result, isTrue);
-      expect(adapter.isReady, true);
-      expect(adapter.state, KoiConnectionState.ready);
-
-      // Now emit disconnected to hit the disconnect state coverage
-      connectionStateController.add(BluetoothConnectionState.disconnected);
-      await Future<void>.delayed(const Duration(milliseconds: 10));
-      expect(adapter.state, KoiConnectionState.disconnected);
-      await connectionStateController.close();
-    });
-
-    test('connect discovers services and becomes ready', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-        ),
-      );
-
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-
-      // We simulate connection succeeding
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      // And we emit connected state
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-
-      // Simulate connected state from ble package
-      connectionStateController.add(BluetoothConnectionState.connected);
-
-      final result = await connectFuture;
-
-      expect(result, isTrue);
-      expect(adapter.state, KoiConnectionState.ready);
-      expect(adapter.isReady, isTrue);
-      expect(adapter.config, config);
-
-      await connectionStateController.close();
-    });
-
-    test('disconnect updates state', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-      when(() => mockDevice.discoverServices()).thenAnswer((_) async => []);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      await expectLater(adapter.disconnect(), completes);
-      expect(adapter.state, KoiConnectionState.disconnected);
-      verify(() => mockDevice.disconnect()).called(greaterThanOrEqualTo(1));
-
-      await connectionStateController.close();
-    });
-
-    test('sendChunks throws StateError if not connected', () async {
-      expect(
-        () => adapter.sendChunks([
-          [0x01],
-        ]),
-        throwsStateError,
-      );
-    });
-
-    test('sendChunks writes to characteristic', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-        ),
-      );
-
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      await adapter.sendChunks([
-        [0x01, 0x02],
-        [0x03, 0x04],
-      ]);
-
-      verify(
-        () => mockChar.write([0x01, 0x02], withoutResponse: true),
-      ).called(1);
-      verify(
-        () => mockChar.write([0x03, 0x04], withoutResponse: true),
-      ).called(1);
-
-      await connectionStateController.close();
-    });
-
-    test('connect retries on ANDROID_SPECIFIC_ERROR (133 error)', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-
-      var connectAttempts = 0;
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {
-        connectAttempts++;
-        if (connectAttempts == 1) {
-          throw Exception('ANDROID_SPECIFIC_ERROR (133)');
-        }
-      });
-      when(() => mockDevice.discoverServices()).thenAnswer((_) async => []);
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      expect(connectAttempts, 2);
-      await connectionStateController.close();
-    });
-
-    test('disconnect catches error', () async {
-      when(
-        () => mockDevice.disconnect(),
-      ).thenThrow(Exception('Disconnect error'));
-      await expectLater(adapter.disconnect(), completes);
-      expect(adapter.state, KoiConnectionState.disconnected);
-    });
-
-    test('sendChunks throws error and catches it', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
-        ),
-      );
-
-      when(() => mockService.characteristics).thenReturn([mockChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [mockService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      when(
-        () => mockChar.write(
-          any(),
-          withoutResponse: any(named: 'withoutResponse'),
-        ),
-      ).thenThrow(Exception('Write error'));
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
+      expect(adapter.config, isNull);
+      expect(adapter.isReady, isFalse);
+      expect(defaultAdapter.connectionType, KoiConnectionType.ble);
 
       await expectLater(
-        adapter.sendChunks([
-          [0x01, 0x02],
-        ]),
-        throwsException,
-      );
-      await connectionStateController.close();
-    });
-
-    test('ignores system UUIDs when searching for characteristics', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-
-      final sysService = MockBluetoothService();
-      final sysChar = MockBluetoothCharacteristic();
-      final sysChar2 = MockBluetoothCharacteristic();
-      final normalService = MockBluetoothService();
-      final normalChar = MockBluetoothCharacteristic();
-
-      when(
-        () => sysService.uuid,
-      ).thenReturn(Guid('00001800-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => sysChar.uuid,
-      ).thenReturn(Guid('00002a00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => sysChar2.uuid,
-      ).thenReturn(Guid('00002a01-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => normalService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-      when(
-        () => normalChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-
-      when(() => normalChar.properties).thenReturn(
-        const CharacteristicProperties(
-          writeWithoutResponse: true,
-          write: true,
+        adapter.sendChunks(const []),
+        throwsA(
+          isA<KoiConnectionException>().having(
+            (error) => error.code,
+            'code',
+            KoiConnectionErrorCode.disconnected,
+          ),
         ),
       );
-      when(() => sysChar.properties).thenReturn(
-        const CharacteristicProperties(
-          read: true,
-        ),
-      );
-      when(() => sysChar2.properties).thenReturn(
-        const CharacteristicProperties(
-          read: true,
-          write: true,
-        ),
-      );
+    },
+  );
 
-      when(() => sysService.characteristics).thenReturn([sysChar]);
-      when(
-        () => normalService.characteristics,
-      ).thenReturn([sysChar2, normalChar]);
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [sysService, normalService]);
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
+  test('treats MTU negotiation as best effort', () async {
+    transport.mtuError = StateError('MTU unsupported');
 
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
 
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      expect(adapter.isReady, isTrue);
-      await connectionStateController.close();
-    });
-    test('connect catches Exception and returns false', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-      );
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenThrow(Exception('General connect error'));
-
-      final result = await adapter.connect(config);
-      expect(result, isFalse);
-    });
-
-    test('finds specific characteristic matching config uuid', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '00:11:22:33:44:55',
-        deviceName: 'Printer',
-        serviceUuid: '0000ff00-0000-1000-8000-00805f9b34fb',
-        characteristicUuid: '0000ff01-0000-1000-8000-00805f9b34fb',
-      );
-
-      final mockService = MockBluetoothService();
-      final mockChar = MockBluetoothCharacteristic();
-      final wrongChar = MockBluetoothCharacteristic();
-      final wrongService = MockBluetoothService();
-
-      when(
-        () => wrongService.uuid,
-      ).thenReturn(Guid('00001111-0000-1000-8000-00805f9b34fb'));
-      when(() => wrongService.characteristics).thenReturn([]);
-
-      when(
-        () => mockService.uuid,
-      ).thenReturn(Guid('0000ff00-0000-1000-8000-00805f9b34fb'));
-
-      when(
-        () => wrongChar.uuid,
-      ).thenReturn(Guid('00002222-0000-1000-8000-00805f9b34fb'));
-      when(() => wrongChar.properties).thenReturn(
-        const CharacteristicProperties(writeWithoutResponse: true, write: true),
-      );
-
-      when(
-        () => mockChar.uuid,
-      ).thenReturn(Guid('0000ff01-0000-1000-8000-00805f9b34fb'));
-      when(() => mockChar.properties).thenReturn(
-        const CharacteristicProperties(writeWithoutResponse: true, write: true),
-      );
-
-      when(() => mockService.characteristics).thenReturn([wrongChar, mockChar]);
-
-      when(
-        () => mockDevice.discoverServices(),
-      ).thenAnswer((_) async => [wrongService, mockService]);
-
-      when(
-        () => mockDevice.connect(
-          timeout: any(named: 'timeout'),
-          autoConnect: any(named: 'autoConnect'),
-          mtu: any(named: 'mtu'),
-        ),
-      ).thenAnswer((_) async {});
-
-      final connectionStateController =
-          StreamController<BluetoothConnectionState>();
-      when(
-        () => mockDevice.connectionState,
-      ).thenAnswer((_) => connectionStateController.stream);
-
-      final connectFuture = adapter.connect(config);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      connectionStateController.add(BluetoothConnectionState.connected);
-      await connectFuture;
-
-      expect(adapter.isReady, isTrue);
-      await connectionStateController.close();
-    });
+    expect(adapter.isReady, isTrue);
   });
+
+  test('subscribes notifications before the first write', () async {
+    transport.onWrite = (bytes) =>
+        transport.values.add(Uint8List.fromList([0x00]));
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+
+    final response = await adapter.sendAndReceive(
+      [0x10],
+      timeout: const Duration(milliseconds: 100),
+    );
+
+    expect(response, [0x00]);
+    expect(transport.events, [
+      'connect',
+      'mtu',
+      'discover',
+      'subscribe',
+      'write',
+    ]);
+  });
+
+  test('supports separate write and notify characteristics', () async {
+    transport.services = [
+      BleService(
+        'FF00',
+        [
+          BleCharacteristic(
+            'FF01',
+            [CharacteristicProperty.write],
+            const [],
+          ),
+          BleCharacteristic(
+            'FF02',
+            [CharacteristicProperty.notify],
+            const [],
+          ),
+        ],
+      ),
+    ];
+    await adapter.connect(
+      const KoiBleConnectionConfig(
+        deviceName: 'BLE',
+        deviceId: 'ble-1',
+        serviceUuid: 'ff00',
+        writeCharacteristicUuid: 'ff01',
+        notifyCharacteristicUuid: 'ff02',
+      ),
+    );
+
+    transport.onWrite = (bytes) =>
+        transport.values.add(Uint8List.fromList([7]));
+    expect(
+      await adapter.sendAndReceive([1]),
+      [7],
+    );
+    expect(
+      transport.lastWriteCharacteristic,
+      '0000ff01-0000-1000-8000-00805f9b34fb',
+    );
+    expect(
+      transport.lastNotifyCharacteristic,
+      '0000ff02-0000-1000-8000-00805f9b34fb',
+    );
+  });
+
+  test('skips standard system UUIDs in short form', () async {
+    transport.services = [
+      BleService(
+        '1800',
+        [
+          BleCharacteristic(
+            '2A00',
+            [CharacteristicProperty.write],
+            const [],
+          ),
+        ],
+      ),
+      BleService(
+        'FF00',
+        [
+          BleCharacteristic(
+            'FF01',
+            [CharacteristicProperty.write],
+            const [],
+          ),
+        ],
+      ),
+    ];
+
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+    await adapter.sendChunks([
+      [1, 2, 3],
+    ]);
+
+    expect(
+      transport.lastWriteCharacteristic,
+      '0000ff01-0000-1000-8000-00805f9b34fb',
+    );
+    expect(adapter.isSystemUuid('1800'), isTrue);
+    expect(adapter.isSystemUuid('2a00'), isTrue);
+    expect(adapter.isSystemUuid('ff01'), isFalse);
+  });
+
+  test('fragments writes using the negotiated MTU', () async {
+    transport
+      ..negotiatedMtu = 23
+      ..services = [
+        BleService(
+          'FF00',
+          [
+            BleCharacteristic(
+              'FF01',
+              [CharacteristicProperty.write],
+              const [],
+            ),
+          ],
+        ),
+      ];
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+    await adapter.sendChunks([
+      List<int>.generate(45, (index) => index),
+    ]);
+
+    expect(transport.writes.map((value) => value.length), [20, 20, 5]);
+  });
+
+  test(
+    'uses the read fallback when a printer has no notify characteristic',
+    () async {
+      transport
+        ..services = [
+          BleService(
+            'FF00',
+            [
+              BleCharacteristic(
+                'FF01',
+                [CharacteristicProperty.write],
+                const [],
+              ),
+              BleCharacteristic(
+                'FF02',
+                [CharacteristicProperty.read],
+                const [],
+              ),
+            ],
+          ),
+        ]
+        ..readResult = Uint8List.fromList([0x04]);
+
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      );
+
+      expect(await adapter.sendAndReceive([1]), [0x04]);
+      expect(transport.lastReadCharacteristic, contains('ff02'));
+      await adapter.sendChunks([
+        [2],
+        [3],
+      ]);
+      expect(transport.writes.map((value) => value.toList()), [
+        [1],
+        [2],
+        [3],
+      ]);
+    },
+  );
+
+  test('classifies requested service and characteristic failures', () async {
+    await expectLater(
+      adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'BLE',
+          deviceId: 'ble-1',
+          serviceUuid: 'ee00',
+        ),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.serviceNotFound,
+        ),
+      ),
+    );
+
+    transport.services = [
+      BleService(
+        'FF00',
+        [
+          BleCharacteristic(
+            'FF01',
+            [CharacteristicProperty.notify],
+            const [],
+          ),
+        ],
+      ),
+    ];
+    await expectLater(
+      adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'BLE',
+          deviceId: 'ble-1',
+          serviceUuid: 'ff00',
+          writeCharacteristicUuid: 'ff01',
+        ),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.characteristicNotFound,
+        ),
+      ),
+    );
+  });
+
+  test('supports write-without-response and a separate auto-selected '
+      'notify characteristic', () async {
+    transport.services = [
+      BleService(
+        'FF00',
+        [
+          BleCharacteristic(
+            'FF01',
+            [CharacteristicProperty.writeWithoutResponse],
+            const [],
+          ),
+          BleCharacteristic(
+            'FF02',
+            [CharacteristicProperty.notify],
+            const [],
+          ),
+        ],
+      ),
+    ];
+
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+    await adapter.sendChunks([
+      [1],
+    ]);
+
+    expect(transport.lastWriteCharacteristic, contains('ff01'));
+    expect(transport.lastNotifyCharacteristic, contains('ff02'));
+  });
+
+  test('rejects invalid UUIDs and maps transport failures', () async {
+    await expectLater(
+      adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'BLE',
+          deviceId: 'ble-1',
+          serviceUuid: 'not a uuid',
+        ),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.invalidConfiguration,
+        ),
+      ),
+    );
+  });
+
+  test('classifies response timeout and publishes hardware state', () async {
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+    final states = <KoiPrinterHardwareState>[];
+    final subscription = adapter.hardwareStateStream.listen(states.add);
+    addTearDown(subscription.cancel);
+
+    transport.onWrite = (bytes) =>
+        transport.values.add(Uint8List.fromList([0x20]));
+    expect(
+      await adapter.queryHardwareState(),
+      KoiPrinterHardwareState.outOfPaper,
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(states, [KoiPrinterHardwareState.outOfPaper]);
+
+    transport.onWrite = null;
+    await expectLater(
+      adapter.sendAndReceive(
+        [1],
+        timeout: const Duration(milliseconds: 1),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.timeout,
+        ),
+      ),
+    );
+  });
+
+  test('maps read and write failures to typed exceptions', () async {
+    transport.services = [
+      BleService(
+        'FF00',
+        [
+          BleCharacteristic(
+            'FF01',
+            [CharacteristicProperty.write, CharacteristicProperty.read],
+            const [],
+          ),
+        ],
+      ),
+    ];
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+
+    transport.readError = StateError('read failed');
+    expect(
+      await adapter.queryHardwareState(),
+      KoiPrinterHardwareState.unknown,
+    );
+    transport.writeError = StateError('write failed');
+    await expectLater(
+      adapter.sendChunks([
+        [1],
+      ]),
+      throwsA(isA<KoiConnectionException>()),
+    );
+  });
+
+  test(
+    'handles notification subscription failure and cleanup errors',
+    () async {
+      transport.subscribeError = StateError('subscribe failed');
+      await expectLater(
+        adapter.connect(
+          const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+        ),
+        throwsA(isA<KoiConnectionException>()),
+      );
+      expect(transport.disconnectedDeviceIds, contains('ble-1'));
+
+      transport.subscribeError = null;
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      );
+      transport.disconnectError = StateError('disconnect failed');
+      await adapter.disconnect();
+      expect(adapter.state, KoiConnectionState.disconnected);
+    },
+  );
+
+  test('reconnects after an unexpected disconnect', () async {
+    adapter = KoiBleAdapter(
+      transport: transport,
+      policy: const KoiConnectionPolicy(
+        autoReconnectInterval: Duration.zero,
+        maxRetries: 1,
+        retryDelay: Duration.zero,
+      ),
+    );
+    await adapter.connect(
+      const KoiBleConnectionConfig(
+        deviceName: 'BLE',
+        deviceId: 'ble-1',
+        autoReconnect: true,
+      ),
+    );
+
+    transport.connectionStates.add(false);
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(transport.connectCalls, 2);
+    expect(adapter.isReady, isTrue);
+  });
+
+  test(
+    'does not let a pending reconnect replace an explicit connection',
+    () async {
+      adapter = KoiBleAdapter(
+        transport: transport,
+        policy: const KoiConnectionPolicy(
+          autoReconnectInterval: Duration(milliseconds: 40),
+          maxRetries: 1,
+          retryDelay: Duration.zero,
+        ),
+      );
+      await adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'Old BLE',
+          deviceId: 'ble-old',
+          autoReconnect: true,
+        ),
+      );
+
+      transport.connectionStates.add(false);
+      await Future<void>.delayed(Duration.zero);
+      await adapter.connect(
+        const KoiBleConnectionConfig(
+          deviceName: 'New BLE',
+          deviceId: 'ble-new',
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+
+      expect(transport.connectCalls, 2);
+      expect((adapter.config! as KoiBleConnectionConfig).deviceId, 'ble-new');
+      expect(adapter.isReady, isTrue);
+    },
+  );
+
+  test(
+    'reports unsupported response reads without notify or read support',
+    () async {
+      transport.services = [
+        BleService(
+          'FF00',
+          [
+            BleCharacteristic(
+              'FF01',
+              [CharacteristicProperty.write],
+              const [],
+            ),
+          ],
+        ),
+      ];
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      );
+
+      await expectLater(
+        adapter.sendAndReceive([1]),
+        throwsA(
+          isA<KoiConnectionException>().having(
+            (error) => error.code,
+            'code',
+            KoiConnectionErrorCode.unsupported,
+          ),
+        ),
+      );
+      await expectLater(
+        adapter.sendChunks(const [
+          [1],
+        ]),
+        completes,
+      );
+    },
+  );
+
+  test('applies the requested timeout to the read fallback', () async {
+    transport
+      ..services = [
+        BleService(
+          'FF00',
+          [
+            BleCharacteristic(
+              'FF01',
+              [CharacteristicProperty.write, CharacteristicProperty.read],
+              const [],
+            ),
+          ],
+        ),
+      ]
+      ..readDelay = const Duration(milliseconds: 20);
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+
+    await expectLater(
+      adapter.sendAndReceive([1], timeout: const Duration(milliseconds: 1)),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.timeout,
+        ),
+      ),
+    );
+  });
+}
+
+class FakeBleTransport implements KoiBleTransport {
+  final connectionStates = StreamController<bool>.broadcast();
+  final values = StreamController<Uint8List>.broadcast();
+  final scan = StreamController<BleDevice>.broadcast();
+  final events = <String>[];
+  final writes = <Uint8List>[];
+  List<BleService> services = [
+    BleService(
+      'FF00',
+      [
+        BleCharacteristic(
+          'FF01',
+          [CharacteristicProperty.write, CharacteristicProperty.notify],
+          const [],
+        ),
+      ],
+    ),
+  ];
+  int negotiatedMtu = 512;
+  int connectCalls = 0;
+  final disconnectedDeviceIds = <String>[];
+  Error? disconnectError;
+  Error? discoverError;
+  Error? mtuError;
+  Error? readError;
+  Duration? readDelay;
+  Uint8List readResult = Uint8List(0);
+  Error? subscribeError;
+  Error? writeError;
+  String? lastWriteCharacteristic;
+  String? lastNotifyCharacteristic;
+  String? lastReadCharacteristic;
+  void Function(Uint8List bytes)? onWrite;
+
+  @override
+  Stream<BleDevice> get scanStream => scan.stream;
+
+  @override
+  Future<void> startScan({Duration? timeout}) async {}
+
+  @override
+  Future<void> stopScan() async {}
+
+  @override
+  Future<void> connect(String deviceId, {required Duration timeout}) async {
+    events.add('connect');
+    connectCalls++;
+  }
+
+  @override
+  Future<void> disconnect(String deviceId) async {
+    disconnectedDeviceIds.add(deviceId);
+    if (disconnectError != null) throw disconnectError!;
+  }
+
+  @override
+  Stream<bool> connectionStream(String deviceId) => connectionStates.stream;
+
+  @override
+  Future<List<BleService>> discoverServices(String deviceId) async {
+    events.add('discover');
+    if (discoverError != null) throw discoverError!;
+    return services;
+  }
+
+  @override
+  Future<void> subscribeNotifications(
+    String deviceId,
+    String serviceUuid,
+    String characteristicUuid,
+  ) async {
+    events.add('subscribe');
+    if (subscribeError != null) throw subscribeError!;
+    lastNotifyCharacteristic = characteristicUuid;
+  }
+
+  @override
+  Stream<Uint8List> characteristicValueStream(
+    String deviceId,
+    String characteristicUuid,
+  ) => values.stream;
+
+  @override
+  Future<Uint8List> read(
+    String deviceId,
+    String serviceUuid,
+    String characteristicUuid,
+  ) async {
+    lastReadCharacteristic = characteristicUuid;
+    if (readDelay != null) await Future<void>.delayed(readDelay!);
+    if (readError != null) throw readError!;
+    return readResult;
+  }
+
+  @override
+  Future<void> write(
+    String deviceId,
+    String serviceUuid,
+    String characteristicUuid,
+    Uint8List value, {
+    required bool withoutResponse,
+  }) async {
+    if (writeError != null) throw writeError!;
+    events.add('write');
+    writes.add(value);
+    lastWriteCharacteristic = characteristicUuid;
+    onWrite?.call(value);
+  }
+
+  @override
+  Future<int> requestMtu(String deviceId, int expectedMtu) async {
+    events.add('mtu');
+    if (mtuError != null) throw mtuError!;
+    return negotiatedMtu;
+  }
+
+  Future<void> dispose() async {
+    await connectionStates.close();
+    await values.close();
+    await scan.close();
+  }
 }

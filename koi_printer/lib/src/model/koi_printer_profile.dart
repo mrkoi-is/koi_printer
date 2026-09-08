@@ -43,14 +43,12 @@ class KoiPrinterProfile {
       id: j['id'] as String,
       name: j['name'] as String,
       vendor: j['vendor'] as String? ?? '',
-      protocols:
-          (j['protocols'] as List? ?? [])
-              .map((e) => KoiCommandProtocol.values.byName(e as String))
-              .toList(),
-      connections:
-          (j['connections'] as List? ?? [])
-              .map((e) => KoiConnectionType.values.byName(e as String))
-              .toList(),
+      protocols: (j['protocols'] as List? ?? [])
+          .map((e) => KoiCommandProtocol.values.byName(e as String))
+          .toList(),
+      connections: (j['connections'] as List? ?? [])
+          .map((e) => KoiConnectionType.values.byName(e as String))
+          .toList(),
       paperWidthMm: j['paperWidthMm'] as int? ?? 80,
       dotsPerLine: j['dotsPerLine'] as int? ?? 576,
       dpi: j['dpi'] as int? ?? 203,

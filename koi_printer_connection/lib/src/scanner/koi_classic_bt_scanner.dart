@@ -1,46 +1,72 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_bluetooth_serial/flutter_bluetooth_serial.dart';
+import 'package:flutter_classic_bluetooth/flutter_classic_bluetooth.dart';
+import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:koi_printer_connection/src/model/koi_discovered_device.dart';
+import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart';
 
-/// 经典蓝牙 (SPP) 设备扫描器 — 获取已配对设备。
+/// Classic Bluetooth scanner based on the plugin's paired-device API.
+///
+/// iOS exposes connected MFi accessories through this API; it does not expose
+/// generic Classic SPP discovery.
 class KoiClassicBtScanner {
-  /// 扫描已配对的经典蓝牙设备。
-  ///
-  /// 经典蓝牙通常返回已配对列表 (不像 BLE 需要主动扫描)。
+  /// Creates a Classic Bluetooth scanner.
+  KoiClassicBtScanner({KoiClassicBluetoothProvider? provider})
+    : _provider = provider ?? FlutterClassicBluetoothProvider();
+
+  final KoiClassicBluetoothProvider _provider;
+
+  /// Emits paired devices, or connected MFi accessories on iOS.
   Stream<KoiDiscoveredDevice> scan({
     Duration timeout = const Duration(seconds: 5),
   }) {
     final controller = StreamController<KoiDiscoveredDevice>();
 
-    Future<void> fetchBondedDevices() async {
+    controller.onListen = () async {
       try {
-        final devices =
-            await FlutterBluetoothSerial.instance.getBondedDevices();
-
+        final devices = await _provider.getPairedDevices().timeout(timeout);
         for (final device in devices) {
+          final name = device.displayName;
+          final protocol = Platform.isIOS
+              ? (device.uuids.isEmpty ? null : device.uuids.first)
+              : _sppUuid(device.uuids);
           controller.add(
             KoiDiscoveredDevice(
-              name: device.name ?? 'Unknown',
+              name: name,
               deviceId: device.address,
               connectionType: KoiConnectionType.classicBluetooth,
+              config: KoiClassicBluetoothConnectionConfig(
+                deviceName: name,
+                address: device.address,
+                serviceUuid: Platform.isIOS ? null : protocol,
+                mfiProtocol: Platform.isIOS ? protocol : null,
+              ),
             ),
           );
         }
-      } on Object catch (e) {
-        debugPrint('KoiClassicBtScanner: getBondedDevices error: $e');
+      } on Object catch (error) {
+        debugPrint('KoiClassicBtScanner: getPairedDevices error: $error');
+        if (!controller.isClosed) controller.addError(error);
+      } finally {
+        if (!controller.isClosed) await controller.close();
       }
-
-      if (!controller.isClosed) unawaited(controller.close());
-    }
-
-    controller.onListen = fetchBondedDevices;
+    };
 
     return controller.stream;
   }
 
-  /// 停止扫描 (经典蓝牙配对列表是即时返回, 无需取消)。
+  /// Paired-device lookup is immediate; this exists for API symmetry.
   Future<void> stopScan() async {}
+
+  String? _sppUuid(List<String> uuids) {
+    for (final uuid in uuids) {
+      if (uuid.trim().toLowerCase() == BtcUuid.spp.toLowerCase()) {
+        return BtcUuid.spp;
+      }
+    }
+    return null;
+  }
 }

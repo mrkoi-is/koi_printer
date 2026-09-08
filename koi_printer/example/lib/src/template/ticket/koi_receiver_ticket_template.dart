@@ -11,18 +11,12 @@ class KoiReceiverTicketTemplate
     Map<String, dynamic> data,
     KoiPrintConfig config,
   ) {
-    final docs = <KoiTicketDocument>[];
-
-    for (var i = 0; i < config.copies; i++) {
+    return [
       // 提货客户联 — 始终打印
-      docs.add(_buildClientCopy(data, config));
-
+      _buildClientCopy(data, config),
       // 提货存根联 — 仅 withStub 时打印
-      if (config.stubType == KoiStubType.withStub) {
-        docs.add(_buildSubCopy(data, config));
-      }
-    }
-    return docs;
+      if (config.stubType == KoiStubType.withStub) _buildSubCopy(data, config),
+    ];
   }
 
   // ── 条件头 (isSafe / online) ──

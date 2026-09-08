@@ -3,6 +3,7 @@ import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer/src/config/koi_print_config.dart';
+import 'package:koi_printer/src/koi_print_document_copies.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
@@ -40,6 +41,7 @@ class KoiPrintJobQueue {
   KoiPrinterAdapter? adapter;
 
   final Queue<KoiPrintJob> _queue = Queue<KoiPrintJob>();
+  final _idleWaiters = <Completer<void>>[];
   bool _isProcessing = false;
 
   /// 当前队列长度。
@@ -47,6 +49,17 @@ class KoiPrintJobQueue {
 
   /// 是否正在处理。
   bool get isProcessing => _isProcessing;
+
+  /// Completes after the active job and all queued jobs have settled.
+  ///
+  /// Adapter replacement and unbinding use this barrier so an active print
+  /// cannot continue on a disposed connection or split across two adapters.
+  Future<void> waitUntilIdle() {
+    if (!_isProcessing && _queue.isEmpty) return Future<void>.value();
+    final completer = Completer<void>();
+    _idleWaiters.add(completer);
+    return completer.future;
+  }
 
   /// 入队一个打印任务。
   Future<KoiPrintResult> enqueue(KoiPrintJob job) async {
@@ -58,8 +71,13 @@ class KoiPrintJobQueue {
         config: job.config,
         copies: job.copies,
         onComplete: (result) {
-          job.onComplete?.call(result);
-          completer.complete(result);
+          try {
+            job.onComplete?.call(result);
+          } on Object catch (error) {
+            debugPrint('KoiPrintJobQueue: completion callback error: $error');
+          } finally {
+            if (!completer.isCompleted) completer.complete(result);
+          }
         },
       ),
     );
@@ -75,26 +93,42 @@ class KoiPrintJobQueue {
   Future<void> _processQueue() async {
     _isProcessing = true;
 
-    while (_queue.isNotEmpty) {
-      final job = _queue.removeFirst();
-      final result = await _executeJob(job);
-      job.onComplete?.call(result);
+    try {
+      while (_queue.isNotEmpty) {
+        final job = _queue.removeFirst();
+        final result = await _executeJob(job);
+        _notifyCompletion(job, result);
 
-      // 仅在后续还有任务时才延迟, 避免最后一个任务产生孤儿定时器。
-      if (_queue.isNotEmpty) {
-        final delay = _delayForProfile(job.config.delayProfile);
-        if (delay > Duration.zero) {
-          await Future<void>.delayed(delay);
+        // 仅在后续还有任务时才延迟, 避免最后一个任务产生孤儿定时器。
+        if (_queue.isNotEmpty) {
+          final delay = _delayForProfile(job.config.delayProfile);
+          if (delay > Duration.zero) {
+            await Future<void>.delayed(delay);
+          }
         }
       }
+    } finally {
+      _isProcessing = false;
+      if (_queue.isNotEmpty) {
+        unawaited(_processQueue());
+      } else {
+        _completeIdleWaiters();
+      }
     }
+  }
 
-    _isProcessing = false;
+  void _notifyCompletion(KoiPrintJob job, KoiPrintResult result) {
+    try {
+      job.onComplete?.call(result);
+    } on Object catch (error) {
+      debugPrint('KoiPrintJobQueue: completion callback error: $error');
+    }
   }
 
   /// 执行单个打印任务。
   Future<KoiPrintResult> _executeJob(KoiPrintJob job) async {
-    if (adapter == null || !adapter!.isReady) {
+    final currentAdapter = adapter;
+    if (currentAdapter == null || !currentAdapter.isReady) {
       return const KoiPrintFailure(error: '打印机未连接');
     }
 
@@ -108,8 +142,8 @@ class KoiPrintJobQueue {
 
       for (var copy = 0; copy < job.copies; copy++) {
         for (final doc in job.documents) {
-          final chunks = renderer.render(doc);
-          await adapter!.sendChunks(chunks);
+          final chunks = renderer.render(normalizeKoiPrintDocumentCopies(doc));
+          await currentAdapter.sendChunks(chunks);
           totalBytes += chunks.fold<int>(0, (sum, chunk) => sum + chunk.length);
         }
       }
@@ -132,7 +166,24 @@ class KoiPrintJobQueue {
   }
 
   /// 清空队列。
-  void clear() {
-    _queue.clear();
+  Future<List<KoiPrintResult>> clear() async {
+    final cancelled = <KoiPrintResult>[];
+    while (_queue.isNotEmpty) {
+      final job = _queue.removeFirst();
+      const result = KoiPrintFailure(error: '打印任务已取消');
+      cancelled.add(result);
+      _notifyCompletion(job, result);
+    }
+    _completeIdleWaiters();
+    return cancelled;
+  }
+
+  void _completeIdleWaiters() {
+    if (_isProcessing || _queue.isNotEmpty) return;
+    final waiters = List<Completer<void>>.from(_idleWaiters);
+    _idleWaiters.clear();
+    for (final waiter in waiters) {
+      if (!waiter.isCompleted) waiter.complete();
+    }
   }
 }

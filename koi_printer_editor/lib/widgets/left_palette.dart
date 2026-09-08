@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
@@ -54,15 +55,13 @@ class _ComponentsTab extends StatelessWidget {
     // 阻止混合添加
     if (state.elements.isNotEmpty) {
       if (state.isTicketMode && element is! KoiTicketElement) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('当前为小票模式，无法添加标签元素')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('当前为小票模式，无法添加标签元素')));
         return;
       }
       if (!state.isTicketMode && element is KoiTicketElement) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('当前为标签模式，无法添加小票元素')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('当前为标签模式，无法添加小票元素')));
         return;
       }
     }
@@ -408,9 +407,13 @@ class _LayerTreeTab extends StatelessWidget {
     return ReorderableListView.builder(
       padding: const EdgeInsets.all(8),
       itemCount: elements.length,
-      onReorder: (oldIndex, newIndex) {
+      onReorderItem: (oldIndex, newIndex) {
         state.execute(
-          ReorderElementsCommand(oldIndex: oldIndex, newIndex: newIndex),
+          ReorderElementsCommand(
+            oldIndex: oldIndex,
+            // ReorderElementsCommand retains the legacy raw-index contract.
+            newIndex: newIndex > oldIndex ? newIndex + 1 : newIndex,
+          ),
         );
       },
       itemBuilder: (context, index) {
@@ -534,7 +537,7 @@ class _DataSchemaTab extends StatelessWidget {
     final labelCtrl = TextEditingController(text: initialField?.label ?? '');
     KoiFieldType type = initialField?.type ?? KoiFieldType.string;
 
-    showDialog(
+    showDialog<void>(
       context: context,
       builder: (ctx) {
         return StatefulBuilder(

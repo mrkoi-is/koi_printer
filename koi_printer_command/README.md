@@ -1,8 +1,11 @@
 # koi_printer_command
 
 ![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)
-![Coverage](https://img.shields.io/badge/coverage-97%25-brightgreen.svg)
+![Coverage](https://img.shields.io/badge/coverage-99.56%25-brightgreen.svg)
 The low-level instruction set and rendering engine for the `koi_printer` ecosystem.
+
+The current release is `0.2.0`, targeting Dart `3.13.2` and managed by the
+Pub Workspace at the repository root.
 
 ## Features
 
@@ -22,12 +25,19 @@ Supported Protocols:
 ## Usage
 
 ```dart
-final document = KoiPrintDocument.ticket(elements: [
+final document = KoiTicketDocument(elements: [
   KoiTextElement(text: 'Hello World', bold: true, size: KoiTextSize.size2),
   KoiCutElement(),
 ]);
 
 final renderer = KoiEscPosRenderer();
-final bytes = await renderer.render(document);
-// Send bytes to printer adapter...
+final chunks = renderer.render(document);
+// Send protocol chunks to a printer adapter...
 ```
+
+## Migration from 0.1.x to 0.2.0
+
+Update all four Koi Printer ecosystem packages to `0.2.0`, then run
+`flutter pub get` once from the workspace root. The command protocols and
+document JSON format remain compatible with 0.1.x, so no command migration is
+required.

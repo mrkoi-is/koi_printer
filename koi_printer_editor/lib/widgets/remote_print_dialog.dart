@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
@@ -87,9 +88,8 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
       setState(() {
         _isConnecting = false;
       });
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('发送成功！请在手机端查看打印结果。')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('发送成功！请在手机端查看打印结果。')));
       _channel!.sink.close();
       Navigator.pop(context);
     } catch (e) {

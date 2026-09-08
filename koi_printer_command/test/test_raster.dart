@@ -1,11 +1,11 @@
 import 'dart:typed_data';
+
 import 'package:image/image.dart' as img;
 
 void main() {
-  final image =
-      img.Image(width: 15, height: 2, numChannels: 4)
-        ..setPixelRgba(0, 0, 0, 0, 0, 255) // Black
-        ..setPixelRgba(1, 0, 255, 255, 255, 255); // White
+  final image = img.Image(width: 15, height: 2, numChannels: 4)
+    ..setPixelRgba(0, 0, 0, 0, 0, 255) // Black
+    ..setPixelRgba(1, 0, 255, 255, 255, 255); // White
 
   // Current logic
   final image1 = image.convert(format: img.Format.uint8, numChannels: 4);

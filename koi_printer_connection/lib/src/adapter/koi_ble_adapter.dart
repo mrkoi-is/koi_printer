@@ -1,41 +1,49 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/src/adapter/koi_printer_adapter.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
+import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
+import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
+import 'package:koi_printer_connection/src/transport/koi_io.dart';
+import 'package:universal_ble/universal_ble.dart';
 
-/// BLE 适配器 — 使用 flutter_blue_plus。
-/// BLE adapter implementation using flutter_blue_plus.
+/// BLE adapter backed by `universal_ble`.
 ///
-/// 功能:
-/// - 自动发现 Service / Characteristic
-/// - MTU 感知分块发送 (旧 writeBytes 逻辑)
-/// - 连接状态监听
-///
-/// 来源: 旧 XIIBluetoothPrinter (349 LOC) 的核心逻辑。
+/// The adapter owns service selection, ATT fragmentation and one notification
+/// subscription. Plugin-level `autoConnect` is intentionally disabled; Koi
+/// owns reconnect timing so the same policy is used on every transport.
 class KoiBleAdapter implements KoiPrinterAdapter {
-  /// 创建 BLE 低功耗蓝牙适配器实例。
-  KoiBleAdapter({this.deviceFactory});
+  /// Creates a BLE adapter.
+  KoiBleAdapter({KoiBleTransport? transport, KoiConnectionPolicy? policy})
+    : _transport = transport ?? UniversalBleTransport(),
+      _policy = policy ?? KoiConnectionPolicy.aggressive;
 
-  /// Factory function for testing.
-  final BluetoothDevice Function(String id)? deviceFactory;
-
-  BluetoothDevice? _device;
-  BluetoothCharacteristic? _characteristic;
-  KoiConnectionConfig? _config;
-  int _mtu = 512;
-
-  final StreamController<KoiConnectionState> _stateController =
-      StreamController<KoiConnectionState>.broadcast();
+  final KoiBleTransport _transport;
+  final KoiConnectionPolicy _policy;
+  final _stateController = StreamController<KoiConnectionState>.broadcast();
+  final _hardwareController =
+      StreamController<KoiPrinterHardwareState>.broadcast();
+  final _fallbackExecutor = KoiSerialExecutor();
 
   KoiConnectionState _state = KoiConnectionState.disconnected;
-
-  StreamSubscription<BluetoothConnectionState>? _connectionSub;
-  StreamSubscription<int>? _mtuSub;
+  KoiBleConnectionConfig? _config;
+  KoiByteStreamRouter? _router;
+  StreamSubscription<bool>? _connectionSubscription;
+  Future<void>? _reconnectTask;
+  int? _reconnectGeneration;
+  String? _serviceUuid;
+  String? _writeCharacteristicUuid;
+  String? _readCharacteristicUuid;
+  bool _writeWithoutResponse = false;
+  int _mtu = 23;
+  int _generation = 0;
+  bool _manualDisconnect = true;
+  bool _disposed = false;
 
   @override
   KoiConnectionState get state => _state;
@@ -43,15 +51,12 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   @override
   Stream<KoiConnectionState> get stateStream => _stateController.stream;
 
-  final StreamController<KoiPrinterHardwareState> _hwStateController =
-      StreamController<KoiPrinterHardwareState>.broadcast();
-
   @override
   Stream<KoiPrinterHardwareState> get hardwareStateStream =>
-      _hwStateController.stream;
+      _hardwareController.stream;
 
   @override
-  KoiConnectionPolicy get policy => KoiConnectionPolicy.aggressive;
+  KoiConnectionPolicy get policy => _policy;
 
   @override
   KoiConnectionType get connectionType => KoiConnectionType.ble;
@@ -63,295 +68,535 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   bool get isReady => _state == KoiConnectionState.ready;
 
   @override
-  Future<KoiPrinterHardwareState> queryHardwareState() async {
-    if (_characteristic == null) return KoiPrinterHardwareState.unknown;
+  Future<void> connect(KoiConnectionConfig rawConfig) async {
+    if (rawConfig is! KoiBleConnectionConfig) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'connect',
+        message: 'BLE adapter requires KoiBleConnectionConfig.',
+      );
+    }
+
+    final generation = ++_generation;
+    _manualDisconnect = false;
 
     try {
-      final response = await sendAndReceive(
-        KoiEscPosStatusQuery.queryOfflineCause().toList(),
-      );
-      if (response.isEmpty) return KoiPrinterHardwareState.unknown;
+      await _cleanupLink(disconnectRemote: true);
+      if (_isStale(generation)) {
+        throw _cancelledConnection();
+      }
+      _config = rawConfig;
+      _updateState(KoiConnectionState.connecting);
 
-      final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
-      if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
-      if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
-      return KoiPrinterHardwareState.ready;
-    } on Object catch (e) {
-      debugPrint('KoiBleAdapter: queryHardwareState error: $e');
-      return KoiPrinterHardwareState.unknown;
+      await _transport.connect(
+        rawConfig.deviceId,
+        timeout: rawConfig.connectionTimeout,
+      );
+      if (_isStale(generation)) {
+        await _disconnectStaleDevice(rawConfig.deviceId);
+        throw _cancelledConnection();
+      }
+
+      _updateState(KoiConnectionState.connected);
+      _connectionSubscription = _transport
+          .connectionStream(rawConfig.deviceId)
+          .listen((connected) {
+            if (!connected && !_manualDisconnect && generation == _generation) {
+              unawaited(_handleUnexpectedDisconnect(generation));
+            }
+          });
+
+      try {
+        final negotiated = await _transport.requestMtu(
+          rawConfig.deviceId,
+          rawConfig.mtu,
+        );
+        if (negotiated > 0) _mtu = negotiated;
+      } on Object catch (error) {
+        // MTU negotiation is best effort. Fragmentation still works with the
+        // safe ATT default of 23 bytes.
+        debugPrint('KoiBleAdapter: MTU request skipped: $error');
+      }
+      if (_isStale(generation)) throw _cancelledConnection();
+
+      await _discoverServices(rawConfig, generation);
+      if (!isReady) {
+        throw const KoiConnectionException(
+          code: KoiConnectionErrorCode.characteristicNotFound,
+          operation: 'discoverServices',
+          message: 'No writable BLE characteristic was found.',
+        );
+      }
+    } on Object catch (error, stackTrace) {
+      if (generation == _generation) {
+        await _cleanupLink(disconnectRemote: true);
+        _updateState(KoiConnectionState.disconnected);
+      } else {
+        await _disconnectStaleDevice(rawConfig.deviceId);
+      }
+      throw KoiConnectionException.from(
+        error,
+        operation: 'connect',
+        stackTrace: stackTrace,
+      );
     }
   }
+
+  Future<void> _discoverServices(
+    KoiBleConnectionConfig config,
+    int generation,
+  ) async {
+    _updateState(KoiConnectionState.discovering);
+    final services = await _transport.discoverServices(config.deviceId);
+    if (_isStale(generation)) throw _cancelledConnection();
+    final requestedService = _normalizeUuid(config.serviceUuid);
+    final requestedWrite = _normalizeUuid(config.writeCharacteristicUuid);
+    final requestedNotify = _normalizeUuid(config.notifyCharacteristicUuid);
+
+    BleService? selectedService;
+    BleCharacteristic? writeCharacteristic;
+    BleService? matchedRequestedService;
+    for (final service in services) {
+      final serviceMatches =
+          requestedService == null || _sameUuid(service.uuid, requestedService);
+      if (!serviceMatches) continue;
+      if (requestedService != null) matchedRequestedService = service;
+      if (requestedService == null &&
+          _isSystemUuid(service.uuid) &&
+          requestedWrite == null) {
+        continue;
+      }
+
+      final candidate = _findWritableCharacteristic(
+        service,
+        requestedWrite,
+      );
+      if (candidate != null) {
+        selectedService = service;
+        writeCharacteristic = candidate;
+        break;
+      }
+    }
+
+    if (requestedService != null && matchedRequestedService == null) {
+      throw KoiConnectionException(
+        code: KoiConnectionErrorCode.serviceNotFound,
+        operation: 'discoverServices',
+        message: 'BLE service $requestedService was not found.',
+      );
+    }
+    if (writeCharacteristic == null || selectedService == null) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.characteristicNotFound,
+        operation: 'discoverServices',
+        message: 'No writable BLE characteristic was found.',
+      );
+    }
+
+    _serviceUuid = selectedService.uuid;
+    _writeCharacteristicUuid = writeCharacteristic.uuid;
+    _writeWithoutResponse = writeCharacteristic.properties.contains(
+      CharacteristicProperty.writeWithoutResponse,
+    );
+
+    final notifyCharacteristic = _findNotifyCharacteristic(
+      selectedService,
+      requestedNotify,
+      writeCharacteristic,
+    );
+    if (requestedNotify != null && notifyCharacteristic == null) {
+      throw KoiConnectionException(
+        code: KoiConnectionErrorCode.characteristicNotFound,
+        operation: 'discoverServices',
+        message: 'BLE notify characteristic $requestedNotify was not found.',
+      );
+    }
+
+    final readCharacteristic = notifyCharacteristic == null
+        ? _findReadableCharacteristic(selectedService, writeCharacteristic)
+        : null;
+    _readCharacteristicUuid =
+        notifyCharacteristic?.uuid ?? readCharacteristic?.uuid;
+    if (notifyCharacteristic != null) {
+      final router = KoiByteStreamRouter()
+        ..attach(
+          _transport.characteristicValueStream(
+            config.deviceId,
+            notifyCharacteristic.uuid,
+          ),
+        );
+      try {
+        // Subscribe before any request can write to the printer.
+        await _transport.subscribeNotifications(
+          config.deviceId,
+          selectedService.uuid,
+          notifyCharacteristic.uuid,
+        );
+        if (_isStale(generation)) throw _cancelledConnection();
+        _router = router;
+      } on Object {
+        await router.dispose();
+        rethrow;
+      }
+    }
+
+    if (_isStale(generation)) throw _cancelledConnection();
+    _updateState(KoiConnectionState.ready);
+  }
+
+  BleCharacteristic? _findWritableCharacteristic(
+    BleService service,
+    String? requestedUuid,
+  ) {
+    for (final characteristic in service.characteristics) {
+      if (requestedUuid != null &&
+          _sameUuid(characteristic.uuid, requestedUuid)) {
+        if (characteristic.properties.contains(CharacteristicProperty.write) ||
+            characteristic.properties.contains(
+              CharacteristicProperty.writeWithoutResponse,
+            )) {
+          return characteristic;
+        }
+      }
+    }
+    if (requestedUuid != null) return null;
+    for (final characteristic in service.characteristics) {
+      if (_isSystemUuid(characteristic.uuid)) continue;
+      if (characteristic.properties.contains(CharacteristicProperty.write) ||
+          characteristic.properties.contains(
+            CharacteristicProperty.writeWithoutResponse,
+          )) {
+        return characteristic;
+      }
+    }
+    return null;
+  }
+
+  BleCharacteristic? _findNotifyCharacteristic(
+    BleService service,
+    String? requestedUuid,
+    BleCharacteristic writeCharacteristic,
+  ) {
+    if (requestedUuid != null) {
+      for (final characteristic in service.characteristics) {
+        if (_sameUuid(characteristic.uuid, requestedUuid) &&
+            _isNotifiable(characteristic)) {
+          return characteristic;
+        }
+      }
+      return null;
+    }
+    if (_isNotifiable(writeCharacteristic)) return writeCharacteristic;
+    for (final characteristic in service.characteristics) {
+      if (_isNotifiable(characteristic) &&
+          !_isSystemUuid(characteristic.uuid)) {
+        return characteristic;
+      }
+    }
+    return null;
+  }
+
+  BleCharacteristic? _findReadableCharacteristic(
+    BleService service,
+    BleCharacteristic writeCharacteristic,
+  ) {
+    if (_isReadable(writeCharacteristic)) return writeCharacteristic;
+    for (final characteristic in service.characteristics) {
+      if (!_isSystemUuid(characteristic.uuid) && _isReadable(characteristic)) {
+        return characteristic;
+      }
+    }
+    return null;
+  }
+
+  bool _isNotifiable(BleCharacteristic characteristic) =>
+      characteristic.properties.contains(CharacteristicProperty.notify) ||
+      characteristic.properties.contains(CharacteristicProperty.indicate);
+
+  bool _isReadable(BleCharacteristic characteristic) =>
+      characteristic.properties.contains(CharacteristicProperty.read);
 
   @override
   Future<List<int>> sendAndReceive(
     List<int> bytes, {
     Duration timeout = const Duration(seconds: 2),
   }) async {
-    if (_characteristic == null) return [];
-
+    _ensureReady('sendAndReceive');
+    final config = _config!;
     try {
-      // 启用 notify 以读回响应
-      if (_characteristic!.properties.notify && !_characteristic!.isNotifying) {
-        await _characteristic!.setNotifyValue(true);
+      final router = _router;
+      if (router != null) {
+        return await router.request(
+          bytes,
+          _writeBytes,
+          timeout: timeout,
+        );
       }
-
-      // 发送指令
-      await _characteristic!.write(
-        bytes,
-        withoutResponse: _characteristic!.properties.writeWithoutResponse,
+      final readCharacteristicUuid = _readCharacteristicUuid;
+      if (readCharacteristicUuid == null) {
+        throw const KoiConnectionException(
+          code: KoiConnectionErrorCode.unsupported,
+          operation: 'sendAndReceive',
+          message:
+              'BLE printer exposes neither notifications '
+              'nor a readable characteristic.',
+        );
+      }
+      return await _fallbackExecutor.run(() async {
+        await _writeBytes(bytes);
+        return (await _transport
+                .read(
+                  config.deviceId,
+                  _serviceUuid!,
+                  readCharacteristicUuid,
+                )
+                .timeout(timeout))
+            .toList();
+      });
+    } on Object catch (error, stackTrace) {
+      throw KoiConnectionException.from(
+        error,
+        operation: 'sendAndReceive',
+        stackTrace: stackTrace,
       );
-
-      // 等待通知响应
-      if (_characteristic!.properties.notify) {
-        final result = await _characteristic!.onValueReceived.first.timeout(
-          timeout,
-          onTimeout: () => [],
-        );
-        return result;
-      }
-
-      // 回退: 尝试直接读取
-      if (_characteristic!.properties.read) {
-        return _characteristic!.read();
-      }
-
-      return [];
-    } on Object catch (e) {
-      debugPrint('KoiBleAdapter: sendAndReceive error: $e');
-      return [];
     }
   }
 
   @override
-  Future<bool> connect(KoiConnectionConfig config) async {
-    _config = config;
-    _updateState(KoiConnectionState.connecting);
-
+  Future<KoiPrinterHardwareState> queryHardwareState() async {
+    if (!isReady) return KoiPrinterHardwareState.unknown;
     try {
-      _device =
-          deviceFactory != null
-              ? deviceFactory!(config.deviceId)
-              : BluetoothDevice.fromId(config.deviceId);
-      _mtu = config.mtu;
-
-      // 清理旧订阅防止内存泄漏
-      await _connectionSub?.cancel();
-      await _mtuSub?.cancel();
-
-      // 监听连接状态变化
-      _connectionSub = _device!.connectionState.listen((bleState) async {
-        if (bleState == BluetoothConnectionState.connected) {
-          if (_state != KoiConnectionState.ready) {
-            await _discoverServices();
-          }
-        } else if (bleState == BluetoothConnectionState.disconnected) {
-          _updateState(KoiConnectionState.disconnected);
-          _characteristic = null;
-        }
-      });
-
-      // 监听 MTU 变化
-      _mtuSub = _device!.mtu.listen((mtu) {
-        if (mtu > 0) {
-          _mtu = mtu;
-          debugPrint('KoiBleAdapter: MTU updated to $_mtu');
-        }
-      });
-
-      try {
-        // 先确保断开之前的僵尸连接，预防 Android GATT 133 错误
-        await _device!.disconnect();
-      } on Object catch (e, st) {
-        debugPrint('KoiBleAdapter: Cleanup disconnect error: $e\n$st');
-      }
-
-      try {
-        await _device!.connect(
-          timeout: config.connectionTimeout,
-          autoConnect: config.autoReconnect,
-          mtu: config.mtu,
-        );
-      } on Object catch (e) {
-        final err = e.toString();
-        if (err.contains('133') || err.contains('ANDROID_SPECIFIC_ERROR')) {
-          debugPrint('KoiBleAdapter: caught 133 error, retrying in 500ms...');
-          await Future<void>.delayed(const Duration(milliseconds: 500));
-          await _device!.connect(
-            timeout: config.connectionTimeout,
-            autoConnect: config.autoReconnect,
-            mtu: config.mtu,
-          );
-        } else {
-          rethrow;
-        }
-      }
-      // 等待到底层连接成功且发现服务完成 (isReady)
-      if (!isReady) {
-        try {
-          await stateStream
-              .firstWhere(
-                (s) =>
-                    s == KoiConnectionState.ready ||
-                    s == KoiConnectionState.disconnected ||
-                    (s == KoiConnectionState.connected &&
-                        _characteristic == null),
-              )
-              .timeout(const Duration(seconds: 15));
-        } on Object catch (e, st) {
-          // 超时或错误
-          debugPrint('KoiBleAdapter: Wait for ready timeout/error: $e\n$st');
-        }
-      }
-
-      return isReady;
-    } on Object catch (e) {
-      debugPrint('KoiBleAdapter: connect error: $e');
-      _updateState(KoiConnectionState.disconnected);
-      return false;
+      final response = await sendAndReceive(
+        KoiEscPosStatusQuery.queryOfflineCause().toList(),
+      );
+      final result = _parseHardwareState(response);
+      _hardwareController.add(result);
+      return result;
+    } on Object catch (error) {
+      debugPrint('KoiBleAdapter: queryHardwareState error: $error');
+      _hardwareController.add(KoiPrinterHardwareState.unknown);
+      return KoiPrinterHardwareState.unknown;
     }
   }
 
-  /// 发现服务和特征。
-  Future<void> _discoverServices() async {
-    _updateState(KoiConnectionState.discovering);
-
-    try {
-      final services = await _device!.discoverServices();
-
-      final hasConfigUuid =
-          _config?.serviceUuid != null || _config?.characteristicUuid != null;
-
-      if (hasConfigUuid) {
-        for (final service in services) {
-          // 匹配指定 service UUID
-          if (_config?.serviceUuid != null &&
-              service.uuid.toString() != _config!.serviceUuid) {
-            continue;
-          }
-
-          for (final c in service.characteristics) {
-            // 查找可写特征
-            if (c.properties.write || c.properties.writeWithoutResponse) {
-              // 如果有指定 characteristic UUID, 需要匹配
-              if (_config?.characteristicUuid != null &&
-                  c.uuid.toString() != _config!.characteristicUuid) {
-                continue;
-              }
-              _characteristic = c;
-              _updateState(KoiConnectionState.ready);
-              return;
-            }
-          }
-        }
-      }
-
-      // 未找到匹配特征 — 尝试使用第一个可写特征 (跳过标准的系统服务)
-      for (final service in services) {
-        if (_isSystemUuid(service.uuid.toString())) {
-          continue;
-        }
-
-        for (final c in service.characteristics) {
-          if (_isSystemUuid(c.uuid.toString())) {
-            continue;
-          }
-
-          if (c.properties.write || c.properties.writeWithoutResponse) {
-            _characteristic = c;
-            _updateState(KoiConnectionState.ready);
-            return;
-          }
-        }
-      }
-
-      debugPrint('KoiBleAdapter: No writable characteristic found');
-      _updateState(KoiConnectionState.connected);
-    } on Object catch (e) {
-      debugPrint('KoiBleAdapter: discoverServices error: $e');
-      _updateState(KoiConnectionState.connected);
-    }
-  }
-
-  /// 判断是否为标准的 BLE SIG 系统服务/特征 (如 GAP, GATT, Device Info)
-  /// 避免将打印数据误发到 Device Name (2A00) 等特征上。
-  bool _isSystemUuid(String uuid) {
-    final lower = uuid.toLowerCase();
-    // 检查是否基于标准蓝牙 BASE_UUID
-    if (lower.endsWith('-0000-1000-8000-00805f9b34fb')) {
-      // 18xx 对应系统 Service (如 1800 GAP, 180A Device Information)
-      if (lower.startsWith('000018')) return true;
-      // 2Axx 对应系统 Characteristic (如 2A00 Device Name)
-      if (lower.startsWith('00002a')) return true;
-    }
-    return false;
-  }
-
-  @override
-  Future<void> disconnect() async {
-    try {
-      await _device?.disconnect();
-    } on Object catch (e) {
-      debugPrint('KoiBleAdapter: disconnect error: $e');
-    }
-    _updateState(KoiConnectionState.disconnected);
+  KoiPrinterHardwareState _parseHardwareState(List<int> response) {
+    if (response.isEmpty) return KoiPrinterHardwareState.unknown;
+    final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
+    if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
+    if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
+    return KoiPrinterHardwareState.ready;
   }
 
   @override
   Future<void> sendChunks(List<List<int>> chunks) async {
-    if (_characteristic == null) {
-      throw StateError(
-        'BLE characteristic not discovered. Call connect first.',
+    _ensureReady('sendChunks');
+    try {
+      final router = _router;
+      if (router != null) {
+        await router.send(chunks, _writeBytes);
+      } else {
+        await _fallbackExecutor.run(() async {
+          for (final chunk in chunks) {
+            await _writeBytes(chunk);
+          }
+        });
+      }
+    } on Object catch (error, stackTrace) {
+      throw KoiConnectionException.from(
+        error,
+        operation: 'write',
+        stackTrace: stackTrace,
       );
-    }
-
-    for (final chunk in chunks) {
-      await _writeWithMtuChunking(chunk);
     }
   }
 
-  /// 按 MTU 分块写入。
-  /// 来源: 旧 XIIBluetoothPrinter.writeBytes() 的核心逻辑。
-  Future<void> _writeWithMtuChunking(List<int> data) async {
-    // BLE 实际可写大小 = MTU - 3 (ATT 头部)
-    final chunkSize = _mtu - 3;
-    if (chunkSize <= 0) return;
+  Future<void> _writeBytes(List<int> bytes) async {
+    final config = _config;
+    final serviceUuid = _serviceUuid;
+    final characteristicUuid = _writeCharacteristicUuid;
+    if (config == null || serviceUuid == null || characteristicUuid == null) {
+      _ensureReady('write');
+      return;
+    }
 
-    for (var offset = 0; offset < data.length; offset += chunkSize) {
-      final end =
-          (offset + chunkSize > data.length) ? data.length : offset + chunkSize;
-      final piece = data.sublist(offset, end);
-
-      try {
-        await _characteristic!.write(
-          piece,
-          withoutResponse: _characteristic!.properties.writeWithoutResponse,
-        );
-        // 增加流量控制: 如果是 withoutResponse，连续的高速突发写入极易导致打印机底层 BLE 芯片 UART 缓冲溢出而断开连接。
-        if (_characteristic!.properties.writeWithoutResponse) {
-          await Future<void>.delayed(const Duration(milliseconds: 20));
-        }
-      } on Object catch (e) {
-        debugPrint('KoiBleAdapter: write error at offset $offset: $e');
-        rethrow;
+    final chunkSize = math.max(20, _mtu - 3);
+    for (var offset = 0; offset < bytes.length; offset += chunkSize) {
+      final end = math.min(offset + chunkSize, bytes.length);
+      await _transport.write(
+        config.deviceId,
+        serviceUuid,
+        characteristicUuid,
+        Uint8List.fromList(bytes.sublist(offset, end)),
+        withoutResponse: _writeWithoutResponse,
+      );
+      if (_writeWithoutResponse) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
       }
     }
   }
 
+  void _ensureReady(String operation) {
+    if (isReady) return;
+    throw KoiConnectionException(
+      code: KoiConnectionErrorCode.disconnected,
+      operation: operation,
+      message: 'BLE printer is not connected and ready.',
+      retryable: true,
+    );
+  }
+
+  Future<void> _handleUnexpectedDisconnect(int generation) async {
+    if (_disposed || _manualDisconnect || generation != _generation) return;
+    await _cleanupLink(disconnectRemote: false);
+    if (!_isReconnectCurrent(generation)) return;
+    _updateState(KoiConnectionState.disconnected);
+    final config = _config;
+    if (config != null && config.autoReconnect) {
+      unawaited(_scheduleReconnect(config, generation));
+    }
+  }
+
+  Future<void> _scheduleReconnect(
+    KoiBleConnectionConfig config,
+    int generation,
+  ) async {
+    if (_reconnectTask != null && _reconnectGeneration == generation) return;
+    final task = _reconnectLoop(config, generation);
+    _reconnectTask = task;
+    _reconnectGeneration = generation;
+    try {
+      await task;
+    } finally {
+      if (identical(_reconnectTask, task)) {
+        _reconnectTask = null;
+        _reconnectGeneration = null;
+      }
+    }
+  }
+
+  Future<void> _reconnectLoop(
+    KoiBleConnectionConfig config,
+    int generation,
+  ) async {
+    var reconnectGeneration = generation;
+    for (var attempt = 0; attempt < policy.maxRetries; attempt++) {
+      if (!_isReconnectCurrent(reconnectGeneration)) return;
+      final delay = attempt == 0
+          ? policy.autoReconnectInterval
+          : policy.delayForRetry(attempt);
+      await Future<void>.delayed(delay);
+      if (!_isReconnectCurrent(reconnectGeneration)) return;
+      final attemptGeneration = reconnectGeneration + 1;
+      try {
+        await connect(config);
+        return;
+      } on Object catch (error) {
+        if (!_isReconnectCurrent(attemptGeneration)) return;
+        reconnectGeneration = attemptGeneration;
+        debugPrint(
+          'KoiBleAdapter: reconnect attempt ${attempt + 1} failed: $error',
+        );
+      }
+    }
+  }
+
+  Future<void> _cleanupLink({required bool disconnectRemote}) async {
+    final deviceId = _config?.deviceId;
+    await _connectionSubscription?.cancel();
+    _connectionSubscription = null;
+    final router = _router;
+    _router = null;
+    await router?.dispose();
+    _serviceUuid = null;
+    _writeCharacteristicUuid = null;
+    _readCharacteristicUuid = null;
+    _writeWithoutResponse = false;
+    _mtu = 23;
+    if (disconnectRemote && deviceId != null) {
+      try {
+        await _transport.disconnect(deviceId);
+      } on Object catch (error) {
+        debugPrint('KoiBleAdapter: disconnect cleanup error: $error');
+      }
+    }
+  }
+
+  bool _isStale(int generation) =>
+      _disposed || _manualDisconnect || generation != _generation;
+
+  bool _isReconnectCurrent(int generation) =>
+      !_disposed && !_manualDisconnect && generation == _generation;
+
+  KoiConnectionException _cancelledConnection() => const KoiConnectionException(
+    code: KoiConnectionErrorCode.cancelled,
+    operation: 'connect',
+    message: 'BLE connection was cancelled.',
+  );
+
+  Future<void> _disconnectStaleDevice(String deviceId) async {
+    if (_config?.deviceId == deviceId) return;
+    try {
+      await _transport.disconnect(deviceId);
+    } on Object catch (error) {
+      debugPrint('KoiBleAdapter: stale connection cleanup error: $error');
+    }
+  }
+
+  String? _normalizeUuid(String? value) {
+    if (value == null || value.trim().isEmpty) return null;
+    try {
+      return BleUuidParser.string(value);
+    } on Object {
+      throw KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'discoverServices',
+        message: 'Invalid BLE UUID: $value.',
+      );
+    }
+  }
+
+  bool _sameUuid(String left, String right) {
+    try {
+      return BleUuidParser.compareStrings(left, right);
+    } on Object {
+      return left.trim().toLowerCase() == right.trim().toLowerCase();
+    }
+  }
+
+  /// Skips standard GAP/GATT/device-information UUIDs when auto-selecting.
+  @visibleForTesting
+  bool isSystemUuid(String uuid) => _isSystemUuid(uuid);
+
+  bool _isSystemUuid(String uuid) {
+    final normalized = _normalizeUuid(uuid);
+    if (normalized == null ||
+        !normalized.endsWith('-0000-1000-8000-00805f9b34fb')) {
+      return false;
+    }
+    return normalized.startsWith('000018') || normalized.startsWith('00002a');
+  }
+
   void _updateState(KoiConnectionState newState) {
     _state = newState;
-    _stateController.add(newState);
+    if (!_stateController.isClosed) _stateController.add(newState);
+  }
+
+  @override
+  Future<void> disconnect() async {
+    _manualDisconnect = true;
+    _generation++;
+    await _cleanupLink(disconnectRemote: true);
+    _updateState(KoiConnectionState.disconnected);
   }
 
   @override
   Future<void> dispose() async {
-    await _connectionSub?.cancel();
-    await _mtuSub?.cancel();
-    await _stateController.close();
-    try {
-      await _device?.disconnect();
-    } on Object catch (e, st) {
-      // 忽略 dispose 时的断连错误。
-      debugPrint('KoiBleAdapter: Dispose disconnect error: $e\n$st');
-    }
+    if (_disposed) return;
+    _disposed = true;
+    _manualDisconnect = true;
+    _generation++;
+    await _cleanupLink(disconnectRemote: true);
+    if (!_stateController.isClosed) await _stateController.close();
+    if (!_hardwareController.isClosed) await _hardwareController.close();
   }
 }

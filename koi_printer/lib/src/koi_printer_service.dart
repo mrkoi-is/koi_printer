@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:koi_printer/src/koi_print_document_copies.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/koi_template_engine.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
@@ -47,7 +48,10 @@ class KoiPrinterService {
     KoiQrRenderStrategy qrStrategy = KoiQrRenderStrategy.normal,
     KoiCommandRenderer? renderer,
     KoiPrinterAdapter? adapter,
-  }) : _protocol = protocol,
+  }) : // private fields keep public constructor names stable
+       // ignore: prefer_initializing_formals // public protocol parameter
+       _protocol = protocol,
+       // ignore: prefer_initializing_formals // public strategy parameter
        _qrStrategy = qrStrategy,
        _customRenderer = renderer,
        _adapter = adapter ?? KoiPrinterFactory.createAdapter(connectionType),
@@ -86,15 +90,18 @@ class KoiPrinterService {
   ///
   /// 如果设置了 [profileDb], 连接成功后会自动识别打印机型号,
   /// 并调整 QR 策略和其他能力参数。
-  Future<bool> connect(KoiConnectionConfig config) async {
-    final success = await _adapter.connect(config);
+  Future<void> connect(KoiConnectionConfig config) async {
+    await _adapter.connect(config);
 
     // 连接成功后自动识别 Profile
-    if (success && profileDb != null) {
+    if (profileDb != null) {
       _matchedProfile =
           profileDb!.findByName(config.deviceName) ??
-          (config.characteristicUuid != null
-              ? profileDb!.findByCharacteristic(config.characteristicUuid!)
+          (config is KoiBleConnectionConfig &&
+                  config.writeCharacteristicUuid != null
+              ? profileDb!.findByCharacteristic(
+                  config.writeCharacteristicUuid!,
+                )
               : null);
 
       if (_matchedProfile != null) {
@@ -106,8 +113,6 @@ class KoiPrinterService {
         );
       }
     }
-
-    return success;
   }
 
   /// 断开连接。
@@ -140,7 +145,9 @@ class KoiPrinterService {
       final expandedDoc = _expandIfNeeded(document, data);
 
       // 2. 渲染为字节
-      final chunks = _renderer.render(expandedDoc);
+      final chunks = _renderer.render(
+        normalizeKoiPrintDocumentCopies(expandedDoc),
+      );
 
       // 3. 发送 (按份数)
       var totalBytes = 0;

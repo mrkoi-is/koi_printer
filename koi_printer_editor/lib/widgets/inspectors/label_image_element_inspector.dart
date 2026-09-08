@@ -58,9 +58,8 @@ class LabelImageElementInspector
           ElevatedButton.icon(
             onPressed: () {
               // 实际项目中应调用文件选择器或图片裁剪工具
-              ScaffoldMessenger.of(
-                context,
-              ).showSnackBar(const SnackBar(content: Text('此处需集成图片选择器')));
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(const SnackBar(content: Text('此处需集成图片选择器')));
             },
             icon: const Icon(Icons.image),
             label: const Text('替换图片'),

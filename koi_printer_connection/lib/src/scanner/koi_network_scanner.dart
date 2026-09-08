@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:flutter/foundation.dart';
+import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:koi_printer_connection/src/model/koi_discovered_device.dart';
 
@@ -51,21 +51,21 @@ class KoiNetworkScanner {
         controller.add(
           KoiDiscoveredDevice(
             name: 'Network Printer ($host)',
-            deviceId: '$host:$port',
+            deviceId: host,
             connectionType: KoiConnectionType.network,
+            config: KoiNetworkConnectionConfig(
+              deviceName: 'Network Printer ($host)',
+              host: host,
+              port: port,
+            ),
           ),
         );
       }
-    } on Object catch (e, st) {
+    } on Object {
       // 连接超时或拒绝 → 该 IP 无打印机
-      debugPrint('Network Scanner ($host:$port) check failed: $e\n$st');
     }
   }
 
   /// 停止扫描 (网络扫描无法主动取消, 等待超时)。
-  Future<void> stopScan() async {
-    debugPrint(
-      'KoiNetworkScanner: scan will complete after all probes finish.',
-    );
-  }
+  Future<void> stopScan() async {}
 }

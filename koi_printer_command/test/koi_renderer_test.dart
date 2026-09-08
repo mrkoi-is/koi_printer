@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+
 import 'package:image/image.dart' as img;
 
 import 'package:koi_printer_command/koi_printer_command.dart';
@@ -209,8 +210,7 @@ void main() {
         final doc = KoiTicketDocument(
           elements: [
             KoiQrCodeElement(
-              data:
-                  'https://test.com/a-very-long-url-that-exceeds-twenty-characters', // Hits _qrNormal chunkSize limit
+              data: 'https://test.com/a-very-long-url-that-exceeds-twenty-characters', // Hits _qrNormal chunkSize limit
               strategy: strategy,
             ),
           ],
@@ -280,6 +280,26 @@ void main() {
       final chunks = renderer.render(doc);
       expect(chunks, isNotEmpty);
     });
+
+    test(
+      'renders TicketImageElement in bit-image mode with Floyd dithering',
+      () {
+        final doc = KoiTicketDocument(
+          elements: [
+            KoiTicketImageElement(
+              imageBytes: _nonUniformBmp(),
+              renderMode: KoiImageRenderMode.bitImage,
+              ditherMode: KoiImageDitherMode.floydSteinberg,
+            ),
+          ],
+        );
+
+        final chunks = renderer.render(doc);
+        final allBytes = chunks.expand((c) => c).toList();
+
+        expect(_containsSubsequence(allBytes, [0x1B, 0x2A]), isTrue);
+      },
+    );
 
     test('renders BeepElement', () {
       const doc = KoiTicketDocument(
@@ -558,6 +578,24 @@ void main() {
       ); // 1 byte width (8 pixels)
     });
 
+    test('renders label document images with Floyd dithering', () {
+      final doc = KoiLabelDocument(
+        elements: [
+          KoiLabelImageElement(
+            x: 1,
+            y: 2,
+            imageBytes: _nonUniformBmp(),
+            ditherMode: KoiImageDitherMode.floydSteinberg,
+          ),
+        ],
+      );
+
+      final output = String.fromCharCodes(
+        renderer.render(doc).expand((c) => c).toList(),
+      );
+      expect(output, contains('BITMAP 1,2'));
+    });
+
     test('returns empty for ticket document', () {
       const doc = KoiTicketDocument(
         elements: [KoiTextElement(text: 'Ignored')],
@@ -671,6 +709,29 @@ void main() {
       final chunks = renderer.render(doc);
       final output = String.fromCharCodes(chunks.expand((c) => c).toList());
       expect(output.contains('EG 1 8 5 5 '), isTrue);
+    });
+
+    test('renders images with Floyd dithering and default text rotation', () {
+      final doc = KoiLabelDocument(
+        elements: [
+          const KoiPositionedTextElement(
+            x: 0,
+            y: 0,
+            text: 'default',
+            rotation: 45,
+          ),
+          KoiLabelImageElement(
+            x: 5,
+            y: 5,
+            imageBytes: _nonUniformBmp(),
+            ditherMode: KoiImageDitherMode.floydSteinberg,
+          ),
+        ],
+      );
+
+      final output = _cpclOutput(renderer, doc);
+      expect(output, contains('TEXT TSS24.BF2 24 0 0 default'));
+      expect(output, contains('EG 1 3 5 5'));
     });
 
     test('renders images (resize success)', () {
@@ -1250,6 +1311,22 @@ String _cpclOutput(KoiCpclRenderer renderer, KoiLabelDocument doc) {
   final chunks = renderer.render(doc);
   final allBytes = chunks.expand((c) => c).toList();
   return String.fromCharCodes(allBytes);
+}
+
+/// Small non-uniform bitmap that exercises threshold decisions and the
+/// Floyd-Steinberg error-propagation edges without adding a binary fixture.
+Uint8List _nonUniformBmp() {
+  final image = img.Image(width: 3, height: 3, numChannels: 4)
+    ..setPixelRgba(0, 0, 0, 0, 0, 255)
+    ..setPixelRgba(1, 0, 96, 96, 96, 255)
+    ..setPixelRgba(2, 0, 255, 255, 255, 255)
+    ..setPixelRgba(0, 1, 160, 160, 160, 255)
+    ..setPixelRgba(1, 1, 32, 32, 32, 255)
+    ..setPixelRgba(2, 1, 224, 224, 224, 255)
+    ..setPixelRgba(0, 2, 255, 255, 255, 255)
+    ..setPixelRgba(1, 2, 128, 128, 128, 255)
+    ..setPixelRgba(2, 2, 0, 0, 0, 255);
+  return Uint8List.fromList(img.encodeBmp(image));
 }
 
 /// 检查 [haystack] 中是否包含 [needle] 子序列。

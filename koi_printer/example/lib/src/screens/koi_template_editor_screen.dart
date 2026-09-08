@@ -64,7 +64,7 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
           ? const Center(child: Text('空模板, 点击右上角 + 添加元素'))
           : ReorderableListView.builder(
               itemCount: _elements.length,
-              onReorder: _onReorder,
+              onReorderItem: _onReorder,
               itemBuilder: (context, index) {
                 final element = _elements[index];
                 return _ElementTile(
@@ -82,7 +82,6 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
 
   void _onReorder(int oldIndex, int newIndex) {
     setState(() {
-      if (newIndex > oldIndex) newIndex--;
       final item = _elements.removeAt(oldIndex);
       _elements.insert(newIndex, item);
     });
@@ -162,18 +161,16 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
     await Clipboard.setData(ClipboardData(text: jsonStr));
 
     if (!mounted) return;
-    ScaffoldMessenger.of(
-      context,
-    ).showSnackBar(const SnackBar(content: Text('JSON 已复制到剪贴板')));
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('JSON 已复制到剪贴板')));
   }
 
   Future<void> _importJson() async {
     final data = await Clipboard.getData('text/plain');
     if (data?.text == null || data!.text!.isEmpty) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(const SnackBar(content: Text('剪贴板为空')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('剪贴板为空')));
       return;
     }
 
@@ -182,9 +179,8 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
       final doc = koiPrintDocumentFromJson(json);
       if (doc is! KoiTicketDocument) {
         if (!mounted) return;
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(const SnackBar(content: Text('仅支持导入小票文档')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text('仅支持导入小票文档')));
         return;
       }
       setState(() {
@@ -199,9 +195,8 @@ class _KoiTemplateEditorScreenState extends State<KoiTemplateEditorScreen> {
       );
     } on Object catch (e) {
       if (!mounted) return;
-      ScaffoldMessenger.of(
-        context,
-      ).showSnackBar(SnackBar(content: Text('JSON 解析失败: $e')));
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text('JSON 解析失败: $e')));
     }
   }
 }

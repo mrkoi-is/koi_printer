@@ -1,68 +1,81 @@
-import 'dart:async';
-import 'package:flutter/services.dart';
+import 'package:flutter_classic_bluetooth/flutter_classic_bluetooth.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:koi_printer_connection/src/model/koi_discovered_device.dart';
-import 'package:koi_printer_connection/src/scanner/koi_classic_bt_scanner.dart';
+import 'package:koi_printer_connection/koi_printer_connection.dart';
+import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart';
 
 void main() {
-  group('KoiClassicBtScanner', () {
-    late KoiClassicBtScanner scanner;
+  test('returns paired Classic devices with typed configs', () async {
+    final scanner = KoiClassicBtScanner(
+      provider: FakeClassicProvider([
+        const BtcDevice(
+          address: 'AA:BB:CC:DD:EE:FF',
+          name: 'SPP printer',
+          uuids: [BtcUuid.spp],
+        ),
+      ]),
+    );
 
-    setUp(() {
-      TestWidgetsFlutterBinding.ensureInitialized();
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(
-            const MethodChannel('flutter_bluetooth_serial/methods'),
-            (methodCall) async {
-              if (methodCall.method == 'getBondedDevices') {
-                return [
-                  {
-                    'address': '00:11:22:33:44:55',
-                    'name': 'Printer A',
-                    'type': 1,
-                    'isConnected': false,
-                    'bondState': 12,
-                  },
-                ];
-              }
-              return null;
-            },
-          );
-      scanner = KoiClassicBtScanner();
-    });
-
-    tearDown(() {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(
-            const MethodChannel('flutter_bluetooth_serial/methods'),
-            null,
-          );
-    });
-
-    test('scan returns a stream and devices', () async {
-      final stream = scanner.scan(timeout: const Duration(milliseconds: 100));
-      expect(stream, isA<Stream<KoiDiscoveredDevice>>());
-
-      final devices = await stream.toList();
-      expect(devices.length, 1);
-      expect(devices.first.name, 'Printer A');
-    });
-
-    test('stopScan completes', () async {
-      await expectLater(scanner.stopScan(), completes);
-    });
-
-    test('scan handles getBondedDevices error', () async {
-      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-          .setMockMethodCallHandler(
-            const MethodChannel('flutter_bluetooth_serial/methods'),
-            (methodCall) async {
-              throw Exception('Simulated error');
-            },
-          );
-      final stream = scanner.scan(timeout: const Duration(milliseconds: 100));
-      final devices = await stream.toList();
-      expect(devices, isEmpty);
-    });
+    final devices = await scanner.scan().toList();
+    expect(devices.single.name, 'SPP printer');
+    expect(devices.single.connectionType, KoiConnectionType.classicBluetooth);
+    expect(
+      (devices.single.config! as KoiClassicBluetoothConnectionConfig)
+          .serviceUuid,
+      BtcUuid.spp,
+    );
   });
+
+  test('uses the address as a fallback display name', () async {
+    final scanner = KoiClassicBtScanner(
+      provider: FakeClassicProvider([
+        const BtcDevice(address: 'AA:BB:CC:DD:EE:FF'),
+      ]),
+    );
+
+    final device = (await scanner.scan().toList()).single;
+    expect(device.name, 'AA:BB:CC:DD:EE:FF');
+  });
+
+  test('does not treat a non-SPP UUID as an Android service', () async {
+    final scanner = KoiClassicBtScanner(
+      provider: FakeClassicProvider([
+        const BtcDevice(
+          address: 'AA:BB:CC:DD:EE:FF',
+          name: 'Custom printer',
+          uuids: ['00001234-0000-1000-8000-00805f9b34fb'],
+        ),
+      ]),
+    );
+
+    final config =
+        (await scanner.scan().toList()).single.config!
+            as KoiClassicBluetoothConnectionConfig;
+    expect(config.serviceUuid, isNull);
+  });
+
+  test('propagates provider errors through the stream', () async {
+    final scanner = KoiClassicBtScanner(
+      provider: FakeClassicProvider.empty(error: StateError('Bluetooth off')),
+    );
+    expect(scanner.scan(), emitsError(isStateError));
+  });
+
+  test('stopScan is safe because paired lookup is immediate', () async {
+    await KoiClassicBtScanner().stopScan();
+  });
+}
+
+class FakeClassicProvider implements KoiClassicBluetoothProvider {
+  FakeClassicProvider(this.devices, {this.error});
+  FakeClassicProvider.empty({this.error}) : devices = const [];
+
+  final List<BtcDevice> devices;
+  final Object? error;
+
+  @override
+  Future<List<BtcDevice>> getPairedDevices() async {
+    if (error case final Exception exception) throw exception;
+    if (error case final Error exception) throw exception;
+    return devices;
+  }
 }

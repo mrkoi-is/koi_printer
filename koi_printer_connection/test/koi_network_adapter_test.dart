@@ -1,178 +1,253 @@
 import 'dart:async';
-import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
+import 'package:koi_printer_connection/src/transport/koi_network_transport.dart';
 
 void main() {
-  group('KoiNetworkAdapter', () {
-    late KoiNetworkAdapter adapter;
+  late FakeNetworkTransport transport;
+  late KoiNetworkAdapter adapter;
 
-    setUp(() {
-      adapter = KoiNetworkAdapter();
-    });
-
-    tearDown(() async {
-      await adapter.dispose();
-    });
-
-    test('initial state is correct', () {
-      expect(adapter.state, KoiConnectionState.disconnected);
-      expect(adapter.policy, KoiConnectionPolicy.conservative);
-      expect(adapter.connectionType, KoiConnectionType.network);
-      expect(adapter.isReady, false);
-      expect(adapter.config, null);
-    });
-
-    test('queryHardwareState returns unknown', () async {
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.unknown);
-    });
-
-    test('connect fails gracefully on invalid host', () async {
-      const config = KoiConnectionConfig(
-        deviceId: '255.255.255.255',
-        deviceName: 'Printer',
-        connectionTimeout: Duration(milliseconds: 100),
-      );
-      final result = await adapter.connect(config);
-      expect(result, false);
-      expect(adapter.state, KoiConnectionState.disconnected);
-      expect(adapter.config, config);
-    });
-
-    test('disconnect does not throw even if not connected', () async {
-      await expectLater(adapter.disconnect(), completes);
-      expect(adapter.state, KoiConnectionState.disconnected);
-    });
-
-    test('sendChunks throws StateError if not connected', () async {
-      expect(
-        () => adapter.sendChunks([
-          [0x01],
-        ]),
-        throwsStateError,
-      );
-    });
-
-    test('properties access', () {
-      expect(adapter.stateStream, isA<Stream<KoiConnectionState>>());
-      expect(
-        adapter.hardwareStateStream,
-        isA<Stream<KoiPrinterHardwareState>>(),
-      );
-    });
-
-    test('successful connection, send chunks, and disconnect', () async {
-      final server = await ServerSocket.bind('127.0.0.1', 0);
-      final port = server.port;
-
-      final receivedData = <int>[];
-      server.listen((socket) {
-        socket.listen(receivedData.addAll);
-      });
-
-      final config = KoiConnectionConfig(
-        deviceId: '127.0.0.1',
-        deviceName: 'LocalPrinter',
-        port: port,
-        connectionTimeout: const Duration(milliseconds: 100),
-      );
-      final success = await adapter.connect(config);
-      expect(success, true);
-      expect(adapter.isReady, true);
-      expect(adapter.state, KoiConnectionState.ready);
-
-      await adapter.sendChunks([
-        [0x01, 0x02],
-        [0x03],
-      ]);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      expect(receivedData, [0x01, 0x02, 0x03]);
-
-      await adapter.disconnect();
-      expect(adapter.state, KoiConnectionState.disconnected);
-
-      await server.close();
-    });
-
-    test('queryHardwareState coverOpen', () async {
-      final server = await ServerSocket.bind('127.0.0.1', 0);
-      server.listen((socket) {
-        socket.listen((data) {
-          socket.add([0x04]);
-        });
-      });
-      final config = KoiConnectionConfig(
-        deviceId: '127.0.0.1',
-        deviceName: 'LocalPrinter',
-        port: server.port,
-        connectionTimeout: const Duration(milliseconds: 100),
-      );
-      await adapter.connect(config);
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.coverOpen);
-      await adapter.disconnect();
-      await server.close();
-    });
-
-    test('queryHardwareState outOfPaper', () async {
-      final server = await ServerSocket.bind('127.0.0.1', 0);
-      server.listen((socket) {
-        socket.listen((data) {
-          socket.add([0x20]);
-        });
-      });
-      final config = KoiConnectionConfig(
-        deviceId: '127.0.0.1',
-        deviceName: 'LocalPrinter',
-        port: server.port,
-        connectionTimeout: const Duration(milliseconds: 100),
-      );
-      await adapter.connect(config);
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.outOfPaper);
-      await adapter.disconnect();
-      await server.close();
-    });
-
-    test('queryHardwareState ready', () async {
-      final server = await ServerSocket.bind('127.0.0.1', 0);
-      server.listen((socket) {
-        socket.listen((data) {
-          socket.add([0x00]);
-        });
-      });
-      final config = KoiConnectionConfig(
-        deviceId: '127.0.0.1',
-        deviceName: 'LocalPrinter',
-        port: server.port,
-        connectionTimeout: const Duration(milliseconds: 100),
-      );
-      await adapter.connect(config);
-      final state = await adapter.queryHardwareState();
-      expect(state, KoiPrinterHardwareState.ready);
-      await adapter.disconnect();
-      await server.close();
-    });
-
-    test('sendAndReceive timeout returns empty', () async {
-      final server = await ServerSocket.bind('127.0.0.1', 0);
-      server.listen((socket) {
-        // Do not respond
-      });
-      final config = KoiConnectionConfig(
-        deviceId: '127.0.0.1',
-        deviceName: 'LocalPrinter',
-        port: server.port,
-        connectionTimeout: const Duration(milliseconds: 100),
-      );
-      await adapter.connect(config);
-      final res = await adapter.sendAndReceive([
-        0x01,
-      ], timeout: const Duration(milliseconds: 10));
-      expect(res, isEmpty);
-      await adapter.disconnect();
-      await server.close();
-    });
+  setUp(() {
+    transport = FakeNetworkTransport();
+    adapter = KoiNetworkAdapter(transport: transport);
   });
+
+  tearDown(() async {
+    await adapter.dispose();
+    await transport.dispose();
+  });
+
+  test('passes structured host and port to the transport', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: 'printer.local',
+        port: 9200,
+      ),
+    );
+
+    expect(transport.lastHost, 'printer.local');
+    expect(transport.lastPort, 9200);
+    expect(adapter.config, isA<KoiNetworkConnectionConfig>());
+  });
+
+  test('uses one input subscription for multiple responses', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    final connection = transport.connections.first;
+    connection.onWrite = (bytes) async {
+      connection.responses.add([bytes.first + 1]);
+    };
+
+    expect(await adapter.sendAndReceive([1]), [2]);
+    expect(await adapter.sendAndReceive([3]), [4]);
+    expect(connection.inputListenCount, 1);
+    expect(connection.flushCount, 2);
+  });
+
+  test('classifies a response timeout', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    await expectLater(
+      adapter.sendAndReceive(
+        [1],
+        timeout: const Duration(milliseconds: 1),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.timeout,
+        ),
+      ),
+    );
+  });
+
+  test('publishes hardware status from a response', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+      ),
+    );
+    final connection = transport.connections.first;
+    connection.onWrite = (_) async {
+      connection.responses.add([0x20]);
+    };
+    final states = <KoiPrinterHardwareState>[];
+    final subscription = adapter.hardwareStateStream.listen(states.add);
+    addTearDown(subscription.cancel);
+
+    expect(
+      await adapter.queryHardwareState(),
+      KoiPrinterHardwareState.outOfPaper,
+    );
+    await Future<void>.delayed(Duration.zero);
+    expect(states, [KoiPrinterHardwareState.outOfPaper]);
+  });
+
+  test('reconnects after the socket input closes', () async {
+    adapter = KoiNetworkAdapter(
+      transport: transport,
+      policy: const KoiConnectionPolicy(
+        autoReconnectInterval: Duration.zero,
+        maxRetries: 1,
+        retryDelay: Duration.zero,
+      ),
+    );
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: '192.168.1.20',
+        autoReconnect: true,
+      ),
+    );
+
+    await transport.connections.first.responses.close();
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+
+    expect(transport.connectCalls, 2);
+    expect(adapter.isReady, isTrue);
+  });
+
+  test(
+    'does not let a pending reconnect replace an explicit connection',
+    () async {
+      adapter = KoiNetworkAdapter(
+        transport: transport,
+        policy: const KoiConnectionPolicy(
+          autoReconnectInterval: Duration(milliseconds: 40),
+          maxRetries: 1,
+          retryDelay: Duration.zero,
+        ),
+      );
+      await adapter.connect(
+        const KoiNetworkConnectionConfig(
+          deviceName: 'Old TCP printer',
+          host: '192.168.1.20',
+          autoReconnect: true,
+        ),
+      );
+
+      await transport.connections.first.responses.close();
+      await Future<void>.delayed(Duration.zero);
+      await adapter.connect(
+        const KoiNetworkConnectionConfig(
+          deviceName: 'New TCP printer',
+          host: '192.168.1.21',
+        ),
+      );
+      await Future<void>.delayed(const Duration(milliseconds: 60));
+
+      expect(transport.connectCalls, 2);
+      expect(
+        (adapter.config! as KoiNetworkConnectionConfig).host,
+        '192.168.1.21',
+      );
+      expect(adapter.isReady, isTrue);
+    },
+  );
+
+  test('requires a network configuration', () async {
+    await expectLater(
+      adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      ),
+      throwsA(
+        isA<KoiConnectionException>().having(
+          (error) => error.code,
+          'code',
+          KoiConnectionErrorCode.invalidConfiguration,
+        ),
+      ),
+    );
+  });
+
+  test('returns to disconnected after a transport connect failure', () async {
+    transport.connectError = Exception('socket failed');
+
+    await expectLater(
+      adapter.connect(
+        const KoiNetworkConnectionConfig(
+          deviceName: 'TCP printer',
+          host: '192.168.1.20',
+        ),
+      ),
+      throwsA(isA<KoiConnectionException>()),
+    );
+    expect(adapter.state, KoiConnectionState.disconnected);
+  });
+}
+
+class FakeNetworkTransport implements KoiNetworkTransport {
+  final connections = <FakeNetworkConnection>[];
+  String? lastHost;
+  int? lastPort;
+  int connectCalls = 0;
+  Exception? connectError;
+
+  @override
+  Future<KoiNetworkConnection> connect(
+    String host,
+    int port, {
+    required Duration timeout,
+  }) async {
+    lastHost = host;
+    lastPort = port;
+    connectCalls++;
+    if (connectError != null) throw connectError!;
+    final connection = FakeNetworkConnection();
+    connections.add(connection);
+    return connection;
+  }
+
+  Future<void> dispose() async {
+    for (final connection in connections) {
+      await connection.dispose();
+    }
+  }
+}
+
+class FakeNetworkConnection implements KoiNetworkConnection {
+  FakeNetworkConnection() {
+    responses.onListen = () => inputListenCount++;
+  }
+
+  final responses = StreamController<List<int>>.broadcast();
+  final writes = <List<int>>[];
+  int inputListenCount = 0;
+  int flushCount = 0;
+  Future<void> Function(List<int> bytes)? onWrite;
+
+  @override
+  Stream<List<int>> get input => responses.stream;
+
+  @override
+  Future<void> write(List<int> bytes) async {
+    writes.add(List<int>.from(bytes));
+    await onWrite?.call(bytes);
+  }
+
+  @override
+  Future<void> flush() async {
+    flushCount++;
+  }
+
+  @override
+  Future<void> close() async {
+    if (!responses.isClosed) await responses.close();
+  }
+
+  Future<void> dispose() async {
+    if (!responses.isClosed) await responses.close();
+  }
 }

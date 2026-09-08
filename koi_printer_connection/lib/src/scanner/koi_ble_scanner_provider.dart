@@ -1,42 +1,37 @@
-import 'dart:async';
+// coverage:ignore-file
+// This file only forwards to the universal_ble platform channel. The host
+// builds validate the concrete plugin wiring; scanner policy uses a fake port.
 
-import 'package:flutter_blue_plus/flutter_blue_plus.dart';
-import 'package:koi_printer_connection/koi_printer_connection.dart'
-    show KoiBleScanner;
-import 'package:koi_printer_connection/src/scanner/koi_ble_scanner.dart'
-    show KoiBleScanner;
+import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
+import 'package:universal_ble/universal_ble.dart';
 
-/// BLE 扫描的抽象提供者接口。
-/// 将 FlutterBluePlus 的静态 API 包装为可 Mock 的实例方法，
-/// 使 [KoiBleScanner] 在单元测试中可以注入模拟数据。
-///
-/// Abstract provider interface for BLE scanning.
-/// Wraps FlutterBluePlus's static API into mockable instance methods,
-/// enabling dependency injection in [KoiBleScanner] unit tests.
-abstract class KoiBleScannerProvider {
-  /// 启动 BLE 扫描。
+/// BLE scanning provider used by the BLE scanner.
+abstract interface class KoiBleScannerProvider {
+  /// Starts BLE scanning.
   Future<void> startScan({Duration? timeout});
 
-  /// 获取扫描结果流。
-  Stream<List<ScanResult>> get scanResults;
+  /// Stream of individual scan results.
+  Stream<BleDevice> get scanResults;
 
-  /// 停止 BLE 扫描。
+  /// Stops BLE scanning.
   Future<void> stopScan();
 }
 
-/// 默认实现，委托给真实的 [FlutterBluePlus] 静态 API。
-/// Default implementation that delegates to the real [FlutterBluePlus] statics.
-// coverage:ignore-start
+/// Production provider backed by `universal_ble`.
 class KoiBleScannerProviderImpl implements KoiBleScannerProvider {
+  /// Creates a provider.
+  KoiBleScannerProviderImpl({KoiBleTransport? transport})
+    : _transport = transport ?? UniversalBleTransport();
+
+  final KoiBleTransport _transport;
+
   @override
   Future<void> startScan({Duration? timeout}) =>
-      FlutterBluePlus.startScan(timeout: timeout);
+      _transport.startScan(timeout: timeout);
 
   @override
-  Stream<List<ScanResult>> get scanResults => FlutterBluePlus.scanResults;
+  Stream<BleDevice> get scanResults => _transport.scanStream;
 
   @override
-  Future<void> stopScan() => FlutterBluePlus.stopScan();
+  Future<void> stopScan() => _transport.stopScan();
 }
-
-// coverage:ignore-end

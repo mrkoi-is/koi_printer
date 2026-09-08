@@ -1,17 +1,14 @@
 name: koi_printer_connection_example
 description: Example for koi_printer_connection
 publish_to: 'none'
+resolution: workspace
 
 environment:
-  sdk: ^3.7.0
-  flutter: ">=3.27.0"
+  sdk: ^3.13.2
+  flutter: ">=3.47.2"
 
 dependencies:
   flutter:
     sdk: flutter
   koi_printer_connection:
     path: ../
-
-dependency_overrides:
-  koi_printer_command:
-    path: ../../koi_printer_command

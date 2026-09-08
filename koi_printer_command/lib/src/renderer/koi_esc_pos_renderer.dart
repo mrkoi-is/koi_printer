@@ -255,10 +255,9 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     KoiQrRenderStrategy profileStrategy,
   ) {
     // 优先级: 元素级别显式指定 > profile 策略 > 默认
-    final strategy =
-        element.strategy != KoiQrRenderStrategy.normal
-            ? element.strategy
-            : profileStrategy;
+    final strategy = element.strategy != KoiQrRenderStrategy.normal
+        ? element.strategy
+        : profileStrategy;
 
     return switch (strategy) {
       KoiQrRenderStrategy.normal => [_qrNormal(element)],
@@ -357,8 +356,9 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     // 数据分块 (每 20 字节一块)
     const chunkSize = 20;
     for (var i = 0; i < textBytes.length; i += chunkSize) {
-      final end =
-          (i + chunkSize > textBytes.length) ? textBytes.length : i + chunkSize;
+      final end = (i + chunkSize > textBytes.length)
+          ? textBytes.length
+          : i + chunkSize;
       chunks.add(textBytes.sublist(i, end).toList());
     }
 

@@ -37,9 +37,8 @@ class _DataBindingFieldState extends State<DataBindingField> {
 
   void _determineInitialMode() {
     final text = widget.text;
-    final isExactVariable = RegExp(
-      r'^\{\{([a-zA-Z0-9_.]+)\}\}$',
-    ).hasMatch(text);
+    final isExactVariable = RegExp(r'^\{\{([a-zA-Z0-9_.]+)\}\}$')
+        .hasMatch(text);
     final hasVariables = text.contains('{{') && text.contains('}}');
 
     if (isExactVariable) {
@@ -105,9 +104,9 @@ class _DataBindingFieldState extends State<DataBindingField> {
         ] else if (_modeIndex == 1) ...[
           DropdownButtonFormField<String>(
             isExpanded: true,
-            initialValue: RegExp(
-              r'^\{\{([a-zA-Z0-9_.]+)\}\}$',
-            ).firstMatch(text)?.group(1),
+            initialValue: RegExp(r'^\{\{([a-zA-Z0-9_.]+)\}\}$')
+                .firstMatch(text)
+                ?.group(1),
             decoration: const InputDecoration(
               labelText: '绑定业务字段',
               border: OutlineInputBorder(),
