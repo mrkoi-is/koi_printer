@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class CenterCanvas extends StatelessWidget {
@@ -485,6 +485,7 @@ class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
       processed,
       Colors.black,
       widget.scale,
+      document: state.document as KoiLabelDocument,
     );
 
     if (innerPositioned is! Positioned) {

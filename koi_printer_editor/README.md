@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-blue.svg)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.0-blue.svg)](https://dart.dev)
 [![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_editor` 是 Koi Printer 生态系统的所见即所得（WYSIWYG）零代码可视化模板设计器组件。提供面向业务和运营人员的完整设计工作台，支持小票流式排版与标签绝对坐标排版，并具备数据字段绑定、撤销/重做、双模式实时预览及远程真机打样能力。
@@ -26,7 +26,7 @@
 
 ### 2. 数据绑定与动态渲染
 - 通过 `DataBindingField` 组件，任何文本或条码内容既可以填写静态内容，也可通过双花括号语法绑定业务字段（如 `{{orderId}}`、`{{totalAmount}}`）；
-- 支持列表容器（`KoiTicketForEachElement` / `KoiLabelForEachElement`），可视化设计商品明细行的动态展开。
+- 支持列表容器（`KoiTicketForEachElement` / `KoiLabelForEachElement`），可视化设计商品明细行的动态展开。选中标签循环后，新组件会加入循环。可在右侧编辑或删除子项，点击“退出循环，添加顶层组件”恢复普通添加。循环内的绝对坐标不会自动平移。
 
 ### 3. 双模式预览系统
 - **设计态（Edit Mode）**：显示占位符与布局锚点，方便精确调整对齐与间距；
@@ -38,7 +38,7 @@
 
 ### 5. 远程真机即时打样
 - 内置 `RemotePrintDialog` 与可注入的 `KoiTemplateRepository`，默认存入本地模板库；
-- 通过 WebSocket 连接 SDK example 的“接收打样”页面，再由该页面选择的打印机执行；显示接收与传输回执，支持查询和取消。
+- 通过 WebSocket 连接 SDK example 的“接收打样”页面，再由该页面选择的打印机执行；显示接收与传输回执，支持查询和取消。结果未知或可能部分出纸时，先查询原作业或核对打印结果，再决定是否重新发送。
 
 ---
 
@@ -56,12 +56,12 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
 
 ## 快速集成
 
-宿主应用需在自己的 `pubspec.yaml` 设置 `flutter.uses-material-design: true`，并声明示例直接导入的 `provider` 依赖。
+宿主应用需在自己的 `pubspec.yaml` 设置 `flutter.uses-material-design: true`，并声明示例直接导入的 `provider` 和 `material_ui: ^1.11.1` 依赖。
 
 在 Flutter 项目中将编辑器作为 Widget 嵌入页面：
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:koi_printer_editor/koi_printer_editor.dart';
 import 'package:provider/provider.dart';
 
@@ -101,7 +101,7 @@ class MyTemplateEditorPage extends StatelessWidget {
 
 ## 0.1.x → 0.3.0 升级指南
 
-- 本包已升级并适配 Pub Workspace 单一工作区与 Flutter 3.47.2 / Dart 3.13.2；
+- 本包已升级并适配 Pub Workspace 单一工作区与 Flutter 3.50.1 / Dart 3.14.0；
 - 依赖的底层指令模型和连接层已更新至 0.3.0；
 - 历史模板按旧格式规则读取，保存时写入 Manifest v2；历史未保存的字段无法恢复时会显示迁移诊断。
 - 公开 API 和局域网打样协议已有破坏性调整，客户端与接收端需同步使用 0.3.0，不能将“旧模板可读”理解为旧协议完全兼容。

@@ -1,8 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/left_palette.dart';
+import 'package:koi_printer_editor/widgets/right_inspector.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -63,6 +64,83 @@ void main() {
       }
 
       expect(state.elements.length, greaterThan(5));
+    });
+
+    testWidgets('Label loop edits and expands its own children', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(1440, 1300));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final state = EditorState()..setExplicitLabelMode(true);
+      addTearDown(state.dispose);
+      await tester.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: state,
+          child: const MaterialApp(
+            home: Scaffold(
+              body: Row(
+                children: [
+                  Expanded(child: LeftPalette()),
+                  RightInspector(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      Future<void> tap(String label) async {
+        final item = find.text(label);
+        await tester.ensureVisible(item);
+        await tester.tap(item);
+        await tester.pumpAndSettle();
+      }
+
+      await tap('循环列表容器 (ForEach)');
+      final id = state.selectedElementId;
+      await tap('绝对文本 (Text)');
+      await tap('触发打印 (Print)');
+      KoiLabelForEachElement loop() =>
+          state.elements.last.element as KoiLabelForEachElement;
+      expect(state.elements, hasLength(2)); // Setup and loop
+      expect(state.selectedElementId, id);
+      expect(loop().templates, hasLength(2));
+      state.undo();
+      expect(loop().templates.single, isA<KoiPositionedTextElement>());
+      state.redo();
+      await tester.pumpAndSettle();
+      await tap('1. PositionedText');
+      await tester.enterText(
+        find.widgetWithText(TextFormField, '示例文本'),
+        '{{name}}',
+      );
+      await tester.pumpAndSettle();
+      final expanded =
+          const KoiTemplateEngine().expand(state.document, {
+                'items': [
+                  {'name': 'A'},
+                  {'name': 'B'},
+                ],
+              }).document
+              as KoiLabelDocument;
+      expect(
+        expanded.elements.whereType<KoiPositionedTextElement>().map(
+          (e) => e.text,
+        ),
+        ['A', 'B'],
+      );
+      expect(expanded.elements.whereType<KoiLabelPrintElement>(), hasLength(2));
+      await tap('删除循环子项');
+      expect(loop().templates.single, isA<KoiLabelPrintElement>());
+      state.undo();
+      await tester.pumpAndSettle();
+      expect(
+        (loop().templates.first as KoiPositionedTextElement).text,
+        '{{name}}',
+      );
+      await tap('退出循环，添加顶层组件');
+      await tap('绝对文本 (Text)');
+      expect(state.elements, hasLength(3));
+      expect(state.elements.last.element, isA<KoiPositionedTextElement>());
     });
 
     testWidgets('Adds label elements in label mode', (tester) async {

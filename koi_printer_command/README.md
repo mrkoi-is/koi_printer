@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
-[![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.0-blue.svg)](https://dart.dev)
 [![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_command` 是 Koi Printer 生态系统的核心指令模型与渲染引擎包。纯 Dart 实现，无任何 Flutter UI 或平台硬件依赖，可跨平台运行于 Flutter 应用、服务端 Dart 后端或 CLI 命令行工具中。
@@ -143,5 +143,5 @@ final KoiPrintDocument restoredDoc = koiPrintDocumentFromJson(jsonMap);
 
 在 0.3.0 版本中：
 - 渲染器返回带诊断的 KoiRenderResult；文档读取兼容旧 JSON、保存为 v2，API 变更见迁移说明；
-- 项目适配了 Pub Workspace 依赖管理与 Dart 3.13.2 特性；
+- 项目适配了 Pub Workspace 依赖管理与 Dart 3.14.0 特性；
 - 若您使用 `koi_printer` 门面包，标签元素中的 `KoiLabelPrintElement` 拷贝数将由队列统一收敛管理，底层指令渲染保持独立可用。

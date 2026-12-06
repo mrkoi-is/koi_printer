@@ -24,6 +24,7 @@ export 'src/model/koi_print_result.dart';
 export 'src/model/koi_template_scope.dart';
 export 'src/model/koi_types.dart';
 // 渲染器
+export 'src/renderer/koi_codepage.dart' show koiLabelEncoding;
 export 'src/renderer/koi_command_renderer.dart';
 export 'src/renderer/koi_cpcl_renderer.dart';
 export 'src/renderer/koi_esc_pos_renderer.dart';

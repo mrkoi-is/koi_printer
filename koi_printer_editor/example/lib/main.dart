@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:koi_printer_editor/editor_screen.dart';
 import 'package:koi_printer_editor/mock_templates.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/utils/template_loader.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -16,6 +16,8 @@ class KoiPrinterEditorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // google_fonts still exposes the SDK's legacy Material TextTheme.
+    final inter = GoogleFonts.inter().fontFamily;
     return MaterialApp(
       title: 'Koi Printer Studio',
       debugShowCheckedModeBanner: false,
@@ -24,7 +26,7 @@ class KoiPrinterEditorApp extends StatelessWidget {
           seedColor: Colors.blueAccent,
         ),
         useMaterial3: true,
-        textTheme: GoogleFonts.interTextTheme(Theme.of(context).textTheme),
+        fontFamily: inter,
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -32,7 +34,7 @@ class KoiPrinterEditorApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
-        textTheme: GoogleFonts.interTextTheme(ThemeData.dark().textTheme),
+        fontFamily: inter,
       ),
       home: const _BootstrapScreen(),
     );

@@ -72,6 +72,8 @@ class KoiRemotePrintClient {
     try {
       await channel.ready.timeout(connectTimeout);
       if (_cancelRequested) {
+        // Cancelling a lookup says nothing about the original print job.
+        if (queryOnly) return {'requestId': id, 'status': 'unknown'};
         return {
           'requestId': id,
           'status': 'cancelled',

@@ -1,9 +1,9 @@
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class LeftPalette extends StatelessWidget {
@@ -67,9 +67,10 @@ class _ComponentsTab extends StatelessWidget {
     }
 
     final selected = state.selectedElement;
-    final parentId = (selected?.element is KoiTicketForEachElement)
-        ? selected!.id
-        : null;
+    final parentId = switch (selected?.element) {
+      KoiTicketForEachElement() || KoiLabelForEachElement() => selected!.id,
+      _ => null,
+    };
     state.execute(
       AddElementCommand(
         EditorElement(id: _genId(), element: element),

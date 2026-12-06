@@ -339,9 +339,33 @@ KoiRenderResult koiCompile(
     if (e is KoiTicketForEachElement || e is KoiLabelForEachElement) {
       fail('unexpandedTemplate', 'Expand template before rendering', path);
     }
-    if (e is KoiTextRowElement &&
-        (e.columns.isEmpty || e.columns.any((c) => c.ratio <= 0))) {
-      fail('invalidRatio', 'Column weights must be positive', path, 'columns');
+    // Validate original strings before layout can truncate a column or repeat
+    // a divider. Only regular text may contain LF or CRLF line breaks.
+    void checkText(String value, String property, {bool multiline = false}) {
+      final text = multiline ? value.replaceAll('\r\n', '\n') : value;
+      if (text.codeUnits.any(
+        (c) => c == 127 || (c < 32 && !(multiline && c == 10)),
+      )) {
+        fail('invalidText', 'Control character in ticket text', path, property);
+      }
+    }
+
+    if (e is KoiTextElement) {
+      checkText(e.text, 'text', multiline: true);
+    } else if (e is KoiDividerElement) {
+      checkText(e.char, 'char');
+    } else if (e is KoiTextRowElement) {
+      if (e.columns.isEmpty || e.columns.any((c) => c.ratio <= 0)) {
+        fail(
+          'invalidRatio',
+          'Column weights must be positive',
+          path,
+          'columns',
+        );
+      }
+      for (var j = 0; j < e.columns.length; j++) {
+        checkText(e.columns[j].text, 'columns[$j].text');
+      }
     }
     if (e is KoiQrCodeElement) {
       final strategy = forceQrStrategy

@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 abstract class ElementInspectorBuilder<T extends KoiPrintElement> {
@@ -10,6 +10,11 @@ abstract class ElementInspectorBuilder<T extends KoiPrintElement> {
   /// 封装便捷的更新钩子。从 EditorState 获取最新元素作为 oldElement，
   /// 避免闭包捕获的过期引用导致 Undo 链断裂。
   void update(BuildContext context, String elementId, T newElement) {
+    final nested = context.getInheritedWidgetOfExactType<_NestedInspector>();
+    if (nested != null) {
+      nested.onUpdate(newElement);
+      return;
+    }
     final state = context.read<EditorState>();
     final current = state.elements.where((e) => e.id == elementId).firstOrNull;
     if (current == null) return;
@@ -21,6 +26,16 @@ abstract class ElementInspectorBuilder<T extends KoiPrintElement> {
       ),
     );
   }
+}
+
+// A loop child has no independent manifest ID. Write changes through the
+// parent's inspector so the whole loop is one undoable document element.
+class _NestedInspector extends InheritedWidget {
+  const _NestedInspector({required this.onUpdate, required super.child});
+  final ValueChanged<KoiPrintElement> onUpdate;
+
+  @override
+  bool updateShouldNotify(_NestedInspector oldWidget) => false;
 }
 
 class InspectorRegistry {
@@ -47,10 +62,17 @@ class InspectorRegistry {
   Widget buildInspector(
     BuildContext context,
     String elementId,
-    KoiPrintElement element,
-  ) {
+    KoiPrintElement element, {
+    ValueChanged<KoiPrintElement>? onUpdate,
+  }) {
     final builder = _builders[element.runtimeType];
     if (builder != null) {
+      if (onUpdate != null) {
+        return _NestedInspector(
+          onUpdate: onUpdate,
+          child: Builder(builder: (ctx) => builder(ctx, elementId, element)),
+        );
+      }
       return builder(context, elementId, element);
     }
     return const Padding(

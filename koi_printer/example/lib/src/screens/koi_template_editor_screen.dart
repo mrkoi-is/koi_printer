@@ -1,8 +1,8 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 打印文档编辑器 — 支持拖拽排序 + JSON 导入导出。
 /// Gaps 11 & 12: ReorderableListView + JSON import/export.

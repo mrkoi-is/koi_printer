@@ -1,29 +1,21 @@
-# Koi Printer 审计修复路线与验证状态
+# Koi Printer 0.3.0 路线与验证状态
 
-> 最新修复：CHG-01/02已完成本地修复，一轮794项测试通过。见[本轮报告](docs/remediation/0.3.0/change-review-fixes/REPORT.md)。后文保留历史阶段记录。
+开发与 CI 使用 Flutter 3.50.1 和 Dart 3.14.0，版本见 [.fvmrc](.fvmrc)。四包共享根锁文件。最低 SDK 约束与本次使用的开发工具链分别管理。
 
-> 当前最新：发布复核12项已完成本地修复，一轮786项测试通过。见[修复报告](docs/remediation/0.3.0/release-fixes/REPORT.md)。下文保留各历史阶段记录。
+## 当前进展
 
-当前本地工作版本为 **0.3.0**，环境为 Flutter 3.47.2 / Dart 3.13.2。工作范围是四模块审计的 33 项修复与本地验证，**未发布、未部署、未推送**。此前“0.2.0 发布就绪”“全部就绪”的说明已失效。
+- 示例的小票测试使用 ESC/POS，六种寄件标签使用 TSPL 原生倍率与条码。发送前核对已保存的设备、界面选择和当前连接，切换期间拒绝向旧设备写入。整批文档先预检，界面根据传输回执提示结果。离线任务不会在重连时自动补印。
+- 普通小票文本拒绝协议控制字符，保留 LF 和 CRLF 换行。TSPL 多行文本只在行间计入间距。标签二维码预览沿用标签代码页，默认为 GBK。
+- 标签循环可添加、编辑、删除子项并撤销。远程打样绑定启动时的设备会话。结果未知或可能已部分打印时保留请求 ID，先查询原作业或核对出纸。
+- 编译和测试用例可从[贡献指南](CONTRIBUTING.md)进入。运行 `python3 tool/run_quality.py --repeat 1` 可重建本地检查记录，默认输出到 `build/quality/`。历史 794 项测试记录对应本轮修复前的代码。
 
-## 当前依据
+## 验证范围
 
-- [完整代码审核报告](docs/reviews/2026-11-11/完整代码审核报告.md) 和 [33 项原始 findings](docs/reviews/2026-11-11/findings.json) 是历史基线，不将观察性探针通过当成修复证明。
-- [修复进度](docs/remediation/0.3.0/PROGRESS.md) 记录实施状态和检查中发现的问题。
-- [逐项闭环](docs/remediation/0.3.0/RESOLUTIONS.md) 与 [机器可读处置](docs/remediation/0.3.0/resolutions.json) 对应每个原始 ID。
-- [API/数据迁移](docs/remediation/0.3.0/MIGRATION.md)、[协议能力表](docs/remediation/0.3.0/CAPABILITIES.md)、[硬件验收记录](docs/remediation/0.3.0/HARDWARE.md) 分别说明新行为、明确拒绝的能力和未验证设备。
+2026-12-06 本地完整检查通过，共 813 项测试。指令包 292 项、连接包 93 项、SDK 249 项、编辑器 158 项、SDK 示例 21 项。四包行覆盖率依次为 94.52%、92.50%、93.11% 和 92.80%。格式检查、静态分析和编辑器 Web 构建通过。示例测试使用真实队列与渲染器，传输层使用模拟设备。
 
-## 验证状态
+[API 与数据迁移](docs/remediation/0.3.0/MIGRATION.md)记录兼容行为，[协议能力表](docs/remediation/0.3.0/CAPABILITIES.md)列出支持和拒绝的参数组合。每个包的业务源码行覆盖率门槛为 90%，桥接文件等例外见 [coverage_policy.json](tool/coverage_policy.json)。
 
-历史审计基线为 580 项测试通过，但覆盖率曾遗漏编辑器主体，原数字不能继续当作当前质量指标。当前以清理旧产物、逐包完整业务源码清单、每包 90% 门槛、源码哈希及退出码为准。
-
-最终冻结源码（含首次使用路由与点号字段修复）已连续三轮通过四包与 SDK 示例检查，共 768 项测试；每包均超过 90% 门槛，详见 [本地验收报告](docs/remediation/0.3.0/RESULT.md)、[三轮退出码](docs/remediation/0.3.0/evidence/checks.json) 与 [源码哈希](docs/remediation/0.3.0/evidence/source-sha256.json)。这些是本地证据，不代表远端 GitHub CI 成功。
-
-历史 [preflight 记录](docs/remediation/0.3.0/preflight/checks.json) 中 SDK 曾失败，资产核查前已验收的 765 项快照另存于 [accepted-765-before-assets](docs/remediation/0.3.0/accepted-765-before-assets/SNAPSHOT.md)。各次运行不拼接为最终通过。
-
-覆盖率源码清单包括未执行的业务文件；三个原生桥接层文件以及声明/私有工具构造器例外在 [coverage_policy.json](tool/coverage_policy.json) 明确列出。编辑器主体没有排除，门槛没有降低。单包达到门槛仍需逐文件审查，完全未测的实际业务路径应补行为用例。
-
-仓库包含 [GitHub Actions 配置](.github/workflows/ci.yml)。**本轮没有远端 GitHub CI 成功证据**；本地检查通过和 CI 配置存在都不等于 GitHub Actions 已全绿。
+[GitHub Actions](.github/workflows/ci.yml) 和本地质量脚本均检查静态分析、示例、测试与覆盖率。物理出纸、扫码、尺寸及传输中断需按[硬件验收记录](docs/remediation/0.3.0/HARDWARE.md)单独验证。优先验证 TP805 小票和 Q5BT 标签，再扩大设备矩阵。
 
 ## 实施路线
 
@@ -47,19 +39,3 @@
 全部实体设备验收仍待执行，包括 ESC/POS 58/80mm、TSPL 间隙/黑标/连续纸、CPCL 203/300dpi，及 BLE、经典蓝牙、TCP。USB 适配、云模板中心和更广的厂商方言不属于本轮完成承诺，后续应按实际需求单独立项。
 
 本地验收完成后仍不能据此宣称发布就绪。实际发布需要用户明确提出，届时再确认远端 CI、包发布检查、目标平台原生构建与设备验证结果；本轮不执行这些外部动作。
-
-## 非发布分发核实
-
-四包 dry-run 已执行但存在警告；按实际 Pub 文件清单复制到仓库外的路径消费者通过，真实 hosted 0.3.0 解析未通过。细节见 [分发验收](docs/remediation/0.3.0/distribution/REPORT.md)。没有更改账号或上传包。
-
-## 字体与应用资源核查
-
-Sarasa Mono SC 1.0.37 已与官方发布包逐字节核对，OFL 原文和归属进入 Pub/Web 产物，CupertinoIcons 缺失资源警告已消除。字体保持未裁剪；体积及首次无缓存传输估算见 [资源核查报告](docs/remediation/0.3.0/font-review/REPORT.md)。有限桌面视觉证据见首次使用报告；首帧延迟没有实测证据。
-
-## 首次使用验收
-
-已在本地浏览器走通模板加载、中文示例预览及非法 JSON 提示，并修复 Provider 路由与点号 Schema 的两处问题。仓库外 README smoke 6 项通过；最终源码重新完成三轮 768 项验收。Noto 缺字回退警告、窄窗口和硬件限制保持可见，见 [首次使用报告](docs/remediation/0.3.0/first-use/REPORT.md)。
-
-## Noto 首次使用警告续查
-
-已确认触发字符为切纸装饰中的 U+FE0F，改用已有 Material 图标。中文字体与原生打印字节不变，正式 Web 的首屏、预览、模板数据和刷新检查无回退警告。该小修另完成一轮 769 项质量检查；历史三轮 768 项基线保留，见 [Noto 报告](docs/remediation/0.3.0/noto-fallback/REPORT.md)。

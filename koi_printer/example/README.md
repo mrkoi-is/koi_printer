@@ -9,7 +9,7 @@
 1. **双机独立绑定与管理 (`KoiDeviceManagementScreen`)**：
    - 支持独立绑定一台 **小票打印机 (Ticket)** 与一台 **标签打印机 (Label)**；
    - 实时展示连接状态（未连接、连接中、已就绪、出错）；
-   - 支持解绑、重新连接与切换设备。
+   - 支持解绑、重新连接与切换设备。切换时等待目标连接就绪再打印，离线任务不会自动补印。
 2. **设备发现与扫描 (`KoiScannerScreen`)**：
    - 扫描周围的低功耗蓝牙（BLE）打印机；
    - 查询已配对的经典蓝牙（Classic Bluetooth SPP / iOS MFi）设备；
@@ -18,15 +18,15 @@
    - **寄存凭条 (`KoiDepositTemplate`)**：包含大字号取件码、居中二维码与全切刀；
    - **原返取货单 (`KoiDeliveryNoteTemplate`)**：演示带客户联与存根联的复合多联小票；
    - **提货单 (`KoiReceiverTicketTemplate`)**：演示根据业务配置动态决定是否打印存根联；
-   - **面单标签 (`KoiSenderLabelTemplate`)**：演示 TSPL 绝对坐标排版。
+   - **面单标签 (`KoiSenderLabelTemplate`)**：演示六种 TSPL 绝对坐标排版。小票测试使用 ESC/POS，标签测试和标签预览使用 TSPL。
 4. **所见即所得模板编辑器集成 (`KoiTemplateEditorScreen`)**：
    - 支持在移动端/桌面端直接编辑小票元素；
    - 按点宽和 DPI 预览；原生字体、固件码图与机械进纸是近似；
    - 支持导入与导出 JSON 格式模板。
 5. **局域网接收打样**：
-   - 从首页的“接收局域网打样”进入，选择已连接打印机并启动接收；
+   - 从首页的“接收打样”进入，选择已连接打印机并启动接收；
    - 显示真实 WebSocket 地址，编辑器可连接发送完整 Manifest；
-   - 支持 accepted/transferred/failed/cancelled 回执、去重及原 requestId 查询。
+   - 支持 accepted/transferred/failed/cancelled 回执、去重及原 requestId 查询。更换或重连打印机后需重新启动接收。
 6. **硬件扫码枪全局监听**：
    - 演示如何使用 `KoiKeyboardScanner` 在后台监听物理 USB/蓝牙扫码枪的高速键入并捕获条形码。
 

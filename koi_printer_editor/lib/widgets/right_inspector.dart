@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart'; // 需要导出相关模型类
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
@@ -26,6 +25,7 @@ import 'package:koi_printer_editor/widgets/inspectors/raw_command_element_inspec
 import 'package:koi_printer_editor/widgets/inspectors/text_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/text_row_element_inspector.dart';
 import 'package:koi_printer_editor/widgets/inspectors/ticket_for_each_element_inspector.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class RightInspector extends StatefulWidget {

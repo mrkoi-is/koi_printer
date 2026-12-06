@@ -4,7 +4,7 @@ import argparse,datetime,hashlib,json,os,shutil,subprocess,time
 from coverage_start import start
 from pathlib import Path
 root=Path(__file__).resolve().parent.parent
-p=argparse.ArgumentParser();p.add_argument('--repeat',type=int,default=1);p.add_argument('--output',default='docs/remediation/0.3.0/evidence');p.add_argument('--skip-static',action='store_true');args=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--repeat',type=int,default=1);p.add_argument('--output',default='build/quality');p.add_argument('--skip-static',action='store_true');args=p.parse_args()
 if args.repeat<1:raise SystemExit('--repeat must be positive')
 output=(root/args.output).resolve();output.mkdir(parents=True,exist_ok=True)
 env=dict(os.environ);env['PUB_HOSTED_URL']='https://pub.dev'
@@ -24,7 +24,10 @@ def snapshot():
    files+=list((base/folder).rglob('*.dart'))
   files.append(base/'pubspec.yaml')
   files+=list((base/'assets').rglob('*')) if (base/'assets').exists() else []
-  files+=list((base/'example').rglob('*.dart')) if (base/'example').exists() else []
+  example=base/'example'
+  if (example/'pubspec.yaml').is_file(): files.append(example/'pubspec.yaml')
+  for folder in ['lib','test','bin']:
+   files+=list((example/folder).rglob('*.dart'))
  files += [root/'pubspec.yaml',root/'pubspec.lock']
  files += list((root/'tool').glob('*.py'))
  files += list((root/'tool').glob('*.json'))
@@ -36,6 +39,7 @@ if not args.skip_static:
  run('format',['dart','format','--output=none','--set-exit-if-changed','koi_printer_command','koi_printer_connection','koi_printer','koi_printer_editor'])
  run('analyze',['flutter','analyze','--no-pub'])
  run('analyze-sdk-example',['flutter','analyze','--no-pub'],root/'koi_printer/example')
+ run('analyze-other-examples',['flutter','analyze','--no-pub','koi_printer_editor/example/lib','koi_printer_connection/example/lib'])
  run('coverage-gate-contract',['python3','-m','unittest','tool.test_coverage_gate'])
 initial=snapshot();(output/'source-sha256.json').write_text(json.dumps(initial,indent=2)+'\n')
 for iteration in range(1,args.repeat+1):

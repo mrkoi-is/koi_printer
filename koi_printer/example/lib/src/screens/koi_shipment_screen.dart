@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
 import 'package:koi_printer_example/src/template/ticket/koi_shipment_template.dart';
+import 'package:material_ui/material_ui.dart';
 
 // ═══════════════════════════════════════════════════════════
 // 数据源 — 来自表格截图的襄阳批次

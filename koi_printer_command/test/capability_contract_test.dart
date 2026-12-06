@@ -120,6 +120,83 @@ void main() {
       }
     },
   );
+  test('ESC/POS rejects control characters in ordinary text before layout', () {
+    for (final code in [...List.generate(32, (i) => i), 127]) {
+      final control = String.fromCharCode(code);
+      for (final (element, property) in <(KoiTicketElement, String)>[
+        if (code != 10) (KoiTextElement(text: 'A${control}B'), 'text'),
+        (
+          KoiTextRowElement(
+            columns: [
+              const KoiTextColumn(text: 'first'),
+              KoiTextColumn(text: '${'x' * 80}$control'),
+            ],
+          ),
+          'columns[1].text',
+        ),
+        (KoiDividerElement(char: control), 'char'),
+      ]) {
+        final result = const KoiEscPosRenderer().render(
+          KoiTicketDocument(
+            elements: [
+              const KoiTextElement(text: 'valid'),
+              element,
+            ],
+          ),
+        );
+        expect(result.chunks, isEmpty, reason: 'code $code in $property');
+        final diagnostic = result.diagnostics.single;
+        expect(diagnostic.code, 'invalidText');
+        expect(diagnostic.path, 'elements[1]');
+        expect(diagnostic.property, property);
+      }
+    }
+  });
+  test('ESC/POS keeps text line breaks and explicitly supplied raw bytes', () {
+    final result = const KoiEscPosRenderer().render(
+      const KoiTicketDocument(
+        elements: [
+          KoiTextElement(text: 'A\nB\r\nC'),
+          KoiRawBytesElement([0x1b, 0x40, 0x1d, 0x56, 0x30]),
+        ],
+      ),
+    )..throwIfInvalid();
+    final output = String.fromCharCodes(result.expand((chunk) => chunk));
+    expect(output, contains('A\nB\r\nC'));
+    expect(output, endsWith('\x1b@\x1dV0'));
+  });
+  test('TSPL counts spacing between lines only and clips excess rows', () {
+    for (final (height, scale, rotation, second) in [
+      (50, 1, 0, '10,46'),
+      (98, 2, 90, '60,20'),
+    ]) {
+      final result = const KoiTsplRenderer().render(
+        KoiLabelDocument(
+          elements: [
+            const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+            KoiLabelBlockTextElement(
+              x: 10,
+              y: 20,
+              width: 60,
+              height: height,
+              text: 'A\nB\nC',
+              yScale: scale,
+              rotation: rotation,
+              space: 2,
+            ),
+          ],
+        ),
+      )..throwIfInvalid();
+      final blocks = result.chunks
+          .map(String.fromCharCodes)
+          .where((line) => line.startsWith('BLOCK '))
+          .toList();
+      expect(blocks, hasLength(2));
+      expect(blocks.first, endsWith('"A"\r\n'));
+      expect(blocks.last, startsWith('BLOCK $second,60,${24 * scale},'));
+      expect(blocks.last, endsWith('"B"\r\n'));
+    }
+  });
   test('multiline block text creates closed parameter lines in TSPL', () {
     final result = const KoiTsplRenderer().render(
       const KoiLabelDocument(

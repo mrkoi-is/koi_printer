@@ -13,4 +13,5 @@ dependencies:
   google_fonts: ^8.1.0
   koi_printer_editor:
     path: ../
+  material_ui: ^1.11.1
   provider: ^6.1.5+1

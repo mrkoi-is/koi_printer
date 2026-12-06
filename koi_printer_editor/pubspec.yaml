@@ -21,6 +21,7 @@ dependencies:
   google_fonts: ^8.1.0
   koi_printer: ^0.3.0
   koi_printer_command: ^0.3.0
+  material_ui: ^1.11.1
   provider: ^6.1.5+1
   shared_preferences: ^2.5.5
   web_socket_channel: ^3.0.3

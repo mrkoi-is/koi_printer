@@ -2,12 +2,56 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:barcode_widget/barcode_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
+  testWidgets('label QR module count follows the selected byte encoding', (
+    tester,
+  ) async {
+    const data = '测试中文运单';
+    for (final page in [null, 'UTF-8', '437']) {
+      final document = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30, codepage: page),
+          const KoiPositionedQrCodeElement(
+            x: 0,
+            y: 0,
+            data: data,
+            cellSize: 4,
+            eccLevel: 'M',
+          ),
+        ],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: KoiPreviewRenderer.build(
+              document: document,
+              paperWidthPx: 400,
+            ),
+          ),
+        ),
+      );
+      if (page == '437') {
+        expect(find.text('二维码编码不支持'), findsOneWidget);
+        expect(find.byType(QrImageView), findsNothing);
+        continue;
+      }
+      final bytes = page == null ? koiGbk.encode(data) : utf8.encode(data);
+      final code = QrCode.fromUint8List(
+        data: Uint8List.fromList(bytes),
+        errorCorrectLevel: QrErrorCorrectLevel.M,
+      );
+      final view = tester.widget<QrImageView>(find.byType(QrImageView));
+      expect(
+        view.size,
+        closeTo(4 * code.moduleCount * 3.78 * 25.4 / 203, 0.001),
+      );
+    }
+  });
   testWidgets(
     'cut marker uses the bundled icon font without an emoji selector',
     (

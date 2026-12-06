@@ -35,6 +35,7 @@ dependencies:
     sdk: flutter
   koi_printer:
     path: ..
+  material_ui: ^1.11.1
   provider: ^6.1.5+1
   shared_preferences: ^2.5.4
 

@@ -4,7 +4,7 @@
 ![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)
 全新架构的 V4 打印机聚合防腐层门面包。彻底替代旧版 `xii_bluetooth`。
 
-当前版本为 0.3.0，基于 Flutter 3.47.2 / Dart 3.13.2。连接层使用
+当前版本为 0.3.0，基于 Flutter 3.50.1 / Dart 3.14.0。连接层使用
 `universal_ble` 2.3.0、`flutter_classic_bluetooth` 1.2.0 和结构化 TCP
 `host + port` 配置；USB 仍未实现。
 
@@ -77,10 +77,12 @@ await manager.connectTicketPrinter(
 
 ### 3. 所见即所得的预览
 
+宿主示例直接依赖 `material_ui: ^1.11.1`，请在应用的 `pubspec.yaml` 中声明。
+
 开发和调试时，可以直接把文档渲染到屏幕上：
 
 ```dart
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:koi_printer/koi_printer.dart';
 
 class PrinterPreview extends StatelessWidget {

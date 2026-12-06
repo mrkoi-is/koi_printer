@@ -24,6 +24,20 @@ void main() {
       ],
     };
 
+    for (final style in KoiLabelStyle.values) {
+      test('renders ${style.name} as a complete TSPL label', () {
+        final config = KoiPrintConfig(labelStyle: style);
+        final doc = template.build(mockData, config).single;
+        final output = const KoiTsplRenderer().render(doc);
+        expect(output.isValid, isTrue, reason: output.diagnostics.join('\n'));
+        final text = String.fromCharCodes(output.expand((chunk) => chunk));
+        expect(text, contains('SIZE 80 mm, 50 mm'));
+        expect(text, contains('BARCODE '));
+        expect(text, contains(mockData['waybillNo']));
+        expect(text.trim(), endsWith('PRINT 1'));
+      });
+    }
+
     test('builds style 1 document', () {
       const config = KoiPrintConfig();
       final docs = template.build(mockData, config);

@@ -2,6 +2,7 @@ import 'package:koi_printer/koi_printer.dart';
 
 /// TMS 货物标签模板 — 80mm x 50mm (支持 6 种样式切换)
 /// 常用于物流中转站的货物分拣标签。
+/// TSPL 的 TSS24.BF2 采用 24 点字模，标题通过原生整数倍率放大。
 class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
   const KoiSenderLabelTemplate();
 
@@ -60,20 +61,24 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           height: 90,
           thickness: 4,
         ),
-        const KoiPositionedTextElement(x: 20, y: 25, text: '到站:', fontSize: 48),
+        const KoiPositionedTextElement(
+          x: 20,
+          y: 25,
+          text: '到站:',
+          xScale: 2,
+          yScale: 2,
+        ),
         KoiPositionedTextElement(
           x: 160,
           y: 15,
           text: receiverCity,
-          fontSize: 64,
-          bold: true,
+          xScale: 3,
+          yScale: 3,
         ),
         KoiPositionedTextElement(
           x: 420,
           y: 25,
           text: routeNo,
-          fontSize: 32,
-          bold: true,
         ),
         KoiPositionedTextElement(
           x: 420,
@@ -82,13 +87,17 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
         ),
 
         // 中间区域: 条码
-        KoiPositionedBarcodeElement(x: 60, y: 120, data: waybillNo, height: 80),
+        KoiPositionedBarcodeElement(
+          readable: 0,
+          x: 60,
+          y: 120,
+          data: waybillNo,
+          height: 80,
+        ),
         KoiPositionedTextElement(
           x: 180,
           y: 210,
           text: waybillNo,
-          fontSize: 32,
-          bold: true,
         ),
 
         // 分割线
@@ -99,7 +108,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 20,
           y: 280,
           text: '收件:',
-          fontSize: 32,
         ),
         KoiLabelBlockTextElement(
           x: 110,
@@ -118,8 +126,8 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 500,
           y: 310,
           text: totalPackages,
-          fontSize: 48,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
 
         const KoiLabelPrintElement(),
@@ -158,15 +166,11 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 20,
           y: 20,
           text: '【双码核验寄件单】',
-          fontSize: 28,
-          bold: true,
         ),
         KoiPositionedTextElement(
           x: 420,
           y: 20,
           text: '件数: $totalPackages',
-          fontSize: 28,
-          bold: true,
         ),
 
         KoiPositionedQrCodeElement(x: 30, y: 80, data: waybillNo),
@@ -174,15 +178,14 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
         KoiPositionedTextElement(
           x: 230,
           y: 80,
-          text: '$senderCity ➔ $receiverCity',
-          fontSize: 44,
-          bold: true,
+          text: '$senderCity→$receiverCity',
+          xScale: 2,
+          yScale: 2,
         ),
         KoiPositionedTextElement(
           x: 230,
           y: 140,
           text: '路由: $routeNo',
-          fontSize: 32,
         ),
         KoiLabelBlockTextElement(
           x: 230,
@@ -194,13 +197,17 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
 
         const KoiLabelLineElement(x: 10, y: 240, width: 620, height: 3),
 
-        KoiPositionedBarcodeElement(x: 80, y: 260, data: waybillNo, height: 70),
+        KoiPositionedBarcodeElement(
+          readable: 0,
+          x: 80,
+          y: 260,
+          data: waybillNo,
+          height: 70,
+        ),
         KoiPositionedTextElement(
           x: 200,
           y: 345,
           text: waybillNo,
-          fontSize: 28,
-          bold: true,
         ),
 
         const KoiLabelPrintElement(),
@@ -238,8 +245,8 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 30,
           y: 25,
           text: '到站: $receiverCity',
-          fontSize: 56,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
         const KoiLabelReverseElement(x: 10, y: 10, width: 620, height: 100),
 
@@ -247,34 +254,35 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 30,
           y: 125,
           text: '司机: $driver',
-          fontSize: 32,
         ),
         KoiPositionedTextElement(
           x: 350,
           y: 125,
           text: '区位: $location',
-          fontSize: 32,
-          bold: true,
         ),
 
         const KoiLabelLineElement(x: 10, y: 175, width: 620, height: 3),
 
-        KoiPositionedBarcodeElement(x: 50, y: 190, data: waybillNo, height: 90),
+        KoiPositionedBarcodeElement(
+          readable: 0,
+          x: 50,
+          y: 190,
+          data: waybillNo,
+          height: 90,
+        ),
         KoiPositionedTextElement(
           x: 180,
           y: 290,
           text: waybillNo,
-          fontSize: 32,
-          bold: true,
         ),
 
         const KoiLabelLineElement(x: 10, y: 330, width: 620, height: 3),
         KoiPositionedTextElement(
           x: 30,
-          y: 342,
+          y: 336,
           text: '总包数: $totalPackages 件',
-          fontSize: 36,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
 
         const KoiLabelPrintElement(),
@@ -312,14 +320,11 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 25,
           y: 25,
           text: '[寄件信息]',
-          fontSize: 28,
-          bold: true,
         ),
         KoiPositionedTextElement(
           x: 25,
           y: 65,
           text: '寄件: $senderName',
-          fontSize: 26,
         ),
 
         const KoiLabelLineElement(x: 10, y: 110, width: 310, height: 2),
@@ -328,21 +333,16 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 25,
           y: 125,
           text: '[收件信息]',
-          fontSize: 28,
-          bold: true,
         ),
         KoiPositionedTextElement(
           x: 25,
           y: 165,
           text: '收件: $receiverName',
-          fontSize: 26,
         ),
         KoiPositionedTextElement(
           x: 25,
           y: 205,
           text: '城市: $receiverCity',
-          fontSize: 32,
-          bold: true,
         ),
         KoiLabelBlockTextElement(
           x: 25,
@@ -355,8 +355,11 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
         KoiPositionedQrCodeElement(x: 380, y: 30, data: waybillNo),
         const KoiLabelLineElement(x: 320, y: 210, width: 310, height: 2),
         KoiPositionedBarcodeElement(
+          readable: 0,
           x: 335,
           y: 235,
+          narrow: 1,
+          wide: 1,
           data: waybillNo,
           height: 80,
         ),
@@ -364,7 +367,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 340,
           y: 330,
           text: waybillNo,
-          bold: true,
         ),
 
         const KoiLabelPrintElement(),
@@ -397,7 +399,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 25,
           y: startY,
           text: '${i + 1}. $name x$count (${weight}kg)',
-          fontSize: 26,
         ),
       );
       startY += 35;
@@ -418,8 +419,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 25,
           y: 20,
           text: '【货品交接明细单】',
-          fontSize: 32,
-          bold: true,
         ),
         KoiPositionedTextElement(
           x: 380,
@@ -430,30 +429,32 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
 
         KoiPositionedTextElement(
           x: 25,
-          y: 80,
+          y: 72,
           text: '到站: $receiverCity',
-          fontSize: 36,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
         KoiPositionedTextElement(
           x: 380,
           y: 80,
-          text: '金额: ¥$amount',
-          fontSize: 32,
-          bold: true,
+          text: '金额: ￥$amount',
         ),
         const KoiLabelLineElement(x: 10, y: 125, width: 620, height: 2),
 
         ...itemElements,
 
         const KoiLabelLineElement(x: 10, y: 255, width: 620, height: 3),
-        KoiPositionedBarcodeElement(x: 80, y: 270, data: waybillNo, height: 70),
+        KoiPositionedBarcodeElement(
+          readable: 0,
+          x: 80,
+          y: 270,
+          data: waybillNo,
+          height: 70,
+        ),
         KoiPositionedTextElement(
           x: 200,
           y: 345,
           text: waybillNo,
-          fontSize: 28,
-          bold: true,
         ),
 
         const KoiLabelPrintElement(),
@@ -489,8 +490,8 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 30,
           y: 20,
           text: receiverCity,
-          fontSize: 80,
-          bold: true,
+          xScale: 3,
+          yScale: 3,
         ),
 
         const KoiLabelBoxElement(
@@ -509,8 +510,8 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 375,
           y: 55,
           text: code,
-          fontSize: 50,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
 
         const KoiLabelLineElement(x: 10, y: 125, width: 620, height: 4),
@@ -518,11 +519,12 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 30,
           y: 140,
           text: '线路: $routeNo',
-          fontSize: 36,
-          bold: true,
+          xScale: 2,
+          yScale: 2,
         ),
 
         KoiPositionedBarcodeElement(
+          readable: 0,
           x: 40,
           y: 195,
           data: waybillNo,
@@ -532,8 +534,6 @@ class KoiSenderLabelTemplate implements KoiLabelTemplate<Map<String, dynamic>> {
           x: 160,
           y: 315,
           text: waybillNo,
-          fontSize: 36,
-          bold: true,
         ),
 
         const KoiLabelPrintElement(),

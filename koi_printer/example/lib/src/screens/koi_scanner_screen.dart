@@ -1,7 +1,7 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 统一设备扫描界面 — 支持 BLE、经典蓝牙与网络扫描。
 ///

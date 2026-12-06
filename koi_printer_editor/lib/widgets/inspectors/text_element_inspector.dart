@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TextElementInspector extends ElementInspectorBuilder<KoiTextElement> {
   @override

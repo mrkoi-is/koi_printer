@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
+import 'package:material_ui/material_ui.dart';
 
 class LabelSetupElementInspector
     extends ElementInspectorBuilder<KoiLabelSetupElement> {

@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_example/src/print_target.dart';
 import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
 import 'package:koi_printer_example/src/screens/koi_remote_receiver_screen.dart';
 import 'package:koi_printer_example/src/screens/koi_shipment_screen.dart';
 import 'package:koi_printer_example/src/template/koi_templates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -178,8 +179,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
     final template = _templates[_templateIndex];
     final isLabel = template.isLabel;
 
-    // Auto-adjust layout mode based on template type selection
-    final effectiveConfig = _config;
+    final effectiveConfig = examplePrintConfig(_config, label: isLabel);
 
     // Generate documents from template
     final docs = template.build(effectiveConfig);

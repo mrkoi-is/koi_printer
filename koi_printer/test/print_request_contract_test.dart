@@ -7,6 +7,32 @@ import 'mock_printer_adapter.dart';
 
 void main() {
   test(
+    'plain template values cannot inject cutter bytes into a no-cut job',
+    () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(adapter.dispose);
+      addTearDown(queue.close);
+      final result = await queue.submit(
+        KoiPrintRequest(
+          documents: [
+            const KoiTicketDocument(elements: [KoiTextElement(text: 'first')]),
+            const KoiTicketDocument(
+              elements: [KoiTextElement(text: '{{note}}')],
+            ),
+          ],
+          data: const {'note': '\x1dV0'},
+          options: const KoiPrintOptions(cutBehavior: KoiCutBehavior.noCut),
+        ),
+      );
+      expect(result.diagnostics.single.code, 'invalidText');
+      expect(result.bytesSent, 0);
+      expect(adapter.sentChunks, isEmpty);
+    },
+  );
+  test(
     'job types cannot mix; service submit keeps its configured protocol',
     () async {
       final adapter = MockPrinterAdapter(

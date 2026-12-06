@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 打印元素属性编辑器。
 class KoiElementEditor<T extends Object> extends StatefulWidget {

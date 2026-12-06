@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:barcode_widget/barcode_widget.dart';
-import 'package:flutter/material.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 /// 预览渲染器 — 将 [KoiPrintDocument] 渲染为 Flutter Widget 视觉预览。
@@ -524,7 +524,14 @@ class KoiPreviewRenderer {
       ),
       child: Stack(
         children: document.elements
-            .map((e) => renderPositionedElement(e, textColor, scale))
+            .map(
+              (e) => renderPositionedElement(
+                e,
+                textColor,
+                scale,
+                document: document,
+              ),
+            )
             .toList(),
       ),
     );
@@ -534,12 +541,18 @@ class KoiPreviewRenderer {
   static Widget renderPositionedElement(
     KoiLabelElement element,
     Color textColor,
-    double scale,
-  ) {
+    double scale, {
+    KoiLabelDocument? document,
+  }) {
     return switch (element) {
       KoiPositionedTextElement() => _posText(element, textColor, scale),
       KoiPositionedBarcodeElement() => _posBarcode(element, textColor, scale),
-      KoiPositionedQrCodeElement() => _posQr(element, textColor, scale),
+      KoiPositionedQrCodeElement() => _posQr(
+        element,
+        textColor,
+        scale,
+        document,
+      ),
       KoiLabelBoxElement() => _posBox(element, textColor, scale),
       KoiLabelLineElement() => _posLine(element, textColor, scale),
       KoiLabelReverseElement() => _posReverse(element, scale),
@@ -661,6 +674,7 @@ class KoiPreviewRenderer {
     KoiPositionedQrCodeElement e,
     Color color,
     double scale,
+    KoiLabelDocument? document,
   ) {
     final correction = switch (e.eccLevel) {
       'L' => KoiQrCorrection.low,
@@ -668,8 +682,21 @@ class KoiPreviewRenderer {
       'H' => KoiQrCorrection.high,
       _ => KoiQrCorrection.medium,
     };
-    final code = QrCode.fromData(
-      data: e.data,
+    // Preserve the exact label payload, including the default GBK code page.
+    final List<int> bytes;
+    try {
+      final encoding = document == null ? koiGbk : koiLabelEncoding(document);
+      bytes = encoding.encode(e.data);
+    } on Object catch (error) {
+      if (error is! FormatException && error is! UnsupportedError) rethrow;
+      return Positioned(
+        left: e.x * scale,
+        top: e.y * scale,
+        child: const Text('二维码编码不支持', style: TextStyle(color: Colors.red)),
+      );
+    }
+    final code = QrCode.fromUint8List(
+      data: Uint8List.fromList(bytes),
       errorCorrectLevel: _qrLevel(correction),
     );
     final size = e.cellSize * code.moduleCount * scale;

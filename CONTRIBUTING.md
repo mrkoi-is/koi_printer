@@ -1,10 +1,10 @@
 # 贡献者入门
 
-当前工作版本为 **0.3.0，尚未发布**。本指南说明仓库已有的开发、复现与验证方式；功能状态和剩余限制见 [ROADMAP](ROADMAP.md) 与 [本地验收报告](docs/remediation/0.3.0/RESULT.md)。
+当前工作版本为 **0.3.0，尚未发布**。本指南说明仓库已有的开发、复现与验证方式；功能状态和剩余限制见 [ROADMAP](ROADMAP.md)。
 
 ## 准备工作区
 
-使用 Flutter **3.47.2**、随附的 Dart **3.13.2**、Git 和 Python 3。[.fvmrc](.fvmrc) 固定 Flutter 版本，已验证的工具链见 [toolchain.json](docs/remediation/0.3.0/toolchain.json)。
+使用 Flutter **3.50.1**、随附的 Dart **3.14.0**、Git 和 Python 3。[.fvmrc](.fvmrc) 固定 Flutter 版本，依赖版本以根目录锁文件为准。
 
 从仓库根目录执行：
 
@@ -17,7 +17,7 @@ flutter pub get --enforce-lockfile
 
 已有 FVM 的环境可将 Flutter 命令替换为 `fvm flutter ...`。四包通过 [根 pubspec.yaml](pubspec.yaml) 组成 Pub Workspace，共用 [根锁文件](pubspec.lock)；依赖解析在根目录完成。
 
-0.3.0 目前不能直接作为 hosted 依赖安装。仓库内使用 workspace 解析；本仓库的四包消费模拟使用版本一致的本地路径与覆盖配置，见 [分发验收](docs/remediation/0.3.0/distribution/REPORT.md)。本地路径成功不代表 pub.dev 已有该版本。
+0.3.0 目前不能直接作为 hosted 依赖安装。仓库内使用 workspace 解析；本仓库的四包消费模拟使用版本一致的本地路径与覆盖配置。本地路径成功不代表 pub.dev 已有该版本。
 
 无需打印机的编辑器入口：
 
@@ -27,7 +27,7 @@ flutter build web --no-pub --target example/lib/main.dart
 python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
 ```
 
-在本地浏览器打开 `http://127.0.0.1:8080`。模板加载、Mock Data、中文预览和可见错误提示的实际步骤见 [首次使用验收](docs/remediation/0.3.0/first-use/REPORT.md)。桌面三栏布局的已测视口为 1440×1000，窄窗口适配尚未验收。
+在本地浏览器打开 `http://127.0.0.1:8080`。模板加载、Mock Data、中文预览和可见错误提示的实际步骤见 [编辑器快速开始](koi_printer_editor/README.md)。桌面三栏布局的已测视口为 1440×1000，窄窗口适配尚未验收。
 
 ## 找到对应模块与公开入口
 
@@ -62,13 +62,13 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
 以下命令重新从仓库根目录执行。使用新的输出目录保留本次证据，避免覆盖已有审计验收：
 
 ```bash
-python3 tool/run_quality.py --repeat 1 --output docs/local-checks/my-change
+python3 tool/run_quality.py --repeat 1 --output build/quality/my-change
 ```
 
 需要检查重复运行稳定性时：
 
 ```bash
-python3 tool/run_quality.py --repeat 3 --output docs/local-checks/my-change-stability
+python3 tool/run_quality.py --repeat 3 --output build/quality/my-change-stability
 ```
 
 [run_quality.py](tool/run_quality.py) 执行锁定依赖解析、覆盖率库存与 README 示例生成、格式检查、静态分析、覆盖率门槛工具测试、四包测试及 SDK example 测试。它保存命令、退出码、LCOV、统计和源码哈希；运行期间源码变化会使整轮证据失效。CI 当前步骤见 [ci.yml](.github/workflows/ci.yml)，本地通过不能替代远端 CI 的实际结果。
@@ -108,7 +108,7 @@ python3 ../tool/check_coverage.py .
 
 Fake 适配器、TCP/WebSocket 回环和 Web 构建可以验证软件行为；出纸、中文效果、扫码、毫米尺寸、BLE/经典蓝牙及不同固件仍需设备记录。[HARDWARE.md](docs/remediation/0.3.0/HARDWARE.md) 列出设备矩阵和记录项，未测项保留“待真机验证”。
 
-编辑器捆绑的 Sarasa Mono SC 字体使用 OFL 1.1，项目代码的 MIT 许可不替代字体许可。原始文本、归属和来源分别见 [OFL.txt](koi_printer_editor/assets/fonts/OFL.txt)、[字体说明](koi_printer_editor/assets/fonts/README.md) 与 [PROVENANCE.json](koi_printer_editor/assets/fonts/PROVENANCE.json)。字体资源变化可结合 [资源核查报告](docs/remediation/0.3.0/font-review/REPORT.md) 核对实际 Pub/Web 声明和体积。
+编辑器捆绑的 Sarasa Mono SC 字体使用 OFL 1.1，项目代码的 MIT 许可不替代字体许可。原始文本、归属和来源分别见 [OFL.txt](koi_printer_editor/assets/fonts/OFL.txt)、[字体说明](koi_printer_editor/assets/fonts/README.md) 与 [PROVENANCE.json](koi_printer_editor/assets/fonts/PROVENANCE.json)。字体资源变化可结合 [资源检查工具](tool/check_bundled_assets.py) 核对实际 Pub/Web 声明和体积。
 
 非发布分发检查已有入口：
 
@@ -116,6 +116,6 @@ Fake 适配器、TCP/WebSocket 回环和 Web 构建可以验证软件行为；�
 python3 tool/check_distribution.py
 ```
 
-该脚本使用 `publish --dry-run`，并复制 Pub 实际列出的文件到仓库外运行路径消费者。它会重写审计分发目录的日志和清单，运行前保留需要对照的旧证据。外层 exit 0 只表示本地路径 smoke 通过；每包 warning/hint、dry-run exit 65 和真实 hosted 求解失败仍以子检查日志为准，归因见 [WARNINGS.md](docs/remediation/0.3.0/distribution/WARNINGS.md)。
+该脚本使用 `publish --dry-run`，并复制 Pub 实际列出的文件到仓库外运行路径消费者。它会重写审计分发目录的日志和清单，运行前保留需要对照的旧证据。外层 exit 0 只表示本地路径 smoke 通过；每包 warning/hint、dry-run exit 65 和真实 hosted 求解失败仍以子检查日志为准。
 
 仅改文档时，核对链接、命令参数、Dart 示例和 Pub 文件范围即可据实说明验证范围；进入包内的文档变化会影响 payload，需要刷新相应清单/哈希。已有业务测试记录保留其原始源码与时间上下文，不因文档修订改写成一次新的业务验收。

@@ -178,10 +178,11 @@ class KoiTsplRenderer implements KoiCommandRenderer {
               element.width,
               element.xScale,
             );
-            final advance = 24 * element.yScale + element.space;
+            final glyphHeight = 24 * element.yScale;
+            final advance = glyphHeight + element.space;
             for (var row = 0; row < lines.length; row++) {
-              if ((row + 1) * advance > element.height) break;
               final offset = row * advance;
+              if (offset + glyphHeight > element.height) break;
               final (x, y) = switch (element.rotation) {
                 90 => (element.x + offset, element.y),
                 180 => (element.x, element.y - offset),
@@ -196,7 +197,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
                         text: lines[row],
                         x: x,
                         y: y,
-                        height: advance,
+                        height: glyphHeight,
                       ),
                     ],
                   ),

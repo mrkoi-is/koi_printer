@@ -16,32 +16,35 @@ class AddElementCommand extends EditorCommand {
   void execute(EditorState state) {
     final elements = List<EditorElement>.from(state.elements);
 
-    if (parentId != null) {
-      final pIndex = elements.indexWhere((e) => e.id == parentId);
-      if (pIndex != -1) {
-        final parent = elements[pIndex].element;
-        if (parent is KoiTicketForEachElement) {
-          final newTemplates = List<KoiTicketElement>.from(parent.templates);
-          if (element.element is! KoiTicketElement) return;
-          final ticketEl = element.element as KoiTicketElement;
-          if (index != null && index! >= 0 && index! <= newTemplates.length) {
-            newTemplates.insert(index!, ticketEl);
-          } else {
-            newTemplates.add(ticketEl);
-          }
-          elements[pIndex] = elements[pIndex].copyWith(
-            element: KoiTicketForEachElement(
-              listKey: parent.listKey,
-              templates: newTemplates,
-            ),
-          );
-        }
-      }
+    void insert<T>(List<T> items, T child) {
+      final at = index;
+      items.insert(
+        at != null && at >= 0 && at <= items.length ? at : items.length,
+        child,
+      );
+    }
+
+    if (parentId == null) {
+      insert(elements, element);
     } else {
-      if (index != null && index! >= 0 && index! <= elements.length) {
-        elements.insert(index!, element);
+      final at = elements.indexWhere((e) => e.id == parentId);
+      if (at < 0) return;
+      final parent = elements[at].element;
+      final child = element.element;
+      if (parent is KoiTicketForEachElement && child is KoiTicketElement) {
+        final templates = List.of(parent.templates);
+        insert(templates, child);
+        elements[at] = elements[at].copyWith(
+          element: parent.copyWith(templates: templates),
+        );
+      } else if (parent is KoiLabelForEachElement && child is KoiLabelElement) {
+        final templates = List.of(parent.templates);
+        insert(templates, child);
+        elements[at] = elements[at].copyWith(
+          element: parent.copyWith(templates: templates),
+        );
       } else {
-        elements.add(element);
+        return;
       }
     }
 

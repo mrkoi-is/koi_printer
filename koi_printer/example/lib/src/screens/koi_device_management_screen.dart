@@ -1,9 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_example/src/print_target.dart';
 import 'package:koi_printer_example/src/screens/koi_scanner_screen.dart';
 import 'package:koi_printer_example/src/template/koi_templates.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 /// 设备管理主界面 — 合并旧 XIIDeviceMainScreen + XIIBoundDeviceScreen。
@@ -108,18 +109,25 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
       config: device.config ?? _defaultConfig(device, type),
     );
 
+    final manager = context.read<KoiPrinterManager>();
+    final storage = manager.storage;
+    final info = KoiDeviceInfo(name: bound.name, config: bound.config);
+    final saved = await (isLabel
+        ? storage.saveLabelPrinter(info)
+        : storage.saveTicketPrinter(info));
+    if (!mounted) return;
+    if (!saved) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('保存打印机失败，请重新绑定')),
+      );
+      return;
+    }
     setState(() {
-      final info = KoiDeviceInfo(name: bound.name, config: bound.config);
-      if (isLabel) {
-        globalLabelDevices.clear(); // Only allow 1 label printer in example
-        globalLabelDevices.add(bound);
-        context.read<KoiPrinterStorage>().saveLabelPrinter(info);
-      } else {
-        globalTicketDevices.clear(); // Only allow 1 ticket printer in example
-        globalTicketDevices.add(bound);
-        context.read<KoiPrinterStorage>().saveTicketPrinter(info);
-      }
+      (isLabel ? globalLabelDevices : globalTicketDevices)
+        ..clear()
+        ..add(bound);
     });
+    await manager.connectAll();
   }
 
   Future<void> _removeDevice(
@@ -173,58 +181,51 @@ class _DeviceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final manager = context.watch<KoiPrinterManager>();
-    final adapter = isLabel ? manager.labelAdapter : manager.ticketAdapter;
+    final adapter = boundPrinter(
+      manager,
+      label: isLabel,
+      expected: device.config,
+    );
+    final state = adapter?.state ?? KoiConnectionState.disconnected;
+    final isConnected = state == KoiConnectionState.ready;
+    final statusText = isConnected
+        ? '🟢 已连接'
+        : (state == KoiConnectionState.connecting ? '🟡 连接中...' : '🔴 未连接');
 
-    return StreamBuilder<KoiConnectionState>(
-      stream:
-          adapter?.stateStream ?? Stream.value(KoiConnectionState.disconnected),
-      initialData: adapter?.state ?? KoiConnectionState.disconnected,
-      builder: (context, snapshot) {
-        final state = snapshot.data ?? KoiConnectionState.disconnected;
-        final isConnected = state == KoiConnectionState.ready;
-        final statusText = isConnected
-            ? '🟢 已连接'
-            : (state == KoiConnectionState.connecting ? '🟡 连接中...' : '🔴 未连接');
-
-        return ListTile(
-          leading: Icon(
-            _iconForType(device.connectionType),
-            color: isConnected ? Colors.blue : Colors.grey,
-          ),
-          title: Text(device.name),
-          subtitle: Text('${device.deviceId} - $statusText'),
-          trailing: PopupMenuButton<String>(
-            onSelected: (action) {
-              switch (action) {
-                case 'delete':
-                  onDelete();
-                case 'test':
-                  final testConfig = KoiPrintConfig(
-                    renderer: KoiRendererConfig(
-                      protocol: isLabel
-                          ? KoiCommandProtocol.tspl
-                          : KoiCommandProtocol.cpcl,
-                    ),
-                  );
-                  final docs = isLabel
-                      ? const KoiSenderLabelTemplate().build({}, testConfig)
-                      : const KoiTestTicketTemplate().build(null, testConfig);
-                  executePrintJob(
-                    context,
-                    device,
-                    docs,
-                    isLabel,
-                    config: testConfig,
-                  );
-              }
-            },
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'test', child: Text('测试打印')),
-              PopupMenuItem(value: 'delete', child: Text('删除')),
-            ],
-          ),
-        );
-      },
+    return ListTile(
+      leading: Icon(
+        _iconForType(device.connectionType),
+        color: isConnected ? Colors.blue : Colors.grey,
+      ),
+      title: Text(device.name),
+      subtitle: Text('${device.deviceId} - $statusText'),
+      trailing: PopupMenuButton<String>(
+        onSelected: (action) {
+          switch (action) {
+            case 'delete':
+              onDelete();
+            case 'test':
+              final testConfig = examplePrintConfig(
+                const KoiPrintConfig(),
+                label: isLabel,
+              );
+              final docs = isLabel
+                  ? const KoiSenderLabelTemplate().build({}, testConfig)
+                  : const KoiTestTicketTemplate().build(null, testConfig);
+              executePrintJob(
+                context,
+                device,
+                docs,
+                isLabel,
+                config: testConfig,
+              );
+          }
+        },
+        itemBuilder: (_) => const [
+          PopupMenuItem(value: 'test', child: Text('测试打印')),
+          PopupMenuItem(value: 'delete', child: Text('删除')),
+        ],
+      ),
     );
   }
 
@@ -335,43 +336,58 @@ Future<void> executePrintJob(
 }) async {
   final manager = context.read<KoiPrinterManager>();
 
-  final state = isLabel ? manager.labelState : manager.ticketState;
-
-  if (state != KoiConnectionState.ready) {
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('打印机未连接，已加入后台队列，一旦上线将自动打出...')),
+  final result = await _sendPrintJob(manager, device, docs, isLabel, config);
+  if (!context.mounted) return;
+  final message = switch (result) {
+    KoiPrintSuccess() => '已传输 ${result.bytesSent} 字节，请核对出纸',
+    KoiPrintFailure(mayHavePrinted: true) =>
+      '传输中断，可能已部分打印，请先核对出纸。${result.error}',
+    KoiPrintFailure() => '打印失败：${result.error}',
+  };
+  ScaffoldMessenger.of(context)
+    ..removeCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(
+        content: Text(message),
+        backgroundColor: result is KoiPrintFailure ? Colors.red : null,
+      ),
     );
-  } else {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(const SnackBar(content: Text('已发送打印任务')));
-  }
+}
 
+Future<KoiPrintResult> _sendPrintJob(
+  KoiPrinterManager manager,
+  KoiBoundDevice device,
+  List<KoiPrintDocument> docs,
+  bool isLabel,
+  KoiPrintConfig config,
+) async {
   try {
-    if (isLabel) {
-      for (final doc in docs) {
-        await manager.printLabelDocument(
-          doc as KoiLabelDocument,
-          config: config,
-        );
-      }
-    } else {
-      for (final doc in docs) {
-        await manager.printTicketDocument(
-          doc as KoiTicketDocument,
-          config: config,
-        );
-      }
+    final target = boundPrinter(
+      manager,
+      label: isLabel,
+      expected: device.config,
+    );
+    if (target?.isReady != true) {
+      return const KoiPrintFailure(error: '目标打印机未连接或已更换，请确认连接后重试');
     }
-  } on Object catch (e, st) {
-    debugPrint('==== 打印失败详细日志 ====');
-    debugPrint('Error: $e');
-    debugPrint('StackTrace: $st');
-    debugPrint('==========================');
-
-    if (context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('打印失败: $e'), backgroundColor: Colors.red),
-      );
+    if (docs.isEmpty ||
+        docs.any((doc) => (doc is KoiLabelDocument) != isLabel)) {
+      return const KoiPrintFailure(error: '请检查打印内容与目标打印机类型');
     }
+    // Preflight the complete batch together and bind it to this session.
+    return await manager.submit(
+      KoiPrintRequest(
+        documents: docs,
+        options: KoiPrintOptions(
+          copies: config.copies,
+          protocol: config.renderer.protocol,
+          paperSize: isLabel ? null : config.paperSize,
+          qrStrategy: config.renderer.qrStrategy,
+          cutBehavior: config.cutBehavior,
+        ),
+      ),
+    );
+  } on Object catch (error) {
+    return KoiPrintFailure(error: error.toString());
   }
 }

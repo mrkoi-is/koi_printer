@@ -12,3 +12,4 @@ dependencies:
     sdk: flutter
   koi_printer_connection:
     path: ../
+  material_ui: ^1.11.1

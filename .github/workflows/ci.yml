@@ -18,7 +18,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.47.2'
+          flutter-version: '3.50.1'
           channel: 'stable'
 
       - name: Get dependencies (Pub Workspace)
@@ -64,6 +64,9 @@ jobs:
       - name: Analyze (koi_printer/example)
         working-directory: koi_printer/example
         run: flutter analyze --no-pub
+
+      - name: Analyze editor and connection examples
+        run: flutter analyze --no-pub koi_printer_editor/example/lib koi_printer_connection/example/lib
 
       - name: Verify coverage failure detection
         run: python3 -m unittest tool.test_coverage_gate

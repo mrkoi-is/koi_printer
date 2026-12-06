@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 import subprocess
 files=['README.md','koi_printer_command/README.md','koi_printer_connection/README.md','koi_printer/README.md','koi_printer_editor/README.md']
-imports={"import 'package:flutter_test/flutter_test.dart';","import 'package:flutter/material.dart';","import 'package:koi_printer/koi_printer.dart';","import 'package:koi_printer_editor/koi_printer_editor.dart';","import 'package:provider/provider.dart';","import 'package:shared_preferences/shared_preferences.dart';"}
+imports={"import 'package:flutter_test/flutter_test.dart';","import 'package:material_ui/material_ui.dart';","import 'package:koi_printer/koi_printer.dart';","import 'package:koi_printer_editor/koi_printer_editor.dart';","import 'package:provider/provider.dart';","import 'package:shared_preferences/shared_preferences.dart';"}
 bodies=[]
 for filename in files:
  for i,body in enumerate(re.findall(r'```dart\s*\n(.*?)```',Path(filename).read_text(),re.S)):

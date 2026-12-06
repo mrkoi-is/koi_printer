@@ -1,7 +1,7 @@
 // ignore_for_file: avoid_redundant_argument_values // rationale: test files
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('KoiElementEditor', () {

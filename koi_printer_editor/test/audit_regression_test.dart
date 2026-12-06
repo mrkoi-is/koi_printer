@@ -3,7 +3,6 @@
 import 'dart:async';
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 import 'package:koi_printer/koi_printer.dart';
@@ -14,6 +13,7 @@ import 'package:koi_printer_editor/widgets/center_canvas.dart';
 import 'package:koi_printer_editor/widgets/left_palette.dart';
 import 'package:koi_printer_editor/widgets/right_inspector.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

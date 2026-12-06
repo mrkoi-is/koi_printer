@@ -1,11 +1,18 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_example/src/print_target.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class KoiRemoteReceiverScreen extends StatefulWidget {
-  const KoiRemoteReceiverScreen({super.key});
+  const KoiRemoteReceiverScreen({
+    super.key,
+    this.createServer = KoiRemotePrintServer.new,
+  });
+
+  final KoiRemotePrintServer Function(KoiRemotePrintController) createServer;
+
   @override
   State<KoiRemoteReceiverScreen> createState() =>
       _KoiRemoteReceiverScreenState();
@@ -13,42 +20,25 @@ class KoiRemoteReceiverScreen extends StatefulWidget {
 
 class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
   KoiRemotePrintServer? _server;
+  bool _starting = false;
+  bool get _canConfigure => !_starting && _server == null;
   bool _label = false;
   KoiCommandProtocol _protocol = KoiCommandProtocol.tspl;
   String _message = '选择已在设置中连接的打印机，然后启动接收。';
   Future<void> _start() async {
+    if (!_canConfigure) return;
     final manager = context.read<KoiPrinterManager>();
-    final target = _label ? manager.labelAdapter : manager.ticketAdapter;
-    if (target?.isReady != true) {
+    final controller = createReceiverController(
+      manager,
+      label: _label,
+      protocol: _protocol,
+    );
+    if (controller == null) {
       setState(() => _message = '请先在设置中连接目标打印机');
       return;
     }
-    final label = _label;
-    final protocol = _protocol;
-    final server = KoiRemotePrintServer(
-      KoiRemotePrintController(
-        submit: (request) {
-          final isLabel = request.documents.first is KoiLabelDocument;
-          if (isLabel != label) {
-            return Future.value(const KoiPrintFailure(error: '模板类型与接收目标不一致'));
-          }
-          final targetProtocol = label ? protocol : KoiCommandProtocol.escPos;
-          if (request.options.protocol != null &&
-              request.options.protocol != targetProtocol) {
-            return Future.value(const KoiPrintFailure(error: '请求协议与接收目标不一致'));
-          }
-          return manager.submit(
-            KoiPrintRequest(
-              jobId: request.jobId,
-              documents: request.documents,
-              data: request.data,
-              options: request.options.copyWith(protocol: targetProtocol),
-            ),
-          );
-        },
-        cancel: manager.cancel,
-      ),
-    );
+    final server = widget.createServer(controller);
+    setState(() => _starting = true);
     try {
       final addresses = await server.start();
       if (!mounted) {
@@ -62,6 +52,8 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
     } on Object catch (error) {
       await server.close();
       if (mounted) setState(() => _message = error.toString());
+    } finally {
+      if (mounted) setState(() => _starting = false);
     }
   }
 
@@ -81,9 +73,7 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
           SwitchListTile(
             title: const Text('使用标签打印机'),
             value: _label,
-            onChanged: _server == null
-                ? (v) => setState(() => _label = v)
-                : null,
+            onChanged: _canConfigure ? (v) => setState(() => _label = v) : null,
           ),
           if (_label)
             DropdownButton<KoiCommandProtocol>(
@@ -98,14 +88,16 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
                   child: Text('CPCL'),
                 ),
               ],
-              onChanged: _server == null
+              onChanged: _canConfigure
                   ? (v) => setState(() => _protocol = v!)
                   : null,
             ),
           SelectableText(_message),
           const SizedBox(height: 20),
           FilledButton(
-            onPressed: _server == null
+            onPressed: _starting
+                ? null
+                : _server == null
                 ? _start
                 : () async {
                     await _server!.close();
@@ -116,10 +108,54 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
                       });
                     }
                   },
-            child: Text(_server == null ? '启动接收' : '停止接收'),
+            child: Text(
+              _starting
+                  ? '正在启动…'
+                  : _server == null
+                  ? '启动接收'
+                  : '停止接收',
+            ),
           ),
         ],
       ),
     ),
+  );
+}
+
+/// Pin the receiver to the printer selected at startup. A reconnect creates a
+/// new session even if the adapter object is reused.
+KoiRemotePrintController? createReceiverController(
+  KoiPrinterManager manager, {
+  required bool label,
+  required KoiCommandProtocol protocol,
+}) {
+  final target = boundPrinter(manager, label: label);
+  if (target == null || !target.isReady) return null;
+  final session = target.sessionId;
+  final targetProtocol = label ? protocol : KoiCommandProtocol.escPos;
+  return KoiRemotePrintController(
+    submit: (request) async {
+      if (!identical(boundPrinter(manager, label: label), target) ||
+          target.sessionId != session ||
+          !target.isReady) {
+        return const KoiPrintFailure(error: '打印机连接已变更，请重新启动接收');
+      }
+      if ((request.documents.first is KoiLabelDocument) != label) {
+        return const KoiPrintFailure(error: '模板类型与接收目标不一致');
+      }
+      if (request.options.protocol != null &&
+          request.options.protocol != targetProtocol) {
+        return const KoiPrintFailure(error: '请求协议与接收目标不一致');
+      }
+      return manager.submit(
+        KoiPrintRequest(
+          jobId: request.jobId,
+          documents: request.documents,
+          data: request.data,
+          options: request.options.copyWith(protocol: targetProtocol),
+        ),
+      );
+    },
+    cancel: manager.cancel,
   );
 }

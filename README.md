@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-blue.svg)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.0-blue.svg)](https://dart.dev)
 [![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 Koi Printer 是专为 Flutter / Dart 生态打造的现代化、打印工具库。致力于解决多协议兼容繁琐、连接碎片化、打印阻塞与数据撕裂、排版模板无法在线更新等行业痛点。
@@ -53,7 +53,7 @@ graph TD
 
 贡献代码或文档前，可先阅读 [贡献者入门](CONTRIBUTING.md)，了解公开入口、最小复现、质量检查与验证边界。
 
-本项目依赖已锚定至 **Flutter 3.47.2 / Dart 3.13.2**，全仓库共享根目录单一 `pubspec.lock`。
+本项目依赖已锚定至 **Flutter 3.50.1 / Dart 3.14.0**，全仓库共享根目录单一 `pubspec.lock`。
 
 ### 1. 环境准备与依赖安装
 
@@ -61,7 +61,7 @@ graph TD
 
 ```bash
 # 若使用 FVM (推荐)
-fvm use 3.47.2
+fvm use 3.50.1
 fvm flutter pub get
 
 # 或使用全局 Flutter SDK

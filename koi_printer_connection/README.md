@@ -2,8 +2,8 @@
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
 [![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
-[![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
-[![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
+[![Flutter](https://img.shields.io/badge/Flutter-3.50.1-blue.svg)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.14.0-blue.svg)](https://dart.dev)
 [![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_connection` 是 Koi Printer 生态系统的底层硬件连接适配与设备交互层。向下屏蔽不同物理传输通道的细节与碎片化，向上为业务层提供统一、强类型且线程安全的字节通信接口。

@@ -144,6 +144,14 @@ void main() {
     final result = await pending;
     expect(result['status'], 'cancelled');
     expect(result['mayHavePrinted'], false);
+    final lookup = client.send(
+      Uri.parse('ws://127.0.0.1:${server.port}'),
+      manifest,
+      queryOnly: true,
+      requestId: 'previous-job',
+    );
+    client.cancel();
+    expect((await lookup)['status'], 'unknown');
     expect(messages, 0);
   });
 }

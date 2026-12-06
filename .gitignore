@@ -19,6 +19,7 @@ pubspec.lock
 coverage/
 
 # Generated
+__pycache__/
 *.g.dart
 *.freezed.dart
 

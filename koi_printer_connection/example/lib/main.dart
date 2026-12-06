@@ -1,8 +1,8 @@
 import 'dart:async';
 
 // ignore_for_file: public_member_api_docs, discarded_futures // rationale: example
-import 'package:flutter/material.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// 示例应用入口点。
 void main() {
