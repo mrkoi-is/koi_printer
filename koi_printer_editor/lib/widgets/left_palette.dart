@@ -410,7 +410,7 @@ class _LayerTreeTab extends StatelessWidget {
         state.execute(
           ReorderElementsCommand(
             oldIndex: oldIndex,
-            // ReorderElementsCommand retains the legacy raw-index contract.
+            // ReorderElementsCommand 保留原有的原始索引约定。
             newIndex: newIndex > oldIndex ? newIndex + 1 : newIndex,
           ),
         );
@@ -529,91 +529,9 @@ class _DataSchemaTab extends StatelessWidget {
   String _genId() => DateTime.now().microsecondsSinceEpoch.toString();
 
   void _showFieldDialog(BuildContext context, EditorState state, {int? index}) {
-    final isEdit = index != null;
-    final initialField = isEdit ? state.schema[index] : null;
-
-    final keyCtrl = TextEditingController(text: initialField?.key ?? '');
-    final labelCtrl = TextEditingController(text: initialField?.label ?? '');
-    var type = initialField?.type ?? KoiFieldType.string;
-
     showDialog<void>(
       context: context,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setState) {
-            return AlertDialog(
-              title: Text(isEdit ? '编辑字段' : '添加字段'),
-              content: SizedBox(
-                width: 300,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    TextField(
-                      controller: keyCtrl,
-                      decoration: const InputDecoration(
-                        labelText: '变量 Key (英文/数字)',
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    TextField(
-                      controller: labelCtrl,
-                      decoration: const InputDecoration(
-                        labelText: '展示名称 (Label)',
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    DropdownButtonFormField<KoiFieldType>(
-                      initialValue: type,
-                      decoration: const InputDecoration(
-                        labelText: '数据类型 (Type)',
-                      ),
-                      items: KoiFieldType.values
-                          .map(
-                            (t) =>
-                                DropdownMenuItem(value: t, child: Text(t.name)),
-                          )
-                          .toList(),
-                      onChanged: (val) {
-                        if (val != null) setState(() => type = val);
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              actions: [
-                TextButton(
-                  onPressed: () => Navigator.pop(ctx),
-                  child: const Text('取消'),
-                ),
-                FilledButton(
-                  onPressed: () {
-                    final key = keyCtrl.text.trim();
-                    final label = labelCtrl.text.trim();
-                    if (key.isEmpty || label.isEmpty) {
-                      ScaffoldMessenger.of(ctx).showSnackBar(
-                        const SnackBar(content: Text('Key 和 Label 不能为空')),
-                      );
-                      return;
-                    }
-                    final field = KoiTemplateField(
-                      key: key,
-                      label: label,
-                      type: type,
-                    );
-                    if (isEdit) {
-                      state.updateSchemaField(index, field);
-                    } else {
-                      state.addSchemaField(field);
-                    }
-                    Navigator.pop(ctx);
-                  },
-                  child: const Text('保存'),
-                ),
-              ],
-            );
-          },
-        );
-      },
+      builder: (_) => _SchemaFieldDialog(editor: state, index: index),
     );
   }
 
@@ -698,9 +616,13 @@ class _DataSchemaTab extends StatelessWidget {
                         AddElementCommand(
                           EditorElement(
                             id: _genId(),
-                            element: KoiTextElement(
-                              text: '{{${field.key}}}',
-                            ),
+                            element: state.isTicketMode
+                                ? KoiTextElement(text: '{{${field.key}}}')
+                                : KoiPositionedTextElement(
+                                    x: 0,
+                                    y: 0,
+                                    text: '{{${field.key}}}',
+                                  ),
                           ),
                         ),
                       );
@@ -714,4 +636,100 @@ class _DataSchemaTab extends StatelessWidget {
       ],
     );
   }
+}
+
+class _SchemaFieldDialog extends StatefulWidget {
+  const _SchemaFieldDialog({required this.editor, this.index});
+  final EditorState editor;
+  final int? index;
+  @override
+  State<_SchemaFieldDialog> createState() => _SchemaFieldDialogState();
+}
+
+class _SchemaFieldDialogState extends State<_SchemaFieldDialog> {
+  late final TextEditingController _key;
+  late final TextEditingController _label;
+  late KoiFieldType _type;
+  String? _error;
+  @override
+  void initState() {
+    super.initState();
+    final field = widget.index == null
+        ? null
+        : widget.editor.schema[widget.index!];
+    _key = TextEditingController(text: field?.key ?? '');
+    _label = TextEditingController(text: field?.label ?? '');
+    _type = field?.type ?? KoiFieldType.string;
+  }
+
+  @override
+  void dispose() {
+    _key.dispose();
+    _label.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final key = _key.text.trim();
+    final label = _label.text.trim();
+    if (key.isEmpty || label.isEmpty) {
+      setState(() => _error = 'Key 和 Label 不能为空');
+      return;
+    }
+    final field = KoiTemplateField(key: key, label: label, type: _type);
+    try {
+      if (widget.index == null) {
+        widget.editor.addSchemaField(field);
+      } else {
+        widget.editor.updateSchemaField(widget.index!, field);
+      }
+      Navigator.pop(context);
+    } on Object catch (error) {
+      setState(() => _error = error.toString());
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text(widget.index == null ? '添加字段' : '编辑字段'),
+    content: SizedBox(
+      width: 300,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (_error != null)
+              Text(_error!, style: const TextStyle(color: Colors.red)),
+            TextField(
+              controller: _key,
+              decoration: const InputDecoration(labelText: '变量 Key (英文/数字)'),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              controller: _label,
+              decoration: const InputDecoration(labelText: '展示名称 (Label)'),
+            ),
+            const SizedBox(height: 16),
+            DropdownButtonFormField<KoiFieldType>(
+              initialValue: _type,
+              decoration: const InputDecoration(labelText: '数据类型 (Type)'),
+              items: KoiFieldType.values
+                  .map((t) => DropdownMenuItem(value: t, child: Text(t.name)))
+                  .toList(),
+              onChanged: (value) {
+                if (value != null) setState(() => _type = value);
+              },
+            ),
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('取消'),
+      ),
+      FilledButton(onPressed: _save, child: const Text('保存')),
+    ],
+  );
 }

@@ -50,6 +50,8 @@ class KoiConnectionException implements Exception {
     this.retryable = false,
     this.cause,
     this.stackTrace,
+    this.bytesSent = 0,
+    this.mayHavePrinted = false,
   });
 
   /// 将任意平台或底层插件异常转换为稳定的 Koi 异常分类。
@@ -61,8 +63,22 @@ class KoiConnectionException implements Exception {
     KoiConnectionErrorCode fallbackCode = KoiConnectionErrorCode.transport,
     bool retryable = false,
     StackTrace? stackTrace,
+    int bytesSent = 0,
+    bool mayHavePrinted = false,
   }) {
-    if (error is KoiConnectionException) return error;
+    if (error is KoiConnectionException) {
+      if (bytesSent == 0 && !mayHavePrinted) return error;
+      return KoiConnectionException(
+        code: error.code,
+        operation: error.operation,
+        message: error.message,
+        retryable: !mayHavePrinted && error.retryable,
+        cause: error.cause,
+        stackTrace: error.stackTrace,
+        bytesSent: bytesSent > error.bytesSent ? bytesSent : error.bytesSent,
+        mayHavePrinted: mayHavePrinted || error.mayHavePrinted,
+      );
+    }
 
     final text = error.toString().toLowerCase();
     final code = _inferCode(text, fallbackCode);
@@ -80,7 +96,9 @@ class KoiConnectionException implements Exception {
       code: code,
       operation: operation,
       message: error.toString(),
-      retryable: inferredRetryable,
+      retryable: !mayHavePrinted && inferredRetryable,
+      bytesSent: bytesSent,
+      mayHavePrinted: mayHavePrinted,
       cause: error,
       stackTrace: stackTrace,
     );
@@ -103,6 +121,12 @@ class KoiConnectionException implements Exception {
 
   /// 原始堆栈追踪信息（若有）。
   final StackTrace? stackTrace;
+
+  /// Confirmed transport bytes before failure; in-flight bytes are not guessed.
+  final int bytesSent;
+
+  /// A write started and physical output may already be partial.
+  final bool mayHavePrinted;
 
   @override
   String toString() {

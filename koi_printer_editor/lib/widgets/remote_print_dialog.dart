@@ -1,169 +1,154 @@
-import 'dart:convert';
+import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_editor/services/remote_print_client.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:web_socket_channel/web_socket_channel.dart';
 
 class RemotePrintDialog extends StatefulWidget {
-  const RemotePrintDialog({super.key});
-
+  const RemotePrintDialog({super.key, this.client});
+  final KoiRemotePrintClient? client;
   @override
   State<RemotePrintDialog> createState() => _RemotePrintDialogState();
 }
 
 class _RemotePrintDialogState extends State<RemotePrintDialog> {
-  final TextEditingController _ipController = TextEditingController();
-  bool _isConnecting = false;
-  WebSocketChannel? _channel;
-
+  final _address = TextEditingController();
+  late final KoiRemotePrintClient _client =
+      widget.client ?? KoiRemotePrintClient();
+  bool _busy = false;
+  bool _query = false;
+  String _status = '';
+  String? _pendingId;
   @override
   void initState() {
     super.initState();
-    _loadSavedIp();
+    unawaited(_load());
   }
 
-  Future<void> _loadSavedIp() async {
+  Future<void> _load() async {
     final prefs = await SharedPreferences.getInstance();
-    final savedIp = prefs.getString('koi_last_remote_ip') ?? '';
-    if (savedIp.isNotEmpty && mounted) {
-      _ipController.text = savedIp;
+    if (mounted) {
+      setState(() {
+        _address.text = prefs.getString('koi_last_remote_ip') ?? '';
+        _pendingId = prefs.getString('koi_pending_remote_job');
+        _query = _pendingId != null;
+      });
     }
   }
 
-  Future<void> _saveIp(String ip) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('koi_last_remote_ip', ip);
-  }
-
-  Future<void> _connectAndPrint() async {
-    final ipText = _ipController.text.trim();
-    if (ipText.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('请输入手机端显示的 WebSocket IP 地址')),
-      );
+  Future<void> _send() async {
+    final state = context.read<EditorState>();
+    if (!_query && state.manifest.bindingErrors.isNotEmpty) {
+      setState(() => _status = state.manifest.bindingErrors.join('\n'));
       return;
     }
-
-    // Check if starts with ws:// or wss://, if not, add it
-    final wsUrl = ipText.startsWith('ws') ? ipText : 'ws://$ipText';
-
+    final text = _address.text.trim();
+    final uri = Uri.tryParse(
+      text.startsWith('ws://') || text.startsWith('wss://')
+          ? text
+          : 'ws://$text',
+    );
+    if (uri == null ||
+        uri.host.isEmpty ||
+        !['ws', 'wss'].contains(uri.scheme)) {
+      setState(() => _status = '请输入有效 WebSocket 地址');
+      return;
+    }
+    final manifest = context.read<EditorState>().manifest;
     setState(() {
-      _isConnecting = true;
+      _busy = true;
+      _status = _query ? '正在查询原作业' : '正在连接';
     });
-
     try {
-      await _saveIp(ipText);
-      if (!mounted) return;
-      final state = context.read<EditorState>();
-
-      final manifest = KoiTemplateManifest(
-        id: state.currentManifestId.isNotEmpty
-            ? state.currentManifestId
-            : 'remote_${DateTime.now().millisecondsSinceEpoch}',
-        name: state.currentManifestName.isNotEmpty
-            ? state.currentManifestName
-            : 'Remote Print',
-        category: state.currentManifestCategory,
-        description: state.currentManifestDescription,
-        document: state.document,
-        schema: state.schema,
-        mockData: state.mockData,
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('koi_last_remote_ip', text);
+      final id = _query
+          ? (_pendingId ?? _client.requestId)
+          : 'proof_${DateTime.now().microsecondsSinceEpoch}';
+      _pendingId = id;
+      if (id != null) await prefs.setString('koi_pending_remote_job', id);
+      final result = await _client.send(
+        uri,
+        manifest,
+        protocol: state.targetProtocol,
+        queryOnly: _query,
+        requestId: id,
+        onStatus: (status) {
+          if (mounted) {
+            setState(
+              () => _status = status == 'accepted' ? '已接收，等待打印机传输结果' : status,
+            );
+          }
+        },
       );
-
-      final payload = jsonEncode({
-        'type': 'PRINT_PREVIEW',
-        'manifest': manifest.toJson(),
-      });
-
-      _channel = WebSocketChannel.connect(Uri.parse(wsUrl));
-
-      // Wait for connection to establish and send payload
-      await _channel!.ready;
-      _channel!.sink.add(payload);
-
+      await prefs.remove('koi_pending_remote_job');
+      _pendingId = null;
       if (!mounted) return;
       setState(() {
-        _isConnecting = false;
+        _query = false;
+        _status = switch (result['status']) {
+          'transferred' => '已传输至打印机 (${result['bytesSent']} bytes)',
+          'cancelled' =>
+            '已取消${result['mayHavePrinted'] == true ? '，可能已部分打印' : ''}',
+          'unknown' => '接收端无法确认此作业，请核对打印结果',
+          _ => '失败: ${result['error'] ?? result['status']}',
+        };
       });
-      ScaffoldMessenger.of(context)
-          .showSnackBar(const SnackBar(content: Text('发送成功！请在手机端查看打印结果。')));
-      await _channel!.sink.close();
-      if (!mounted) return;
-      Navigator.pop(context);
-    } on Object catch (e) {
-      if (!mounted) return;
-      setState(() {
-        _isConnecting = false;
-      });
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('连接失败，请检查 IP 和手机端是否在同一个局域网。错误详情: $e'),
-          duration: const Duration(seconds: 5),
-        ),
-      );
+    } on Object catch (error) {
+      if (mounted) {
+        setState(() {
+          _query = true;
+          _status = '结果未确认: $error\n请求 ID: ${_client.requestId}';
+        });
+      }
+    } finally {
+      if (mounted) setState(() => _busy = false);
     }
   }
 
   @override
   void dispose() {
-    _ipController.dispose();
-    _channel?.sink.close();
+    _address.dispose();
+    unawaited(_client.close());
     super.dispose();
   }
 
   @override
-  Widget build(BuildContext context) {
-    return AlertDialog(
-      title: const Text('真机远程打样 (局域网)'),
-      content: SizedBox(
-        width: 400,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              '请在手机端 App 中打开“接收打样”功能，并将屏幕上显示的 WebSocket 局域网地址填入下方：',
-              style: TextStyle(color: Colors.grey, fontSize: 13),
-            ),
-            const SizedBox(height: 16),
-            TextField(
-              controller: _ipController,
-              decoration: const InputDecoration(
-                labelText: '手机端局域网地址',
-                hintText: '例如: ws://192.168.1.50:8080',
-                border: OutlineInputBorder(),
-                prefixIcon: Icon(Icons.wifi),
-              ),
-              enabled: !_isConnecting,
-            ),
-            if (_isConnecting) ...[
-              const SizedBox(height: 24),
-              const Center(child: CircularProgressIndicator()),
-              const SizedBox(height: 8),
-              const Center(
-                child: Text(
-                  '正在连接并发送打样数据...',
-                  style: TextStyle(color: Colors.grey),
-                ),
-              ),
-            ],
-          ],
-        ),
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('局域网打样'),
+    content: SizedBox(
+      width: 440,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Text('在手机示例中打开“接收打样”，选择打印机并复制接收地址。'),
+          TextField(
+            controller: _address,
+            enabled: !_busy,
+            decoration: const InputDecoration(labelText: 'WebSocket 地址'),
+          ),
+          const SizedBox(height: 12),
+          Text(_status),
+          if (_busy) const LinearProgressIndicator(),
+        ],
       ),
-      actions: [
-        TextButton(
-          onPressed: _isConnecting ? null : () => Navigator.pop(context),
-          child: const Text('取消'),
-        ),
-        FilledButton.icon(
-          onPressed: _isConnecting ? null : _connectAndPrint,
-          icon: const Icon(Icons.send_to_mobile, size: 18),
-          label: const Text('发送打样'),
-        ),
-      ],
-    );
-  }
+    ),
+    actions: [
+      TextButton(
+        onPressed: _busy
+            ? () {
+                _client.cancel();
+                setState(() => _status = '正在请求取消，等待回执');
+              }
+            : () => Navigator.pop(context),
+        child: Text(_busy ? '取消作业' : '关闭'),
+      ),
+      FilledButton(
+        onPressed: _busy ? null : _send,
+        child: Text(_query ? '查询原作业' : '发送打样'),
+      ),
+    ],
+  );
 }

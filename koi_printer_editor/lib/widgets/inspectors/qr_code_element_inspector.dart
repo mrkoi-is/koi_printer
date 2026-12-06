@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
 
@@ -91,8 +90,8 @@ class QrCodeElementInspector extends ElementInspectorBuilder<KoiQrCodeElement> {
               ),
               Slider(
                 value: element.size.index.toDouble(),
-                max: 15,
-                divisions: 15,
+                max: 7,
+                divisions: 7,
                 label: 'Size ${element.size.index + 1}',
                 onChanged: (val) {
                   update(

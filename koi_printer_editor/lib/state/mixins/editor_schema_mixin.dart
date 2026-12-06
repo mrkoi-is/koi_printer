@@ -6,7 +6,7 @@ mixin EditorSchemaMixin on ChangeNotifier {
   Map<String, dynamic> _mockData = {};
   bool _isPreviewMode = false;
 
-  List<KoiTemplateField> get schema => _schema;
+  List<KoiTemplateField> get schema => List.unmodifiable(_schema);
   Map<String, dynamic> get mockData => _mockData;
   bool get isPreviewMode => _isPreviewMode;
 
@@ -14,8 +14,10 @@ mixin EditorSchemaMixin on ChangeNotifier {
     List<KoiTemplateField> newSchema,
     Map<String, dynamic> newMockData,
   ) {
-    _schema = newSchema;
-    _mockData = newMockData;
+    _validate(newSchema);
+    final data = koiSnapshotValue(newMockData)! as Map<String, dynamic>;
+    _schema = List.unmodifiable(newSchema);
+    _mockData = data;
   }
 
   void togglePreviewMode() {
@@ -24,12 +26,20 @@ mixin EditorSchemaMixin on ChangeNotifier {
   }
 
   void updateMockData(Map<String, dynamic> data) {
-    _mockData = data;
+    _mockData = koiSnapshotValue(data)! as Map<String, dynamic>;
     notifyListeners();
   }
 
+  void _validate(List<KoiTemplateField> fields) {
+    if (fields.any((f) => f.key.trim().isEmpty) ||
+        fields.map((f) => f.key).toSet().length != fields.length) {
+      throw const FormatException('Schema keys must be nonempty and unique');
+    }
+  }
+
   void updateSchema(List<KoiTemplateField> schema) {
-    _schema = schema;
+    _validate(schema);
+    _schema = List.unmodifiable(schema);
     notifyListeners();
   }
 
@@ -37,7 +47,9 @@ mixin EditorSchemaMixin on ChangeNotifier {
     if (_schema.any((e) => e.key == field.key)) {
       throw Exception('字段 Key "${field.key}" 已存在');
     }
-    _schema = List<KoiTemplateField>.from(_schema)..add(field);
+    final next = [..._schema, field];
+    _validate(next);
+    _schema = List.unmodifiable(next);
     notifyListeners();
   }
 
@@ -45,6 +57,7 @@ mixin EditorSchemaMixin on ChangeNotifier {
     if (index >= 0 && index < _schema.length) {
       final newList = List<KoiTemplateField>.from(_schema);
       newList[index] = field;
+      _validate(newList);
       _schema = newList;
       notifyListeners();
     }
@@ -54,6 +67,7 @@ mixin EditorSchemaMixin on ChangeNotifier {
     if (index >= 0 && index < _schema.length) {
       final newList = List<KoiTemplateField>.from(_schema);
       newList.removeAt(index);
+      _validate(newList);
       _schema = newList;
       notifyListeners();
     }

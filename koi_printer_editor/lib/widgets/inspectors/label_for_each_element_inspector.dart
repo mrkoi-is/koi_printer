@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class LabelForEachElementInspector
     extends ElementInspectorBuilder<KoiLabelForEachElement> {
@@ -28,7 +28,7 @@ class LabelForEachElementInspector
                 ),
               ),
               const SizedBox(height: 12),
-              TextFormField(
+              SyncedTextField(
                 key: ValueKey(element.listKey),
                 initialValue: element.listKey,
                 decoration: const InputDecoration(

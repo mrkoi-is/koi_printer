@@ -61,7 +61,11 @@ void main() {
       );
 
       final result = await queue.enqueue(job);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       final success = result as KoiPrintSuccess;
       expect(success.bytesSent, greaterThan(0));
     });
@@ -114,7 +118,11 @@ void main() {
       );
 
       final result = await queue.enqueue(job);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       expect(adapter.sendCallCount, 3);
     });
 
@@ -148,37 +156,40 @@ void main() {
       expect(queue.length, 0);
     });
 
-    test('keeps one adapter snapshot for every document in a job', () async {
-      final sendGate = Completer<void>();
-      late KoiPrintJobQueue queue;
-      final replacement = MockPrinterAdapter(
-        initialState: KoiConnectionState.ready,
-      );
-      final original = MockPrinterAdapter(
-        initialState: KoiConnectionState.ready,
-        sendGate: sendGate,
-        onSendStarted: (attempt) {
-          if (attempt == 1) queue.adapter = replacement;
-        },
-      );
-      queue = KoiPrintJobQueue(adapter: original);
+    test(
+      'changing the target cancels remaining documents instead of rerouting',
+      () async {
+        final sendGate = Completer<void>();
+        late KoiPrintJobQueue queue;
+        final replacement = MockPrinterAdapter(
+          initialState: KoiConnectionState.ready,
+        );
+        final original = MockPrinterAdapter(
+          initialState: KoiConnectionState.ready,
+          sendGate: sendGate,
+          onSendStarted: (attempt) {
+            if (attempt == 1) queue.adapter = replacement;
+          },
+        );
+        queue = KoiPrintJobQueue(adapter: original);
 
-      final result = queue.enqueue(
-        KoiPrintJob(
-          documents: const [
-            KoiTicketDocument(elements: [KoiTextElement(text: 'A')]),
-            KoiTicketDocument(elements: [KoiTextElement(text: 'B')]),
-          ],
-          config: const KoiPrintConfig(),
-        ),
-      );
-      await Future<void>.delayed(Duration.zero);
-      sendGate.complete();
+        final result = queue.enqueue(
+          KoiPrintJob(
+            documents: const [
+              KoiTicketDocument(elements: [KoiTextElement(text: 'A')]),
+              KoiTicketDocument(elements: [KoiTextElement(text: 'B')]),
+            ],
+            config: const KoiPrintConfig(),
+          ),
+        );
+        await Future<void>.delayed(Duration.zero);
+        sendGate.complete();
 
-      expect(await result, isA<KoiPrintSuccess>());
-      expect(original.sendCallCount, 2);
-      expect(replacement.sendCallCount, 0);
-    });
+        expect((await result).status, 'cancelled');
+        expect(original.sendCallCount, lessThanOrEqualTo(1));
+        expect(replacement.sendCallCount, 0);
+      },
+    );
 
     test('high-level label queue owns copies exactly once', () async {
       final adapter = MockPrinterAdapter(
@@ -202,7 +213,11 @@ void main() {
         ),
       );
 
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       expect(adapter.sendCallCount, 2);
       for (final send in adapter.sentChunks) {
         final payload = String.fromCharCodes(send.expand((chunk) => chunk));
@@ -301,7 +316,11 @@ void main() {
       );
 
       final result = await queue.enqueue(job);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('delay profile table2018 uses 500ms', () async {
@@ -318,7 +337,11 @@ void main() {
       );
 
       final result = await queue.enqueue(job);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('adapter can be swapped at runtime', () async {
@@ -346,7 +369,11 @@ void main() {
           config: const KoiPrintConfig(),
         ),
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('multiple docs per job all get rendered and sent', () async {
@@ -364,7 +391,11 @@ void main() {
       );
 
       final result = await queue.enqueue(job);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       expect(adapter.sendCallCount, 2); // 2 docs
     });
   });
@@ -392,7 +423,11 @@ void main() {
         elements: [KoiTextElement(text: 'Test Print')],
       );
       final result = await service.print(doc);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       final success = result as KoiPrintSuccess;
       expect(success.bytesSent, greaterThan(0));
     });
@@ -437,7 +472,11 @@ void main() {
           ],
         },
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('print with copies sends multiple times', () async {
@@ -452,7 +491,11 @@ void main() {
 
       const doc = KoiTicketDocument(elements: [KoiTextElement(text: 'Copy')]);
       final result = await service.print(doc, copies: 2);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       expect(adapter.sendCallCount, 2);
     });
 
@@ -471,7 +514,8 @@ void main() {
       final result = await service.print(doc);
       expect(result, isA<KoiPrintFailure>());
       final failure = result as KoiPrintFailure;
-      expect(failure.isRetryable, true);
+      expect(failure.isRetryable, false);
+      expect(failure.mayHavePrinted, true);
     });
 
     test('connect delegates to adapter', () async {
@@ -530,7 +574,7 @@ void main() {
         initialState: KoiConnectionState.ready,
       );
       final service = KoiPrinterService(
-        protocol: KoiCommandProtocol.escPos,
+        protocol: KoiCommandProtocol.tspl,
         connectionType: KoiConnectionType.ble,
         renderer: const KoiTsplRenderer(),
         adapter: adapter,
@@ -541,7 +585,11 @@ void main() {
         elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
       );
       final result = await service.print(doc);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('creates with different QR strategies', () {
@@ -567,7 +615,11 @@ void main() {
         elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
       );
       final result = await service.print(doc);
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('print label document WITH template data expands ForEach', () async {
@@ -597,7 +649,11 @@ void main() {
           ],
         },
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
     });
 
     test('high-level label service owns copies exactly once', () async {
@@ -618,7 +674,11 @@ void main() {
 
       final result = await service.print(document, copies: 2);
 
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       expect(adapter.sendCallCount, 2);
       for (final send in adapter.sentChunks) {
         final payload = String.fromCharCodes(send.expand((chunk) => chunk));
@@ -669,13 +729,16 @@ void main() {
       manager.dispose();
     });
 
-    test('connectTicketPrinter returns false without adapter', () async {
-      final manager = KoiPrinterManager(storage: storage);
-      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(
-        manager.connectTicketPrinter(config),
-        throwsA(isA<KoiConnectionException>()),
+    test('connectTicketPrinter creates a matching adapter', () async {
+      final adapter = MockPrinterAdapter();
+      final manager = KoiPrinterManager(
+        storage: storage,
+        adapterFactory: (_) => adapter,
       );
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      await manager.connectTicketPrinter(config);
+      expect(manager.ticketAdapter, same(adapter));
+      expect(adapter.isReady, isTrue);
       manager.dispose();
     });
 
@@ -691,13 +754,16 @@ void main() {
       manager.dispose();
     });
 
-    test('connectLabelPrinter returns false without adapter', () async {
-      final manager = KoiPrinterManager(storage: storage);
-      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
-      expect(
-        manager.connectLabelPrinter(config),
-        throwsA(isA<KoiConnectionException>()),
+    test('connectLabelPrinter creates a matching adapter', () async {
+      final adapter = MockPrinterAdapter();
+      final manager = KoiPrinterManager(
+        storage: storage,
+        adapterFactory: (_) => adapter,
       );
+      const config = KoiBleConnectionConfig(deviceName: 'X', deviceId: 'x-id');
+      await manager.connectLabelPrinter(config);
+      expect(manager.labelAdapter, same(adapter));
+      expect(adapter.isReady, isTrue);
       manager.dispose();
     });
 
@@ -766,6 +832,32 @@ void main() {
       // 应使用注入的 adapter 并尝试连接
       expect(manager.ticketAdapter, isNotNull);
       expect(manager.labelAdapter, isNotNull);
+      manager.dispose();
+    });
+
+    test('connectAll publishes adapter state changes', () async {
+      const device = KoiDeviceInfo(
+        name: 'Printer-1',
+        config: KoiBleConnectionConfig(
+          deviceName: 'Printer-1',
+          deviceId: 'AA:BB',
+        ),
+      );
+      await storage.saveTicketPrinter(device);
+
+      final adapter = MockPrinterAdapter();
+      final manager = KoiPrinterManager(
+        storage: storage,
+        ticketAdapter: adapter,
+      );
+      var notifications = 0;
+      manager.addListener(() => notifications++);
+
+      await manager.connectAll();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(manager.ticketState, KoiConnectionState.ready);
+      expect(notifications, greaterThan(0));
       manager.dispose();
     });
 
@@ -862,7 +954,7 @@ void main() {
       },
     );
 
-    test('waits for an active print before replacing its adapter', () async {
+    test('cancels an active print before replacing its adapter', () async {
       const previousConfig = KoiBleConnectionConfig(
         deviceName: 'Old ticket printer',
         deviceId: 'ble-old',
@@ -900,14 +992,14 @@ void main() {
       );
       await sendStarted.future;
       final reconnect = manager.connectAll();
-      await Future<void>.delayed(Duration.zero);
-      expect(previousAdapter.disposeCallCount, 0);
-
-      sendGate.complete();
-      expect(await print, isA<KoiPrintSuccess>());
-      await reconnect;
+      final cancelled = await print.timeout(const Duration(seconds: 1));
+      expect(cancelled.status, 'cancelled');
+      expect(cancelled.mayHavePrinted, isTrue);
+      await reconnect.timeout(const Duration(seconds: 1));
       expect(previousAdapter.disposeCallCount, 1);
       expect(manager.ticketAdapter, same(replacementAdapter));
+      sendGate.complete();
+      await Future<void>.delayed(Duration.zero);
       manager.dispose();
     });
 
@@ -925,7 +1017,11 @@ void main() {
         doc,
         config: const KoiPrintConfig(),
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       manager.dispose();
     });
 
@@ -955,7 +1051,11 @@ void main() {
           ],
         },
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       manager.dispose();
     });
 
@@ -977,7 +1077,11 @@ void main() {
           renderer: KoiRendererConfig(protocol: KoiCommandProtocol.tspl),
         ),
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       manager.dispose();
     });
 
@@ -995,7 +1099,11 @@ void main() {
         data: 'test-data',
         config: const KoiPrintConfig(),
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       manager.dispose();
     });
 
@@ -1049,7 +1157,11 @@ void main() {
           renderer: KoiRendererConfig(protocol: KoiCommandProtocol.tspl),
         ),
       );
-      expect(result, isA<KoiPrintSuccess>());
+      expect(
+        result,
+        isA<KoiPrintSuccess>(),
+        reason: result is KoiPrintFailure ? result.error : null,
+      );
       manager.dispose();
     });
 

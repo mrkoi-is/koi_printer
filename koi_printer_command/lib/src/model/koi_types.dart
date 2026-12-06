@@ -1,7 +1,6 @@
 import 'package:meta/meta.dart';
 
 /// 打印指令协议类型。
-/// Print command protocol types.
 enum KoiCommandProtocol {
   /// ESC/POS 协议 (小票打印机)
   escPos,
@@ -14,19 +13,20 @@ enum KoiCommandProtocol {
 }
 
 /// 纸张尺寸。
-/// Paper size for ticket printers.
-/// 纸张尺寸。
-/// Paper size — standard presets or custom dimensions.
 @immutable
 class KoiPaperSize {
   /// 根据点数和毫米数创建纸张尺寸。
-  const KoiPaperSize({required this.widthDots, required this.widthMm});
+  const KoiPaperSize({
+    required this.widthDots,
+    required this.widthMm,
+    this.dpi = 203,
+  });
 
   /// 自定义尺寸 (架构文档 §7.1)。
   /// [widthMm] 宽度 (mm), [dpi] 分辨率 (默认 203)。
   factory KoiPaperSize.custom(int widthMm, {int dpi = 203}) {
     final widthDots = (widthMm * dpi / 25.4).round();
-    return KoiPaperSize(widthDots: widthDots, widthMm: widthMm);
+    return KoiPaperSize(widthDots: widthDots, widthMm: widthMm, dpi: dpi);
   }
 
   /// 80mm 宽 (576 dots, 台式)
@@ -41,25 +41,25 @@ class KoiPaperSize {
   /// 以 mm 为单位的纸张宽度。
   final int widthMm;
 
+  /// Physical printhead resolution; printable dots need not equal paper width.
+  final int dpi;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is KoiPaperSize &&
           widthDots == other.widthDots &&
-          widthMm == other.widthMm;
+          widthMm == other.widthMm &&
+          dpi == other.dpi;
 
   @override
-  int get hashCode => Object.hash(widthDots, widthMm);
+  int get hashCode => Object.hash(widthDots, widthMm, dpi);
 
   @override
   String toString() => 'KoiPaperSize(${widthMm}mm, ${widthDots}dots)';
 }
 
 /// 文本对齐方式。
-/// Text alignment for flow-layout elements.
-/// KoiTextAlign.
-/// KoiTextAlign.
-/// 文本对齐方式定义。
 enum KoiTextAlign {
   /// 左对齐
   left,
@@ -72,8 +72,6 @@ enum KoiTextAlign {
 }
 
 /// 文本大小 (1-8 倍)。
-/// Text size multiplier, maps to ESC/POS GS ! command.
-/// KoiTextSize.
 enum KoiTextSize {
   /// 大小 1
   size1(value: 1),
@@ -106,7 +104,6 @@ enum KoiTextSize {
 }
 
 /// 切纸模式。
-/// Paper cut mode.
 enum KoiCutMode {
   /// 全切
   full,
@@ -116,9 +113,6 @@ enum KoiCutMode {
 }
 
 /// QR 码渲染策略 (6种兼容方案)。
-/// QR rendering strategy — 6 hardware-specific approaches accumulated
-/// over 4 years of real-world testing.
-///
 /// 来源: 旧 XIIEscPosPaper.addQRAllInOne() 的 6 条分支。
 enum KoiQrRenderStrategy {
   /// 标准 ESC/POS QR 指令 (GS ( k)
@@ -141,7 +135,6 @@ enum KoiQrRenderStrategy {
 }
 
 /// QR 码大小 (1-8)。
-/// QR code module size.
 enum KoiQrSize {
   /// 大小 1
   size1(value: 1),
@@ -174,18 +167,17 @@ enum KoiQrSize {
 }
 
 /// QR 纠错等级。
-/// QR error correction level.
 enum KoiQrCorrection {
-  /// Recovery Capacity 7%
+  /// 低纠错 (7% 容错)
   low(value: 48),
 
-  /// Recovery Capacity 15%
+  /// 中等纠错 (15% 容错)
   medium(value: 49),
 
-  /// Recovery Capacity 25%
+  /// 四分位纠错 (25% 容错)
   quartile(value: 50),
 
-  /// Recovery Capacity 30%
+  /// 高纠错 (30% 容错)
   high(value: 51);
 
   const KoiQrCorrection({required this.value});
@@ -195,7 +187,6 @@ enum KoiQrCorrection {
 }
 
 /// 条码类型。
-/// Barcode symbology types.
 enum KoiBarcodeType {
   /// upcA 条码
   upcA,
@@ -226,7 +217,6 @@ enum KoiBarcodeType {
 }
 
 /// 设备角色。
-/// Device role — determines paper type and form factor.
 enum KoiDeviceRole {
   /// 小票台式打印机
   ticketDesktop,
@@ -242,9 +232,6 @@ enum KoiDeviceRole {
 }
 
 /// 延迟配置 (不同打印机型号的换装纸时间不同)。
-/// Delay profile for different printer models. Determines pause
-/// duration between multi-copy print jobs.
-///
 /// 来源: 旧 XIIPrinterDelayConfig
 enum KoiDelayProfile {
   /// 标准型号 / 2019年款
@@ -258,12 +245,7 @@ enum KoiDelayProfile {
 }
 
 /// 打印样式 (正常/加大)。
-/// Print style — normal or enlarged text.
-///
 /// 来源: 旧 XIISenderPrintStyle
-/// KoiPrintStyle.
-/// KoiPrintStyle.
-/// 打印样式定义。
 enum KoiPrintStyle {
   /// 正常模式
   normal,
@@ -273,10 +255,6 @@ enum KoiPrintStyle {
 }
 
 /// 标签样式 (6种公司样式)。
-/// Label style — 6 company-specific label layouts.
-/// KoiLabelStyle.
-/// KoiLabelStyle.
-/// 标签样式定义。
 enum KoiLabelStyle {
   /// 样式 1
   style1,
@@ -298,7 +276,6 @@ enum KoiLabelStyle {
 }
 
 /// 切纸行为配置。
-/// Cut behavior configuration.
 enum KoiCutBehavior {
   /// 不切纸
   noCut,
@@ -311,7 +288,6 @@ enum KoiCutBehavior {
 }
 
 /// 存根联类型。
-/// Stub type for multi-copy printing.
 enum KoiStubType {
   /// 不打印存根联
   none,
@@ -321,17 +297,15 @@ enum KoiStubType {
 }
 
 /// 字体类型。
-/// Font type selection for ESC/POS printers.
 enum KoiFontType {
-  /// Font A (标准, 12×24 dots)
+  /// Font A (标准, 12×24 点阵)
   fontA,
 
-  /// Font B (紧凑, 9×17 dots)
+  /// Font B (紧凑, 9×17 点阵)
   fontB,
 }
 
 /// 下划线样式。
-/// Underline style for text elements.
 enum KoiUnderlineStyle {
   /// 无下划线
   none,
@@ -344,12 +318,11 @@ enum KoiUnderlineStyle {
 }
 
 /// 图片渲染模式。
-/// Image rendering mode for ESC/POS printers.
 enum KoiImageRenderMode {
   /// ESC * — 传统列格式位图 (兼容性最好，针对老式打印机)
   bitImage,
 
-  /// GS v 0 — 光栅位图格式 (广泛兼容, 但已标记 obsolete)
+  /// GS v 0 — 光栅位图格式 (广泛兼容)
   raster,
 
   /// GS ( L — 新标准图形模式 (推荐, 高质量)
@@ -357,7 +330,6 @@ enum KoiImageRenderMode {
 }
 
 /// 标签纸张类型 (TSPL 行业标准)。
-/// Label paper type — industry standard per TSC TSPL specification.
 enum KoiLabelPaperType {
   /// 间隙标签纸 (TSPL: GAP m,n) — 标签之间有透明间距
   gap,
@@ -370,7 +342,6 @@ enum KoiLabelPaperType {
 }
 
 /// 标签打印方向 (TSPL 行业标准)。
-/// Label print direction — TSPL standard DIRECTION command.
 enum KoiLabelDirection {
   /// 方向 0: 正向出纸
   forward(0),
@@ -385,8 +356,6 @@ enum KoiLabelDirection {
 }
 
 /// 图像二值化模式。
-/// Image dithering mode for thermal printing.
-/// Floyd-Steinberg is the industry standard for photo-quality output.
 enum KoiImageDitherMode {
   /// 简单阈值 (适合文字、条码、Logo)
   threshold,
@@ -398,11 +367,10 @@ enum KoiImageDitherMode {
 /// 图像二值化阈值常量。
 /// 用于 KoiLabelImageElement 和 KoiTicketImageElement 的 threshold 属性。
 /// 0-255 范围: 值越低，打印越深 (更多黑色); 值越高，打印越浅。
-/// Industry standard default: 128.
 class KoiDitherThreshold {
   const KoiDitherThreshold._();
 
-  /// 行业默认阈值。
+  /// 行业默认阈值 (128)。
   static const int defaultValue = 128;
 
   /// 深色打印 (适合浅色原图)。
@@ -413,7 +381,6 @@ class KoiDitherThreshold {
 }
 
 /// 钱箱引脚。
-/// Cash drawer pin selection.
 enum KoiCashDrawerPin {
   /// 引脚 2
   pin2,
@@ -423,7 +390,6 @@ enum KoiCashDrawerPin {
 }
 
 /// 条码下方文字位置。
-/// HRI (Human Readable Interpretation) text position for barcodes.
 enum KoiBarcodeTextPosition {
   /// 不显示 HRI 文字
   none,
@@ -439,7 +405,6 @@ enum KoiBarcodeTextPosition {
 }
 
 /// 打印机字符代码页 (ESC t n)。
-/// Printer character code page selection.
 enum KoiCodePage {
   /// PC437 — 美国/标准欧洲 (Epson 默认)
   pc437(0),
@@ -475,4 +440,13 @@ enum KoiCodePage {
 
   /// ESC t 指令参数值。
   final int value;
+}
+
+/// Native QR byte encoding.
+enum KoiQrEncoding {
+  /// Standard UTF-8.
+  utf8,
+
+  /// Legacy GBK devices.
+  gbk,
 }

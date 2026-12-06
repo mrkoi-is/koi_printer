@@ -5,21 +5,21 @@
 import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
 import 'package:universal_ble/universal_ble.dart';
 
-/// BLE scanning provider used by the BLE scanner.
+/// BLE 扫描 Provider 接口，用于抽象与适配 BLE 扫描库。
 abstract interface class KoiBleScannerProvider {
-  /// Starts BLE scanning.
+  /// 开始 BLE 扫描。
   Future<void> startScan({Duration? timeout});
 
-  /// Stream of individual scan results.
+  /// 扫描结果流。
   Stream<BleDevice> get scanResults;
 
-  /// Stops BLE scanning.
+  /// 停止 BLE 扫描。
   Future<void> stopScan();
 }
 
-/// Production provider backed by `universal_ble`.
+/// 基于 `universal_ble` 的生产环境 Provider 实现。
 class KoiBleScannerProviderImpl implements KoiBleScannerProvider {
-  /// Creates a provider.
+  /// 创建 Provider 实例。
   KoiBleScannerProviderImpl({KoiBleTransport? transport})
     : _transport = transport ?? UniversalBleTransport();
 

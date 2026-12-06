@@ -1,6 +1,8 @@
 /// 连接状态。
-/// Represents the current state of a printer connection.
 enum KoiConnectionState {
+  /// Permanently released.
+  disposed,
+
   /// 已断开连接。
   disconnected,
 
@@ -21,7 +23,6 @@ enum KoiConnectionState {
 }
 
 /// 连接类型。
-/// Type of connection to the printer.
 enum KoiConnectionType {
   /// BLE (Bluetooth Low Energy)。
   ble,
@@ -32,6 +33,6 @@ enum KoiConnectionType {
   /// TCP/IP 网络连接。
   network,
 
-  /// USB OTG 连接（0.2.0 保留枚举值，但当前未实现）。
+  /// USB OTG 连接（0.3.0 保留枚举值，但当前未实现）。
   usb,
 }

@@ -11,12 +11,12 @@ import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart';
 import 'package:koi_printer_connection/src/transport/koi_io.dart';
 
-/// Classic Bluetooth adapter backed by `flutter_classic_bluetooth`.
+/// 基于 `flutter_classic_bluetooth` 的经典蓝牙适配器。
 ///
-/// Android and desktop use RFCOMM/SPP. iOS only accepts an MFi protocol string
-/// and therefore rejects generic non-MFi SPP configurations explicitly.
+/// Android 和桌面端使用 RFCOMM/SPP 协议通道。
+/// iOS 端仅支持 MFi 协议字符串通信，显式拒绝非 MFi 标准的通用 SPP 配置。
 class KoiClassicBtAdapter implements KoiPrinterAdapter {
-  /// Creates a Classic Bluetooth adapter.
+  /// 创建经典蓝牙适配器。
   KoiClassicBtAdapter({
     KoiClassicTransport? transport,
     bool Function()? isIos,
@@ -24,7 +24,7 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
        _isIos = isIos ?? (() => Platform.isIOS),
        _policy = KoiConnectionPolicy.defaultPolicy;
 
-  /// Creates a Classic adapter with a custom retry policy.
+  /// 使用自定义重试策略创建经典蓝牙适配器。
   KoiClassicBtAdapter.withPolicy({
     KoiClassicTransport? transport,
     bool Function()? isIos,
@@ -33,6 +33,8 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
        _isIos = isIos ?? (() => Platform.isIOS),
        // ignore: prefer_initializing_formals // public parameter name is API
        _policy = policy;
+  @override
+  int get sessionId => _generation;
 
   final KoiClassicTransport _transport;
   final bool Function() _isIos;
@@ -50,6 +52,7 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
   int? _reconnectGeneration;
   bool _manualDisconnect = true;
   bool _disposed = false;
+  Future<void>? _disposeTask;
   int _generation = 0;
 
   @override
@@ -76,6 +79,9 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
 
   @override
   Future<void> connect(KoiConnectionConfig rawConfig) async {
+    if (_disposed) throw _cancelledConnection();
+    policy.validate();
+    rawConfig.validate();
     if (rawConfig is! KoiClassicBluetoothConnectionConfig) {
       throw const KoiConnectionException(
         code: KoiConnectionErrorCode.invalidConfiguration,
@@ -112,15 +118,25 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
       }
 
       _connection = connection;
-      final router = KoiByteStreamRouter()
-        ..attach(
-          connection.input,
-          onDone: () {
-            if (!_manualDisconnect && generation == _generation) {
-              unawaited(_handleUnexpectedDisconnect(generation));
-            }
-          },
-        );
+      final router =
+          KoiByteStreamRouter(
+            writeTimeout: policy.writeTimeout,
+            operationTimeout: policy.operationTimeout,
+            onInvalidated: () {
+              if (generation == _generation &&
+                  !_manualDisconnect &&
+                  !_disposed) {
+                unawaited(_handleUnexpectedDisconnect(generation));
+              }
+            },
+          )..attach(
+            connection.input,
+            onDone: () {
+              if (!_manualDisconnect && generation == _generation) {
+                unawaited(_handleUnexpectedDisconnect(generation));
+              }
+            },
+          );
       _router = router;
       _connectionSubscription = connection.connectionState.listen((connected) {
         if (!connected && !_manualDisconnect && generation == _generation) {
@@ -131,7 +147,11 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
     } on Object catch (error, stackTrace) {
       if (generation == _generation) {
         await _cleanupLink(closeRemote: true);
-        _updateState(KoiConnectionState.disconnected);
+        _updateState(
+          _disposed
+              ? KoiConnectionState.disposed
+              : KoiConnectionState.disconnected,
+        );
       }
       throw KoiConnectionException.from(
         error,
@@ -147,10 +167,15 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
     Duration timeout = const Duration(seconds: 2),
   }) async {
     _ensureReady('sendAndReceive');
+    final connection = _connection!;
+    Future<void> writer(List<int> bytes) async {
+      await connection.write(bytes);
+    }
+
     try {
       return await _router!.request(
         bytes,
-        _write,
+        writer,
         timeout: timeout,
       );
     } on Object catch (error, stackTrace) {
@@ -163,6 +188,7 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
   }
 
   @override
+  /// ESC/POS compatibility only. Prefer the SDK protocol-aware queryStatus.
   Future<KoiPrinterHardwareState> queryHardwareState() async {
     if (!isReady) return KoiPrinterHardwareState.unknown;
     try {
@@ -184,37 +210,37 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
     final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
     if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
     if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
+    if (offline.errorOccurred) return KoiPrinterHardwareState.error;
     return KoiPrinterHardwareState.ready;
   }
 
   @override
   Future<void> sendChunks(List<List<int>> chunks) async {
     _ensureReady('sendChunks');
+    var confirmedBytes = 0;
+    var attempted = false;
+    final connection = _connection!;
+    Future<void> writer(List<int> bytes) async {
+      attempted = true;
+      await connection.write(bytes);
+      confirmedBytes += bytes.length;
+    }
+
     try {
-      await _router!.send(chunks, _write);
+      await _router!.send(chunks, writer);
     } on Object catch (error, stackTrace) {
       throw KoiConnectionException.from(
         error,
         operation: 'write',
         stackTrace: stackTrace,
+        bytesSent: confirmedBytes,
+        mayHavePrinted: attempted,
       );
     }
-  }
-
-  Future<void> _write(List<int> bytes) async {
-    final connection = _connection;
-    if (connection == null || !connection.isConnected) {
-      throw const KoiConnectionException(
-        code: KoiConnectionErrorCode.disconnected,
-        operation: 'write',
-        message: 'Classic Bluetooth connection is closed.',
-        retryable: true,
-      );
-    }
-    await connection.write(bytes);
   }
 
   void _ensureReady(String operation) {
+    if (_disposed) throw _cancelledConnection();
     if (isReady && _connection != null) return;
     throw KoiConnectionException(
       code: KoiConnectionErrorCode.disconnected,
@@ -226,9 +252,13 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
 
   Future<void> _handleUnexpectedDisconnect(int generation) async {
     if (_disposed || _manualDisconnect || generation != _generation) return;
-    await _cleanupLink(closeRemote: false);
+    // Even when the remote endpoint has already dropped, close the plugin
+    // wrapper so its stream subscriptions and native connection are disposed.
+    await _cleanupLink(closeRemote: true);
     if (!_isReconnectCurrent(generation)) return;
-    _updateState(KoiConnectionState.disconnected);
+    _updateState(
+      _disposed ? KoiConnectionState.disposed : KoiConnectionState.disconnected,
+    );
     final config = _config;
     if (config != null && config.autoReconnect) {
       unawaited(_scheduleReconnect(config, generation));
@@ -281,18 +311,20 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
   }
 
   Future<void> _cleanupLink({required bool closeRemote}) async {
-    await _connectionSubscription?.cancel();
-    _connectionSubscription = null;
     final router = _router;
     _router = null;
-    await router?.dispose();
     final connection = _connection;
     _connection = null;
-    if (closeRemote) {
+    final subscription = _connectionSubscription;
+    _connectionSubscription?.cancel().ignore();
+    _connectionSubscription = null;
+    await subscription?.cancel();
+    await router?.dispose();
+    if (closeRemote && connection != null) {
       try {
-        await connection?.close();
+        await connection.close().timeout(policy.writeTimeout);
       } on Object catch (error) {
-        debugPrint('KoiClassicBtAdapter: close cleanup error: $error');
+        debugPrint('Connection cleanup: $error');
       }
     }
   }
@@ -316,20 +348,32 @@ class KoiClassicBtAdapter implements KoiPrinterAdapter {
 
   @override
   Future<void> disconnect() async {
+    if (_disposed) {
+      await _disposeTask;
+      return;
+    }
     _manualDisconnect = true;
     _generation++;
     await _cleanupLink(closeRemote: true);
-    _updateState(KoiConnectionState.disconnected);
+    _updateState(
+      _disposed ? KoiConnectionState.disposed : KoiConnectionState.disconnected,
+    );
   }
 
   @override
-  Future<void> dispose() async {
-    if (_disposed) return;
+  Future<void> dispose() {
+    if (_disposeTask != null) return _disposeTask!;
     _disposed = true;
     _manualDisconnect = true;
     _generation++;
+    _updateState(KoiConnectionState.disposed);
+    return _disposeTask = _disposeResources();
+  }
+
+  Future<void> _disposeResources() async {
     await _cleanupLink(closeRemote: true);
-    if (!_stateController.isClosed) await _stateController.close();
-    if (!_hardwareController.isClosed) await _hardwareController.close();
+    // Stream closure must not wait for externally paused observers.
+    if (!_stateController.isClosed) _stateController.close().ignore();
+    if (!_hardwareController.isClosed) _hardwareController.close().ignore();
   }
 }

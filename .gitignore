@@ -58,3 +58,9 @@ koi_printer/example/ios/.symlinks/
 koi_printer/example/ios/Flutter/ephemeral/
 koi_printer/example/ios/Flutter/Generated.xcconfig
 koi_printer/example/ios/Flutter/flutter_export_environment.sh
+
+# Pin the workspace dependency graph for reproducible CI.
+!/pubspec.lock
+
+# FVM Version Cache
+.fvm/

@@ -12,23 +12,22 @@ import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
 import 'package:koi_printer_connection/src/transport/koi_io.dart';
 import 'package:universal_ble/universal_ble.dart';
 
-/// BLE adapter backed by `universal_ble`.
+/// 基于 `universal_ble` 的 BLE 低功耗蓝牙适配器。
 ///
-/// The adapter owns service selection, ATT fragmentation and one notification
-/// subscription. Plugin-level `autoConnect` is intentionally disabled; Koi
-/// owns reconnect timing so the same policy is used on every transport.
+/// 该适配器负责服务自动匹配选择、ATT 数据包分片以及 Notification 结果订阅。
 class KoiBleAdapter implements KoiPrinterAdapter {
-  /// Creates a BLE adapter.
+  /// 创建 BLE 适配器。
   KoiBleAdapter({KoiBleTransport? transport, KoiConnectionPolicy? policy})
     : _transport = transport ?? UniversalBleTransport(),
       _policy = policy ?? KoiConnectionPolicy.aggressive;
+  @override
+  int get sessionId => _generation;
 
   final KoiBleTransport _transport;
   final KoiConnectionPolicy _policy;
   final _stateController = StreamController<KoiConnectionState>.broadcast();
   final _hardwareController =
       StreamController<KoiPrinterHardwareState>.broadcast();
-  final _fallbackExecutor = KoiSerialExecutor();
 
   KoiConnectionState _state = KoiConnectionState.disconnected;
   KoiBleConnectionConfig? _config;
@@ -43,7 +42,10 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   int _mtu = 23;
   int _generation = 0;
   bool _manualDisconnect = true;
+  bool _hasNotifications = false;
   bool _disposed = false;
+  Future<void>? _disposeTask;
+  Future<void> _linkCleanup = Future.value();
 
   @override
   KoiConnectionState get state => _state;
@@ -69,6 +71,9 @@ class KoiBleAdapter implements KoiPrinterAdapter {
 
   @override
   Future<void> connect(KoiConnectionConfig rawConfig) async {
+    if (_disposed) throw _cancelledConnection();
+    policy.validate();
+    rawConfig.validate();
     if (rawConfig is! KoiBleConnectionConfig) {
       throw const KoiConnectionException(
         code: KoiConnectionErrorCode.invalidConfiguration,
@@ -111,7 +116,7 @@ class KoiBleAdapter implements KoiPrinterAdapter {
           rawConfig.deviceId,
           rawConfig.mtu,
         );
-        if (negotiated > 0) _mtu = negotiated;
+        if (negotiated > 0) _mtu = math.min(negotiated, rawConfig.mtu);
       } on Object catch (error) {
         // MTU negotiation is best effort. Fragmentation still works with the
         // safe ATT default of 23 bytes.
@@ -130,7 +135,11 @@ class KoiBleAdapter implements KoiPrinterAdapter {
     } on Object catch (error, stackTrace) {
       if (generation == _generation) {
         await _cleanupLink(disconnectRemote: true);
-        _updateState(KoiConnectionState.disconnected);
+        _updateState(
+          _disposed
+              ? KoiConnectionState.disposed
+              : KoiConnectionState.disconnected,
+        );
       } else {
         await _disconnectStaleDevice(rawConfig.deviceId);
       }
@@ -141,6 +150,16 @@ class KoiBleAdapter implements KoiPrinterAdapter {
       );
     }
   }
+
+  KoiByteStreamRouter _newRouter(int generation) => KoiByteStreamRouter(
+    writeTimeout: policy.operationTimeout,
+    operationTimeout: policy.operationTimeout,
+    onInvalidated: () {
+      if (!_disposed && !_manualDisconnect && generation == _generation) {
+        unawaited(_handleUnexpectedDisconnect(generation));
+      }
+    },
+  );
 
   Future<void> _discoverServices(
     KoiBleConnectionConfig config,
@@ -217,8 +236,10 @@ class KoiBleAdapter implements KoiPrinterAdapter {
         : null;
     _readCharacteristicUuid =
         notifyCharacteristic?.uuid ?? readCharacteristic?.uuid;
+    _router = _newRouter(generation);
+    _hasNotifications = notifyCharacteristic != null;
     if (notifyCharacteristic != null) {
-      final router = KoiByteStreamRouter()
+      final router = _router!
         ..attach(
           _transport.characteristicValueStream(
             config.deviceId,
@@ -323,12 +344,18 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   }) async {
     _ensureReady('sendAndReceive');
     final config = _config!;
+    final generation = _generation;
+    Future<void> writer(List<int> data) async {
+      if (_isStale(generation)) throw _cancelledConnection();
+      await _writeBytes(data);
+    }
+
     try {
       final router = _router;
-      if (router != null) {
+      if (router != null && _hasNotifications) {
         return await router.request(
           bytes,
-          _writeBytes,
+          writer,
           timeout: timeout,
         );
       }
@@ -342,12 +369,13 @@ class KoiBleAdapter implements KoiPrinterAdapter {
               'nor a readable characteristic.',
         );
       }
-      return await _fallbackExecutor.run(() async {
-        await _writeBytes(bytes);
+      final serviceUuid = _serviceUuid!;
+      return await _router!.execute(() async {
+        await writer(bytes);
         return (await _transport
                 .read(
                   config.deviceId,
-                  _serviceUuid!,
+                  serviceUuid,
                   readCharacteristicUuid,
                 )
                 .timeout(timeout))
@@ -363,6 +391,7 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   }
 
   @override
+  /// ESC/POS compatibility only. Prefer the SDK protocol-aware queryStatus.
   Future<KoiPrinterHardwareState> queryHardwareState() async {
     if (!isReady) return KoiPrinterHardwareState.unknown;
     try {
@@ -384,33 +413,39 @@ class KoiBleAdapter implements KoiPrinterAdapter {
     final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
     if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
     if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
+    if (offline.errorOccurred) return KoiPrinterHardwareState.error;
     return KoiPrinterHardwareState.ready;
   }
 
   @override
   Future<void> sendChunks(List<List<int>> chunks) async {
     _ensureReady('sendChunks');
+    var confirmedBytes = 0;
+    var attempted = false;
+    final generation = _generation;
+    Future<void> writer(List<int> data) async {
+      if (_isStale(generation)) throw _cancelledConnection();
+      attempted = true;
+      await _writeBytes(data, onProgress: (count) => confirmedBytes += count);
+    }
+
     try {
-      final router = _router;
-      if (router != null) {
-        await router.send(chunks, _writeBytes);
-      } else {
-        await _fallbackExecutor.run(() async {
-          for (final chunk in chunks) {
-            await _writeBytes(chunk);
-          }
-        });
-      }
+      await _router!.send(chunks, writer);
     } on Object catch (error, stackTrace) {
       throw KoiConnectionException.from(
         error,
         operation: 'write',
         stackTrace: stackTrace,
+        bytesSent: confirmedBytes,
+        mayHavePrinted: attempted,
       );
     }
   }
 
-  Future<void> _writeBytes(List<int> bytes) async {
+  Future<void> _writeBytes(
+    List<int> bytes, {
+    void Function(int)? onProgress,
+  }) async {
     final config = _config;
     final serviceUuid = _serviceUuid;
     final characteristicUuid = _writeCharacteristicUuid;
@@ -419,23 +454,31 @@ class KoiBleAdapter implements KoiPrinterAdapter {
       return;
     }
 
-    final chunkSize = math.max(20, _mtu - 3);
+    final generation = _generation;
+    final withoutResponse = _writeWithoutResponse;
+    final chunkSize = math.max(1, _mtu - 3);
     for (var offset = 0; offset < bytes.length; offset += chunkSize) {
+      if (_isStale(generation)) throw _cancelledConnection();
       final end = math.min(offset + chunkSize, bytes.length);
-      await _transport.write(
-        config.deviceId,
-        serviceUuid,
-        characteristicUuid,
-        Uint8List.fromList(bytes.sublist(offset, end)),
-        withoutResponse: _writeWithoutResponse,
-      );
-      if (_writeWithoutResponse) {
+      await _transport
+          .write(
+            config.deviceId,
+            serviceUuid,
+            characteristicUuid,
+            Uint8List.fromList(bytes.sublist(offset, end)),
+            withoutResponse: withoutResponse,
+          )
+          .timeout(policy.writeTimeout);
+      onProgress?.call(end - offset);
+      if (_isStale(generation)) throw _cancelledConnection();
+      if (withoutResponse) {
         await Future<void>.delayed(const Duration(milliseconds: 20));
       }
     }
   }
 
   void _ensureReady(String operation) {
+    if (_disposed) throw _cancelledConnection();
     if (isReady) return;
     throw KoiConnectionException(
       code: KoiConnectionErrorCode.disconnected,
@@ -447,12 +490,16 @@ class KoiBleAdapter implements KoiPrinterAdapter {
 
   Future<void> _handleUnexpectedDisconnect(int generation) async {
     if (_disposed || _manualDisconnect || generation != _generation) return;
-    await _cleanupLink(disconnectRemote: false);
-    if (!_isReconnectCurrent(generation)) return;
+    final invalidatedGeneration = ++_generation;
     _updateState(KoiConnectionState.disconnected);
+    await _cleanupLink(disconnectRemote: true);
+    if (!_isReconnectCurrent(invalidatedGeneration)) return;
+    _updateState(
+      _disposed ? KoiConnectionState.disposed : KoiConnectionState.disconnected,
+    );
     final config = _config;
     if (config != null && config.autoReconnect) {
-      unawaited(_scheduleReconnect(config, generation));
+      unawaited(_scheduleReconnect(config, invalidatedGeneration));
     }
   }
 
@@ -500,25 +547,38 @@ class KoiBleAdapter implements KoiPrinterAdapter {
     }
   }
 
-  Future<void> _cleanupLink({required bool disconnectRemote}) async {
+  Future<void> _cleanupLink({required bool disconnectRemote}) {
     final deviceId = _config?.deviceId;
-    await _connectionSubscription?.cancel();
+    final cancellation = _connectionSubscription?.cancel();
     _connectionSubscription = null;
     final router = _router;
     _router = null;
-    await router?.dispose();
+    _hasNotifications = false;
     _serviceUuid = null;
     _writeCharacteristicUuid = null;
     _readCharacteristicUuid = null;
     _writeWithoutResponse = false;
     _mtu = 23;
-    if (disconnectRemote && deviceId != null) {
-      try {
-        await _transport.disconnect(deviceId);
-      } on Object catch (error) {
-        debugPrint('KoiBleAdapter: disconnect cleanup error: $error');
-      }
-    }
+    // Start disconnect immediately; stream cleanup must not delay it. A later
+    // dispose joins any cleanup already started by a timeout.
+    Future<void> observe(Future<void> task) => task.then<void>(
+      (_) {},
+      onError: (Object error) {
+        debugPrint('BLE cleanup: $error');
+      },
+    );
+    final disconnect = disconnectRemote && deviceId != null
+        ? observe(
+            Future<void>.sync(() => _transport.disconnect(deviceId))
+                .timeout(policy.writeTimeout),
+          )
+        : Future<void>.value();
+    return _linkCleanup = Future.wait<void>([
+      _linkCleanup,
+      disconnect,
+      if (cancellation != null) observe(cancellation),
+      if (router != null) observe(router.dispose()),
+    ]).then((_) {});
   }
 
   bool _isStale(int generation) =>
@@ -536,7 +596,7 @@ class KoiBleAdapter implements KoiPrinterAdapter {
   Future<void> _disconnectStaleDevice(String deviceId) async {
     if (_config?.deviceId == deviceId) return;
     try {
-      await _transport.disconnect(deviceId);
+      await _transport.disconnect(deviceId).timeout(policy.writeTimeout);
     } on Object catch (error) {
       debugPrint('KoiBleAdapter: stale connection cleanup error: $error');
     }
@@ -563,7 +623,7 @@ class KoiBleAdapter implements KoiPrinterAdapter {
     }
   }
 
-  /// Skips standard GAP/GATT/device-information UUIDs when auto-selecting.
+  /// 自动匹配时跳过标准的 GAP/GATT/设备信息系统 UUID。
   @visibleForTesting
   bool isSystemUuid(String uuid) => _isSystemUuid(uuid);
 
@@ -583,20 +643,32 @@ class KoiBleAdapter implements KoiPrinterAdapter {
 
   @override
   Future<void> disconnect() async {
+    if (_disposed) {
+      await _disposeTask;
+      return;
+    }
     _manualDisconnect = true;
     _generation++;
     await _cleanupLink(disconnectRemote: true);
-    _updateState(KoiConnectionState.disconnected);
+    _updateState(
+      _disposed ? KoiConnectionState.disposed : KoiConnectionState.disconnected,
+    );
   }
 
   @override
-  Future<void> dispose() async {
-    if (_disposed) return;
+  Future<void> dispose() {
+    if (_disposeTask != null) return _disposeTask!;
     _disposed = true;
     _manualDisconnect = true;
     _generation++;
+    _updateState(KoiConnectionState.disposed);
+    return _disposeTask = _disposeResources();
+  }
+
+  Future<void> _disposeResources() async {
     await _cleanupLink(disconnectRemote: true);
-    if (!_stateController.isClosed) await _stateController.close();
-    if (!_hardwareController.isClosed) await _hardwareController.close();
+    // Stream closure must not wait for externally paused observers.
+    if (!_stateController.isClosed) _stateController.close().ignore();
+    if (!_hardwareController.isClosed) _hardwareController.close().ignore();
   }
 }

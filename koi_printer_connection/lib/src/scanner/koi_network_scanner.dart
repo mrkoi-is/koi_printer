@@ -51,7 +51,7 @@ class KoiNetworkScanner {
         controller.add(
           KoiDiscoveredDevice(
             name: 'Network Printer ($host)',
-            deviceId: host,
+            deviceId: '$host:$port',
             connectionType: KoiConnectionType.network,
             config: KoiNetworkConnectionConfig(
               deviceName: 'Network Printer ($host)',

@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
@@ -108,107 +106,20 @@ void main() {
   group('LeftPalette Layer Tree Tab Tests', () {
     testWidgets('Renders layer tree elements', (tester) async {
       final state = EditorState();
-      state.loadManifest(
-        const KoiTemplateManifest(
+      state.loadTemplate([
+        EditorElement(
           id: '1',
-          name: 'Ticket',
-          document: KoiTicketDocument(elements: []),
+          element: const KoiTextElement(text: 'Hello'),
         ),
-        [
-          EditorElement(
-            id: '1',
-            element: const KoiTextElement(
-              text: 'Hello',
-            ),
+        EditorElement(
+          id: '2',
+          element: const KoiTicketForEachElement(
+            listKey: 'items',
+            templates: [],
           ),
-          EditorElement(
-            id: '2',
-            element: const KoiTicketForEachElement(
-              listKey: 'items',
-              templates: [],
-            ),
-          ),
-          EditorElement(id: '3', element: const KoiDividerElement()),
-          EditorElement(
-            id: '4',
-            element: const KoiQrCodeElement(data: 'qr'),
-          ),
-          EditorElement(
-            id: '5',
-            element: const KoiBarcodeElement(data: 'bar'),
-          ),
-          EditorElement(
-            id: '6',
-            element: const KoiTextRowElement(columns: []),
-          ),
-          EditorElement(id: '7', element: const KoiSpacerElement()),
-          EditorElement(
-            id: '8',
-            element: const KoiLabelSetupElement(widthMm: 10, heightMm: 10),
-          ),
-          EditorElement(
-            id: '9',
-            element: const KoiPositionedTextElement(text: 'pos', x: 0, y: 0),
-          ),
-          EditorElement(
-            id: '10',
-            element: const KoiLabelBoxElement(
-              x: 0,
-              y: 0,
-              width: 10,
-              height: 10,
-            ),
-          ),
-          EditorElement(
-            id: '11',
-            element: const KoiPositionedBarcodeElement(
-              data: 'bpos',
-              x: 0,
-              y: 0,
-            ),
-          ),
-          EditorElement(
-            id: '12',
-            element: const KoiPositionedQrCodeElement(data: 'qpos', x: 0, y: 0),
-          ),
-          EditorElement(
-            id: '13',
-            element: const KoiLabelLineElement(
-              x: 0,
-              y: 0,
-              width: 10,
-              height: 1,
-            ),
-          ),
-          EditorElement(
-            id: '14',
-            element: const KoiLabelReverseElement(
-              x: 0,
-              y: 0,
-              width: 10,
-              height: 10,
-            ),
-          ),
-          EditorElement(
-            id: '15',
-            element: KoiLabelImageElement(
-              x: 0,
-              y: 0,
-              width: 10,
-              imageBytes: Uint8List(0),
-            ),
-          ),
-          EditorElement(
-            id: '16',
-            element: const KoiLabelPrintElement(),
-          ),
-          EditorElement(
-            id: '17',
-            element: const KoiLabelForEachElement(listKey: 'k', templates: []),
-          ),
-          EditorElement(id: '18', element: const KoiRawCommandElement('raw')),
-        ],
-      );
+        ),
+        EditorElement(id: '3', element: const KoiDividerElement()),
+      ]);
       await tester.pumpWidget(buildTestApp(state));
 
       await tester.tap(find.text('图层'));

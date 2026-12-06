@@ -1,115 +1,65 @@
-# Koi Printer 生态系统 — 项目审计与路线图
+# Koi Printer 审计修复路线与验证状态
 
-> **当前版本:** 0.2.0
-> **基线环境:** Flutter 3.47.2 / Dart 3.13.2 (Pub Workspace)
-> **项目状态:** 架构升级与 0.2.0 发布已就绪，准备推进 pub.dev 开源发布
+> 最新修复：CHG-01/02已完成本地修复，一轮794项测试通过。见[本轮报告](docs/remediation/0.3.0/change-review-fixes/REPORT.md)。后文保留历史阶段记录。
 
----
+> 当前最新：发布复核12项已完成本地修复，一轮786项测试通过。见[修复报告](docs/remediation/0.3.0/release-fixes/REPORT.md)。下文保留各历史阶段记录。
 
-## 1. 当前项目状态总览
+当前本地工作版本为 **0.3.0**，环境为 Flutter 3.47.2 / Dart 3.13.2。工作范围是四模块审计的 33 项修复与本地验证，**未发布、未部署、未推送**。此前“0.2.0 发布就绪”“全部就绪”的说明已失效。
 
-### 1.1 核心质量指标
+## 当前依据
 
-| 子包 | 单元测试数 | 测试覆盖率 | 静态分析 (Lint) | CI 状态 |
-| :--- | :---: | :---: | :---: | :---: |
-| `koi_printer_command` | 170+ | **>99%** ✅ | 0 错误 ✅ | 通过 ✅ |
-| `koi_printer_connection` | 70+ | **>91%** ✅ | 0 错误 ✅ | 通过 ✅ |
-| `koi_printer` | 190+ | **>93%** ✅ | 0 错误 ✅ | 通过 ✅ |
-| `koi_printer_editor` | 75+ | **>90%** ✅ | 0 错误 ✅ | 通过 ✅ |
-| **总计** | **500+** | **>90%** | **0** | **全部就绪** |
+- [完整代码审核报告](docs/reviews/2026-11-11/完整代码审核报告.md) 和 [33 项原始 findings](docs/reviews/2026-11-11/findings.json) 是历史基线，不将观察性探针通过当成修复证明。
+- [修复进度](docs/remediation/0.3.0/PROGRESS.md) 记录实施状态和检查中发现的问题。
+- [逐项闭环](docs/remediation/0.3.0/RESOLUTIONS.md) 与 [机器可读处置](docs/remediation/0.3.0/resolutions.json) 对应每个原始 ID。
+- [API/数据迁移](docs/remediation/0.3.0/MIGRATION.md)、[协议能力表](docs/remediation/0.3.0/CAPABILITIES.md)、[硬件验收记录](docs/remediation/0.3.0/HARDWARE.md) 分别说明新行为、明确拒绝的能力和未验证设备。
 
----
+## 验证状态
 
-### 1.2 基础设施与工程化
+历史审计基线为 580 项测试通过，但覆盖率曾遗漏编辑器主体，原数字不能继续当作当前质量指标。当前以清理旧产物、逐包完整业务源码清单、每包 90% 门槛、源码哈希及退出码为准。
 
-| 基础设施项 | 状态说明 |
-| :--- | :--- |
-| **GitHub Actions CI** | ✅ 全包 Pub Workspace 统一依赖安装，包含自动化格式校验、静态分析、测试执行与 90% 覆盖率门槛校验。 |
-| **Git Pre-commit Hook** | ✅ 配置于 `.githooks/`，提交前自动执行 `dart format` 与 `flutter analyze` 质量检查。 |
-| **版本管理与依赖** | ✅ 统一锁定于单一根目录 `pubspec.lock`，彻底消除各子包分散锁定与路径覆盖冲突。 |
-| **跨平台与单测 Fake 驱动** | ✅ 传输层抽离 Transport Port，单测摆脱第三方平台插件 Mock 依赖，实现全内存环境确定性测试。 |
-| **文档与示例** | ✅ 全套包级 README、CHANGELOG 及完整业务级示例 App 全面完成中文化与补全。 |
+最终冻结源码（含首次使用路由与点号字段修复）已连续三轮通过四包与 SDK 示例检查，共 768 项测试；每包均超过 90% 门槛，详见 [本地验收报告](docs/remediation/0.3.0/RESULT.md)、[三轮退出码](docs/remediation/0.3.0/evidence/checks.json) 与 [源码哈希](docs/remediation/0.3.0/evidence/source-sha256.json)。这些是本地证据，不代表远端 GitHub CI 成功。
 
----
+历史 [preflight 记录](docs/remediation/0.3.0/preflight/checks.json) 中 SDK 曾失败，资产核查前已验收的 765 项快照另存于 [accepted-765-before-assets](docs/remediation/0.3.0/accepted-765-before-assets/SNAPSHOT.md)。各次运行不拼接为最终通过。
 
-### 1.3 核心能力矩阵
+覆盖率源码清单包括未执行的业务文件；三个原生桥接层文件以及声明/私有工具构造器例外在 [coverage_policy.json](tool/coverage_policy.json) 明确列出。编辑器主体没有排除，门槛没有降低。单包达到门槛仍需逐文件审查，完全未测的实际业务路径应补行为用例。
 
-```mermaid
-graph TB
-    subgraph "已交付核心能力 (0.2.0)"
-        CMD["koi_printer_command<br/>• ESC/POS + TSPL + CPCL 指令渲染<br/>• 高级 Floyd-Steinberg 图像二值化<br/>• 声明式文档模型与 JSON 序列化"]
-        CONN["koi_printer_connection<br/>• universal_ble + flutter_classic_bluetooth<br/>• TCP/IP 局域网网络打印<br/>• 结构化 KoiConnectionException 异常体系<br/>• 代际重连与单输入流响应协调器"]
-        PRINTER["koi_printer<br/>• 小票/标签双通道独立管理<br/>• PrintJobQueue 份数收敛 & waitUntilIdle 屏障<br/>• 模板编译引擎 (ForEach 循环展开)<br/>• Schema-v2 持久化 & 设备能力库"]
-        EDITOR["koi_printer_editor<br/>• 所见即所得三栏工作台 (组件/画布/检查器)<br/>• 23 种属性检查器与数据源绑定<br/>• 撤销/重做命令栈 & 模板大厅<br/>• WebSocket 局域网远程真机打样"]
-    end
-    
-    PRINTER --> CMD
-    PRINTER --> CONN
-    EDITOR --> CMD
-    EDITOR --> PRINTER
-    
-    style CMD fill:#4ecdc4,stroke:#333,stroke-width:1px
-    style CONN fill:#ff9f43,stroke:#333,stroke-width:1px
-    style PRINTER fill:#45b7d1,stroke:#333,stroke-width:1px
-    style EDITOR fill:#a29bfe,stroke:#333,stroke-width:1px
-```
+仓库包含 [GitHub Actions 配置](.github/workflows/ci.yml)。**本轮没有远端 GitHub CI 成功证据**；本地检查通过和 CI 配置存在都不等于 GitHub Actions 已全绿。
 
----
+## 实施路线
 
-## 2. 功能特性清单与完成度
+| 阶段 | 实施范围 | 验收依据 |
+|---|---|---|
+| 0 | 覆盖率导入清单、LCOV 转换、陈旧产物拒绝与回归基线 | 门槛工具负向用例、干净目录报告 |
+| 1 | 会话隔离、超时、取消、幂等释放、Manager 生命周期、SDK 状态查询 | 旧任务不串设备、Zone 零泄漏、阻塞写入与释放竞态 |
+| 2 | 完整 copyWith、文档/Manifest v2、稳定 ID、递归模板作用域 | 非默认字段往返、旧模板读取、源路径与缺失字段诊断 |
+| 3 | 原生协议字节、能力诊断、配置贯通、共享布局与预览 | 独立字节断言、纸宽/DPI/MTU/切刀约束 |
+| 4 | 编辑器历史、Schema、本地模板库、局域网接收/回执 | 保存重载、拖动撤销、只读预览、ACK/取消/查询/去重 |
+| 5 | 重复整轮质量检查、迁移文档和 33 项证据收口 | 同一源码快照全部 P1 回归通过、四包门槛与示例通过 |
 
-| 模块 | 功能特性 | 小票模式 | 标签模式 | 状态 |
-| :--- | :--- | :---: | :---: | :---: |
-| **模板与渲染** | 文本、多列文本、分割线、二维码、条码、图片 | ✅ | ✅ | 已完成 |
-| | 切刀模式控制 (全切/半切/不切) | ✅ | — | 已完成 |
-| | 标签绝对坐标、边框矩形、直线、反显块 | — | ✅ | 已完成 |
-| | 图像二值化 (灰度阈值 / 误差扩散抖动) | ✅ | ✅ | 已完成 |
-| | 模板 ForEach 循环动态展开 | ✅ | ✅ | 已完成 |
-| **连接与通信** | 低功耗蓝牙 (BLE) 自动 MTU 协商与分片发送 | ✅ | ✅ | 已完成 |
-| | 经典蓝牙 SPP (Android) 与 MFi (iOS) | ✅ | ✅ | 已完成 |
-| | TCP 局域网网络打印与自动重连 | ✅ | ✅ | 已完成 |
-| | 物理扫码枪键盘高速事件全局拦截 | ✅ | ✅ | 已完成 |
-| | 半双工硬件状态查询 (纸尽/开盖/就绪) | ✅ | ✅ | 已完成 |
-| **调度与管理** | 小票/标签独立双队列调度 | ✅ | ✅ | 已完成 |
-| | 打印份数 (Copies) 单点收敛与防重 | ✅ | ✅ | 已完成 |
-| | 适配器热替换 `waitUntilIdle` 屏障与并发串行化 | ✅ | ✅ | 已完成 |
-| | 持久化绑定存储 (Schema v2，兼容 0.1.x) | ✅ | ✅ | 已完成 |
-| **可视化编辑器** | 三栏工作台 (组件面板 / 画布 / 属性面板) | ✅ | ✅ | 已完成 |
-| | 23 种专有属性检查器 (Inspector) | ✅ | ✅ | 已完成 |
-| | 数据字段双花括号绑定 (`DataBindingField`) | ✅ | ✅ | 已完成 |
-| | 设计态与真实数据注入双模式预览 | ✅ | ✅ | 已完成 |
-| | 撤销 / 重做命令历史栈 (`Undo / Redo`) | ✅ | ✅ | 已完成 |
-| | 模板大厅 (预设模板加载、另存为、JSON 导入导出) | ✅ | ✅ | 已完成 |
-| | WebSocket 局域网免配 IP 远程真机打样 | ✅ | ✅ | 已完成 |
+阶段 0～5 的本地修复与证据收口已完成。所有 P1 通过回归，33 项均有明确处置。硬件、远端 CI 与实际分发仍按下列边界记录。
 
----
+## 能力边界与后续工作
 
-## 3. 后续规划与发布路线
+现有输出继续使用 ESC/POS、TSPL、CPCL 原生指令。未可靠实现的属性在发送前诊断失败，默认不静默省略或自动栅格化。预览对打印机内置字体、固件 QR 和机械进纸是近似。
 
-### 阶段一：0.2.0 开源发布准备（当前阶段）
-- [x] 完成 Pub Workspace 统一依赖收敛与 CI 自动化配置
-- [x] 完成底层传输层解耦与 Fake Transport 单元测试构建
-- [x] 完成统一异常模型与并发代际重连防护
-- [x] 完成打印份数去重与适配器并发安全屏障
-- [x] 全生态文档与 CHANGELOG 全面补全及中文化
-- [ ] 发布 0.2.0 版本到 pub.dev
+“云同步”已更名并落实为本地模板库；局域网打样使用显式 WebSocket 地址和作业回执，不承诺免配 IP。接收端会话内去重，重启后旧作业可能为 unknown，不自动重新打印。
 
-### 阶段二：工业级硬件扩展（0.3.0 规划）
-- [ ] **USB 传输适配器**：实现基于原生 USB OTG / USB Host 的免驱直连打印。
-- [ ] **多状态主动心跳轮询**：增强半双工状态查询在持续监控模式下的容错与残余数据清洗机制。
-- [ ] **CPCL 复杂面单排版增强**：进一步丰富 CPCL 多字体与图形矢量指令。
+全部实体设备验收仍待执行，包括 ESC/POS 58/80mm、TSPL 间隙/黑标/连续纸、CPCL 203/300dpi，及 BLE、经典蓝牙、TCP。USB 适配、云模板中心和更广的厂商方言不属于本轮完成承诺，后续应按实际需求单独立项。
 
-### 阶段三：云端与生态协作（0.4.0 规划）
-- [ ] **Koi Cloud 模板中心**：提供标准的云端 REST API 与客户端缓存策略，实现免发版 OTA 动态更新排版。
-- [ ] **Web 端离线编辑器**：提供纯 WebAssembly / Flutter Web 构建的独立运行设计器。
+本地验收完成后仍不能据此宣称发布就绪。实际发布需要用户明确提出，届时再确认远端 CI、包发布检查、目标平台原生构建与设备验证结果；本轮不执行这些外部动作。
 
----
+## 非发布分发核实
 
-## 4. 交付与验收标准
+四包 dry-run 已执行但存在警告；按实际 Pub 文件清单复制到仓库外的路径消费者通过，真实 hosted 0.3.0 解析未通过。细节见 [分发验收](docs/remediation/0.3.0/distribution/REPORT.md)。没有更改账号或上传包。
 
-1. ✅ 4 个子包单测覆盖率均 ≥ 90%，GitHub Actions CI 全绿；
-2. ✅ 编辑器支持小票与标签双模式、数据绑定下拉、双模式预览与撤销重做；
-3. ✅ 模板大厅支持预设加载、JSON 导入与导出；
-4. ✅ 修复份数重复放大缺陷，经严格回归测试验证；
-5. ✅ 全套文档、CHANGELOG 与示例工程清晰完整，采用标准中文呈现；
-6. 🔲 完成 pub.dev 官方平台发布。
+## 字体与应用资源核查
+
+Sarasa Mono SC 1.0.37 已与官方发布包逐字节核对，OFL 原文和归属进入 Pub/Web 产物，CupertinoIcons 缺失资源警告已消除。字体保持未裁剪；体积及首次无缓存传输估算见 [资源核查报告](docs/remediation/0.3.0/font-review/REPORT.md)。有限桌面视觉证据见首次使用报告；首帧延迟没有实测证据。
+
+## 首次使用验收
+
+已在本地浏览器走通模板加载、中文示例预览及非法 JSON 提示，并修复 Provider 路由与点号 Schema 的两处问题。仓库外 README smoke 6 项通过；最终源码重新完成三轮 768 项验收。Noto 缺字回退警告、窄窗口和硬件限制保持可见，见 [首次使用报告](docs/remediation/0.3.0/first-use/REPORT.md)。
+
+## Noto 首次使用警告续查
+
+已确认触发字符为切纸装饰中的 U+FE0F，改用已有 Material 图标。中文字体与原生打印字节不变，正式 Web 的首屏、预览、模板数据和刷新检查无回退警告。该小修另完成一轮 769 项质量检查；历史三轮 768 项基线保留，见 [Noto 报告](docs/remediation/0.3.0/noto-fallback/REPORT.md)。

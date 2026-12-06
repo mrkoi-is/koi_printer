@@ -1,210 +1,164 @@
 import 'package:koi_printer_command/koi_printer_command.dart';
 
-/// 模板引擎 — 展开 ForEach 元素, 处理动态数据。
-/// Template engine that expands ForEach elements with runtime data.
-///
-/// 使用方法:
-/// ```dart
-/// final engine = KoiTemplateEngine();
-/// final expanded = engine.expandTicket(document, {
-///   'items': [
-///     {'name': '商品A', 'price': '10.00', 'qty': '2'},
-///     {'name': '商品B', 'price': '20.00', 'qty': '1'},
-///   ],
-/// });
-/// ```
-class KoiTemplateEngine {
-  /// 创建模板引擎实例。
-  const KoiTemplateEngine();
+/// Expanded document with source paths for generated loop elements.
+class KoiTemplateExpansion {
+  /// Freezes the expansion's source map and diagnostics.
+  KoiTemplateExpansion(
+    this.document,
+    List<String> sources,
+    List<KoiDiagnostic> diagnostics,
+  ) : sourcePaths = List.unmodifiable(sources),
+      diagnostics = List.unmodifiable(diagnostics);
 
-  /// 展开小票文档中的 [KoiTicketForEachElement]。
+  /// Document containing all generated elements, including empty loop results.
+  final KoiPrintDocument document;
+
+  /// Original template path corresponding to each generated element index.
+  final List<String> sourcePaths;
+
+  /// Missing or incorrectly typed values, with template source locations.
+  final List<KoiDiagnostic> diagnostics;
+
+  /// Rejects invalid data before compilation or transmission.
+  void throwIfInvalid() {
+    if (diagnostics.any((d) => d.isError)) {
+      throw FormatException(diagnostics.join('\n'));
+    }
+  }
+}
+
+/// Expands recursive object scopes; design previews may retain placeholders.
+class KoiTemplateEngine {
+  /// Creates a template engine with strict printing defaults.
+  const KoiTemplateEngine({this.allowUnresolved = false});
+
+  /// Keeps missing scalar placeholders visible and reports preview warnings.
+  final bool allowUnresolved;
+
+  /// Expands a ticket without changing unrelated element properties.
   KoiTicketDocument expandTicket(
     KoiTicketDocument document,
     Map<String, dynamic> data,
   ) {
-    final expandedElements = <KoiTicketElement>[];
-
-    for (final element in document.elements) {
-      if (element is KoiTicketForEachElement) {
-        expandedElements.addAll(_expandTicketForEach(element, data));
-      } else {
-        expandedElements.add(_substituteTicketElement(element, data));
-      }
-    }
-
-    return KoiTicketDocument(
-      paperSize: document.paperSize,
-      name: document.name,
-      elements: expandedElements,
-    );
+    final result = expand(document, data)..throwIfInvalid();
+    return result.document as KoiTicketDocument;
   }
 
-  /// 展开标签文档中的 [KoiLabelForEachElement]。
+  /// Expands a label without changing unrelated element properties.
   KoiLabelDocument expandLabel(
     KoiLabelDocument document,
     Map<String, dynamic> data,
   ) {
-    final expandedElements = <KoiLabelElement>[];
-
-    for (final element in document.elements) {
-      if (element is KoiLabelForEachElement) {
-        expandedElements.addAll(_expandLabelForEach(element, data));
-      } else {
-        expandedElements.add(_substituteLabelElement(element, data));
-      }
-    }
-
-    return KoiLabelDocument(name: document.name, elements: expandedElements);
+    final result = expand(document, data)..throwIfInvalid();
+    return result.document as KoiLabelDocument;
   }
 
-  // ── 内部: 小票 ForEach 展开 ──
-
-  List<KoiTicketElement> _expandTicketForEach(
-    KoiTicketForEachElement forEach,
+  /// Expands every element and records diagnostics and generated source paths.
+  KoiTemplateExpansion expand(
+    KoiPrintDocument document,
     Map<String, dynamic> data,
   ) {
-    final collection = data[forEach.listKey] as List?;
-    if (collection == null || collection.isEmpty) return [];
+    final sources = <String>[];
+    final diagnostics = <KoiDiagnostic>[];
+    final original = switch (document) {
+      KoiTicketDocument() => document.elements,
+      KoiLabelDocument() => document.elements,
+    };
+    final elements = _expand(
+      original,
+      [data],
+      'elements',
+      sources,
+      diagnostics,
+    );
+    return KoiTemplateExpansion(
+      switch (document) {
+        KoiTicketDocument() => document.copyWith(
+          elements: elements.cast<KoiTicketElement>(),
+        ),
+        KoiLabelDocument() => document.copyWith(
+          elements: elements.cast<KoiLabelElement>(),
+        ),
+      },
+      sources,
+      diagnostics,
+    );
+  }
 
-    final result = <KoiTicketElement>[];
-    for (final item in collection) {
-      for (final template in forEach.templates) {
+  List<KoiPrintElement> _expand(
+    List<KoiPrintElement> elements,
+    List<Map<String, dynamic>> scopes,
+    String prefix,
+    List<String> sources,
+    List<KoiDiagnostic> diagnostics,
+  ) {
+    final result = <KoiPrintElement>[];
+    void diagnose(String code, String message, String path, String property) {
+      diagnostics.add(
+        KoiDiagnostic(
+          code,
+          message,
+          path: path,
+          property: property,
+          isError: !allowUnresolved,
+        ),
+      );
+    }
+
+    for (var index = 0; index < elements.length; index++) {
+      final element = elements[index];
+      final path = '$prefix[$index]';
+      final (key, templates) = switch (element) {
+        KoiTicketForEachElement() => (element.listKey, element.templates),
+        KoiLabelForEachElement() => (element.listKey, element.templates),
+        _ => (null, null),
+      };
+      if (key != null) {
+        final value = KoiTemplateScope.resolve(key, scopes).value;
+        if (value is! List) {
+          diagnose('templateList', 'Expected list: $key', path, 'listKey');
+          continue;
+        }
+        for (var row = 0; row < value.length; row++) {
+          final item = value[row];
+          if (item is! Map<String, dynamic>) {
+            diagnose(
+              'templateItem',
+              'Expected object at $key[$row]',
+              path,
+              'listKey',
+            );
+            continue;
+          }
+          result.addAll(
+            _expand(
+              templates!,
+              [...scopes, item],
+              '$path.items[$row].templates',
+              sources,
+              diagnostics,
+            ),
+          );
+        }
+      } else {
         result.add(
-          _substituteTicketElement(template, item as Map<String, dynamic>),
+          element.mapText(
+            (text) => text.replaceAllMapped(RegExp(r'\{\{\s*([^}]+?)\s*\}\}'), (
+              match,
+            ) {
+              final key = match[1]!;
+              final value = KoiTemplateScope.resolve(key, scopes).value;
+              if (value == null || value is Map || value is List) {
+                diagnose('templateValue', 'Missing scalar: $key', path, key);
+                return match[0]!;
+              }
+              return value.toString();
+            }),
+          ),
         );
+        sources.add(path);
       }
     }
     return result;
-  }
-
-  KoiTicketElement _substituteTicketElement(
-    KoiTicketElement element,
-    Map<String, dynamic> item,
-  ) {
-    return switch (element) {
-      KoiTextElement() => KoiTextElement(
-        text: _substitute(element.text, item),
-        align: element.align,
-        size: element.size,
-        widthSize: element.widthSize,
-        heightSize: element.heightSize,
-        bold: element.bold,
-        underline: element.underline,
-        underlineStyle: element.underlineStyle,
-        reverse: element.reverse,
-        font: element.font,
-      ),
-      KoiTextRowElement() => KoiTextRowElement(
-        columns: element.columns
-            .map(
-              (col) => KoiTextColumn(
-                text: _substitute(col.text, item),
-                ratio: col.ratio,
-                align: col.align,
-                bold: col.bold,
-                containsChinese: col.containsChinese,
-              ),
-            )
-            .toList(),
-      ),
-      KoiBarcodeElement() => KoiBarcodeElement(
-        data: _substitute(element.data, item),
-        type: element.type,
-        height: element.height,
-        width: element.width,
-        align: element.align,
-        textPosition: element.textPosition,
-        font: element.font,
-      ),
-      KoiQrCodeElement() => KoiQrCodeElement(
-        data: _substitute(element.data, item),
-        align: element.align,
-        size: element.size,
-        correction: element.correction,
-        strategy: element.strategy,
-      ),
-      // 非文本元素直接返回 (无需替换)
-      _ => element,
-    };
-  }
-
-  // ── 内部: 标签 ForEach 展开 ──
-
-  List<KoiLabelElement> _expandLabelForEach(
-    KoiLabelForEachElement forEach,
-    Map<String, dynamic> data,
-  ) {
-    final collection = data[forEach.listKey] as List?;
-    if (collection == null || collection.isEmpty) return [];
-
-    final result = <KoiLabelElement>[];
-    for (final item in collection) {
-      for (final template in forEach.templates) {
-        result.add(
-          _substituteLabelElement(template, item as Map<String, dynamic>),
-        );
-      }
-    }
-    return result;
-  }
-
-  KoiLabelElement _substituteLabelElement(
-    KoiLabelElement element,
-    Map<String, dynamic> item,
-  ) {
-    return switch (element) {
-      KoiPositionedTextElement() => KoiPositionedTextElement(
-        x: element.x,
-        y: element.y,
-        text: _substitute(element.text, item),
-        font: element.font,
-        fontSize: element.fontSize,
-        rotation: element.rotation,
-        xScale: element.xScale,
-        yScale: element.yScale,
-        bold: element.bold,
-      ),
-      KoiPositionedBarcodeElement() => KoiPositionedBarcodeElement(
-        x: element.x,
-        y: element.y,
-        data: _substitute(element.data, item),
-        type: element.type,
-        height: element.height,
-      ),
-      KoiPositionedQrCodeElement() => KoiPositionedQrCodeElement(
-        x: element.x,
-        y: element.y,
-        data: _substitute(element.data, item),
-        cellSize: element.cellSize,
-      ),
-      _ => element,
-    };
-  }
-
-  // ── 通用: 模板变量替换 ──
-
-  /// 执行 {{key}} → value 替换, 支持嵌套 Map 点号路径。
-  String _substitute(String template, Map<String, dynamic> values) {
-    return template.replaceAllMapped(RegExp(r'\{\{([^}]+)\}\}'), (match) {
-      final key = match.group(1)!;
-      final resolved = _resolveDotPath(key, values);
-      return resolved ?? match.group(0)!;
-    });
-  }
-
-  /// 按 `.` 分割 key, 递归查找嵌套 Map 中的值。
-  String? _resolveDotPath(String path, Map<String, dynamic> values) {
-    final parts = path.split('.');
-    dynamic current = values;
-
-    for (final part in parts) {
-      if (current is Map<String, dynamic>) {
-        current = current[part];
-      } else {
-        return null;
-      }
-    }
-
-    return current?.toString();
   }
 }

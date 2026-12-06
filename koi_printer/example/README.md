@@ -21,9 +21,13 @@
    - **面单标签 (`KoiSenderLabelTemplate`)**：演示 TSPL 绝对坐标排版。
 4. **所见即所得模板编辑器集成 (`KoiTemplateEditorScreen`)**：
    - 支持在移动端/桌面端直接编辑小票元素；
-   - 实时在屏幕上 1:1 预览热敏渲染效果；
+   - 按点宽和 DPI 预览；原生字体、固件码图与机械进纸是近似；
    - 支持导入与导出 JSON 格式模板。
-5. **硬件扫码枪全局监听**：
+5. **局域网接收打样**：
+   - 从首页的“接收局域网打样”进入，选择已连接打印机并启动接收；
+   - 显示真实 WebSocket 地址，编辑器可连接发送完整 Manifest；
+   - 支持 accepted/transferred/failed/cancelled 回执、去重及原 requestId 查询。
+6. **硬件扫码枪全局监听**：
    - 演示如何使用 `KoiKeyboardScanner` 在后台监听物理 USB/蓝牙扫码枪的高速键入并捕获条形码。
 
 ---

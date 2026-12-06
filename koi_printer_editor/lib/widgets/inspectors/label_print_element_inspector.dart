@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class LabelPrintElementInspector
     extends ElementInspectorBuilder<KoiLabelPrintElement> {
@@ -24,7 +25,7 @@ class LabelPrintElementInspector
           Row(
             children: [
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.copies.toString(),
                   decoration: const InputDecoration(
                     labelText: '份数',
@@ -39,7 +40,7 @@ class LabelPrintElementInspector
                       update(
                         context,
                         elementId,
-                        KoiLabelPrintElement(
+                        element.copyWith(
                           copies: parsed,
                           sets: element.sets,
                         ),
@@ -50,7 +51,7 @@ class LabelPrintElementInspector
               ),
               const SizedBox(width: 8),
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.sets.toString(),
                   decoration: const InputDecoration(
                     labelText: '套数',
@@ -65,7 +66,7 @@ class LabelPrintElementInspector
                       update(
                         context,
                         elementId,
-                        KoiLabelPrintElement(
+                        element.copyWith(
                           copies: element.copies,
                           sets: parsed,
                         ),

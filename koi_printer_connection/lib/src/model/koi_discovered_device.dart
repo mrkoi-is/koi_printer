@@ -4,7 +4,6 @@ import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:meta/meta.dart';
 
 /// 扫描到的设备信息。
-/// Represents a discovered printer device.
 @immutable
 class KoiDiscoveredDevice {
   /// 创建一个被发现的设备实例。
@@ -45,8 +44,9 @@ class KoiDiscoveredDevice {
       identical(this, other) ||
       other is KoiDiscoveredDevice &&
           runtimeType == other.runtimeType &&
-          deviceId == other.deviceId;
+          deviceId == other.deviceId &&
+          connectionType == other.connectionType;
 
   @override
-  int get hashCode => deviceId.hashCode;
+  int get hashCode => Object.hash(deviceId, connectionType);
 }

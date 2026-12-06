@@ -2,6 +2,68 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 
 void main() {
+  test(
+    'declared dotted schema paths resolve without allowing undeclared siblings',
+    () {
+      const manifest = KoiTemplateManifest(
+        id: 'dotted',
+        name: 'Dotted fields',
+        schema: [
+          KoiTemplateField(key: 'fee.total', label: '合计'),
+          KoiTemplateField(key: 'items', label: '明细', type: KoiFieldType.array),
+        ],
+        mockData: {
+          'fee': {'total': 42},
+          'items': [<String, dynamic>{}],
+        },
+        document: KoiTicketDocument(
+          elements: [
+            KoiTextElement(text: r'{{fee.total}} / {{$root.fee.total}}'),
+            KoiTicketForEachElement(
+              listKey: 'items',
+              templates: [
+                KoiTextElement(text: r'{{$root.fee.total}}'),
+              ],
+            ),
+          ],
+        ),
+      );
+      final restored = KoiTemplateManifest.fromJson(manifest.toJson());
+      expect(restored.bindingErrors, isEmpty);
+      final expanded = const KoiTemplateEngine().expand(
+        restored.document,
+        restored.mockData,
+      )..throwIfInvalid();
+      expect(
+        (expanded.document as KoiTicketDocument).elements
+            .cast<KoiTextElement>()
+            .map((e) => e.text),
+        ['42 / 42', '42'],
+      );
+      final invalid = restored.copyWith(
+        document: const KoiTicketDocument(
+          elements: [KoiTextElement(text: '{{fee.tax}}')],
+        ),
+      );
+      expect(invalid.bindingErrors.single.code, 'unresolvedBinding');
+      expect(
+        restored
+            .copyWith(
+              schema: const [
+                KoiTemplateField(key: 'fee', label: '费用对象'),
+                KoiTemplateField(
+                  key: 'items',
+                  label: '明细',
+                  type: KoiFieldType.array,
+                ),
+              ],
+            )
+            .bindingErrors,
+        isEmpty,
+      );
+    },
+  );
+
   group('KoiTemplateManifest 序列化 round-trip', () {
     // 构建一个完整的 manifest 用于所有 round-trip 测试
     const fullManifest = KoiTemplateManifest(
@@ -16,7 +78,7 @@ void main() {
         KoiTemplateField(key: 'items', label: '列表', type: KoiFieldType.array),
       ],
       groups: [
-        KoiTemplateGroup(label: '头部', startIndex: 0, endIndex: 2),
+        KoiTemplateGroup(label: '头部', endIndex: 2),
         KoiTemplateGroup(label: '明细', startIndex: 3, endIndex: 5),
       ],
       mockData: {
@@ -66,7 +128,10 @@ void main() {
       expect(restored.groups.length, 2);
       expect(restored.groups[0].label, '头部');
       expect(restored.groups[0].startIndex, 0);
-      expect(restored.groups[0].endIndex, 2);
+      expect(
+        restored.groups[0].elementIds,
+        fullManifest.resolvedGroups[0].elementIds,
+      );
       expect(restored.groups[1].label, '明细');
     });
 
@@ -221,7 +286,7 @@ void main() {
       expect((schemaList[1] as Map)['type'], 'array');
     });
 
-    test('fromJson 中未知 type 回退为 string', () {
+    test('fromJson 中未知 type 返回明确错误', () {
       final json = <String, dynamic>{
         'id': 'f3',
         'name': 'test',
@@ -231,8 +296,7 @@ void main() {
         'document': const KoiTicketDocument(elements: []).toJson(),
       };
 
-      final restored = KoiTemplateManifest.fromJson(json);
-      expect(restored.schema[0].type, KoiFieldType.string);
+      expect(() => KoiTemplateManifest.fromJson(json), throwsFormatException);
     });
 
     test('fromJson 中缺少 label 时回退为 key', () {
@@ -258,7 +322,7 @@ void main() {
         document: KoiTicketDocument(elements: []),
       );
       final json = manifest.toJson();
-      expect(json['manifestVersion'], 1);
+      expect(json['manifestVersion'], 2);
     });
   });
 }

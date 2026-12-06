@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 
 /// 打印元素属性编辑器。
-/// Property editor for print elements.
 class KoiElementEditor<T extends Object> extends StatefulWidget {
   /// 创建一个元素编辑器。
   const KoiElementEditor({
@@ -196,7 +195,7 @@ class _KoiElementEditorState<T extends Object>
       children: [
         _buildTextField('文本内容 (Text)', _textController, (val) {
           widget.onChanged(
-            KoiTextElement(
+            e.copyWith(
               text: val,
               bold: e.bold,
               reverse: e.reverse,
@@ -214,7 +213,7 @@ class _KoiElementEditorState<T extends Object>
           (val) {
             if (val != null) {
               widget.onChanged(
-                KoiTextElement(
+                e.copyWith(
                   text: e.text,
                   bold: e.bold,
                   reverse: e.reverse,
@@ -234,7 +233,7 @@ class _KoiElementEditorState<T extends Object>
           (val) {
             if (val != null) {
               widget.onChanged(
-                KoiTextElement(
+                e.copyWith(
                   text: e.text,
                   bold: e.bold,
                   reverse: e.reverse,
@@ -248,7 +247,7 @@ class _KoiElementEditorState<T extends Object>
         ),
         _buildSwitch('加粗 (Bold)', e.bold, (val) {
           widget.onChanged(
-            KoiTextElement(
+            e.copyWith(
               text: e.text,
               bold: val,
               reverse: e.reverse,
@@ -260,7 +259,7 @@ class _KoiElementEditorState<T extends Object>
         }),
         _buildSwitch('反白 (Reverse)', e.reverse, (val) {
           widget.onChanged(
-            KoiTextElement(
+            e.copyWith(
               text: e.text,
               bold: e.bold,
               reverse: val,
@@ -281,7 +280,7 @@ class _KoiElementEditorState<T extends Object>
       children: [
         _buildTextField('条码数据 (Data)', _dataController, (val) {
           widget.onChanged(
-            KoiBarcodeElement(
+            e.copyWith(
               data: val,
               type: e.type,
               height: e.height,
@@ -300,7 +299,7 @@ class _KoiElementEditorState<T extends Object>
           (val) {
             if (val != null) {
               widget.onChanged(
-                KoiBarcodeElement(
+                e.copyWith(
                   data: e.data,
                   type: e.type,
                   height: e.height,
@@ -324,7 +323,7 @@ class _KoiElementEditorState<T extends Object>
       children: [
         _buildTextField('QR数据 (Data)', _dataController, (val) {
           widget.onChanged(
-            KoiQrCodeElement(
+            e.copyWith(
               data: val,
               size: e.size,
               align: e.align,
@@ -340,7 +339,7 @@ class _KoiElementEditorState<T extends Object>
           (val) {
             if (val != null) {
               widget.onChanged(
-                KoiQrCodeElement(
+                e.copyWith(
                   data: e.data,
                   size: e.size,
                   align: val,
@@ -364,7 +363,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
-                  KoiPositionedTextElement(
+                  e.copyWith(
                     x: _parseInt(val, e.x),
                     y: e.y,
                     text: e.text,
@@ -382,7 +381,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
-                  KoiPositionedTextElement(
+                  e.copyWith(
                     x: e.x,
                     y: _parseInt(val, e.y),
                     text: e.text,
@@ -400,7 +399,7 @@ class _KoiElementEditorState<T extends Object>
         ),
         _buildTextField('文本内容 (Text)', _textController, (val) {
           widget.onChanged(
-            KoiPositionedTextElement(
+            e.copyWith(
               x: e.x,
               y: e.y,
               text: val,
@@ -415,7 +414,7 @@ class _KoiElementEditorState<T extends Object>
         }),
         _buildSwitch('加粗 (Bold)', e.bold, (val) {
           widget.onChanged(
-            KoiPositionedTextElement(
+            e.copyWith(
               x: e.x,
               y: e.y,
               text: e.text,
@@ -442,7 +441,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
-                  KoiPositionedBarcodeElement(
+                  e.copyWith(
                     x: _parseInt(val, e.x),
                     y: e.y,
                     data: e.data,
@@ -456,7 +455,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
-                  KoiPositionedBarcodeElement(
+                  e.copyWith(
                     x: e.x,
                     y: _parseInt(val, e.y),
                     data: e.data,
@@ -470,7 +469,7 @@ class _KoiElementEditorState<T extends Object>
         ),
         _buildTextField('条码数据 (Data)', _dataController, (val) {
           widget.onChanged(
-            KoiPositionedBarcodeElement(
+            e.copyWith(
               x: e.x,
               y: e.y,
               data: val,
@@ -493,7 +492,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
-                  KoiPositionedQrCodeElement(
+                  e.copyWith(
                     x: _parseInt(val, e.x),
                     y: e.y,
                     data: e.data,
@@ -506,7 +505,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
-                  KoiPositionedQrCodeElement(
+                  e.copyWith(
                     x: e.x,
                     y: _parseInt(val, e.y),
                     data: e.data,
@@ -519,7 +518,7 @@ class _KoiElementEditorState<T extends Object>
         ),
         _buildTextField('QR数据 (Data)', _dataController, (val) {
           widget.onChanged(
-            KoiPositionedQrCodeElement(
+            e.copyWith(
               x: e.x,
               y: e.y,
               data: val,
@@ -541,7 +540,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
-                  KoiLabelBoxElement(
+                  e.copyWith(
                     x: _parseInt(val, e.x),
                     y: e.y,
                     width: e.width,
@@ -555,7 +554,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
-                  KoiLabelBoxElement(
+                  e.copyWith(
                     x: e.x,
                     y: _parseInt(val, e.y),
                     width: e.width,
@@ -581,7 +580,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('X', _xController, (val) {
                 widget.onChanged(
-                  KoiLabelReverseElement(
+                  e.copyWith(
                     x: _parseInt(val, e.x),
                     y: e.y,
                     width: e.width,
@@ -594,7 +593,7 @@ class _KoiElementEditorState<T extends Object>
             Expanded(
               child: _buildTextField('Y', _yController, (val) {
                 widget.onChanged(
-                  KoiLabelReverseElement(
+                  e.copyWith(
                     x: e.x,
                     y: _parseInt(val, e.y),
                     width: e.width,

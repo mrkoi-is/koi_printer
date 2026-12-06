@@ -1,10 +1,10 @@
 # koi_printer_connection
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-91.12%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
 [![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_connection` 是 Koi Printer 生态系统的底层硬件连接适配与设备交互层。向下屏蔽不同物理传输通道的细节与碎片化，向上为业务层提供统一、强类型且线程安全的字节通信接口。
 
@@ -18,7 +18,7 @@
   - **低功耗蓝牙（BLE）**：基于 `universal_ble` 2.3.0，支持自动 MTU 协商、ATT 分片发送、先订阅通知后写入时序保障与代际重连。
   - **经典蓝牙（Classic Bluetooth）**：基于 `flutter_classic_bluetooth` 1.2.0，在 Android 上支持标准 SPP/RFCOMM 配对通信；在 iOS 上支持 MFi ExternalAccessory 协议设备。
   - **网络打印（Network/TCP）**：基于原生 TCP Socket，支持端口探测、长连接保活与自动断线重连。
-  *(注：USB 传输适配计划在后续版本发布，当前 0.2.0 暂不实现)*。
+  *(注：USB 传输适配计划在后续版本发布，当前 0.3.0 暂不实现)*。
 - **并发与代际安全（Generation 保护）**：
   在适配器内部引入递增代际计数器，彻底解决重连延时回调与手动断开/重连之间的时序竞争冲突。
 - **单输入流响应路由器 (`KoiByteStreamRouter`)**：
@@ -115,16 +115,16 @@ final subscription = bleScanner.scan().listen((device) {
 });
 
 // 5 秒后停止
-await Future.delayed(const Duration(seconds: 5));
+await Future<void>.delayed(const Duration(seconds: 5));
 await bleScanner.stopScan();
 await subscription.cancel();
 ```
 
 ---
 
-## 0.1.x → 0.2.0 升级指南
+## 0.1.x → 0.3.0 升级指南
 
-1. **依赖升级**：将各包更新为 `0.2.0`，从工作区根目录执行 `flutter pub get`。
+1. **依赖升级**：将各包更新为 `0.3.0`，从工作区根目录执行 `flutter pub get`。
 2. **连接配置变迁**：
    - 移除原松散的通用 `KoiConnectionConfig` 构造函数；
    - 改为显式使用强类型配置：`KoiBleConnectionConfig`、`KoiClassicBluetoothConnectionConfig` 或 `KoiNetworkConnectionConfig`；

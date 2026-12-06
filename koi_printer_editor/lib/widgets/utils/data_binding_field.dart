@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 import 'package:provider/provider.dart';
 
 class DataBindingField extends StatefulWidget {
@@ -54,6 +55,10 @@ class _DataBindingFieldState extends State<DataBindingField> {
   Widget build(BuildContext context) {
     final fields = context.watch<EditorState>().schema;
     final text = widget.text;
+    final binding = RegExp(r'^\{\{([a-zA-Z0-9_.]+)\}\}$')
+        .firstMatch(text)
+        ?.group(1);
+    final keys = fields.map((f) => f.key).toSet();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -91,8 +96,7 @@ class _DataBindingFieldState extends State<DataBindingField> {
         ),
         const SizedBox(height: 12),
         if (_modeIndex == 0) ...[
-          TextFormField(
-            key: ValueKey('static_$text'),
+          SyncedTextField(
             initialValue: text,
             decoration: const InputDecoration(
               labelText: '静态内容',
@@ -111,24 +115,26 @@ class _DataBindingFieldState extends State<DataBindingField> {
               labelText: '绑定业务字段',
               border: OutlineInputBorder(),
             ),
-            items: fields
-                .map(
-                  (f) => DropdownMenuItem(
-                    value: f.key,
-                    child: Text(
-                      '${f.label} (${f.key})',
-                      overflow: TextOverflow.ellipsis,
-                    ),
+            items: [
+              if (binding != null && !keys.contains(binding))
+                DropdownMenuItem(
+                  value: binding,
+                  child: Text('未解析字段: $binding'),
+                ),
+              for (final key in keys)
+                DropdownMenuItem(
+                  value: key,
+                  child: Text(
+                    '${fields.firstWhere((f) => f.key == key).label} ($key)',
                   ),
-                )
-                .toList(),
+                ),
+            ],
             onChanged: (val) {
               if (val != null) widget.onUpdate('{{$val}}');
             },
           ),
         ] else if (widget.allowExpression) ...[
-          TextFormField(
-            key: ValueKey('expr_$text'),
+          SyncedTextField(
             initialValue: text,
             decoration: const InputDecoration(
               labelText: '模板表达式',

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/mock_templates.dart';
-import 'package:koi_printer_editor/services/cloud_sync_service.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:provider/provider.dart';
 
@@ -13,7 +12,6 @@ class TemplateGalleryDialog extends StatefulWidget {
 }
 
 class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
-  final CloudSyncService _cloudService = CloudSyncService();
   bool _isLoading = false;
   List<KoiTemplateManifest> _cloudTemplates = [];
 
@@ -25,7 +23,13 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
 
   Future<void> _loadCloudTemplates() async {
     setState(() => _isLoading = true);
-    final templates = await _cloudService.fetchCloudTemplates();
+    final repository = context.read<EditorState>().repository;
+    final templates = await repository.list();
+    if (mounted && repository.diagnostics.isNotEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(repository.diagnostics.join('\n'))),
+      );
+    }
     if (mounted) {
       setState(() {
         _cloudTemplates = templates;
@@ -36,7 +40,7 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
 
   Future<void> _deleteCloudTemplate(String id) async {
     setState(() => _isLoading = true);
-    await _cloudService.deleteTemplate(id);
+    await context.read<EditorState>().repository.delete(id);
     await _loadCloudTemplates();
   }
 
@@ -54,7 +58,7 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
               const TabBar(
                 tabs: [
                   Tab(text: '内置模板 (Built-in)'),
-                  Tab(text: '云端模板 (Cloud)'),
+                  Tab(text: '本地模板库模板 (Local)'),
                 ],
                 labelColor: Colors.blue,
                 unselectedLabelColor: Colors.grey,
@@ -69,7 +73,7 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
                     else if (_cloudTemplates.isEmpty)
                       const Center(
                         child: Text(
-                          '无云端模板，请使用"保存到云端"功能上传。',
+                          '无本地模板库模板，请使用"保存到本地模板库"功能保存。',
                           style: TextStyle(color: Colors.grey),
                         ),
                       )

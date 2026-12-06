@@ -7,7 +7,7 @@ import 'package:koi_printer_connection/src/transport/koi_io.dart';
 void main() {
   group('connection states and types', () {
     test('keeps the public state set stable', () {
-      expect(KoiConnectionState.values.length, 6);
+      expect(KoiConnectionState.values.length, 7);
       expect(KoiConnectionState.values, contains(KoiConnectionState.ready));
       expect(KoiConnectionType.values.length, 4);
       expect(KoiConnectionType.values, contains(KoiConnectionType.usb));
@@ -174,6 +174,43 @@ void main() {
           ),
         ),
       );
+      await router.dispose();
+    });
+
+    test('rejects later requests after a response timeout', () async {
+      final source = StreamController<List<int>>.broadcast();
+      final router = KoiByteStreamRouter()..attach(source.stream);
+
+      await expectLater(
+        router.request(
+          [0x10],
+          (_) async {},
+          timeout: const Duration(milliseconds: 1),
+        ),
+        throwsA(isA<TimeoutException>()),
+      );
+
+      source.add([0x11]);
+      var wroteSecondRequest = false;
+      await expectLater(
+        router.request(
+          [0x20],
+          (_) async {
+            wroteSecondRequest = true;
+          },
+          timeout: const Duration(milliseconds: 100),
+        ),
+        throwsA(
+          isA<KoiConnectionException>().having(
+            (error) => error.code,
+            'code',
+            KoiConnectionErrorCode.disconnected,
+          ),
+        ),
+      );
+      expect(wroteSecondRequest, isFalse);
+
+      await source.close();
       await router.dispose();
     });
   });

@@ -2,7 +2,6 @@ import 'package:koi_printer/src/config/koi_print_config.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 
 /// 小票打印模板抽象接口。
-/// Abstract template interface for building ticket documents.
 ///
 /// [T] 是业务数据类型。
 /// 返回 `List<KoiTicketDocument>` 支持多联打印 (客户联 + 存根联)。
@@ -28,7 +27,6 @@ abstract interface class KoiTicketTemplate<T> {
 }
 
 /// 标签打印模板抽象接口。
-/// Abstract template interface for building label documents.
 ///
 /// [T] 是业务数据类型。
 ///

@@ -1,0 +1,17 @@
+{
+  "nativeBridges": {
+    "koi_printer_connection/lib/src/scanner/koi_ble_scanner_provider.dart": "Platform scanner provider; exercised through injected provider tests.",
+    "koi_printer_connection/lib/src/transport/koi_ble_transport.dart": "Native BLE plugin bridge; requires platform/device integration.",
+    "koi_printer_connection/lib/src/transport/koi_classic_transport.dart": "Native Classic Bluetooth bridge; requires platform/device integration."
+  },
+  "declarationsOnly": [
+    "koi_printer_command/lib/src/renderer/koi_command_renderer.dart",
+    "koi_printer_connection/lib/src/adapter/koi_printer_adapter.dart",
+    "koi_printer_connection/lib/src/model/koi_connection_types.dart",
+    "koi_printer/lib/src/template/koi_print_template.dart"
+  ],
+  "privateConstructors": {
+    "koi_printer/lib/src/koi_printer_factory.dart": "Uninstantiable static utility constructor only.",
+    "koi_printer/lib/src/preview/koi_preview_renderer.dart": "Uninstantiable static preview utility constructor only."
+  }
+}

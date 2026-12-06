@@ -44,11 +44,13 @@ void main() {
       final chunks = renderer.render(doc);
 
       // ESC/POS 初始化: ESC @ (0x1B 0x40)
-      expect(chunks, isNotEmpty);
+      expect(chunks, isEmpty);
+      expect(chunks.isValid, isFalse);
 
       final allBytes = chunks.expand((c) => c).toList();
       // 应包含 ESC @ (初始化指令)
-      expect(_containsSubsequence(allBytes, [0x1B, 0x40]), isTrue);
+      expect(allBytes, isEmpty);
+      expect(chunks.diagnostics.single.code, 'emptyDocument');
     });
 
     test('renders TextElement, output contains text bytes', () {
@@ -212,6 +214,9 @@ void main() {
             KoiQrCodeElement(
               data: 'https://test.com/a-very-long-url-that-exceeds-twenty-characters', // Hits _qrNormal chunkSize limit
               strategy: strategy,
+              encoding: strategy == KoiQrRenderStrategy.zk
+                  ? KoiQrEncoding.gbk
+                  : KoiQrEncoding.utf8,
             ),
           ],
         );
@@ -244,7 +249,8 @@ void main() {
         ],
       );
       final chunks = renderer.render(doc);
-      expect(chunks, isNotEmpty);
+      expect(chunks, isEmpty);
+      expect(chunks.isValid, isFalse);
     });
 
     test('renders TicketImageElement exception caught', () {
@@ -260,7 +266,11 @@ void main() {
         ],
       );
       final chunks = renderer.render(doc);
-      expect(chunks.length, 1); // Skips due to exception
+      expect(chunks, isEmpty);
+      expect(
+        chunks.diagnostics.single.code,
+        'invalidImage',
+      );
     });
 
     test('renders TicketImageElement in graphics mode', () {
@@ -368,7 +378,8 @@ void main() {
         elements: [KoiTicketForEachElement(listKey: 'k', templates: [])],
       );
       final chunks = renderer.render(doc);
-      expect(chunks, isNotEmpty);
+      expect(chunks, isEmpty);
+      expect(chunks.isValid, isFalse);
     });
   });
 
@@ -477,7 +488,6 @@ void main() {
           KoiLabelFeedElement(dots: 50),
           KoiLabelCutElement(),
           KoiLabelPrintElement(copies: 2, sets: 2),
-          KoiLabelForEachElement(listKey: 'items', templates: []),
         ],
       );
 
@@ -513,6 +523,7 @@ void main() {
       );
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(
             x: 0,
             y: 0,
@@ -531,6 +542,7 @@ void main() {
     test('renders label document images (null decode returns empty)', () {
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(
             x: 0,
             y: 0,
@@ -550,6 +562,7 @@ void main() {
       );
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(
             x: 0,
             y: 0,
@@ -567,7 +580,10 @@ void main() {
         img.encodeBmp(img.Image(width: 8, height: 8)),
       );
       final doc = KoiLabelDocument(
-        elements: [KoiLabelImageElement(x: 10, y: 10, imageBytes: imgBytes)],
+        elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelImageElement(x: 10, y: 10, imageBytes: imgBytes),
+        ],
       );
       final chunks = renderer.render(doc);
       final allBytes = chunks.expand((c) => c).toList();
@@ -581,6 +597,7 @@ void main() {
     test('renders label document images with Floyd dithering', () {
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(
             x: 1,
             y: 2,
@@ -645,6 +662,7 @@ void main() {
     test('renders text with rotation, scale, bold', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiPositionedTextElement(
             x: 0,
             y: 0,
@@ -673,6 +691,7 @@ void main() {
     test('renders barcode, QR, box, reverse, line elements', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiPositionedBarcodeElement(
             x: 10,
             y: 10,
@@ -683,19 +702,18 @@ void main() {
           KoiLabelBoxElement(x: 5, y: 5, width: 50, height: 50),
           KoiLabelReverseElement(x: 10, y: 10, width: 30, height: 30),
           KoiLabelLineElement(x: 0, y: 0, width: 100, height: 1),
-          KoiLabelForEachElement(listKey: 'items', templates: []),
           KoiLabelPrintElement(),
         ],
       );
       final chunks = renderer.render(doc);
       final output = String.fromCharCodes(chunks.expand((c) => c).toList());
-      expect(output.contains('BARCODE 128 1 1 50 10 10 ABC'), isTrue);
+      expect(output.contains('BARCODE 128 2 2 50 10 10 ABC'), isTrue);
       expect(output.contains('BARCODE QR 20 20 M 2 U 4'), isTrue);
-      expect(output.contains('MA,QR'), isTrue);
+      expect(output.contains('LA,QR'), isTrue);
       expect(output.contains('ENDQR'), isTrue);
       expect(output.contains('BOX 5 5 55 55 2'), isTrue);
-      expect(output.contains('INVERSE-LINE 10 10 40 40'), isTrue);
-      expect(output.contains('LINE 0 0 100 1 1'), isTrue);
+      expect(output.contains('INVERSE-LINE 10 10 40 10 30'), isTrue);
+      expect(output.contains('LINE 0 0 99 0 1'), isTrue);
       expect(output.contains('FORM'), isTrue);
     });
 
@@ -704,7 +722,10 @@ void main() {
         img.encodeBmp(img.Image(width: 8, height: 8)),
       );
       final doc = KoiLabelDocument(
-        elements: [KoiLabelImageElement(x: 5, y: 5, imageBytes: imgBytes)],
+        elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelImageElement(x: 5, y: 5, imageBytes: imgBytes),
+        ],
       );
       final chunks = renderer.render(doc);
       final output = String.fromCharCodes(chunks.expand((c) => c).toList());
@@ -714,11 +735,11 @@ void main() {
     test('renders images with Floyd dithering and default text rotation', () {
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           const KoiPositionedTextElement(
             x: 0,
             y: 0,
             text: 'default',
-            rotation: 45,
           ),
           KoiLabelImageElement(
             x: 5,
@@ -740,6 +761,7 @@ void main() {
       );
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(x: 0, y: 0, imageBytes: imgBytes, width: 8),
         ],
       );
@@ -750,6 +772,7 @@ void main() {
     test('renders images (null decode)', () {
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(
             x: 0,
             y: 0,
@@ -769,6 +792,7 @@ void main() {
       );
       final doc = KoiLabelDocument(
         elements: [
+          const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelImageElement(x: 0, y: 0, imageBytes: imgBytes, width: -1),
         ],
       );
@@ -833,7 +857,7 @@ void main() {
   group('KoiEscPosRenderer code page', () {
     test('default GBK sends ESC t 255', () {
       const renderer = KoiEscPosRenderer();
-      const doc = KoiTicketDocument(elements: []);
+      const doc = KoiTicketDocument(elements: [KoiTextElement(text: 'A')]);
 
       final chunks = renderer.render(doc);
       final allBytes = chunks.expand((c) => c).toList();
@@ -843,7 +867,10 @@ void main() {
 
     test('custom code page sends correct value', () {
       const renderer = KoiEscPosRenderer();
-      const doc = KoiTicketDocument(codePage: KoiCodePage.pc437, elements: []);
+      const doc = KoiTicketDocument(
+        codePage: KoiCodePage.pc437,
+        elements: [KoiTextElement(text: 'A')],
+      );
 
       final chunks = renderer.render(doc);
       final allBytes = chunks.expand((c) => c).toList();
@@ -856,12 +883,15 @@ void main() {
     test('raw command is output as text', () {
       const renderer = KoiTsplRenderer();
       const doc = KoiLabelDocument(
-        elements: [KoiRawCommandElement('BEEP 2,100')],
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiRawCommandElement('BEEP 2,100'),
+        ],
       );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 1);
-      final text = String.fromCharCodes(chunks.first);
+      expect(chunks.isValid, isTrue);
+      final text = String.fromCharCodes(chunks.last);
       expect(text, contains('BEEP 2,100'));
     });
   });
@@ -869,11 +899,16 @@ void main() {
   group('KoiCpclRenderer renders RawCommandElement', () {
     test('raw command is output as text', () {
       const renderer = KoiCpclRenderer();
-      const doc = KoiLabelDocument(elements: [KoiRawCommandElement('SPEED 3')]);
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiRawCommandElement('SPEED 3'),
+        ],
+      );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 1);
-      final text = String.fromCharCodes(chunks.first);
+      expect(chunks.isValid, isTrue);
+      final text = String.fromCharCodes(chunks.last);
       expect(text, contains('SPEED 3'));
     });
   });
@@ -933,11 +968,11 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      // 会话头格式: ! offset hRes vRes height quantity
-      expect(output, contains('! 0 200'));
+      // 会话头格式: ! offset hRes vRes height quantity (默认 dpi=203)
+      expect(output, contains('! 0 203 203'));
       expect(output, contains(' 3\r\n'));
       // 确认是会话头的 3，而不是其他地方
-      final headerMatch = RegExp(r'! 0 200 \d+ 3');
+      final headerMatch = RegExp(r'! 0 203 203 \d+ 3');
       expect(headerMatch.hasMatch(output), isTrue);
     });
 
@@ -949,8 +984,19 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      final headerMatch = RegExp(r'! 0 200 \d+ 1');
+      final headerMatch = RegExp(r'! 0 203 203 \d+ 1');
       expect(headerMatch.hasMatch(output), isTrue);
+    });
+
+    test('会话头根据 DPI 动态生成分辨率', () {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30, dpi: 300),
+          KoiLabelPrintElement(),
+        ],
+      );
+      final output = _cpclOutput(renderer, doc);
+      expect(output, contains('! 0 300 300'));
     });
 
     test('完整 Setup: speed + density + codepage 全部输出', () {
@@ -982,6 +1028,7 @@ void main() {
     test('BlockTextElement 降级为 TEXT 指令', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelBlockTextElement(
             x: 20,
             y: 30,
@@ -995,9 +1042,29 @@ void main() {
       expect(output, contains('TEXT TSS24.BF2 0 20 30 Hello'));
     });
 
+    test('BlockTextElement 超长文本自动折行输出多行 TEXT 指令', () {
+      // 宽度 60 dot (每个 ASCII 12 dot, 恰好容纳 5 个字符)
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelBlockTextElement(
+            x: 10,
+            y: 20,
+            width: 60,
+            height: 100,
+            text: 'ABCDE12345',
+          ),
+        ],
+      );
+      final output = _cpclOutput(renderer, doc);
+      expect(output, contains('TEXT TSS24.BF2 0 10 20 ABCDE'));
+      expect(output, contains('TEXT TSS24.BF2 0 10 44 12345'));
+    });
+
     test('BlockTextElement 带缩放输出 SETMAG', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelBlockTextElement(
             x: 0,
             y: 0,
@@ -1017,6 +1084,7 @@ void main() {
     test('BlockTextElement 带旋转使用 TEXT90', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelBlockTextElement(
             x: 0,
             y: 0,
@@ -1031,9 +1099,59 @@ void main() {
       expect(output, contains('TEXT90'));
     });
 
+    test('BlockTextElement 旋转后按方向推进换行坐标', () {
+      const expectedSecondLine = <int, String>{
+        90: 'TEXT90 TSS24.BF2 0 74 50 12345',
+        180: 'TEXT180 TSS24.BF2 0 50 26 12345',
+        270: 'TEXT270 TSS24.BF2 0 26 50 12345',
+      };
+
+      for (final entry in expectedSecondLine.entries) {
+        final doc = KoiLabelDocument(
+          elements: [
+            const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+            KoiLabelBlockTextElement(
+              x: 50,
+              y: 50,
+              width: 60,
+              height: 100,
+              text: 'ABCDE12345',
+              rotation: entry.key,
+            ),
+          ],
+        );
+        final output = _cpclOutput(renderer, doc);
+        expect(
+          output,
+          contains('TEXT${entry.key} TSS24.BF2 0 50 50 ABCDE'),
+        );
+        expect(output, contains(entry.value));
+      }
+    });
+
+    test('BlockTextElement 高度包含字形本身，不把末尾间距算作裁剪', () {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelBlockTextElement(
+            x: 10,
+            y: 20,
+            width: 60,
+            height: 52,
+            text: 'ABCDE12345',
+            space: 4,
+          ),
+        ],
+      );
+      final output = _cpclOutput(renderer, doc);
+      expect(output, contains('TEXT TSS24.BF2 0 10 20 ABCDE'));
+      expect(output, contains('TEXT TSS24.BF2 0 10 48 12345'));
+    });
+
     test('DiagonalElement 转译为 LINE 指令', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelDiagonalElement(
             x: 10,
             y: 20,
@@ -1050,7 +1168,8 @@ void main() {
     test('BeepElement 转译为 BEEP', () {
       const doc = KoiLabelDocument(
         elements: [
-          KoiLabelBeepElement(level: 2, interval: 250),
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelBeepElement(interval: 250),
         ],
       );
       final output = _cpclOutput(renderer, doc);
@@ -1061,6 +1180,7 @@ void main() {
     test('BeepElement interval 边界值 clamp', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelBeepElement(
             interval: 1,
           ), // 1/125=0.008 → clamp(1,20) = 1
@@ -1073,6 +1193,7 @@ void main() {
     test('FeedElement 转译为 POSTFEED', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelFeedElement(dots: 150),
         ],
       );
@@ -1082,7 +1203,10 @@ void main() {
 
     test('CutElement 转译为 CUT', () {
       const doc = KoiLabelDocument(
-        elements: [KoiLabelCutElement()],
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelCutElement(),
+        ],
       );
       final output = _cpclOutput(renderer, doc);
       expect(output, contains('CUT'));
@@ -1091,6 +1215,7 @@ void main() {
     test('CircleElement 被静默忽略', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelCircleElement(x: 10, y: 10, diameter: 50),
         ],
       );
@@ -1102,6 +1227,7 @@ void main() {
     test('EllipseElement 被静默忽略', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelEllipseElement(
             x: 10,
             y: 10,
@@ -1117,6 +1243,7 @@ void main() {
     test('ForEachElement 被静默忽略', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelForEachElement(listKey: 'items', templates: []),
         ],
       );
@@ -1146,9 +1273,7 @@ void main() {
             xEnd: 100,
             yEnd: 100,
           ),
-          KoiLabelCircleElement(x: 50, y: 50, diameter: 30),
-          KoiLabelEllipseElement(x: 50, y: 50, width: 60, height: 30),
-          KoiLabelBeepElement(level: 1, interval: 500),
+          KoiLabelBeepElement(interval: 500),
           KoiLabelFeedElement(dots: 80),
           KoiLabelCutElement(),
           KoiLabelPrintElement(copies: 2),
@@ -1157,8 +1282,8 @@ void main() {
       final output = _cpclOutput(renderer, doc);
 
       // Setup
-      expect(output, contains('! 0 200'));
-      expect(RegExp(r'! 0 200 \d+ 2').hasMatch(output), isTrue);
+      expect(output, contains('! 0 203 203'));
+      expect(RegExp(r'! 0 203 203 \d+ 2').hasMatch(output), isTrue);
       expect(output, contains('ENCODING GB18030'));
       expect(output, contains('TONE 5'));
 
@@ -1189,6 +1314,7 @@ void main() {
     test('基础 PDF417 输出', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(x: 10, y: 20, data: 'HELLO'),
         ],
       );
@@ -1200,6 +1326,7 @@ void main() {
     test('带 option 参数', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(
             x: 50,
             y: 60,
@@ -1219,6 +1346,7 @@ void main() {
     test('无 option 时不输出多余逗号', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(x: 0, y: 0, data: 'TEST'),
         ],
       );
@@ -1235,6 +1363,7 @@ void main() {
     test('基础 PDF417 输出 — 多行格式', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(
             x: 100,
             y: 200,
@@ -1254,6 +1383,7 @@ void main() {
     test('旋转 90° 使用 V 方向', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(x: 0, y: 0, data: 'V', rotation: 90),
         ],
       );
@@ -1264,6 +1394,7 @@ void main() {
     test('默认旋转 0° 使用 H 方向', () {
       const doc = KoiLabelDocument(
         elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelPdf417Element(x: 0, y: 0, data: 'H'),
         ],
       );

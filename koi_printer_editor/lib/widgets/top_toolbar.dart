@@ -3,7 +3,6 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/services/cloud_sync_service.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/remote_print_dialog.dart';
 import 'package:koi_printer_editor/widgets/template_gallery_dialog.dart';
@@ -41,7 +40,10 @@ class TopToolbar extends StatelessWidget {
             onPressed: () {
               showDialog<void>(
                 context: context,
-                builder: (_) => const TemplateGalleryDialog(),
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: state,
+                  child: const TemplateGalleryDialog(),
+                ),
               );
             },
           ),
@@ -49,22 +51,58 @@ class TopToolbar extends StatelessWidget {
           const VerticalDivider(width: 1, indent: 12, endIndent: 12),
           const SizedBox(width: 8),
 
-          // Paper size dropdown
-          DropdownButton<double>(
-            value: state.paperWidthPx,
-            underline: const SizedBox(),
-            items: const [
-              DropdownMenuItem(value: 280, child: Text('58mm 小票')),
-              DropdownMenuItem(value: 380, child: Text('80mm 小票')),
-              DropdownMenuItem(value: 500, child: Text('100x150 面单')),
-            ],
-            onChanged: (val) {
-              if (val != null) {
-                context.read<EditorState>().updatePaperWidthPx(val);
-              }
-            },
-          ),
+          // 纸张尺寸下拉选择框
+          if (state.document case final KoiTicketDocument doc)
+            DropdownButton<KoiPaperSize>(
+              value: doc.paperSize,
+              underline: const SizedBox(),
+              items:
+                  {
+                        KoiPaperSize.mm58,
+                        KoiPaperSize.mm80,
+                        KoiPaperSize.custom(100),
+                        doc.paperSize,
+                      }
+                      .map(
+                        (size) => DropdownMenuItem(
+                          value: size,
+                          child: Text(
+                            '${size.widthMm}mm / ${size.widthDots} dots',
+                          ),
+                        ),
+                      )
+                      .toList(),
+              onChanged: (value) {
+                if (value != null) state.updatePaperSize(value);
+              },
+            ),
 
+          if (!state.isTicketMode)
+            DropdownButton<KoiCommandProtocol>(
+              value: state.targetProtocol,
+              items: const [
+                DropdownMenuItem(
+                  value: KoiCommandProtocol.tspl,
+                  child: Text('TSPL'),
+                ),
+                DropdownMenuItem(
+                  value: KoiCommandProtocol.cpcl,
+                  child: Text('CPCL'),
+                ),
+              ],
+              onChanged: (value) {
+                if (value != null) state.setTargetProtocol(value);
+              },
+            ),
+          const Tooltip(
+            message: '预览按点宽与 DPI 缩放，打印机原生字体与固件码图可能存在差异',
+            child: Icon(Icons.info_outline, size: 16),
+          ),
+          if (state.manifest.migrationDiagnostics.isNotEmpty)
+            Tooltip(
+              message: state.manifest.migrationDiagnostics.join('\n'),
+              child: const Icon(Icons.history, color: Colors.orange, size: 16),
+            ),
           const Spacer(),
 
           // 预览模式切换
@@ -127,7 +165,7 @@ class TopToolbar extends StatelessWidget {
           ),
           TextButton.icon(
             icon: const Icon(Icons.cloud_upload),
-            label: const Text('保存到云端'),
+            label: const Text('保存到本地模板库'),
             onPressed: () => _showSaveToCloudDialog(context, state),
           ),
           TextButton.icon(
@@ -136,7 +174,10 @@ class TopToolbar extends StatelessWidget {
             onPressed: () {
               showDialog<void>(
                 context: context,
-                builder: (_) => const RemotePrintDialog(),
+                builder: (_) => ChangeNotifierProvider.value(
+                  value: state,
+                  child: const RemotePrintDialog(),
+                ),
               );
             },
           ),
@@ -144,19 +185,7 @@ class TopToolbar extends StatelessWidget {
           FilledButton.icon(
             onPressed: () {
               // 构建完整的模板清单信封 (复用当前加载的 manifest 身份)
-              final manifest = KoiTemplateManifest(
-                id: state.currentManifestId.isNotEmpty
-                    ? state.currentManifestId
-                    : 'custom_${DateTime.now().millisecondsSinceEpoch}',
-                name: state.currentManifestName.isNotEmpty
-                    ? state.currentManifestName
-                    : '自定义模板',
-                category: state.currentManifestCategory,
-                description: state.currentManifestDescription,
-                document: state.document,
-                schema: state.schema,
-                mockData: state.mockData,
-              );
+              final manifest = state.manifest;
               final jsonStr = manifest.toJsonString();
 
               showDialog<void>(
@@ -243,7 +272,7 @@ class TopToolbar extends StatelessWidget {
         return StatefulBuilder(
           builder: (context, setState) {
             return AlertDialog(
-              title: const Text('保存到云端 (Save to Cloud)'),
+              title: const Text('保存到本地模板库 (Save locally)'),
               content: SizedBox(
                 width: 400,
                 child: Column(
@@ -254,20 +283,20 @@ class TopToolbar extends StatelessWidget {
                       decoration: const InputDecoration(
                         labelText: '模板 ID (唯一标识)',
                       ),
-                      enabled: !isSaving,
+                      enabled: !isSaving && !state.isPreviewMode,
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: nameCtrl,
                       decoration: const InputDecoration(labelText: '模板名称'),
-                      enabled: !isSaving,
+                      enabled: !isSaving && !state.isPreviewMode,
                     ),
                     const SizedBox(height: 8),
                     TextField(
                       controller: descCtrl,
                       decoration: const InputDecoration(labelText: '模板描述'),
                       maxLines: 2,
-                      enabled: !isSaving,
+                      enabled: !isSaving && !state.isPreviewMode,
                     ),
                     if (isSaving) ...[
                       const SizedBox(height: 24),
@@ -296,28 +325,30 @@ class TopToolbar extends StatelessWidget {
 
                           setState(() => isSaving = true);
 
-                          final manifest = KoiTemplateManifest(
+                          final manifest = state.manifest.copyWith(
                             id: id,
                             name: name,
                             description: descCtrl.text.trim(),
-                            category: state.currentManifestCategory,
-                            schema: state.schema,
-                            document: state.document,
                           );
 
                           try {
-                            await CloudSyncService().uploadTemplate(manifest);
+                            await state.repository.save(manifest);
+                            state.updateManifestMetadata(
+                              id: id,
+                              name: name,
+                              description: descCtrl.text.trim(),
+                            );
                             if (ctx.mounted) {
                               Navigator.pop(ctx);
                               ScaffoldMessenger.of(context).showSnackBar(
-                                const SnackBar(content: Text('已成功保存到云端！')),
+                                const SnackBar(content: Text('已成功保存到本地模板库！')),
                               );
                             }
                           } on Object catch (e) {
                             if (ctx.mounted) {
                               setState(() => isSaving = false);
                               ScaffoldMessenger.of(ctx).showSnackBar(
-                                SnackBar(content: Text('上传失败: $e')),
+                                SnackBar(content: Text('保存失败: $e')),
                               );
                             }
                           }

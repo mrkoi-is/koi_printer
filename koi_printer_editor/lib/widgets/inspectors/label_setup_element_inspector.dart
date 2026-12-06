@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class LabelSetupElementInspector
     extends ElementInspectorBuilder<KoiLabelSetupElement> {
@@ -25,7 +26,7 @@ class LabelSetupElementInspector
           Row(
             children: [
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.widthMm.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -40,7 +41,7 @@ class LabelSetupElementInspector
                       update(
                         context,
                         elementId,
-                        KoiLabelSetupElement(
+                        element.copyWith(
                           widthMm: width,
                           heightMm: element.heightMm,
                           speed: element.speed,
@@ -58,7 +59,7 @@ class LabelSetupElementInspector
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.heightMm.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -73,7 +74,7 @@ class LabelSetupElementInspector
                       update(
                         context,
                         elementId,
-                        KoiLabelSetupElement(
+                        element.copyWith(
                           widthMm: element.widthMm,
                           heightMm: height,
                           speed: element.speed,

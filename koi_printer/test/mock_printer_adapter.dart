@@ -16,6 +16,8 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
        // ignore: prefer_initializing_formals // public connection type parameter
        _connectionType = connectionType,
        _state = initialState;
+  @override
+  int get sessionId => 0;
 
   final bool shouldConnect;
   final bool shouldThrowOnSend;
@@ -99,7 +101,7 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
     List<int> bytes, {
     Duration timeout = const Duration(seconds: 2),
   }) async {
-    return [];
+    return [0x12];
   }
 
   @override

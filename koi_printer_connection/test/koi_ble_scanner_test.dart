@@ -23,6 +23,7 @@ void main() {
         .scan(timeout: const Duration(seconds: 1))
         .take(2)
         .toList();
+    await Future<void>.delayed(Duration.zero);
     provider.results.add(_device('ble-1', 'Printer 1'));
     provider.results.add(_device('ble-1', 'Printer 1'));
     provider.results.add(_device('ble-2', 'Printer 2'));
@@ -44,6 +45,7 @@ void main() {
         )
         .take(1)
         .toList();
+    await Future<void>.delayed(Duration.zero);
     provider.results.add(_device('ble-1', null));
 
     final devices = await future;
@@ -54,6 +56,7 @@ void main() {
     final future = scanner
         .scan(timeout: const Duration(milliseconds: 10))
         .toList();
+    await Future<void>.delayed(Duration.zero);
     provider.results.add(_device('ble-1', null));
 
     expect(await future, isEmpty);
@@ -96,6 +99,72 @@ void main() {
       expect(failingProvider.stopCalls, greaterThanOrEqualTo(1));
     },
   );
+
+  test('stops the previous scan before starting a replacement', () async {
+    final sequencedProvider = SequencedBleScannerProvider();
+    final sequencedScanner = KoiBleScanner(provider: sequencedProvider);
+    addTearDown(sequencedProvider.dispose);
+
+    final first = sequencedScanner
+        .scan(timeout: const Duration(seconds: 1))
+        .listen((_) {});
+    await Future<void>.delayed(Duration.zero);
+    expect(sequencedProvider.events, ['start']);
+
+    final second = sequencedScanner
+        .scan(timeout: const Duration(seconds: 1))
+        .listen((_) {});
+    await Future<void>.delayed(Duration.zero);
+    expect(sequencedProvider.events, ['start', 'stop:start']);
+
+    sequencedProvider.releaseStop();
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    expect(sequencedProvider.events, [
+      'start',
+      'stop:start',
+      'stop:end',
+      'start',
+    ]);
+
+    await first.cancel();
+    await second.cancel();
+  });
+
+  test(
+    'starts a replacement after the previous stream was never listened to',
+    () async {
+      scanner.scan(timeout: const Duration(seconds: 1));
+      final replacement = scanner
+          .scan(timeout: const Duration(seconds: 1))
+          .listen((_) {});
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(provider.startCalls, 1);
+
+      await replacement.cancel();
+    },
+  );
+
+  test('starts a replacement while the previous listener is paused', () async {
+    final first = scanner
+        .scan(timeout: const Duration(seconds: 1))
+        .listen((_) {});
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(provider.startCalls, 1);
+
+    first.pause();
+    final second = scanner
+        .scan(timeout: const Duration(seconds: 1))
+        .listen((_) {});
+
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+    expect(provider.startCalls, 2);
+
+    first.resume();
+    await first.cancel();
+    await second.cancel();
+  });
 }
 
 BleDevice _device(String id, String? name) => BleDevice(
@@ -144,4 +213,41 @@ class FailingBleScannerProvider implements KoiBleScannerProvider {
   }
 
   Future<void> dispose() => results.close();
+}
+
+class SequencedBleScannerProvider implements KoiBleScannerProvider {
+  final results = StreamController<BleDevice>.broadcast();
+  final events = <String>[];
+  Completer<void>? _stopGate;
+  bool _blockNextStop = true;
+
+  @override
+  Stream<BleDevice> get scanResults => results.stream;
+
+  @override
+  Future<void> startScan({Duration? timeout}) async {
+    events.add('start');
+  }
+
+  @override
+  Future<void> stopScan() async {
+    events.add('stop:start');
+    if (_blockNextStop) {
+      final gate = _stopGate ??= Completer<void>();
+      await gate.future;
+      _blockNextStop = false;
+    }
+    events.add('stop:end');
+    _stopGate = null;
+  }
+
+  void releaseStop() {
+    final gate = _stopGate;
+    if (gate != null && !gate.isCompleted) gate.complete();
+  }
+
+  Future<void> dispose() async {
+    releaseStop();
+    await results.close();
+  }
 }

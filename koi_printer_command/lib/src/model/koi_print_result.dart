@@ -1,3 +1,5 @@
+import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
+
 /// 打印结果 — sealed class 表示成功或各种失败。
 /// Print result — sealed class representing success or categorized failure.
 ///
@@ -12,17 +14,46 @@
 /// ```
 sealed class KoiPrintResult {
   const KoiPrintResult();
+
+  /// Stable identifier used by job results and remote status queries.
+  String get jobId;
+
+  /// Bytes confirmed accepted by the transport, excluding unconfirmed writes.
+  int get bytesSent;
+
+  /// Whether transmission started and paper may already contain partial output.
+  bool get mayHavePrinted;
+
+  /// Compiler errors and warnings with document or element locations.
+  List<KoiDiagnostic> get diagnostics;
+
+  /// Terminal transfer status; does not imply physical paper completion.
+  String get status;
 }
 
 /// 打印成功。
 class KoiPrintSuccess extends KoiPrintResult {
   /// 创建表示打印成功的实例。
-  const KoiPrintSuccess({this.documentName, this.bytesSent = 0});
+  const KoiPrintSuccess({
+    this.documentName,
+    this.bytesSent = 0,
+    this.jobId = '',
+    this.diagnostics = const [],
+  });
+  @override
+  final String jobId;
+  @override
+  final List<KoiDiagnostic> diagnostics;
+  @override
+  bool get mayHavePrinted => true;
+  @override
+  String get status => 'transferred';
 
   /// 打印的文档名称。
   final String? documentName;
 
   /// 已发送的字节数。
+  @override
   final int bytesSent;
 }
 
@@ -34,10 +65,30 @@ class KoiPrintFailure extends KoiPrintResult {
     required this.error,
     this.errorCode,
     this.documentName,
-    this.isRetryable = true,
+    this.isRetryable = false,
+    this.jobId = '',
+    this.bytesSent = 0,
+    this.mayHavePrinted = false,
+    this.cancelled = false,
+    this.diagnostics = const [],
   });
 
   /// 错误描述。
+  @override
+  final String jobId;
+  @override
+  final int bytesSent;
+  @override
+  final bool mayHavePrinted;
+  @override
+  final List<KoiDiagnostic> diagnostics;
+
+  /// Whether the caller or target lifecycle cancelled this job.
+  final bool cancelled;
+  @override
+  String get status => cancelled ? 'cancelled' : 'failed';
+
+  /// Controls error.
   final String error;
 
   /// 错误代码 (可选)。

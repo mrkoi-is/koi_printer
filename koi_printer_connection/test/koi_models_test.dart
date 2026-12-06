@@ -176,7 +176,7 @@ void main() {
     );
   });
 
-  test('discovered device equality remains identifier based', () {
+  test('discovered device equality uses transport and identifier', () {
     const first = KoiDiscoveredDevice(
       name: 'Printer A',
       deviceId: 'id-1',
@@ -188,7 +188,7 @@ void main() {
       connectionType: KoiConnectionType.ble,
     );
     expect(first, equals(second));
-    expect(first.hashCode, 'id-1'.hashCode);
+    expect(first.hashCode, Object.hash('id-1', KoiConnectionType.ble));
     expect(
       first.toString(),
       'KoiDiscoveredDevice(name: Printer A, id: id-1, '
@@ -200,6 +200,15 @@ void main() {
             name: 'Printer C',
             deviceId: 'id-2',
             connectionType: KoiConnectionType.ble,
+          ),
+      isFalse,
+    );
+    expect(
+      first ==
+          const KoiDiscoveredDevice(
+            name: 'Printer A',
+            deviceId: 'id-1',
+            connectionType: KoiConnectionType.network,
           ),
       isFalse,
     );

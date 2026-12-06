@@ -436,7 +436,6 @@ void main() {
           referenceX: 3,
           referenceY: 5,
           codepage: 'UTF-8',
-          direction: KoiLabelDirection.forward,
           paperType: KoiLabelPaperType.blackMark,
           blackMarkMm: 2,
         ),

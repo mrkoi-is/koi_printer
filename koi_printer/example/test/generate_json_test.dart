@@ -6,6 +6,11 @@ import 'package:koi_printer_example/src/template/ticket/koi_sender_ticket_templa
 
 void main() {
   test('Generate JSON template', () {
+    final outputDirectory = Directory.systemTemp.createTempSync(
+      'koi-printer-json-test-',
+    );
+    addTearDown(() => outputDirectory.deleteSync(recursive: true));
+
     final d = {
       'fromNodeInfo': '{{fromNodeInfo}}',
       'toNodeInfo': '{{toNodeInfo}}',
@@ -36,6 +41,9 @@ void main() {
     final doc = docs.first;
 
     final jsonStr = (doc as KoiPrintDocument).toJsonString();
-    File('sender_ticket_template.json').writeAsStringSync(jsonStr);
+    final output = File(
+      '${outputDirectory.path}/sender_ticket_template.json',
+    )..writeAsStringSync(jsonStr);
+    expect(output.readAsStringSync(), jsonStr);
   });
 }

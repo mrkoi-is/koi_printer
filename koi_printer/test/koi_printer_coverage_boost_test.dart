@@ -227,7 +227,16 @@ void main() {
             connections: [KoiConnectionType.ble],
           ),
         );
-      final manager = KoiPrinterManager(storage: storage, profileDb: db);
+      final createdAdapters = <MockPrinterAdapter>[];
+      final manager = KoiPrinterManager(
+        storage: storage,
+        profileDb: db,
+        adapterFactory: (_) {
+          final adapter = MockPrinterAdapter();
+          createdAdapters.add(adapter);
+          return adapter;
+        },
+      );
 
       expect(manager.ticketProfile, isNull);
       expect(manager.labelProfile, isNull);
@@ -239,7 +248,10 @@ void main() {
         await manager.checkTicketStatus(),
         KoiPrinterHardwareState.unknown,
       );
-      expect(await manager.checkLabelStatus(), KoiPrinterHardwareState.unknown);
+      expect(
+        await manager.checkLabelStatus(),
+        KoiPrinterHardwareState.unsupported,
+      );
 
       // Profile resolution
       const device = KoiDeviceInfo(
@@ -251,15 +263,12 @@ void main() {
       );
       expect(manager.resolveProfile(device)?.name, 'Receipt80');
 
-      // connectTicketPrinter and connectLabelPrinter throw when adapter is null
-      await expectLater(
-        manager.connectTicketPrinter(device.config),
-        throwsA(isA<KoiConnectionException>()),
-      );
-      await expectLater(
-        manager.connectLabelPrinter(device.config),
-        throwsA(isA<KoiConnectionException>()),
-      );
+      // Direct connect resolves the appropriate adapter when none was injected.
+      await manager.connectTicketPrinter(device.config);
+      await manager.connectLabelPrinter(device.config);
+      expect(createdAdapters, hasLength(2));
+      expect(manager.ticketState, KoiConnectionState.ready);
+      expect(manager.labelState, KoiConnectionState.ready);
 
       // Now set adapters and check status
       final tAdapter = MockPrinterAdapter(
@@ -275,7 +284,10 @@ void main() {
       expect(manager.ticketState, KoiConnectionState.ready);
       expect(manager.labelState, KoiConnectionState.ready);
       expect(await manager.checkTicketStatus(), KoiPrinterHardwareState.ready);
-      expect(await manager.checkLabelStatus(), KoiPrinterHardwareState.ready);
+      expect(
+        await manager.checkLabelStatus(),
+        KoiPrinterHardwareState.unsupported,
+      );
 
       // Connect with valid adapters
       await manager.connectTicketPrinter(device.config);
@@ -464,75 +476,75 @@ void main() {
       tester,
     ) async {
       final pngBytes = Uint8List.fromList([
-        0x89,
-        0x50,
-        0x4e,
-        0x47,
-        0x0d,
-        0x0a,
-        0x1a,
-        0x0a,
-        0x00,
-        0x00,
-        0x00,
-        0x0d,
-        0x49,
-        0x48,
-        0x44,
-        0x52,
-        0x00,
-        0x00,
-        0x00,
-        0x01,
-        0x00,
-        0x00,
-        0x00,
-        0x01,
-        0x08,
-        0x02,
-        0x00,
-        0x00,
-        0x00,
-        0x90,
-        0x77,
-        0x53,
-        0xde,
-        0x00,
-        0x00,
-        0x00,
-        0x0c,
-        0x49,
-        0x44,
-        0x41,
-        0x54,
-        0x08,
-        0xd7,
-        0x63,
-        0xf8,
-        0xcf,
-        0xc0,
-        0x00,
-        0x00,
-        0x00,
-        0x02,
-        0x00,
-        0x01,
-        0xe2,
-        0x21,
-        0xbc,
-        0x33,
-        0x00,
-        0x00,
-        0x00,
-        0x00,
-        0x49,
-        0x45,
-        0x4e,
-        0x44,
-        0xae,
-        0x42,
-        0x60,
-        0x82,
+        137,
+        80,
+        78,
+        71,
+        13,
+        10,
+        26,
+        10,
+        0,
+        0,
+        0,
+        13,
+        73,
+        72,
+        68,
+        82,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        8,
+        2,
+        0,
+        0,
+        0,
+        144,
+        119,
+        83,
+        222,
+        0,
+        0,
+        0,
+        12,
+        73,
+        68,
+        65,
+        84,
+        120,
+        156,
+        99,
+        96,
+        96,
+        96,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        246,
+        23,
+        56,
+        85,
+        0,
+        0,
+        0,
+        0,
+        73,
+        69,
+        78,
+        68,
+        174,
+        66,
+        96,
+        130,
       ]);
 
       final doc = KoiLabelDocument(

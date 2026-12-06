@@ -133,7 +133,7 @@ void main() {
 
     test('KoiLabelSetupElement defaults for new fields', () {
       const e = KoiLabelSetupElement(widthMm: 40, heightMm: 30);
-      expect(e.direction, KoiLabelDirection.backward);
+      expect(e.direction, KoiLabelDirection.forward);
       expect(e.paperType, KoiLabelPaperType.gap);
       expect(e.blackMarkMm, 0);
     });
@@ -142,7 +142,6 @@ void main() {
       const e = KoiLabelSetupElement(
         widthMm: 50,
         heightMm: 40,
-        direction: KoiLabelDirection.forward,
         paperType: KoiLabelPaperType.blackMark,
         blackMarkMm: 3,
       );
@@ -175,7 +174,7 @@ void main() {
         error: 'Connection lost',
       );
       expect(result.error, 'Connection lost');
-      expect(result.isRetryable, true);
+      expect(result.isRetryable, false);
     });
 
     test('pattern matching on sealed class', () {
@@ -315,20 +314,23 @@ void main() {
       expect(chunks.length, 4);
 
       final directionCmd = String.fromCharCodes(chunks[2]);
-      expect(directionCmd, contains('DIRECTION 1'));
+      expect(directionCmd, contains('DIRECTION 0'));
     });
 
     test('renders positioned text', () {
       const renderer = KoiTsplRenderer();
       const doc = KoiLabelDocument(
-        elements: [KoiPositionedTextElement(x: 10, y: 20, text: 'Hello')],
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiPositionedTextElement(x: 10, y: 20, text: 'Hello'),
+        ],
       );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 1);
+      expect(chunks.length, 5);
 
       // 验证包含 TEXT 指令
-      final text = String.fromCharCodes(chunks.first);
+      final text = String.fromCharCodes(chunks.last);
       expect(text, contains('TEXT'));
       expect(text, contains('Hello'));
     });
@@ -336,13 +338,16 @@ void main() {
     test('renders QR code', () {
       const renderer = KoiTsplRenderer();
       const doc = KoiLabelDocument(
-        elements: [KoiPositionedQrCodeElement(x: 10, y: 20, data: 'test')],
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiPositionedQrCodeElement(x: 10, y: 20, data: 'test'),
+        ],
       );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 1);
+      expect(chunks.length, 5);
 
-      final text = String.fromCharCodes(chunks.first);
+      final text = String.fromCharCodes(chunks.last);
       expect(text, contains('QRCODE'));
     });
 
@@ -388,7 +393,6 @@ void main() {
           KoiLabelSetupElement(
             widthMm: 40,
             heightMm: 30,
-            direction: KoiLabelDirection.forward,
           ),
         ],
       );
@@ -423,11 +427,16 @@ void main() {
 
     test('renders print command with form', () {
       const renderer = KoiCpclRenderer();
-      const doc = KoiLabelDocument(elements: [KoiLabelPrintElement(copies: 2)]);
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelPrintElement(copies: 2),
+        ],
+      );
 
       final chunks = renderer.render(doc);
       // FORM + PRINT = 2 commands
-      expect(chunks.length, 2);
+      expect(chunks.length, 5);
     });
   });
 
@@ -516,7 +525,6 @@ void main() {
         error: 'Fatal',
         errorCode: 'E001',
         documentName: 'receipt',
-        isRetryable: false,
       );
       expect(result.error, 'Fatal');
       expect(result.errorCode, 'E001');

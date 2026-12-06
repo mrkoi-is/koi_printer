@@ -1,4 +1,9 @@
 export 'editor_screen.dart';
 export 'mock_templates.dart';
+export 'services/template_repository.dart';
 export 'state/editor_state.dart';
 export 'utils/template_loader.dart';
+export 'widgets/center_canvas.dart';
+export 'widgets/left_palette.dart';
+export 'widgets/right_inspector.dart';
+export 'widgets/top_toolbar.dart';

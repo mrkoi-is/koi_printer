@@ -3,8 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 
-/// 统一设备扫描界面 — 合并旧 4 个 Discover Screen。
-/// Unified scanner screen for BLE, Classic BT, and Network.
+/// 统一设备扫描界面 — 支持 BLE、经典蓝牙与网络扫描。
 ///
 /// 迁移自: xii_bluetooth_discover_screen (BLE) +
 ///         xii_bluetooth_serial_discover_screen (SPP) +

@@ -1,4 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
     <!-- Android 12+ runtime permissions required by BLE discovery and connections. -->
     <uses-permission
         android:name="android.permission.BLUETOOTH_SCAN"

@@ -1,170 +1,388 @@
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_editor/services/template_repository.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
-import 'package:koi_printer_editor/state/mixins/editor_manifest_mixin.dart';
 import 'package:koi_printer_editor/state/mixins/editor_schema_mixin.dart';
 
-/// 编辑器包装的元素，带有唯一 ID
+class _EditorSnapshot {
+  _EditorSnapshot(this.manifest, this.selection);
+  final KoiTemplateManifest manifest;
+  final String? selection;
+}
+
 class EditorElement {
   EditorElement({required this.id, required this.element});
   final String id;
   final KoiPrintElement element;
-
-  EditorElement copyWith({String? id, KoiPrintElement? element}) {
-    return EditorElement(id: id ?? this.id, element: element ?? this.element);
-  }
+  EditorElement copyWith({String? id, KoiPrintElement? element}) =>
+      EditorElement(id: id ?? this.id, element: element ?? this.element);
 }
 
-/// 编辑器全局状态树
-class EditorState extends ChangeNotifier
-    with EditorManifestMixin, EditorSchemaMixin {
-  EditorState({List<EditorElement>? initialElements})
-    : _elements = initialElements ?? [];
-
-  List<EditorElement> _elements;
+/// A complete manifest is the only persisted state. View state is separate.
+class EditorState extends ChangeNotifier with EditorSchemaMixin {
+  EditorState({
+    List<EditorElement>? initialElements,
+    KoiTemplateRepository? repository,
+  }) : repository = repository ?? KoiLocalTemplateRepository() {
+    final initial = initialElements ?? [];
+    _manifest = KoiTemplateManifest(
+      id: '',
+      name: '',
+      document: koiSnapshotDocument(_documentFor(initial, false)),
+      elementIds: initial.map((e) => e.id).toList(),
+    );
+  }
+  final KoiTemplateRepository repository;
+  late KoiTemplateManifest _manifest;
   String? _selectedElementId;
-  bool? _isExplicitLabelMode;
-  double _labelScale = 1.5; // Default visual scale for labels
+  bool _explicitMode = false;
+  KoiCommandProtocol _labelProtocol = KoiCommandProtocol.tspl;
+  KoiCommandProtocol get targetProtocol =>
+      isTicketMode ? KoiCommandProtocol.escPos : _labelProtocol;
+  void setTargetProtocol(KoiCommandProtocol value) {
+    if (value == KoiCommandProtocol.escPos) return;
+    _labelProtocol = value;
+    notifyListeners();
+  }
 
-  // 历史栈
-  final List<EditorCommand> _undoStack = [];
-  final List<EditorCommand> _redoStack = [];
+  double _labelScale = 1.5;
+  double _ticketZoom = 1;
+  final _undoStack = <_EditorSnapshot>[];
+  final _redoStack = <_EditorSnapshot>[];
 
-  List<EditorElement> get elements => _elements;
+  static KoiPrintDocument _documentFor(List<EditorElement> items, bool label) {
+    final effectiveLabel = items.isNotEmpty
+        ? items.first.element is KoiLabelElement
+        : label;
+    if (items.any(
+      (e) => effectiveLabel
+          ? e.element is! KoiLabelElement
+          : e.element is! KoiTicketElement,
+    )) {
+      throw const FormatException('Mixed ticket and label elements');
+    }
+    return effectiveLabel
+        ? KoiLabelDocument(
+            elements: items.map((e) => e.element as KoiLabelElement).toList(),
+          )
+        : KoiTicketDocument(
+            elements: items.map((e) => e.element as KoiTicketElement).toList(),
+          );
+  }
+
+  List<EditorElement> get elements {
+    final source = switch (document) {
+      final KoiTicketDocument d => d.elements,
+      final KoiLabelDocument d => d.elements,
+    };
+    final ids = _manifest.resolvedElementIds;
+    return List.unmodifiable([
+      for (var i = 0; i < source.length; i++)
+        EditorElement(id: ids[i], element: source[i]),
+    ]);
+  }
+
+  KoiPrintDocument get document => _manifest.document;
+  String get currentManifestId => _manifest.id;
+  String get currentManifestName => _manifest.name;
+  String get currentManifestCategory => _manifest.category;
+  String get currentManifestDescription => _manifest.description;
+  String get schemaEntity => _manifest.name;
   double get labelScale => _labelScale;
+  bool get isTicketMode => document is KoiTicketDocument;
+  bool get isModeExplicitlySet => _explicitMode;
+  double get paperWidthPx =>
+      (document is KoiTicketDocument
+          ? (document as KoiTicketDocument).paperSize.widthMm
+          : 80) *
+      4.75 *
+      _ticketZoom;
+  String? get selectedElementId => _selectedElementId;
+  EditorElement? get selectedElement =>
+      elements.where((e) => e.id == _selectedElementId).firstOrNull;
+  bool get canUndo => _undoStack.isNotEmpty;
+  bool get canRedo => _redoStack.isNotEmpty;
+  KoiTemplateManifest get manifest =>
+      _manifest.copyWith(schema: schema, mockData: mockData);
+
+  bool _isChanging = false;
+
+  @override
+  void notifyListeners() {
+    if (!_isChanging) super.notifyListeners();
+  }
+
+  void _change(VoidCallback action) {
+    if (isPreviewMode) return;
+    if (_isChanging) {
+      action();
+      return;
+    }
+    final before = _EditorSnapshot(manifest, _selectedElementId);
+    _isChanging = true;
+    try {
+      action();
+    } on Object {
+      _restore(before.manifest);
+      _selectedElementId = before.selection;
+      rethrow;
+    } finally {
+      _isChanging = false;
+    }
+    _undoStack.add(before);
+    _redoStack.clear();
+    notifyListeners();
+  }
+
+  void _restore(KoiTemplateManifest value) {
+    _manifest = value.copyWith(
+      document: koiSnapshotDocument(value.document),
+      elementIds: List.unmodifiable(value.resolvedElementIds),
+      groups: List.unmodifiable(value.resolvedGroups),
+    );
+    initSchemaAndMock(value.schema, Map<String, dynamic>.from(value.mockData));
+  }
 
   void zoomIn() {
-    if (_labelScale < 3.0) {
-      _labelScale += 0.25;
-      notifyListeners();
-    }
+    _labelScale = (_labelScale + .25).clamp(.5, 3);
+    notifyListeners();
   }
 
   void zoomOut() {
-    if (_labelScale > 0.5) {
-      _labelScale -= 0.25;
-      notifyListeners();
-    }
+    _labelScale = (_labelScale - .25).clamp(.5, 3);
+    notifyListeners();
   }
 
-  bool get isTicketMode {
-    if (_elements.isNotEmpty) {
-      return _elements.first.element is KoiTicketElement;
-    }
-    return _isExplicitLabelMode != true;
+  void setExplicitLabelMode(bool label) {
+    if (elements.isNotEmpty || isPreviewMode) return;
+    _change(() {
+      _explicitMode = true;
+      final items = label
+          ? [
+              EditorElement(
+                id: 'setup',
+                element: const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+              ),
+            ]
+          : <EditorElement>[];
+      _manifest = _manifest.copyWith(
+        document: koiSnapshotDocument(_documentFor(items, label)),
+        elementIds: items.map((e) => e.id).toList(),
+      );
+    });
   }
 
-  bool get isModeExplicitlySet => _isExplicitLabelMode != null;
-
-  void setExplicitLabelMode(bool isLabel) {
-    if (_elements.isEmpty) {
-      _isExplicitLabelMode = isLabel;
-      if (isLabel) {
-        // Auto-insert LabelSetup when switching to label mode
-        final setup = EditorElement(
-          id: DateTime.now().microsecondsSinceEpoch.toString(),
-          element: const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
-        );
-        _elements = [setup];
-      }
-      notifyListeners();
-    }
+  /// Legacy view zoom API; physical paper is changed only by updatePaperSize.
+  void updatePaperWidthPx(double value) {
+    if (value <= 0) return;
+    final width = document is KoiTicketDocument
+        ? (document as KoiTicketDocument).paperSize.widthMm
+        : 80;
+    _ticketZoom = value / (width * 4.75);
+    notifyListeners();
   }
 
-  KoiPrintDocument get document {
-    if (!isTicketMode) {
-      return KoiLabelDocument(
-        elements: _elements.map((e) => e.element as KoiLabelElement).toList(),
+  void updatePaperSize(KoiPaperSize size) {
+    if (document case final KoiTicketDocument d) {
+      _change(
+        () => _manifest = _manifest.copyWith(
+          document: d.copyWith(paperSize: size),
+        ),
       );
     }
-    return KoiTicketDocument(
-      elements: _elements.map((e) => e.element as KoiTicketElement).toList(),
-    );
   }
 
-  String? get selectedElementId => _selectedElementId;
-  EditorElement? get selectedElement =>
-      _elements.where((e) => e.id == _selectedElementId).firstOrNull;
-
-  bool get canUndo => _undoStack.isNotEmpty;
-  bool get canRedo => _redoStack.isNotEmpty;
-
-  void loadTemplate(List<EditorElement> templateElements) {
-    _elements = templateElements;
+  void initManifestIdentity(
+    String id,
+    String name,
+    String category,
+    String description,
+  ) => _manifest = _manifest.copyWith(
+    id: id,
+    name: name,
+    category: category,
+    description: description,
+  );
+  void updateManifestMetadata({
+    String? id,
+    String? name,
+    String? category,
+    String? description,
+  }) => _change(
+    () => _manifest = _manifest.copyWith(
+      id: id,
+      name: name,
+      category: category,
+      description: description,
+    ),
+  );
+  void loadTemplate(List<EditorElement> items) {
+    final doc = _documentFor(items, !isTicketMode);
+    _restore(
+      _manifest.copyWith(
+        document: doc,
+        elementIds: items.map((e) => e.id).toList(),
+        groups: [],
+      ),
+    );
     _undoStack.clear();
     _redoStack.clear();
     _selectedElementId = null;
     notifyListeners();
   }
 
-  /// 从 [KoiTemplateManifest] 加载完整模板 (元素 + Schema + 假数据 + 身份)。
-  void loadManifest(
-    KoiTemplateManifest manifest,
-    List<EditorElement> elements,
-  ) {
-    _elements = elements;
+  void loadManifest(KoiTemplateManifest value, [List<EditorElement>? ignored]) {
+    // Normalize legacy indexed groups exactly once, before reordering.
+    _restore(
+      value.copyWith(
+        elementIds: value.resolvedElementIds,
+        groups: value.resolvedGroups,
+      ),
+    );
+    _explicitMode = true;
     _undoStack.clear();
     _redoStack.clear();
     _selectedElementId = null;
-
-    initManifestIdentity(
-      manifest.id,
-      manifest.name,
-      manifest.category,
-      manifest.description,
-    );
-    initSchemaAndMock(
-      manifest.schema,
-      manifest.mockData.isNotEmpty
-          ? Map<String, dynamic>.from(manifest.mockData)
-          : {},
-    );
-
     notifyListeners();
   }
 
-  void updateElements(List<EditorElement> newElements) {
-    _elements = newElements;
+  void updateElements(List<EditorElement> value) {
+    _documentFor(value, !isTicketMode); // validate before changing any state
+    final source = document;
+    final next = switch (source) {
+      KoiTicketDocument() => source.copyWith(
+        elements: value.map((e) => e.element as KoiTicketElement).toList(),
+      ),
+      KoiLabelDocument() => source.copyWith(
+        elements: value.map((e) => e.element as KoiLabelElement).toList(),
+      ),
+    };
+    final ids = value.map((e) => e.id).toList();
+    _manifest = _manifest.copyWith(
+      document: koiSnapshotDocument(next),
+      elementIds: List.unmodifiable(ids),
+      groups: _manifest.resolvedGroups
+          .map(
+            (g) => KoiTemplateGroup(
+              label: g.label,
+              elementIds: g.elementIds.where(ids.contains).toList(),
+            ),
+          )
+          .toList(),
+    );
     notifyListeners();
   }
 
-  void updateElementNoHistory(String id, KoiPrintElement newElement) {
-    final index = _elements.indexWhere((e) => e.id == id);
-    if (index != -1) {
-      _elements[index] = _elements[index].copyWith(element: newElement);
-      notifyListeners();
-    }
-  }
-
+  void updateElementNoHistory(String id, KoiPrintElement value) =>
+      updateElements(
+        elements
+            .map((e) => e.id == id ? e.copyWith(element: value) : e)
+            .toList(),
+      );
   void selectElement(String? id) {
-    if (_selectedElementId != id) {
-      _selectedElementId = id;
-      notifyListeners();
-    }
+    _selectedElementId = id;
+    notifyListeners();
   }
 
   void execute(EditorCommand command) {
-    command.execute(this);
-    _undoStack.add(command);
-    _redoStack.clear();
-    notifyListeners();
+    if (!isPreviewMode) _change(() => command.execute(this));
   }
 
   void undo() {
-    if (canUndo) {
-      final command = _undoStack.removeLast();
-      command.undo(this);
-      _redoStack.add(command);
-      notifyListeners();
-    }
+    if (!canUndo || isPreviewMode) return;
+    _redoStack.add(_EditorSnapshot(manifest, _selectedElementId));
+    final value = _undoStack.removeLast();
+    _restore(value.manifest);
+    _selectedElementId = value.selection;
+    notifyListeners();
   }
 
   void redo() {
-    if (canRedo) {
-      final command = _redoStack.removeLast();
-      command.execute(this);
-      _undoStack.add(command);
-      notifyListeners();
-    }
+    if (!canRedo || isPreviewMode) return;
+    _undoStack.add(_EditorSnapshot(manifest, _selectedElementId));
+    final value = _redoStack.removeLast();
+    _restore(value.manifest);
+    _selectedElementId = value.selection;
+    notifyListeners();
   }
+
+  @override
+  void updateMockData(Map<String, dynamic> data) =>
+      _change(() => super.updateMockData(data));
+  @override
+  void updateSchema(List<KoiTemplateField> schema) =>
+      _change(() => super.updateSchema(schema));
+  @override
+  void addSchemaField(KoiTemplateField field) =>
+      _change(() => super.addSchemaField(field));
+  @override
+  void updateSchemaField(int index, KoiTemplateField field) {
+    if (index < 0 || index >= schema.length) return;
+    _change(() {
+      final old = schema[index].key;
+      super.updateSchemaField(index, field);
+      if (old != field.key) {
+        updateElements(
+          elements
+              .map(
+                (e) => e.copyWith(
+                  element: e.element.renameBinding(
+                    old,
+                    field.key,
+                    rootData: mockData,
+                  ),
+                ),
+              )
+              .toList(),
+        );
+        super.updateMockData(_renameDataPath(mockData, old, field.key));
+      }
+    });
+  }
+
+  @override
+  void removeSchemaField(int index) =>
+      _change(() => super.removeSchemaField(index));
+}
+
+Map<String, dynamic> _renameDataPath(
+  Map<String, dynamic> source,
+  String oldKey,
+  String newKey,
+) {
+  Object? clone(Object? value) => switch (value) {
+    Map() => value.map((key, value) => MapEntry(key as String, clone(value))),
+    List() => value.map(clone).toList(),
+    _ => value,
+  };
+  final data = clone(source)! as Map<String, dynamic>;
+  final oldParts = oldKey.split('.');
+  final newParts = newKey.split('.');
+  Map<String, dynamic>? parent(List<String> parts, {bool create = false}) {
+    var node = data;
+    for (final part in parts.take(parts.length - 1)) {
+      if (!node.containsKey(part)) {
+        if (!create) return null;
+        node[part] = <String, dynamic>{};
+      }
+      if (node[part] is! Map<String, dynamic>) {
+        if (!create) return null;
+        throw FormatException('Cannot rename into non-object path: $newKey');
+      }
+      node = node[part] as Map<String, dynamic>;
+    }
+    return node;
+  }
+
+  final from = parent(oldParts);
+  if (from == null || !from.containsKey(oldParts.last)) return data;
+  if (oldKey.startsWith('$newKey.') || newKey.startsWith('$oldKey.')) {
+    throw const FormatException('Overlapping field paths cannot be renamed');
+  }
+  final to = parent(newParts, create: true)!;
+  if (to.containsKey(newParts.last)) {
+    throw FormatException('Data already exists at $newKey');
+  }
+  to[newParts.last] = from.remove(oldParts.last);
+  return data;
 }

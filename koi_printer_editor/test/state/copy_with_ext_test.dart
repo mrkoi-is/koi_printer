@@ -2,7 +2,6 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 
 /// T2: 验证 copyWith 扩展的完整性 — "只改一个字段，其余不变"。
 void main() {

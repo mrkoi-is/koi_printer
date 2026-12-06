@@ -35,7 +35,10 @@ void main() {
       );
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
-      expect(find.text('Bold'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Bold'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders TextElement with reverse', (tester) async {
@@ -59,7 +62,10 @@ void main() {
       );
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
-      expect(find.text('Right'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Right'),
+        findsOneWidget,
+      );
     });
 
     testWidgets(
@@ -126,8 +132,14 @@ void main() {
       );
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
-      expect(find.text('Left'), findsOneWidget);
-      expect(find.text('Right'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Left'),
+        findsOneWidget,
+      );
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Right'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders TextRowElement with bold column', (tester) async {
@@ -140,7 +152,10 @@ void main() {
       );
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
-      expect(find.text('Bold'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Bold'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders QrCodeElement', (tester) async {
@@ -193,15 +208,75 @@ void main() {
     testWidgets('renders TicketImageElement', (tester) async {
       // 1x1 红色 PNG (最小有效 PNG)
       final pngBytes = Uint8List.fromList([
-        0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, // PNG 签名
-        0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52, // IHDR chunk
-        0x00, 0x00, 0x00, 0x01, 0x00, 0x00, 0x00, 0x01,
-        0x08, 0x02, 0x00, 0x00, 0x00, 0x90, 0x77, 0x53,
-        0xde, 0x00, 0x00, 0x00, 0x0c, 0x49, 0x44, 0x41, // IDAT chunk
-        0x54, 0x08, 0xd7, 0x63, 0xf8, 0xcf, 0xc0, 0x00,
-        0x00, 0x00, 0x02, 0x00, 0x01, 0xe2, 0x21, 0xbc,
-        0x33, 0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, // IEND chunk
-        0x44, 0xae, 0x42, 0x60, 0x82,
+        137,
+        80,
+        78,
+        71,
+        13,
+        10,
+        26,
+        10,
+        0,
+        0,
+        0,
+        13,
+        73,
+        72,
+        68,
+        82,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        8,
+        2,
+        0,
+        0,
+        0,
+        144,
+        119,
+        83,
+        222,
+        0,
+        0,
+        0,
+        12,
+        73,
+        68,
+        65,
+        84,
+        120,
+        156,
+        99,
+        96,
+        96,
+        96,
+        0,
+        0,
+        0,
+        4,
+        0,
+        1,
+        246,
+        23,
+        56,
+        85,
+        0,
+        0,
+        0,
+        0,
+        73,
+        69,
+        78,
+        68,
+        174,
+        66,
+        96,
+        130,
       ]);
       final doc = KoiTicketDocument(
         elements: [
@@ -240,7 +315,10 @@ void main() {
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
       expect(find.text('Header'), findsOneWidget);
-      expect(find.text('Item'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate((w) => w is Text && w.data?.trim() == 'Item'),
+        findsOneWidget,
+      );
     });
 
     testWidgets('renders with custom parameters', (tester) async {
@@ -355,6 +433,7 @@ void main() {
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
       expect(find.byType(Stack), findsWidgets);
+      expect(find.byType(CustomPaint), findsWidgets);
     });
 
     testWidgets('renders empty label document', (tester) async {
@@ -417,6 +496,87 @@ void main() {
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
       await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
       expect(find.byType(Stack), findsWidgets);
+    });
+
+    testWidgets('renders BlockTextElement in label', (tester) async {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelBlockTextElement(
+            x: 10,
+            y: 20,
+            width: 200,
+            height: 80,
+            text: 'Block Text Preview',
+            align: 1, // center
+            space: 2,
+          ),
+        ],
+      );
+      final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
+      final text = tester.widgetList<Text>(find.byType(Text)).single;
+      expect(text.data!.replaceAll('\n', ''), 'Block Text Preview');
+      expect(text.data, contains('\n'));
+      expect(text.textAlign, TextAlign.center);
+    });
+
+    testWidgets('renders CircleElement in label', (tester) async {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelCircleElement(x: 10, y: 10, diameter: 50, thickness: 3),
+        ],
+      );
+      final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
+      expect(find.byType(Container), findsWidgets);
+    });
+
+    testWidgets('renders EllipseElement in label', (tester) async {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelEllipseElement(
+            x: 10,
+            y: 10,
+            width: 80,
+            height: 40,
+          ),
+        ],
+      );
+      final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
+      expect(find.byType(Container), findsWidgets);
+    });
+
+    testWidgets('renders DiagonalElement in label', (tester) async {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelDiagonalElement(
+            x: 10,
+            y: 10,
+            xEnd: 100,
+            yEnd: 100,
+          ),
+        ],
+      );
+      final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
+      expect(find.byType(CustomPaint), findsWidgets);
+    });
+
+    testWidgets('renders Pdf417Element in label', (tester) async {
+      const doc = KoiLabelDocument(
+        elements: [
+          KoiLabelPdf417Element(
+            x: 10,
+            y: 10,
+            data: 'PDF417_TEST_DATA',
+            height: 80,
+          ),
+        ],
+      );
+      final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);
+      await tester.pumpWidget(MaterialApp(home: Scaffold(body: widget)));
+      expect(find.byType(BarcodeWidget), findsWidgets);
     });
   });
 }

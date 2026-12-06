@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class LabelBeepElementInspector
     extends ElementInspectorBuilder<KoiLabelBeepElement> {
@@ -37,7 +37,7 @@ class LabelBeepElementInspector
     required int value,
     required void Function(int) onChanged,
   }) {
-    return TextFormField(
+    return SyncedTextField(
       initialValue: value.toString(),
       decoration: InputDecoration(
         labelText: label,

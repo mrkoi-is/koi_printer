@@ -1,6 +1,5 @@
-// coverage:ignore-file
 // 本文件仅包装 dart:io Socket。
-// 操作系统 Socket 通信由集成/构建验证；网络适配器逻辑则通过 Fake 端口进行单测。
+// 默认 Socket 桥接由真实回环收发测试覆盖，物理打印机单独验收。
 
 import 'dart:async';
 import 'dart:io';

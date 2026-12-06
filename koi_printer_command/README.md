@@ -1,9 +1,9 @@
 # koi_printer_command
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-99.56%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
 [![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_command` 是 Koi Printer 生态系统的核心指令模型与渲染引擎包。纯 Dart 实现，无任何 Flutter UI 或平台硬件依赖，可跨平台运行于 Flutter 应用、服务端 Dart 后端或 CLI 命令行工具中。
 
@@ -12,7 +12,7 @@
 ## 核心特性
 
 - **纯 Dart 零平台依赖**：完全解耦物理连接和平台通道，可独立进行单测或在服务器端完成排版渲染。
-- **全协议支持**：
+- **协议编码支持**：
   - **ESC/POS**：热敏小票机通用协议（支持主流爱普生、芯烨、佳博、商米等设备），涵盖切刀、蜂鸣、钱箱、二维码多策略等指令。
   - **TSPL**：工业级标签打印机协议（如 TSC、芯烨标签机等），支持点阵定位、矩形框、反显、条形码、二维码与多级位图二值化。
   - **CPCL**：移动便携面单协议（如 Zebra 斑马、汉印等），支持动态换行、多字体缩放及移动单据排版。
@@ -82,7 +82,9 @@ final doc = KoiTicketDocument(
 
 // 2. 使用 ESC/POS 渲染器生成字节流
 final renderer = KoiEscPosRenderer();
-final List<List<int>> chunks = renderer.render(doc);
+final result = renderer.render(doc);
+result.throwIfInvalid();
+final chunks = result.chunks;
 
 // 将 chunks 直接送入连接适配器即可打印
 ```
@@ -107,7 +109,7 @@ final labelDoc = KoiLabelDocument(
       data: '6901234567890',
       x: 10,
       y: 50,
-      type: KoiBarcodeType.code128,
+      type: '128',
       height: 40,
     ),
     KoiLabelPrintElement(copies: 1),
@@ -116,13 +118,17 @@ final labelDoc = KoiLabelDocument(
 
 // 2. 使用 TSPL 渲染器生成字节流
 final renderer = KoiTsplRenderer();
-final List<List<int>> chunks = renderer.render(labelDoc);
+final result = renderer.render(labelDoc);
+result.throwIfInvalid();
+final chunks = result.chunks;
 ```
 
 ### 3. 文档 JSON 序列化与反序列化
 
 ```dart
 import 'package:koi_printer_command/koi_printer_command.dart';
+
+const doc = KoiTicketDocument(elements: [KoiTextElement(text: 'JSON')]);
 
 // 将文档导出为 JSON 字符串
 final Map<String, dynamic> jsonMap = doc.toJson();
@@ -133,9 +139,9 @@ final KoiPrintDocument restoredDoc = koiPrintDocumentFromJson(jsonMap);
 
 ---
 
-## 0.1.x → 0.2.0 升级指南
+## 0.1.x → 0.3.0 升级指南
 
-在 0.2.0 版本中：
-- 渲染器与文档 JSON 数据契约保持完全向下兼容；
+在 0.3.0 版本中：
+- 渲染器返回带诊断的 KoiRenderResult；文档读取兼容旧 JSON、保存为 v2，API 变更见迁移说明；
 - 项目适配了 Pub Workspace 依赖管理与 Dart 3.13.2 特性；
 - 若您使用 `koi_printer` 门面包，标签元素中的 `KoiLabelPrintElement` 拷贝数将由队列统一收敛管理，底层指令渲染保持独立可用。

@@ -1,24 +1,48 @@
-import 'dart:developer';
-
-import 'package:gbk_codec/gbk_codec.dart';
+import 'dart:convert';
 
 import 'package:image/image.dart' as img;
+import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
+import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_layout.dart';
+import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
 /// CPCL 指令渲染器。
 /// Converts [KoiLabelDocument] (positioned layout) into CPCL byte sequences.
 class KoiCpclRenderer implements KoiCommandRenderer {
   /// 创建 CPCL 渲染器实例。
-  const KoiCpclRenderer();
+  const KoiCpclRenderer({this.textEncoding = koiGbk});
+
+  /// Fallback encoder when the document has no code page declaration.
+  final Encoding textEncoding;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.cpcl;
 
   @override
-  List<List<int>> render(
+  KoiRenderResult render(
+    KoiPrintDocument document, {
+    KoiRenderContext? context,
+    KoiQrRenderStrategy? qrStrategy,
+    int? dotsPerLine,
+  }) => koiCompile(
+    document,
+    protocol,
+    () =>
+        KoiCpclRenderer(
+          textEncoding: koiLabelEncoding(document, fallback: textEncoding),
+        )._render(
+          document,
+          qrStrategy: qrStrategy ?? context?.qrStrategy,
+          dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+        ),
+    dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+  );
+
+  List<List<int>> _render(
     KoiPrintDocument document, {
     KoiQrRenderStrategy? qrStrategy,
     int? dotsPerLine,
@@ -31,7 +55,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
     var copies = 1;
     for (final e in labelDoc.elements) {
       if (e is KoiLabelPrintElement) {
-        copies = e.copies.clamp(1, 1024);
+        copies = e.copies;
         break;
       }
     }
@@ -41,7 +65,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
         case KoiLabelSetupElement():
           final heightDots = (element.heightMm * element.dpi / 25.4).round();
           commands
-            ..add(_cmd('! 0 200 $heightDots $copies'))
+            ..add(_cmd('! 0 ${element.dpi} ${element.dpi} $heightDots $copies'))
             ..add(
               _cmd(
                 'PAGE-WIDTH ${(element.widthMm * element.dpi / 25.4).round()}',
@@ -77,17 +101,21 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             commands.add(_cmd('SETMAG 1 1'));
           }
         case KoiPositionedBarcodeElement():
+          final direction = element.rotation == 90 ? 'VBARCODE' : 'BARCODE';
+          if (element.readable != 0) commands.add(_cmd('BARCODE-TEXT 0 0 0'));
           commands.add(
             _cmd(
-              'BARCODE ${element.type} 1 1 ${element.height} '
+              '$direction ${element.type} ${element.narrow} ${element.wide} '
+              '${element.height} '
               '${element.x} ${element.y} ${element.data}',
             ),
           );
+          if (element.readable != 0) commands.add(_cmd('BARCODE-TEXT OFF'));
         case KoiPositionedQrCodeElement():
           final size = element.cellSize;
           commands
             ..add(_cmd('BARCODE QR ${element.x} ${element.y} M 2 U $size'))
-            ..add(_cmd('MA,${element.data}'))
+            ..add(_cmd('${element.eccLevel}A,${element.data}'))
             ..add(_cmd('ENDQR'));
         case KoiLabelBoxElement():
           commands.add(
@@ -101,14 +129,14 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           commands.add(
             _cmd(
               'INVERSE-LINE ${element.x} ${element.y} '
-              '${element.x + element.width} ${element.y + element.height}',
+              '${element.x + element.width} ${element.y} ${element.height}',
             ),
           );
         case KoiLabelLineElement():
           commands.add(
             _cmd(
               'LINE ${element.x} ${element.y} '
-              '${element.x + element.width} ${element.y + element.height} 1',
+              '${element.x + element.width - 1} ${element.y} ${element.height}',
             ),
           );
         case KoiLabelImageElement():
@@ -125,12 +153,33 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           if (element.xScale != 1 || element.yScale != 1) {
             commands.add(_cmd('SETMAG ${element.xScale} ${element.yScale}'));
           }
-          commands.add(
-            _cmd(
-              '$textCmd ${element.font} 0 '
-              '${element.x} ${element.y} ${element.text}',
-            ),
+          final lines = KoiLayoutPlanner.blockLines(
+            element.text,
+            element.width,
+            element.xScale,
           );
+          final glyphHeight = 24 * element.yScale;
+          final lineAdvance = glyphHeight + element.space;
+          for (var i = 0; i < lines.length; i++) {
+            if (element.height > 0 &&
+                i * lineAdvance + glyphHeight > element.height) {
+              break;
+            }
+            // TEXT90/TEXT180/TEXT270 按逆时针旋转，换行也必须沿旋转后的
+            // 垂直方向推进，避免多行文字落在同一坐标。
+            final (xOffset, yOffset) = switch (element.rotation) {
+              90 => (element.x + i * lineAdvance, element.y),
+              180 => (element.x, element.y - i * lineAdvance),
+              270 => (element.x - i * lineAdvance, element.y),
+              _ => (element.x, element.y + i * lineAdvance),
+            };
+            commands.add(
+              _cmd(
+                '$textCmd ${element.font} 0 '
+                '$xOffset $yOffset ${lines[i]}',
+              ),
+            );
+          }
           if (element.xScale != 1 || element.yScale != 1) {
             commands.add(_cmd('SETMAG 1 1'));
           }
@@ -185,8 +234,12 @@ class KoiCpclRenderer implements KoiCommandRenderer {
 
   List<List<int>> _renderBitmap(KoiLabelImageElement element) {
     try {
-      var image = img.decodeImage(element.imageBytes);
-      if (image == null) return [];
+      var image = koiNormalizeImage(
+        element.imageBytes,
+        width: element.width,
+        threshold: element.threshold,
+        dither: element.ditherMode,
+      );
 
       if (element.width != null && image.width > element.width!) {
         image = img.copyResize(image, width: element.width);
@@ -195,10 +248,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
       img.grayscale(image);
 
       // 根据 ditherMode 选择二值化算法
-      final binaryPixels =
-          element.ditherMode == KoiImageDitherMode.floydSteinberg
-          ? _floydSteinbergDither(image, element.threshold)
-          : _thresholdDither(image, element.threshold);
+      final binaryPixels = _thresholdDither(image, element.threshold);
 
       final widthBytes = (image.width + 7) ~/ 8;
       final heightPx = image.height;
@@ -217,16 +267,22 @@ class KoiCpclRenderer implements KoiCommandRenderer {
         }
       }
 
-      final header = gbk_bytes.encode(
+      final header = koiGbk.encode(
         'EG $widthBytes $heightPx ${element.x} ${element.y} ',
       );
       return [
-        <int>[...header, ...bitmapData, 0x0D, 0x0A],
+        <int>[
+          ...header,
+          ...bitmapData.expand(
+            (b) => b.toRadixString(16).padLeft(2, '0').toUpperCase().codeUnits,
+          ),
+          0x0D,
+          0x0A,
+        ],
       ];
       // 位图解码可能抛出多种异常类型 (image, codec 等)，记录日志以保证打印流程不中断。
     } on Object catch (e, st) {
-      log('Image Decode Error: $e\n$st', name: 'KoiCpclRenderer', error: e);
-      return [];
+      Error.throwWithStackTrace(e, st);
     }
   }
 
@@ -243,43 +299,8 @@ class KoiCpclRenderer implements KoiCommandRenderer {
   }
 
   /// Floyd-Steinberg 误差扩散二值化。
-  List<bool> _floydSteinbergDither(img.Image image, [int threshold = 128]) {
-    final w = image.width;
-    final h = image.height;
-    final buffer = List<double>.generate(
-      w * h,
-      (i) => image.getPixel(i % w, i ~/ w).luminance.toDouble(),
-    );
-
-    final result = List<bool>.filled(w * h, false);
-
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        final idx = y * w + x;
-        final oldVal = buffer[idx];
-        final newVal = oldVal < threshold.toDouble() ? 0.0 : 255.0;
-        result[idx] = newVal == 0.0;
-        final error = oldVal - newVal;
-
-        if (x + 1 < w) {
-          buffer[idx + 1] += error * 7.0 / 16.0;
-        }
-        if (x - 1 >= 0 && y + 1 < h) {
-          buffer[(y + 1) * w + (x - 1)] += error * 3.0 / 16.0;
-        }
-        if (y + 1 < h) {
-          buffer[(y + 1) * w + x] += error * 5.0 / 16.0;
-        }
-        if (x + 1 < w && y + 1 < h) {
-          buffer[(y + 1) * w + (x + 1)] += error * 1.0 / 16.0;
-        }
-      }
-    }
-
-    return result;
-  }
 
   List<int> _cmd(String command) {
-    return gbk_bytes.encode('$command\r\n');
+    return textEncoding.encode('$command\r\n');
   }
 }

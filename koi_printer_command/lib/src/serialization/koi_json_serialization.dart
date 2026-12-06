@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
+import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
 // ═══════════════════════════════════════════════════════════
 // KoiTicketElement JSON 序列化
@@ -159,13 +160,28 @@ Map<String, dynamic> koiLabelElementToJson(KoiLabelElement element) {
 extension KoiPrintDocumentJson on KoiPrintDocument {
   /// 序列化为 Map。
   Map<String, dynamic> toJson() => switch (this) {
-    KoiTicketDocument(:final elements, :final paperSize, :final name) => {
-      'documentType': 'ticket',
-      'paperSize': paperSize.widthMm,
-      'name': ?name,
-      'elements': elements.map(koiTicketElementToJson).toList(),
-    },
+    KoiTicketDocument(
+      :final elements,
+      :final paperSize,
+      :final codePage,
+      :final paperSizeExplicit,
+      :final name,
+    ) =>
+      {
+        'documentVersion': 2,
+        'documentType': 'ticket',
+        'paperSize': {
+          'widthMm': paperSize.widthMm,
+          'widthDots': paperSize.widthDots,
+          'dpi': paperSize.dpi,
+        },
+        'codePage': codePage.name,
+        'paperSizeExplicit': paperSizeExplicit,
+        'name': ?name,
+        'elements': elements.map(koiTicketElementToJson).toList(),
+      },
     KoiLabelDocument(:final elements, :final name) => {
+      'documentVersion': 2,
       'documentType': 'label',
       'name': ?name,
       'elements': elements.map(koiLabelElementToJson).toList(),
@@ -177,21 +193,44 @@ extension KoiPrintDocumentJson on KoiPrintDocument {
 }
 
 /// 从 JSON Map 构建 [KoiPrintDocument]。
-KoiPrintDocument koiPrintDocumentFromJson(Map<String, dynamic> json) {
+KoiPrintDocument koiPrintDocumentFromJson(Map<String, dynamic> json) =>
+    _readAt('document', () => _documentFromJson(json));
+
+KoiPrintDocument _documentFromJson(Map<String, dynamic> json) {
+  final version = json['documentVersion'] ?? 1;
+  if (version != 1 && version != 2) {
+    throw FormatException('documentVersion: unsupported $version');
+  }
   final docType = json['documentType'] as String;
+  if (version == 2 && docType == 'ticket' && json['paperSize'] is! Map) {
+    throw const FormatException(
+      'document.paperSize: version 2 requires complete physical dimensions',
+    );
+  }
   return switch (docType) {
     'ticket' => KoiTicketDocument(
       paperSize: _parsePaperSize(json['paperSize']),
+      paperSizeExplicit:
+          json['paperSizeExplicit'] as bool? ?? json.containsKey('paperSize'),
+      codePage: _enumByName(
+        KoiCodePage.values,
+        json['codePage'],
+        KoiCodePage.gbk,
+      ),
       name: json['name'] as String?,
-      elements: (json['elements'] as List)
-          .map((e) => koiTicketElementFromJson(e as Map<String, dynamic>))
-          .toList(),
+      elements: _readElements(
+        json['elements'],
+        'elements',
+        koiTicketElementFromJson,
+      ),
     ),
     'label' => KoiLabelDocument(
       name: json['name'] as String?,
-      elements: (json['elements'] as List)
-          .map((e) => koiLabelElementFromJson(e as Map<String, dynamic>))
-          .toList(),
+      elements: _readElements(
+        json['elements'],
+        'elements',
+        koiLabelElementFromJson,
+      ),
     ),
     _ => throw FormatException('未知文档类型: $docType'),
   };
@@ -275,15 +314,27 @@ KoiTextColumn _columnFromJson(Map<String, dynamic> j) => KoiTextColumn(
 Map<String, dynamic> _qrCodeToJson(KoiQrCodeElement e) => {
   'type': 'qrCode',
   'data': e.data,
+  'encoding': e.encoding.name,
+  'encodingExplicit': e.encodingExplicit,
+  if (e.rawData != null) 'rawData': e.rawData,
   if (e.size != KoiQrSize.size6) 'size': e.size.name,
-  if (e.strategy != KoiQrRenderStrategy.normal) 'strategy': e.strategy.name,
+  if (e.strategyExplicit || e.strategy != KoiQrRenderStrategy.normal)
+    'strategy': e.strategy.name,
   if (e.correction != KoiQrCorrection.medium) 'correction': e.correction.name,
   if (e.align != KoiTextAlign.center) 'align': e.align.name,
 };
 
 KoiQrCodeElement _qrCodeFromJson(Map<String, dynamic> j) => KoiQrCodeElement(
   data: j['data'] as String,
+  encoding: _enumByName(
+    KoiQrEncoding.values,
+    j['encoding'],
+    KoiQrEncoding.utf8,
+  ),
+  encodingExplicit: j['encodingExplicit'] as bool? ?? j.containsKey('encoding'),
+  rawData: (j['rawData'] as List?)?.cast<int>(),
   size: _enumByName(KoiQrSize.values, j['size'], KoiQrSize.size6),
+  strategyExplicit: j.containsKey('strategy'),
   strategy: _enumByName(
     KoiQrRenderStrategy.values,
     j['strategy'],
@@ -336,12 +387,20 @@ Map<String, dynamic> _ticketImageToJson(KoiTicketImageElement e) => {
   if (e.align != KoiTextAlign.center) 'align': e.align.name,
   if (e.renderMode != KoiImageRenderMode.raster)
     'renderMode': e.renderMode.name,
+  'threshold': e.threshold,
+  'ditherMode': e.ditherMode.name,
 };
 
 KoiTicketImageElement _ticketImageFromJson(Map<String, dynamic> j) =>
     KoiTicketImageElement(
       imageBytes: Uint8List.fromList(base64Decode(j['imageBytes'] as String)),
       width: j['width'] as int?,
+      threshold: j['threshold'] as int? ?? KoiDitherThreshold.defaultValue,
+      ditherMode: _enumByName(
+        KoiImageDitherMode.values,
+        j['ditherMode'],
+        KoiImageDitherMode.threshold,
+      ),
       align: _enumByName(KoiTextAlign.values, j['align'], KoiTextAlign.center),
       renderMode: _enumByName(
         KoiImageRenderMode.values,
@@ -372,10 +431,12 @@ KoiSpacerElement _spacerFromJson(Map<String, dynamic> j) =>
 Map<String, dynamic> _cutToJson(KoiCutElement e) => {
   'type': 'cut',
   if (e.mode != KoiCutMode.full) 'mode': e.mode.name,
+  'feedLines': e.feedLines,
 };
 
 KoiCutElement _cutFromJson(Map<String, dynamic> j) => KoiCutElement(
   mode: _enumByName(KoiCutMode.values, j['mode'], KoiCutMode.full),
+  feedLines: j['feedLines'] as int? ?? 6,
 );
 
 // ── Beep ──
@@ -620,6 +681,7 @@ Map<String, dynamic> _labelImageToJson(KoiLabelImageElement e) => {
   'y': e.y,
   'imageBytes': base64Encode(e.imageBytes),
   if (e.width != null) 'width': e.width,
+  'threshold': e.threshold,
   if (e.ditherMode != KoiImageDitherMode.threshold)
     'ditherMode': e.ditherMode.name,
 };
@@ -630,6 +692,7 @@ KoiLabelImageElement _labelImageFromJson(Map<String, dynamic> j) =>
       y: j['y'] as int,
       imageBytes: Uint8List.fromList(base64Decode(j['imageBytes'] as String)),
       width: j['width'] as int?,
+      threshold: j['threshold'] as int? ?? KoiDitherThreshold.defaultValue,
       ditherMode: _enumByName(
         KoiImageDitherMode.values,
         j['ditherMode'],
@@ -798,18 +861,32 @@ KoiLabelFeedElement _labelFeedFromJson(Map<String, dynamic> j) =>
 // 工具方法
 // ═══════════════════════════════════════════════════════════
 
-/// 安全地从枚举名称查找枚举值, 不存在时返回默认值。
+/// 缺省枚举使用历史默认，未知枚举拒绝读取。
 T _enumByName<T extends Enum>(List<T> values, Object? name, T defaultValue) {
   if (name == null) return defaultValue;
   final nameStr = name.toString();
   for (final value in values) {
     if (value.name == nameStr) return value;
   }
-  return defaultValue;
+  throw FormatException('Invalid $T value: $name');
 }
 
 /// 解析 KoiPaperSize (支持 int widthMm)。
 KoiPaperSize _parsePaperSize(Object? value) {
+  if (value is Map) {
+    final mm = value['widthMm'];
+    final dots = value['widthDots'];
+    final dpi = value['dpi'] ?? 203;
+    if (mm is! int ||
+        dots is! int ||
+        dpi is! int ||
+        mm <= 0 ||
+        dots <= 0 ||
+        dpi <= 0) {
+      throw const FormatException('paperSize: invalid dimensions');
+    }
+    return KoiPaperSize(widthMm: mm, widthDots: dots, dpi: dpi);
+  }
   if (value is int) {
     return switch (value) {
       80 => KoiPaperSize.mm80,
@@ -821,10 +898,11 @@ KoiPaperSize _parsePaperSize(Object? value) {
     return switch (value) {
       'mm80' => KoiPaperSize.mm80,
       'mm58' => KoiPaperSize.mm58,
-      _ => KoiPaperSize.mm80,
+      _ => throw FormatException('paperSize: unknown $value'),
     };
   }
-  return KoiPaperSize.mm80;
+  if (value == null) return KoiPaperSize.mm80;
+  throw const FormatException('paperSize: invalid value');
 }
 
 // ─── PDF417 ────────────────────────────────────────────────
@@ -858,4 +936,75 @@ Map<String, dynamic> _labelPdf417ToJson(KoiLabelPdf417Element e) {
     'option': e.option,
     'data': e.data,
   };
+}
+
+/// Parsed document plus explicit defaults applied while reading legacy JSON.
+class KoiDocumentReadResult {
+  /// Creates a migration-aware read result.
+  const KoiDocumentReadResult(this.document, this.diagnostics);
+
+  /// Restored document, which writes documentVersion 2 on export.
+  final KoiPrintDocument document;
+
+  /// Warnings describe information unavailable in older persisted formats.
+  final List<KoiDiagnostic> diagnostics;
+}
+
+/// Reads old templates without claiming to recover paper dots or encodings lost
+/// earlier.
+KoiDocumentReadResult koiReadPrintDocument(Map<String, dynamic> json) {
+  final diagnostics = <KoiDiagnostic>[];
+  if ((json['documentVersion'] ?? 1) == 1 && json['documentType'] == 'ticket') {
+    if (json['paperSize'] is! Map) {
+      diagnostics.add(
+        const KoiDiagnostic(
+          'legacyPaperDots',
+          'Legacy paper width has no exact printable dot width; '
+              'historical defaults were applied',
+          property: 'paperSize',
+          isError: false,
+        ),
+      );
+    }
+    if (!json.containsKey('codePage')) {
+      diagnostics.add(
+        const KoiDiagnostic(
+          'legacyCodePage',
+          'Legacy JSON omitted codePage; GBK default was applied',
+          property: 'codePage',
+          isError: false,
+        ),
+      );
+    }
+  }
+  return KoiDocumentReadResult(
+    koiPrintDocumentFromJson(json),
+    List.unmodifiable(diagnostics),
+  );
+}
+
+T _readAt<T>(String path, T Function() read) {
+  try {
+    return read();
+  } on Object catch (error) {
+    if (error is FormatException) {
+      throw FormatException('$path: ${error.message}');
+    }
+    if (error is TypeError || error is ArgumentError) {
+      throw FormatException('$path: invalid field type ($error)');
+    }
+    rethrow;
+  }
+}
+
+List<T> _readElements<T>(
+  Object? raw,
+  String path,
+  T Function(Map<String, dynamic>) read,
+) {
+  if (raw is! List) throw FormatException('$path: expected array');
+  return [
+    for (var i = 0; i < raw.length; i++)
+      _readAt('$path[$i]', () => read(raw[i] as Map<String, dynamic>)),
+  ];
 }

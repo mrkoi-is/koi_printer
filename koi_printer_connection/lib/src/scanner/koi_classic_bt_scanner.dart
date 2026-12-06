@@ -8,18 +8,17 @@ import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:koi_printer_connection/src/model/koi_discovered_device.dart';
 import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart';
 
-/// Classic Bluetooth scanner based on the plugin's paired-device API.
+/// 基于已配对设备 API 的经典蓝牙扫描器。
 ///
-/// iOS exposes connected MFi accessories through this API; it does not expose
-/// generic Classic SPP discovery.
+/// iOS 环境下通过该 API 暴露连结的 MFi 外设，暂不支持通用 SPP 广播搜索。
 class KoiClassicBtScanner {
-  /// Creates a Classic Bluetooth scanner.
+  /// 创建经典蓝牙扫描器。
   KoiClassicBtScanner({KoiClassicBluetoothProvider? provider})
     : _provider = provider ?? FlutterClassicBluetoothProvider();
 
   final KoiClassicBluetoothProvider _provider;
 
-  /// Emits paired devices, or connected MFi accessories on iOS.
+  /// 扫描并输出已配对的蓝牙设备（iOS 下为连接的 MFi 外设）。
   Stream<KoiDiscoveredDevice> scan({
     Duration timeout = const Duration(seconds: 5),
   }) {

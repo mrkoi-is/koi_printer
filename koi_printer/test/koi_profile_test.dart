@@ -58,17 +58,23 @@ void main() {
       expect(profile.delayProfile, KoiDelayProfile.normal);
     });
 
-    test('fromJson with unknown strategy/delay falls back to defaults', () {
-      final json = {
-        'id': 'x',
-        'name': 'X',
-        'bestQrStrategy': 'unknownStrategy',
-        'delayProfile': 'unknownDelay',
-      };
-      final profile = KoiPrinterProfile.fromJson(json);
-      expect(profile.bestQrStrategy, KoiQrRenderStrategy.normal);
-      expect(profile.delayProfile, KoiDelayProfile.normal);
-    });
+    test(
+      'fromJson with unknown strategy/delay rejects unsupported enum values',
+      () {
+        final json = {
+          'id': 'x',
+          'name': 'X',
+          'bestQrStrategy': 'unknownStrategy',
+          'delayProfile': 'unknownDelay',
+        };
+        expect(() => KoiPrinterProfile.fromJson(json), throwsFormatException);
+        expect(
+          () =>
+              KoiPrinterProfile.fromJson({...json, 'bestQrStrategy': 'normal'}),
+          throwsFormatException,
+        );
+      },
+    );
 
     test('fromJson with null strategy/delay falls back to defaults', () {
       final json = {
@@ -207,8 +213,8 @@ void main() {
     test('findByName matches case-insensitively', () {
       final db = KoiPrinterProfileDb()
         ..loadFromJsonString('[{"id": "xp", "name": "芯烨 XT-423"}]');
-      expect(db.findByName('xt-423'), isNotNull);
-      expect(db.findByName('芯烨'), isNotNull);
+      expect(db.findByName('芯烨 xt-423'), isNotNull);
+      expect(db.findByName('芯烨'), isNull);
     });
 
     test('findByName returns null for no match', () {
@@ -395,8 +401,7 @@ void main() {
         ],
       );
 
-      final result = engine.expandLabel(doc, {});
-      expect(result.elements, isEmpty);
+      expect(() => engine.expandLabel(doc, {}), throwsFormatException);
     });
 
     test('expandLabel non-text elements pass through ForEach unchanged', () {

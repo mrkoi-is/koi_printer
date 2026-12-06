@@ -84,8 +84,7 @@ void main() {
         ],
       );
 
-      final expanded = engine.expandTicket(doc, {});
-      expect(expanded.elements, isEmpty);
+      expect(() => engine.expandTicket(doc, {}), throwsFormatException);
     });
 
     test('substitutes text in KoiTextElement', () {
@@ -236,7 +235,7 @@ void main() {
       expect(result, isA<KoiPrintFailure>());
       final failure = result as KoiPrintFailure;
       expect(failure.error, contains('未连接'));
-      expect(failure.isRetryable, true);
+      expect(failure.isRetryable, false);
     });
   });
 
@@ -303,11 +302,12 @@ void main() {
         ],
       );
 
-      final expanded = engine.expandTicket(doc, {
-        'data': [
-          {'a': 'flat_value'}, // 'a' 不是 Map, 无法继续嵌套
-        ],
-      });
+      final expanded = const KoiTemplateEngine(allowUnresolved: true)
+          .expandTicket(doc, {
+            'data': [
+              {'a': 'flat_value'}, // 'a' 不是 Map, 无法继续嵌套
+            ],
+          });
 
       final text = expanded.elements.first as KoiTextElement;
       expect(text.text, '值: {{a.b.c}}'); // 保留原始占位符

@@ -1,10 +1,10 @@
 # koi_printer_editor
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-90.27%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
 [![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
 `koi_printer_editor` 是 Koi Printer 生态系统的所见即所得（WYSIWYG）零代码可视化模板设计器组件。提供面向业务和运营人员的完整设计工作台，支持小票流式排版与标签绝对坐标排版，并具备数据字段绑定、撤销/重做、双模式实时预览及远程真机打样能力。
 
@@ -19,7 +19,7 @@
   - **数据源面板**：定义当前模板依赖的业务字段（`KoiTemplateField`，如订单号、金额、商品列表），供排版组件直接绑定。
 - **中央画布（CenterCanvas）**：
   - 小票模式：流式垂直布局，与热敏打印纸宽度（58mm / 80mm）严格等比映射；
-  - 标签模式：支持自由绝对坐标拖拽、尺寸吸附与网格辅助线；
+  - 标签模式：支持按打印点坐标拖动与撤销；尺寸吸附和网格辅助线尚未实现；
   - 支持画布缩放（Zoom In / Out）与选中状态高亮。
 - **右侧属性检查器（RightInspector）**：
   - 内置 23 种独立的属性检查器，根据选中的元素类型动态呈现专属编辑面板（字号、加粗、下划线、对齐、反显、条码码制、图片阈值与二值化模式等）。
@@ -30,19 +30,33 @@
 
 ### 3. 双模式预览系统
 - **设计态（Edit Mode）**：显示占位符与布局锚点，方便精确调整对齐与间距；
-- **预览态（Preview Mode）**：注入真实或模拟的 Mock JSON 业务数据，通过 `KoiTemplateEngine` 实时编译并在屏幕上 1:1 显示热敏出纸效果。
+- **预览态（Preview Mode）**：注入真实或模拟的 Mock JSON 业务数据，通过 `KoiTemplateEngine` 展开完整文档并按纸宽、DPI 预览；打印机原生字体和机械出纸存在模拟差异。
 
 ### 4. 命令模式与撤销/重做（Undo / Redo）
 - 所有针对画布、元素属性、增删操作均封装为继承自 `EditorCommand` 的命令对象；
-- 提供完整的历史记录栈，支持快捷键及工具栏随时撤销（Undo）与重做（Redo）。
+- 提供完整的历史记录栈，支持工具栏撤销（Undo）与重做（Redo）。
 
 ### 5. 远程真机即时打样
-- 内置 `RemotePrintDialog` 与 `CloudSyncService`；
-- 通过 WebSocket 直连移动端真机或后厨打印机，在桌面端编辑排版时，可一键发送至物理设备打样验证。
+- 内置 `RemotePrintDialog` 与可注入的 `KoiTemplateRepository`，默认存入本地模板库；
+- 通过 WebSocket 连接 SDK example 的“接收打样”页面，再由该页面选择的打印机执行；显示接收与传输回执，支持查询和取消。
 
 ---
 
+## 从源码首次运行（无需打印机）
+
+0.3.0 当前为本地工作版本，尚无可直接安装的 hosted 版本。在仓库根目录执行 `flutter pub get --enforce-lockfile` 后：
+
+```bash
+cd koi_printer_editor
+flutter build web --no-pub --target example/lib/main.dart
+python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
+```
+
+打开 `http://127.0.0.1:8080`，加载内置模板并配置 Mock Data，即可切换预览。首次验证不必连接打印机或发送打样。工作台采用桌面三栏布局；本轮浏览器检查使用 1440×1000，窄窗口适配尚未验收。
+
 ## 快速集成
+
+宿主应用需在自己的 `pubspec.yaml` 设置 `flutter.uses-material-design: true`，并声明示例直接导入的 `provider` 依赖。
 
 在 Flutter 项目中将编辑器作为 Widget 嵌入页面：
 
@@ -85,8 +99,17 @@ class MyTemplateEditorPage extends StatelessWidget {
 
 ---
 
-## 0.1.x → 0.2.0 升级指南
+## 0.1.x → 0.3.0 升级指南
 
 - 本包已升级并适配 Pub Workspace 单一工作区与 Flutter 3.47.2 / Dart 3.13.2；
-- 依赖的底层指令模型和连接层已更新至 0.2.0；
-- 模板数据结构、JSON 序列化契约与远程打样协议与 0.1.x 保持完全兼容，无需修改历史模板文件。
+- 依赖的底层指令模型和连接层已更新至 0.3.0；
+- 历史模板按旧格式规则读取，保存时写入 Manifest v2；历史未保存的字段无法恢复时会显示迁移诊断。
+- 公开 API 和局域网打样协议已有破坏性调整，客户端与接收端需同步使用 0.3.0，不能将“旧模板可读”理解为旧协议完全兼容。
+
+## 0.3.0 升级
+
+Manifest v2 保留稳定元素 ID、物理纸张、分组和示例数据，继续读取旧模板。本地存储不提供跨设备云同步。详见工作区 `docs/remediation/0.3.0/MIGRATION.md`。
+
+## Bundled font and application notices
+
+The preview bundles unmodified Sarasa Mono SC Regular 1.0.37 (25,545,512 bytes / 24.36 MiB), under the SIL Open Font License 1.1. See [font provenance and attribution](assets/fonts/README.md), [full font license](assets/fonts/OFL.txt), and [verified upstream hashes](assets/fonts/PROVENANCE.json). Flutter bundles its component notice through `flutter.licenses`; the project code retains its existing MIT license. No Chinese glyphs were removed.

@@ -1,3 +1,5 @@
+import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
+
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 import 'package:universal_ble/universal_ble.dart' show BleUuidParser;
 
@@ -74,6 +76,29 @@ sealed class KoiConnectionConfig {
   /// 用于存储与诊断的稳定设备唯一标识。
   String get deviceId;
 
+  /// Validates transport identifiers and limits before opening a connection.
+  void validate() {
+    final valid =
+        connectionTimeout > Duration.zero &&
+        switch (this) {
+          final KoiBleConnectionConfig config =>
+            config.deviceId.trim().isNotEmpty && config.mtu >= 23,
+          final KoiClassicBluetoothConnectionConfig config =>
+            config.address.trim().isNotEmpty,
+          final KoiNetworkConnectionConfig config =>
+            config.host.trim().isNotEmpty &&
+                config.port >= 1 &&
+                config.port <= 65535,
+        };
+    if (!valid) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'configuration',
+        message: 'Invalid connection identifier, timeout or transport limit',
+      );
+    }
+  }
+
   /// 将配置序列化为 Map 以供持久化存储。
   Map<String, dynamic> toMap();
 }
@@ -119,9 +144,9 @@ final class KoiBleConnectionConfig extends KoiConnectionConfig {
     String? deviceName,
     String? deviceId,
     int? mtu,
-    String? serviceUuid,
-    String? writeCharacteristicUuid,
-    String? notifyCharacteristicUuid,
+    Object? serviceUuid = _configurationUnchanged,
+    Object? writeCharacteristicUuid = _configurationUnchanged,
+    Object? notifyCharacteristicUuid = _configurationUnchanged,
     bool? autoReconnect,
     Duration? connectionTimeout,
   }) {
@@ -129,11 +154,17 @@ final class KoiBleConnectionConfig extends KoiConnectionConfig {
       deviceName: deviceName ?? this.deviceName,
       deviceId: deviceId ?? this.deviceId,
       mtu: mtu ?? this.mtu,
-      serviceUuid: serviceUuid ?? this.serviceUuid,
+      serviceUuid: identical(serviceUuid, _configurationUnchanged)
+          ? this.serviceUuid
+          : serviceUuid as String?,
       writeCharacteristicUuid:
-          writeCharacteristicUuid ?? this.writeCharacteristicUuid,
+          identical(writeCharacteristicUuid, _configurationUnchanged)
+          ? this.writeCharacteristicUuid
+          : writeCharacteristicUuid as String?,
       notifyCharacteristicUuid:
-          notifyCharacteristicUuid ?? this.notifyCharacteristicUuid,
+          identical(notifyCharacteristicUuid, _configurationUnchanged)
+          ? this.notifyCharacteristicUuid
+          : notifyCharacteristicUuid as String?,
       autoReconnect: autoReconnect ?? this.autoReconnect,
       connectionTimeout: connectionTimeout ?? this.connectionTimeout,
     );
@@ -186,16 +217,20 @@ final class KoiClassicBluetoothConnectionConfig extends KoiConnectionConfig {
   KoiClassicBluetoothConnectionConfig copyWith({
     String? deviceName,
     String? address,
-    String? serviceUuid,
-    String? mfiProtocol,
+    Object? serviceUuid = _configurationUnchanged,
+    Object? mfiProtocol = _configurationUnchanged,
     bool? autoReconnect,
     Duration? connectionTimeout,
   }) {
     return KoiClassicBluetoothConnectionConfig(
       deviceName: deviceName ?? this.deviceName,
       address: address ?? this.address,
-      serviceUuid: serviceUuid ?? this.serviceUuid,
-      mfiProtocol: mfiProtocol ?? this.mfiProtocol,
+      serviceUuid: identical(serviceUuid, _configurationUnchanged)
+          ? this.serviceUuid
+          : serviceUuid as String?,
+      mfiProtocol: identical(mfiProtocol, _configurationUnchanged)
+          ? this.mfiProtocol
+          : mfiProtocol as String?,
       autoReconnect: autoReconnect ?? this.autoReconnect,
       connectionTimeout: connectionTimeout ?? this.connectionTimeout,
     );
@@ -231,7 +266,7 @@ final class KoiNetworkConnectionConfig extends KoiConnectionConfig {
   final int port;
 
   @override
-  String get deviceId => host;
+  String get deviceId => endpoint;
 
   @override
   KoiConnectionType get connectionType => KoiConnectionType.network;
@@ -274,3 +309,5 @@ String _normalizeUuid(String value) {
     return value.trim().toLowerCase();
   }
 }
+
+const _configurationUnchanged = Object();

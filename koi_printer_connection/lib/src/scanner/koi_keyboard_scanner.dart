@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 /// 键盘输入扫描器 (外接扫码枪监听)。
-/// Keyboard input scanner for HID Barcode/QR scanners.
 ///
 /// 拦截硬件键盘事件，将连续快速输入的字符流组装成条码。
 /// 常用于外接 USB/蓝牙 扫码枪的场景。
@@ -34,7 +33,7 @@ class KoiKeyboardScanner {
   /// 扫码结果数据流。
   Stream<String> get scanStream => _scanController.stream;
 
-  /// Handles the hardware key event and processes character stream.
+  /// 处理硬件按键事件并解析字符流。
   @visibleForTesting
   bool handleKeyEvent(KeyEvent event) {
     if (event is KeyDownEvent) {

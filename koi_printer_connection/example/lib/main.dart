@@ -4,12 +4,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
-/// Application entry point.
+/// 示例应用入口点。
 void main() {
   runApp(const MaterialApp(home: KoiConnectionExample()));
 }
 
-/// A simple connection example widget.
+/// 简单连接示例组件。
 class KoiConnectionExample extends StatefulWidget {
   const KoiConnectionExample({super.key});
 

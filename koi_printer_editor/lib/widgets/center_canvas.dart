@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 import 'package:provider/provider.dart';
 
 class CenterCanvas extends StatelessWidget {
@@ -12,6 +11,41 @@ class CenterCanvas extends StatelessWidget {
   Widget build(BuildContext context) {
     final state = context.watch<EditorState>();
 
+    if (state.isPreviewMode) {
+      try {
+        final doc = state.document;
+        const engine = KoiTemplateEngine(allowUnresolved: true);
+        final expansion = engine.expand(doc, state.mockData);
+        final expanded = expansion.document;
+        final result = KoiPrinterFactory.createRenderer(state.targetProtocol)
+            .render(expanded);
+        final diagnostics = [
+          ...state.manifest.bindingErrors,
+          ...expansion.diagnostics,
+          ...result.diagnostics,
+        ];
+        return SingleChildScrollView(
+          child: Column(
+            children: [
+              for (final diagnostic in diagnostics)
+                Text(
+                  diagnostic.toString(),
+                  style: const TextStyle(color: Colors.red),
+                ),
+              IgnorePointer(
+                child: KoiPreviewRenderer.build(
+                  document: expanded,
+                  paperWidthPx: state.paperWidthPx,
+                  fontFamily: 'SarasaMono',
+                ),
+              ),
+            ],
+          ),
+        );
+      } on Object catch (error) {
+        return Center(child: Text('预览错误: $error'));
+      }
+    }
     return Container(
       color: Colors.grey[200],
       alignment: Alignment.topCenter,
@@ -122,7 +156,7 @@ class CenterCanvas extends StatelessWidget {
           context.read<EditorState>().execute(
             ReorderElementsCommand(
               oldIndex: oldIndex,
-              // ReorderElementsCommand retains the legacy raw-index contract.
+              // ReorderElementsCommand 保留原有的原始索引约定。
               newIndex: newIndex > oldIndex ? newIndex + 1 : newIndex,
             ),
           );
@@ -154,8 +188,8 @@ class CenterCanvas extends StatelessWidget {
     for (final e in state.elements) {
       if (e.element is KoiLabelSetupElement) {
         final setup = e.element as KoiLabelSetupElement;
-        final dotsW = setup.widthMm / 25.4 * 203;
-        final dotsH = setup.heightMm / 25.4 * 203;
+        final dotsW = setup.widthMm / 25.4 * setup.dpi;
+        final dotsH = setup.heightMm / 25.4 * setup.dpi;
         labelWidth = dotsW * scale;
         labelHeight = dotsH * scale;
         break;
@@ -257,59 +291,23 @@ class _EditableElementWrap extends StatelessWidget {
   KoiPrintElement _processEditMode(
     KoiPrintElement e,
     List<KoiTemplateField> fields,
-  ) {
-    if (e is KoiTextElement) {
-      var t = e.text;
-      for (final f in fields) {
-        t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
-      }
-      return e.copyWith(text: t);
-    } else if (e is KoiTextRowElement) {
-      return KoiTextRowElement(
-        columns: e.columns.map((c) {
-          var t = c.text;
-          for (final f in fields) {
-            t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
-          }
-          return KoiTextColumn(
-            text: t,
-            ratio: c.ratio,
-            align: c.align,
-            bold: c.bold,
-          );
-        }).toList(),
-      );
+  ) => e.mapText((text) {
+    var value = text;
+    for (final field in fields) {
+      value = value.replaceAll('{{${field.key}}}', '<${field.label}>');
     }
-    return e;
-  }
+    return value;
+  });
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<EditorState>();
 
-    KoiPrintDocument mockDoc;
-    if (state.isPreviewMode) {
-      if (element.element is KoiTicketElement) {
-        // 真实数据预览模式
-        mockDoc = const KoiTemplateEngine().expandTicket(
-          KoiTicketDocument(elements: [element.element as KoiTicketElement]),
-          state.mockData,
-        );
-      } else {
-        mockDoc = const KoiTemplateEngine().expandLabel(
-          KoiLabelDocument(elements: [element.element as KoiLabelElement]),
-          state.mockData,
-        );
-      }
-    } else {
-      // 编辑模式下，替换占位符为中文别名标签
-      final processed = _processEditMode(element.element, state.schema);
-      if (processed is KoiTicketElement) {
-        mockDoc = KoiTicketDocument(elements: [processed]);
-      } else {
-        mockDoc = KoiLabelDocument(elements: [processed as KoiLabelElement]);
-      }
-    }
+    final processed =
+        _processEditMode(element.element, state.schema) as KoiTicketElement;
+    final mockDoc = (state.document as KoiTicketDocument).copyWith(
+      elements: [processed],
+    );
 
     final renderWidget = KoiPreviewRenderer.build(
       document: mockDoc,
@@ -318,15 +316,8 @@ class _EditableElementWrap extends StatelessWidget {
     );
 
     var child = renderWidget;
-    // 提取单个元素的渲染结果（去除外层 Document 容器）
-    if (renderWidget is Container && renderWidget.child is Column) {
-      final col = renderWidget.child! as Column;
-      if (col.children.isNotEmpty) {
-        child = col.children.first;
-      }
-    }
 
-    if (!state.isPreviewMode && element.element is KoiTicketForEachElement) {
+    if (element.element is KoiTicketForEachElement) {
       final forEachElement = element.element as KoiTicketForEachElement;
       child = DragTarget<KoiPrintElement>(
         onAcceptWithDetails: (details) {
@@ -465,102 +456,31 @@ class _EditableLabelElementWrap extends StatefulWidget {
 
 class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
   KoiPrintElement? _dragStartElement;
+  Offset _dragDelta = Offset.zero;
 
   KoiPrintElement _processEditMode(
     KoiPrintElement e,
     List<KoiTemplateField> fields,
-  ) {
-    if (e is KoiPositionedTextElement) {
-      var t = e.text;
-      for (final f in fields) {
-        t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
-      }
-      return e.copyWith(text: t);
-    } else if (e is KoiPositionedQrCodeElement) {
-      var t = e.data;
-      for (final f in fields) {
-        t = t.replaceAll('{{${f.key}}}', '<${f.label}>');
-      }
-      return e.copyWith(data: t);
+  ) => e.mapText((text) {
+    var value = text;
+    for (final field in fields) {
+      value = value.replaceAll('{{${field.key}}}', '<${field.label}>');
     }
-    return e;
-  }
+    return value;
+  });
 
-  KoiLabelElement _moveElement(KoiLabelElement el, int dx, int dy) {
-    if (el is KoiPositionedTextElement) {
-      return KoiPositionedTextElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        text: el.text,
-        fontSize: el.fontSize,
-        font: el.font,
-        rotation: el.rotation,
-        xScale: el.xScale,
-        yScale: el.yScale,
-        bold: el.bold,
-      );
-    } else if (el is KoiLabelBoxElement) {
-      return KoiLabelBoxElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        width: el.width,
-        height: el.height,
-        thickness: el.thickness,
-      );
-    } else if (el is KoiPositionedBarcodeElement) {
-      return KoiPositionedBarcodeElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        data: el.data,
-        height: el.height,
-        type: el.type,
-      );
-    } else if (el is KoiPositionedQrCodeElement) {
-      return KoiPositionedQrCodeElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        data: el.data,
-        cellSize: el.cellSize,
-      );
-    } else if (el is KoiLabelLineElement) {
-      return KoiLabelLineElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        width: el.width,
-        height: el.height,
-      );
-    } else if (el is KoiLabelReverseElement) {
-      return KoiLabelReverseElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        width: el.width,
-        height: el.height,
-      );
-    } else if (el is KoiLabelImageElement) {
-      return KoiLabelImageElement(
-        x: el.x + dx,
-        y: el.y + dy,
-        imageBytes: el.imageBytes,
-        width: el.width,
-      );
-    }
-    return el;
-  }
+  KoiLabelElement _moveElement(KoiLabelElement el, int dx, int dy) =>
+      el.translated(dx, dy) as KoiLabelElement;
 
   @override
   Widget build(BuildContext context) {
     final state = context.watch<EditorState>();
     final el = widget.element.element as KoiLabelElement;
 
-    // Replace text placeholders with schema labels or mock data
-    final processed = state.isPreviewMode
-        ? const KoiTemplateEngine()
-              .expandLabel(KoiLabelDocument(elements: [el]), state.mockData)
-              .elements
-              .first
-        : _processEditMode(el, state.schema) as KoiLabelElement;
+    // 将文本占位符替换为 Schema 标签或模拟数据
+    final processed = _processEditMode(el, state.schema) as KoiLabelElement;
 
-    // Use the public render method from KoiPreviewRenderer
+    // 使用 KoiPreviewRenderer 的公共渲染方法
     final innerPositioned = KoiPreviewRenderer.renderPositionedElement(
       processed,
       Colors.black,
@@ -581,19 +501,16 @@ class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
         onPanStart: (details) {
           if (!widget.isSelected) widget.onSelect();
           _dragStartElement = widget.element.element;
+          _dragDelta = Offset.zero;
         },
         onPanUpdate: (details) {
           if (_dragStartElement == null) return;
-          final dx = (details.delta.dx / widget.scale).round();
-          final dy = (details.delta.dy / widget.scale).round();
-          if (dx == 0 && dy == 0) return;
-
-          final current =
-              state.elements
-                      .firstWhere((e) => e.id == widget.element.id)
-                      .element
-                  as KoiLabelElement;
-          final moved = _moveElement(current, dx, dy);
+          _dragDelta += details.delta / widget.scale;
+          final moved = _moveElement(
+            _dragStartElement! as KoiLabelElement,
+            _dragDelta.dx.round(),
+            _dragDelta.dy.round(),
+          );
           state.updateElementNoHistory(widget.element.id, moved);
         },
         onPanEnd: (details) {
@@ -602,7 +519,7 @@ class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
                 .firstWhere((e) => e.id == widget.element.id)
                 .element;
             if (current != _dragStartElement) {
-              // Create a command for history ONLY on end
+              // 仅在拖拽结束时创建历史撤销指令
               state.updateElementNoHistory(
                 widget.element.id,
                 _dragStartElement!,

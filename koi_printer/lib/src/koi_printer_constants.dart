@@ -1,5 +1,4 @@
 /// koi_printer 中用到的常量 — 从旧 xii_papper_const.dart 迁移。
-/// Constants used across koi_printer templates and layouts.
 ///
 /// 来源: 旧 xii_papper_const.dart (48 LOC)
 library;

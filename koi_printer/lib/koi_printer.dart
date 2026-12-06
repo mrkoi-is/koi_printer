@@ -39,10 +39,17 @@ export 'src/koi_template_engine.dart';
 // 模型
 export 'src/model/koi_printer_profile.dart';
 export 'src/preview/koi_preview_renderer.dart';
+export 'src/service/koi_hardware_status.dart';
 export 'src/service/koi_print_job_queue.dart';
+export 'src/service/koi_print_request.dart';
 export 'src/service/koi_printer_manager.dart';
+export 'src/service/koi_remote_protocol.dart';
+export 'src/service/koi_remote_server_stub.dart'
+    if (dart.library.io) 'src/service/koi_remote_server.dart';
 // 存储
 export 'src/storage/koi_printer_storage.dart';
 // 模板
 export 'src/template/koi_print_template.dart';
 export 'src/template/koi_template_manifest.dart';
+
+export 'src/template/koi_template_scope.dart';

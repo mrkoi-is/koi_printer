@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
-import 'package:koi_printer_editor/state/koi_print_element_ext.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class TextRowElementInspector
     extends ElementInspectorBuilder<KoiTextRowElement> {
@@ -95,7 +95,7 @@ class TextRowElementInspector
                       Row(
                         children: [
                           Expanded(
-                            child: TextFormField(
+                            child: SyncedTextField(
                               key: ValueKey(
                                 'row_${elementId}_col_${idx}_ratio_${col.ratio}',
                               ),

@@ -1,3 +1,5 @@
+import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
+
 /// 连接策略 — 提炼自旧 240 次 retry + 3 秒定时器 + 2 秒自动断连。
 /// 来源: 架构文档 §7.3
 class KoiConnectionPolicy {
@@ -8,7 +10,8 @@ class KoiConnectionPolicy {
     this.maxRetries = 10,
     this.retryDelay = const Duration(milliseconds: 20),
     this.retryStrategy = KoiRetryStrategy.linear,
-    this.autoDisconnectAfter,
+    this.writeTimeout = const Duration(seconds: 10),
+    this.operationTimeout = const Duration(seconds: 120),
   });
 
   /// 自动重连间隔 (来自旧 _autoConnectDuration)。
@@ -23,8 +26,43 @@ class KoiConnectionPolicy {
   /// 重试策略。
   final KoiRetryStrategy retryStrategy;
 
-  /// 自动断连超时 (网络/经典蓝牙用, 来自旧 2 秒超时)。
-  final Duration? autoDisconnectAfter;
+  /// Maximum duration of one transport write.
+  final Duration writeTimeout;
+
+  /// Maximum execution duration, excluding queue waiting.
+  final Duration operationTimeout;
+
+  /// Copies policy values without changing unrelated deadlines.
+  KoiConnectionPolicy copyWith({
+    Duration? autoReconnectInterval,
+    int? maxRetries,
+    Duration? retryDelay,
+    KoiRetryStrategy? retryStrategy,
+    Duration? writeTimeout,
+    Duration? operationTimeout,
+  }) => KoiConnectionPolicy(
+    autoReconnectInterval: autoReconnectInterval ?? this.autoReconnectInterval,
+    maxRetries: maxRetries ?? this.maxRetries,
+    retryDelay: retryDelay ?? this.retryDelay,
+    retryStrategy: retryStrategy ?? this.retryStrategy,
+    writeTimeout: writeTimeout ?? this.writeTimeout,
+    operationTimeout: operationTimeout ?? this.operationTimeout,
+  );
+
+  /// Rejects invalid policies before opening any transport resource.
+  void validate() {
+    if (writeTimeout <= Duration.zero ||
+        operationTimeout <= Duration.zero ||
+        maxRetries < 0 ||
+        retryDelay < Duration.zero ||
+        autoReconnectInterval < Duration.zero) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.invalidConfiguration,
+        operation: 'policy',
+        message: 'Invalid connection policy deadlines or retry limits',
+      );
+    }
+  }
 
   /// 根据重试次数计算延迟。
   Duration delayForRetry(int attempt) {
@@ -50,7 +88,6 @@ class KoiConnectionPolicy {
     maxRetries: 5,
     retryDelay: Duration(milliseconds: 200),
     retryStrategy: KoiRetryStrategy.exponential,
-    autoDisconnectAfter: Duration(seconds: 30),
   );
 }
 

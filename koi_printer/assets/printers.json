@@ -42,6 +42,7 @@
     "supportsCut": false,
     "supportsQrCode": true,
     "bestQrStrategy": "zk",
+    "qrEncoding": "gbk",
     "supportsChinese": true,
     "delayProfile": "normal"
   },

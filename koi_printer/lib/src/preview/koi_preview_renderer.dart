@@ -1,11 +1,12 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
-/// 预览渲染器 — 将 [KoiPrintDocument] 渲染为 Flutter Widget。
-/// Preview renderer that converts a print document into a visual preview
-/// matching real printer output.
+/// 预览渲染器 — 将 [KoiPrintDocument] 渲染为 Flutter Widget 视觉预览。
 ///
 /// 用法:
 /// ```dart
@@ -67,17 +68,101 @@ class KoiPreviewRenderer {
         ],
       ),
       padding: const EdgeInsets.symmetric(vertical: 16),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: document.elements
-            .map(
-              (e) => _flowElement(e, textColor, paperWidthPx, fontFamily),
-            )
-            .toList(),
+      child: FittedBox(
+        fit: BoxFit.fitWidth,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: document.paperSize.widthDots.toDouble(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: document.elements
+                .map(
+                  (e) => e is KoiTextRowElement
+                      ? _layoutRow(
+                          e,
+                          document.paperSize.widthDots,
+                          textColor,
+                          fontFamily,
+                          document.codePage,
+                        )
+                      : _flowElement(
+                          e,
+                          textColor,
+                          document.paperSize.widthDots.toDouble(),
+                          fontFamily,
+                        ),
+                )
+                .toList(),
+          ),
+        ),
       ),
     );
   }
+
+  static Widget _layoutRow(
+    KoiTextRowElement row,
+    int width,
+    Color color,
+    String family,
+    KoiCodePage codePage,
+  ) {
+    final segments = KoiLayoutPlanner.columns(row, width, codePage: codePage);
+    return Row(
+      children: [
+        for (var i = 0; i < segments.length; i++)
+          SizedBox(
+            width:
+                segments[i].runes.fold<int>(
+                  0,
+                  (n, r) => n + KoiLayoutPlanner.textCells(r, codePage),
+                ) *
+                12.0,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: Text(
+                segments[i],
+                style: TextStyle(
+                  fontFamily: family,
+                  fontSize: 24,
+                  color: color,
+                  fontWeight: row.columns[i].bold
+                      ? FontWeight.bold
+                      : FontWeight.normal,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  static Barcode _barcode(KoiBarcodeType type) => switch (type) {
+    KoiBarcodeType.upcA => Barcode.upcA(),
+    KoiBarcodeType.upcE => Barcode.upcE(),
+    KoiBarcodeType.jan13 => Barcode.ean13(),
+    KoiBarcodeType.jan8 => Barcode.ean8(),
+    KoiBarcodeType.code39 => Barcode.code39(),
+    KoiBarcodeType.itf => Barcode.itf(),
+    KoiBarcodeType.codabar => Barcode.codabar(),
+    KoiBarcodeType.code93 => Barcode.code93(),
+    KoiBarcodeType.code128 => Barcode.code128(
+      useCode128A: false,
+      useCode128C: false,
+    ),
+  };
+  static Barcode _labelBarcode(String type) => switch (type.toUpperCase()) {
+    '39' || 'CODE39' => Barcode.code39(),
+    '93' || 'CODE93' => Barcode.code93(),
+    'EAN13' => Barcode.ean13(),
+    'EAN8' => Barcode.ean8(),
+    'UPCA' => Barcode.upcA(),
+    'UPCE' => Barcode.upcE(),
+    'ITF' || 'I2OF5' => Barcode.itf(),
+    'CODABAR' => Barcode.codabar(),
+    _ => Barcode.code128(),
+  };
 
   static Widget _flowElement(
     KoiTicketElement element,
@@ -90,7 +175,7 @@ class KoiPreviewRenderer {
       KoiTextRowElement() => _flowTextRow(element, textColor, fontFamily),
       KoiQrCodeElement() => _flowQrCode(element, textColor, fontFamily),
       KoiBarcodeElement() => _flowBarcode(element, textColor, fontFamily),
-      KoiTicketImageElement() => _flowImage(element),
+      KoiTicketImageElement() => _flowImage(element, paperWidth.round()),
       KoiDividerElement() => _flowDivider(
         element,
         textColor,
@@ -108,7 +193,7 @@ class KoiPreviewRenderer {
     final hScale = (e.heightSize?.value ?? e.size.value).toDouble();
 
     // 基础字体大小 (基于点阵的 24 Dots)
-    const baseFontSize = 24.0;
+    final baseFontSize = e.font == KoiFontType.fontB ? 18.0 : 24.0;
 
     // 强制按宽度拉伸比例计算 fontSize，以确保 Flutter 文本换行策略与物理打印机的水平点阵限制完全一致。
     final fontSize = baseFontSize * wScale;
@@ -124,7 +209,7 @@ class KoiPreviewRenderer {
         fontSize: fontSize,
         fontWeight: e.bold ? FontWeight.bold : FontWeight.normal,
         letterSpacing: fontFamily == 'monospace' ? -0.5 : 0,
-        decoration: e.underline
+        decoration: (e.underline || e.underlineStyle != KoiUnderlineStyle.none)
             ? TextDecoration.underline
             : TextDecoration.none,
         color: e.reverse ? Colors.white : color,
@@ -188,13 +273,48 @@ class KoiPreviewRenderer {
     Color color,
     String fontFamily,
   ) {
-    final size = e.size.value * 16.0;
+    if (e.strategy == KoiQrRenderStrategy.barcode) {
+      return _flowBarcode(
+        KoiBarcodeElement(data: e.data, align: e.align),
+        color,
+        fontFamily,
+      );
+    }
+    if (e.strategy == KoiQrRenderStrategy.img) {
+      final raster = KoiLayoutPlanner.qrImage(
+        e.data,
+        correction: e.correction,
+        moduleDots: e.size.value,
+      );
+      return Container(
+        alignment: _align(e.align),
+        padding: const EdgeInsets.symmetric(vertical: 4),
+        child: Image.memory(
+          raster.bytes,
+          width: raster.widthDots.toDouble(),
+          height: raster.widthDots.toDouble(),
+          filterQuality: FilterQuality.none,
+        ),
+      );
+    }
+    final payload =
+        e.rawData ??
+        (e.encoding == KoiQrEncoding.gbk
+            ? koiGbk.encode(e.data)
+            : utf8.encode(e.data));
+    final code = QrCode.fromUint8List(
+      data: Uint8List.fromList(payload),
+      errorCorrectLevel: _qrLevel(e.correction),
+    );
+    final size = e.size.value * code.moduleCount.toDouble();
     return Container(
       alignment: _align(e.align),
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: QrImageView(
-        data: e.data,
+      child: QrImageView.withQr(
+        qr: code,
+        errorCorrectionLevel: _qrLevel(e.correction),
         size: size,
+        padding: EdgeInsets.zero,
         eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: color),
         dataModuleStyle: QrDataModuleStyle(
           dataModuleShape: QrDataModuleShape.square,
@@ -205,20 +325,45 @@ class KoiPreviewRenderer {
     );
   }
 
+  static int _qrLevel(KoiQrCorrection level) => switch (level) {
+    KoiQrCorrection.low => QrErrorCorrectLevel.L,
+    KoiQrCorrection.medium => QrErrorCorrectLevel.M,
+    KoiQrCorrection.quartile => QrErrorCorrectLevel.Q,
+    KoiQrCorrection.high => QrErrorCorrectLevel.H,
+  };
+
+  static double _barcodeWidth(Barcode barcode, String data, int module) {
+    try {
+      final bars = barcode
+          .make(data, width: 1, height: 1)
+          .whereType<BarcodeBar>()
+          .where((b) => b.width > 0)
+          .toList();
+      if (bars.isEmpty) return 120;
+      final unit = bars.map((b) => b.width).reduce((a, b) => a < b ? a : b);
+      return module / unit;
+    } on Object {
+      return 120;
+    }
+  }
+
   static Widget _flowBarcode(
     KoiBarcodeElement e,
     Color color,
     String fontFamily,
   ) {
+    final data = e.type == KoiBarcodeType.code128 && e.data.startsWith('{B')
+        ? e.data.substring(2)
+        : e.data;
     return Container(
       alignment: _align(e.align),
       padding: const EdgeInsets.symmetric(vertical: 8),
       child: SizedBox(
         height: e.height.toDouble(),
-        width: 300, // Reasonable default width for preview
+        width: _barcodeWidth(_barcode(e.type), data, e.width),
         child: BarcodeWidget(
-          barcode: Barcode.code128(),
-          data: e.data,
+          barcode: _barcode(e.type),
+          data: data,
           color: color,
           drawText: e.textPosition != KoiBarcodeTextPosition.none,
           style: TextStyle(
@@ -241,14 +386,40 @@ class KoiPreviewRenderer {
     );
   }
 
-  static Widget _flowImage(KoiTicketImageElement e) {
+  static Widget _previewImage(
+    Uint8List bytes, {
+    required int threshold,
+    required KoiImageDitherMode dither,
+    int? width,
+    double scale = 1,
+  }) {
+    try {
+      final image = koiPreviewImageData(
+        bytes,
+        width: width,
+        threshold: threshold,
+        dither: dither,
+      );
+      return Image.memory(
+        image.bytes,
+        width: image.widthDots * scale,
+        height: image.heightDots * scale,
+        fit: BoxFit.contain,
+      );
+    } on Object catch (error) {
+      return Text('图片无法预览: $error', style: const TextStyle(color: Colors.red));
+    }
+  }
+
+  static Widget _flowImage(KoiTicketImageElement e, int paperWidth) {
     return Container(
       alignment: _align(e.align),
       padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Image.memory(
+      child: _previewImage(
         e.imageBytes,
-        width: e.width?.toDouble(),
-        fit: BoxFit.contain,
+        width: e.width ?? paperWidth,
+        threshold: e.threshold,
+        dither: e.ditherMode,
       ),
     );
   }
@@ -286,7 +457,12 @@ class KoiPreviewRenderer {
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
         children: [
-          const Text('✂️', style: TextStyle(fontSize: 12)),
+          Icon(
+            Icons.content_cut,
+            size: 12,
+            color: color,
+            semanticLabel: '切纸',
+          ),
           Expanded(
             child: Container(
               height: 1,
@@ -326,8 +502,11 @@ class KoiPreviewRenderer {
       }
     }
 
-    // 坐标元素缩放比 (dot → px, 基于 203dpi)
-    final scale = labelWidth / (labelWidth / 3.78 * 203 / 25.4);
+    final setup = document.elements
+        .whereType<KoiLabelSetupElement>()
+        .firstOrNull;
+    final scale =
+        labelWidth / ((setup?.widthMm ?? 80) * (setup?.dpi ?? 203) / 25.4);
 
     return Container(
       width: labelWidth,
@@ -363,8 +542,13 @@ class KoiPreviewRenderer {
       KoiPositionedQrCodeElement() => _posQr(element, textColor, scale),
       KoiLabelBoxElement() => _posBox(element, textColor, scale),
       KoiLabelLineElement() => _posLine(element, textColor, scale),
-      KoiLabelReverseElement() => _posReverse(element, textColor, scale),
+      KoiLabelReverseElement() => _posReverse(element, scale),
       KoiLabelImageElement() => _posImage(element, textColor, scale),
+      KoiLabelBlockTextElement() => _posBlockText(element, textColor, scale),
+      KoiLabelCircleElement() => _posCircle(element, textColor, scale),
+      KoiLabelEllipseElement() => _posEllipse(element, textColor, scale),
+      KoiLabelDiagonalElement() => _posDiagonal(element, textColor, scale),
+      KoiLabelPdf417Element() => _posPdf417(element, textColor, scale),
       _ => const SizedBox.shrink(),
     };
   }
@@ -385,10 +569,12 @@ class KoiPreviewRenderer {
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
-      child: Image.memory(
+      child: _previewImage(
         e.imageBytes,
-        width: e.width != null ? e.width! * scale : null,
-        fit: BoxFit.contain,
+        width: e.width,
+        threshold: e.threshold,
+        dither: e.ditherMode,
+        scale: scale,
       ),
     );
   }
@@ -414,13 +600,20 @@ class KoiPreviewRenderer {
       left: e.x * scale,
       top: e.y * scale,
       child: Transform.rotate(
-        angle: e.rotation * 3.14159 / 180,
-        child: Text(
-          e.text,
-          style: TextStyle(
-            fontFamily: 'monospace',
-            fontSize: e.fontSize * scale * 0.6,
-            color: color,
+        angle: e.rotation * 3.141592653589793 / 180,
+        alignment: Alignment.topLeft,
+        child: Transform.scale(
+          scaleX: e.xScale.toDouble(),
+          scaleY: e.yScale.toDouble(),
+          alignment: Alignment.topLeft,
+          child: Text(
+            e.text,
+            style: TextStyle(
+              fontFamily: 'monospace',
+              fontSize: e.fontSize * scale * 0.6,
+              fontWeight: e.bold ? FontWeight.bold : FontWeight.normal,
+              color: color,
+            ),
           ),
         ),
       ),
@@ -435,23 +628,28 @@ class KoiPreviewRenderer {
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
-      child: SizedBox(
-        width: 120 * scale,
-        height: e.height * scale,
-        child: BarcodeWidget(
-          barcode: Barcode.code128(),
-          data: e.data,
-          color: color,
-          style: TextStyle(
-            fontFamily: 'monospace',
-            fontSize: 10 * scale,
+      child: Transform.rotate(
+        angle: e.rotation * 3.141592653589793 / 180,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: _barcodeWidth(_labelBarcode(e.type), e.data, e.narrow) * scale,
+          height: e.height * scale,
+          child: BarcodeWidget(
+            barcode: _labelBarcode(e.type),
+            data: e.data,
+            drawText: e.readable != 0,
             color: color,
-          ),
-          errorBuilder: (context, error) => Center(
-            child: Text(
-              '条码错误: ${e.data}',
-              style: TextStyle(color: Colors.red, fontSize: 10 * scale),
-              textAlign: TextAlign.center,
+            style: TextStyle(
+              fontFamily: 'monospace',
+              fontSize: 10 * scale,
+              color: color,
+            ),
+            errorBuilder: (context, error) => Center(
+              child: Text(
+                '条码错误: ${e.data}',
+                style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+                textAlign: TextAlign.center,
+              ),
             ),
           ),
         ),
@@ -464,19 +662,35 @@ class KoiPreviewRenderer {
     Color color,
     double scale,
   ) {
-    final size = e.cellSize * 16.0 * scale;
+    final correction = switch (e.eccLevel) {
+      'L' => KoiQrCorrection.low,
+      'Q' => KoiQrCorrection.quartile,
+      'H' => KoiQrCorrection.high,
+      _ => KoiQrCorrection.medium,
+    };
+    final code = QrCode.fromData(
+      data: e.data,
+      errorCorrectLevel: _qrLevel(correction),
+    );
+    final size = e.cellSize * code.moduleCount * scale;
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
-      child: QrImageView(
-        data: e.data,
-        size: size,
-        eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: color),
-        dataModuleStyle: QrDataModuleStyle(
-          dataModuleShape: QrDataModuleShape.square,
-          color: color,
+      child: Transform.rotate(
+        angle: e.rotation * 3.141592653589793 / 180,
+        alignment: Alignment.topLeft,
+        child: QrImageView.withQr(
+          qr: code,
+          errorCorrectionLevel: _qrLevel(correction),
+          size: size,
+          padding: EdgeInsets.zero,
+          eyeStyle: QrEyeStyle(eyeShape: QrEyeShape.square, color: color),
+          dataModuleStyle: QrDataModuleStyle(
+            dataModuleShape: QrDataModuleShape.square,
+            color: color,
+          ),
+          gapless: false,
         ),
-        gapless: false,
       ),
     );
   }
@@ -495,18 +709,163 @@ class KoiPreviewRenderer {
     );
   }
 
-  static Widget _posReverse(
-    KoiLabelReverseElement e,
+  static Widget _posReverse(KoiLabelReverseElement e, double scale) {
+    return Positioned(
+      left: e.x * scale,
+      top: e.y * scale,
+      child: CustomPaint(
+        size: Size(e.width * scale, e.height * scale),
+        painter: const _ReversePainter(),
+      ),
+    );
+  }
+
+  static Widget _posBlockText(
+    KoiLabelBlockTextElement e,
+    Color color,
+    double scale,
+  ) {
+    final textAlign = switch (e.align) {
+      1 => TextAlign.center,
+      2 => TextAlign.right,
+      3 => TextAlign.justify,
+      _ => TextAlign.left,
+    };
+    final fontSize = 24.0 * scale * e.yScale.clamp(1, 10) * 0.6;
+
+    return Positioned(
+      left: e.x * scale,
+      top: e.y * scale,
+      child: Transform.rotate(
+        angle: e.rotation * 3.141592653589793 / 180,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: e.width * scale,
+          height: e.height * scale,
+          child: Text(
+            KoiLayoutPlanner.blockLines(e.text, e.width, e.xScale).join('\n'),
+            softWrap: false,
+            overflow: TextOverflow.clip,
+            textAlign: textAlign,
+            style: TextStyle(
+              fontFamily: 'monospace',
+              fontSize: fontSize,
+              color: color,
+              letterSpacing: e.space > 0 ? e.space * scale : 0,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static Widget _posCircle(
+    KoiLabelCircleElement e,
+    Color color,
+    double scale,
+  ) {
+    final d = e.diameter * scale;
+    return Positioned(
+      left: e.x * scale,
+      top: e.y * scale,
+      child: Container(
+        width: d,
+        height: d,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: Border.all(
+            color: color,
+            width: (e.thickness * scale).clamp(1.0, d > 2 ? d / 2 : 1.0),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static Widget _posEllipse(
+    KoiLabelEllipseElement e,
+    Color color,
+    double scale,
+  ) {
+    final w = e.width * scale;
+    final h = e.height * scale;
+    final minDim = w < h ? w : h;
+    return Positioned(
+      left: e.x * scale,
+      top: e.y * scale,
+      child: Container(
+        width: w,
+        height: h,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.all(
+            Radius.elliptical(w / 2, h / 2),
+          ),
+          border: Border.all(
+            color: color,
+            width: (e.thickness * scale).clamp(
+              1.0,
+              minDim > 2 ? minDim / 2 : 1.0,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  static Widget _posDiagonal(
+    KoiLabelDiagonalElement e,
+    Color color,
+    double scale,
+  ) {
+    final minX = e.x < e.xEnd ? e.x : e.xEnd;
+    final minY = e.y < e.yEnd ? e.y : e.yEnd;
+    final maxX = e.x > e.xEnd ? e.x : e.xEnd;
+    final maxY = e.y > e.yEnd ? e.y : e.yEnd;
+    final w = (maxX - minX) * scale;
+    final h = (maxY - minY) * scale;
+
+    return Positioned(
+      left: minX * scale,
+      top: minY * scale,
+      child: CustomPaint(
+        size: Size(w <= 0 ? 1.0 : w, h <= 0 ? 1.0 : h),
+        painter: _DiagonalPainter(
+          from: Offset((e.x - minX) * scale, (e.y - minY) * scale),
+          to: Offset((e.xEnd - minX) * scale, (e.yEnd - minY) * scale),
+          color: color,
+          thickness: (e.thickness * scale).clamp(1.0, 50.0),
+        ),
+      ),
+    );
+  }
+
+  static Widget _posPdf417(
+    KoiLabelPdf417Element e,
     Color color,
     double scale,
   ) {
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
-      child: Container(
-        width: e.width * scale,
-        height: e.height * scale,
-        color: color,
+      child: Transform.rotate(
+        angle: e.rotation * 3.141592653589793 / 180,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: e.width * scale,
+          height: e.height * scale,
+          child: BarcodeWidget(
+            barcode: Barcode.pdf417(),
+            data: e.data,
+            color: color,
+            errorBuilder: (context, error) => Center(
+              child: Text(
+                'PDF417 错误: ${e.data}',
+                style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+                textAlign: TextAlign.center,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -530,4 +889,51 @@ class KoiPreviewRenderer {
       KoiTextAlign.right => TextAlign.right,
     };
   }
+}
+
+/// 斜线绘制器。
+class _DiagonalPainter extends CustomPainter {
+  const _DiagonalPainter({
+    required this.from,
+    required this.to,
+    required this.color,
+    required this.thickness,
+  });
+
+  final Offset from;
+  final Offset to;
+  final Color color;
+  final double thickness;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = color
+      ..strokeWidth = thickness
+      ..style = PaintingStyle.stroke;
+    canvas.drawLine(from, to, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _DiagonalPainter oldDelegate) =>
+      oldDelegate.from != from ||
+      oldDelegate.to != to ||
+      oldDelegate.color != color ||
+      oldDelegate.thickness != thickness;
+}
+
+/// 将已有内容反显，和 TSPL 的 REVERSE 绘制语义保持一致。
+class _ReversePainter extends CustomPainter {
+  const _ReversePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paint = Paint()
+      ..color = Colors.white
+      ..blendMode = BlendMode.difference;
+    canvas.drawRect(Offset.zero & size, paint);
+  }
+
+  @override
+  bool shouldRepaint(covariant _ReversePainter oldDelegate) => false;
 }

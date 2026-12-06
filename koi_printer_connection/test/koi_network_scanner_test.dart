@@ -34,7 +34,7 @@ void main() {
       await sub.cancel();
       await server.close();
 
-      expect(results, contains('127.0.0.1'));
+      expect(results, contains('127.0.0.1:$port'));
     });
 
     test('scan ignores unreachable IPs', () async {

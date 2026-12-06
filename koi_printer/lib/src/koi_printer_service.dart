@@ -1,16 +1,14 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart';
-import 'package:koi_printer/src/koi_print_document_copies.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
-import 'package:koi_printer/src/koi_template_engine.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
+import 'package:koi_printer/src/service/koi_hardware_status.dart';
+import 'package:koi_printer/src/service/koi_print_job_queue.dart';
+import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
-/// 打印服务 — 组合 command + connection 的完整打印流程。
-/// High-level printer service combining rendering, connection, and template
-/// expansion into a single API.
+/// 打印服务 — 组合 command + connection 渲染、连接与模板展开的完整打印流程 API。
 ///
 /// 适合单机场景。双机管理请使用 `KoiPrinterManager`。
 ///
@@ -45,26 +43,30 @@ class KoiPrinterService {
     required KoiCommandProtocol protocol,
     required KoiConnectionType connectionType,
     this.profileDb,
-    KoiQrRenderStrategy qrStrategy = KoiQrRenderStrategy.normal,
+    this.profileId,
+    KoiQrRenderStrategy? qrStrategy,
     KoiCommandRenderer? renderer,
     KoiPrinterAdapter? adapter,
   }) : // private fields keep public constructor names stable
        // ignore: prefer_initializing_formals // public protocol parameter
        _protocol = protocol,
-       // ignore: prefer_initializing_formals // public strategy parameter
-       _qrStrategy = qrStrategy,
+       _qrStrategy = qrStrategy ?? KoiQrRenderStrategy.normal,
        _customRenderer = renderer,
        _adapter = adapter ?? KoiPrinterFactory.createAdapter(connectionType),
-       _templateEngine = const KoiTemplateEngine();
+       _defaultQrStrategy = qrStrategy;
 
   final KoiCommandProtocol _protocol;
   KoiQrRenderStrategy _qrStrategy;
   final KoiCommandRenderer? _customRenderer;
   final KoiPrinterAdapter _adapter;
-  final KoiTemplateEngine _templateEngine;
+  final KoiQrRenderStrategy? _defaultQrStrategy;
+  late final _queue = KoiPrintJobQueue(adapter: _adapter);
 
   /// 打印机能力数据库 (可选)。
   final KoiPrinterProfileDb? profileDb;
+
+  /// Explicit model ID, resolved before name or characteristic hints.
+  final String? profileId;
 
   /// 当前已匹配到的 Profile (只读)。
   KoiPrinterProfile? _matchedProfile;
@@ -91,28 +93,25 @@ class KoiPrinterService {
   /// 如果设置了 [profileDb], 连接成功后会自动识别打印机型号,
   /// 并调整 QR 策略和其他能力参数。
   Future<void> connect(KoiConnectionConfig config) async {
-    await _adapter.connect(config);
-
-    // 连接成功后自动识别 Profile
-    if (profileDb != null) {
-      _matchedProfile =
-          profileDb!.findByName(config.deviceName) ??
-          (config is KoiBleConnectionConfig &&
-                  config.writeCharacteristicUuid != null
-              ? profileDb!.findByCharacteristic(
-                  config.writeCharacteristicUuid!,
-                )
-              : null);
-
-      if (_matchedProfile != null) {
-        _qrStrategy = _matchedProfile!.bestQrStrategy;
-        debugPrint(
-          'KoiPrinterService: auto-matched profile '
-          '"${_matchedProfile!.name}" '
-          '(qr=${_qrStrategy.name})',
-        );
-      }
+    _matchedProfile = null;
+    _qrStrategy = _defaultQrStrategy ?? KoiQrRenderStrategy.normal;
+    final explicit = profileId == null ? null : profileDb?.findById(profileId!);
+    if (profileId != null && explicit == null) {
+      throw FormatException('Unknown printer profile ID: $profileId');
     }
+    final resolved =
+        explicit ??
+        profileDb?.findByName(config.deviceName) ??
+        (config is KoiBleConnectionConfig &&
+                config.writeCharacteristicUuid != null
+            ? profileDb?.findByCharacteristic(config.writeCharacteristicUuid!)
+            : null);
+    await _adapter.connect(koiResolveConnectionConfig(config, resolved));
+    _matchedProfile = resolved;
+    _qrStrategy =
+        _defaultQrStrategy ??
+        resolved?.bestQrStrategy ??
+        KoiQrRenderStrategy.normal;
   }
 
   /// 断开连接。
@@ -122,9 +121,13 @@ class KoiPrinterService {
   }
 
   /// 查询打印机硬件状态。
-  Future<KoiPrinterHardwareState> queryHardwareState() {
-    return _adapter.queryHardwareState();
-  }
+  Future<KoiPrinterHardwareState> queryHardwareState() async =>
+      (await queryStatus()).state;
+
+  /// Detailed status using protocol capabilities instead of transport
+  /// assumptions.
+  Future<KoiHardwareStatus> queryStatus() =>
+      koiQueryHardwareStatus(_adapter, _protocol);
 
   /// 打印文档。
   ///
@@ -133,55 +136,41 @@ class KoiPrinterService {
   /// [copies] 打印份数。
   Future<KoiPrintResult> print(
     KoiPrintDocument document, {
-    Map<String, List<Map<String, String>>>? data,
+    Map<String, dynamic>? data,
     int copies = 1,
-  }) async {
-    if (!_adapter.isReady) {
-      return const KoiPrintFailure(error: '打印机未连接');
-    }
+  }) => submit(
+    KoiPrintRequest(
+      documents: [document],
+      data: data ?? const {},
+      options: KoiPrintOptions(
+        copies: copies,
+        protocol: _protocol,
+        qrStrategy: _defaultQrStrategy,
+      ),
+    ),
+  );
 
-    try {
-      // 1. 展开模板 (如有)
-      final expandedDoc = _expandIfNeeded(document, data);
+  /// Unified, preflighted job entry point.
+  Future<KoiPrintResult> submit(KoiPrintRequest request) => _queue.submit(
+    KoiPrintRequest(
+      jobId: request.jobId,
+      documents: request.documents,
+      data: request.data,
+      options: request.options.copyWith(
+        protocol: request.options.protocol ?? _protocol,
+        qrStrategy: request.options.qrStrategy ?? _defaultQrStrategy,
+      ),
+    ),
+    profile: _matchedProfile,
+    renderer: _renderer,
+  );
 
-      // 2. 渲染为字节
-      final chunks = _renderer.render(
-        normalizeKoiPrintDocumentCopies(expandedDoc),
-      );
-
-      // 3. 发送 (按份数)
-      var totalBytes = 0;
-      for (var i = 0; i < copies; i++) {
-        await _adapter.sendChunks(chunks);
-        totalBytes += chunks.fold<int>(0, (sum, chunk) => sum + chunk.length);
-      }
-
-      return KoiPrintSuccess(
-        documentName: document.name,
-        bytesSent: totalBytes,
-      );
-    } on Object catch (e) {
-      debugPrint('KoiPrinterService: print error: $e');
-      return KoiPrintFailure(
-        documentName: document.name,
-        error: e.toString(),
-      );
-    }
-  }
-
-  KoiPrintDocument _expandIfNeeded(
-    KoiPrintDocument document,
-    Map<String, List<Map<String, dynamic>>>? data,
-  ) {
-    if (data == null) return document;
-    return switch (document) {
-      KoiTicketDocument() => _templateEngine.expandTicket(document, data),
-      KoiLabelDocument() => _templateEngine.expandLabel(document, data),
-    };
-  }
+  /// Cancels the matching job and disconnects an active partial transfer.
+  Future<void> cancel(String jobId) => _queue.cancel(jobId);
 
   /// 释放资源。
   Future<void> dispose() async {
+    await _queue.close();
     await _adapter.dispose();
   }
 }

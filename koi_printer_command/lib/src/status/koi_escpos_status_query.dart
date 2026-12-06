@@ -1,7 +1,6 @@
 import 'dart:typed_data';
 
-/// ESC/POS 实时状态查询工具类。
-/// Utility for ESC/POS DLE EOT real-time status query and response parsing.
+/// ESC/POS 实时状态查询工具类 (用于 DLE EOT 状态查询与响应解析)。
 ///
 /// 行业标准: DLE EOT n (0x10 0x04 n)
 /// - n=1: 打印机在线状态

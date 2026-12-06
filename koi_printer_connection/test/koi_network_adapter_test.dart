@@ -255,6 +255,47 @@ void main() {
       [30, 40],
     ]);
   });
+  test(
+    'partial transfer reports only completed chunks and prohibits blind retry',
+    () async {
+      await adapter.connect(
+        const KoiNetworkConnectionConfig(deviceName: 'A', host: 'a.local'),
+      );
+      var calls = 0;
+      transport.connections.single.onWrite = (_) async {
+        calls++;
+        if (calls == 2) throw StateError('second chunk failed');
+      };
+      try {
+        await adapter.sendChunks([
+          [1, 2, 3],
+          [4, 5],
+        ]);
+        fail('Expected failure');
+      } on KoiConnectionException catch (error) {
+        expect(error.bytesSent, 3);
+        expect(error.mayHavePrinted, isTrue);
+        expect(error.retryable, isFalse);
+      }
+      expect(calls, 2);
+    },
+  );
+  test(
+    'dispose shares one cleanup future and does not wait for paused observers',
+    () async {
+      await adapter.connect(
+        const KoiNetworkConnectionConfig(deviceName: 'A', host: 'a.local'),
+      );
+      final subscription = adapter.stateStream.listen((_) {})..pause();
+      final first = adapter.dispose();
+      final second = adapter.dispose();
+      expect(second, same(first));
+      await first.timeout(const Duration(seconds: 1));
+      expect(adapter.state, KoiConnectionState.disposed);
+      subscription.resume();
+      await subscription.cancel();
+    },
+  );
 }
 
 class FakeNetworkTransport implements KoiNetworkTransport {

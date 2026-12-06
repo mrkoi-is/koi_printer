@@ -45,8 +45,7 @@ class KoiPrintConfig {
     this.copies = 1,
   });
 
-  /// 从用户偏好设置构建打印配置。
-  /// Reads persisted user choices from [KoiUserPreferences] and applies them.
+  /// 从用户偏好设置 [KoiUserPreferences] 构建打印配置。
   ///
   /// ```dart
   /// final prefs = KoiUserPreferences(sharedPrefs);
@@ -145,9 +144,11 @@ class KoiPrintConfig {
     return copyWith(
       renderer: renderer.copyWith(qrStrategy: profile.bestQrStrategy),
       delayProfile: profile.delayProfile,
+      cutBehavior: profile.supportsCut ? cutBehavior : KoiCutBehavior.noCut,
       paperSize: KoiPaperSize(
         widthDots: profile.dotsPerLine,
         widthMm: profile.paperWidthMm,
+        dpi: profile.dpi,
       ),
     );
   }

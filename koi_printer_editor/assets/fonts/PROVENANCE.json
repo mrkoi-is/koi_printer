@@ -1,0 +1,22 @@
+{
+  "font": "sarasa-mono-sc-regular.ttf",
+  "family": "Sarasa Mono SC",
+  "style": "Regular",
+  "version": "1.0.37",
+  "sha256": "66db00780c08136ce1e01ba0b3f85d050302ca31708a31bf7d76efb774224a2d",
+  "bytes": 25545512,
+  "upstreamRepository": "https://github.com/be5invis/Sarasa-Gothic",
+  "releaseUrl": "https://github.com/be5invis/Sarasa-Gothic/releases/tag/v1.0.37",
+  "releaseTag": "v1.0.37",
+  "releaseCommit": "13453a787893f2eba4a74fa2264f6c2f991679fc",
+  "archiveUrl": "https://github.com/be5invis/Sarasa-Gothic/releases/download/v1.0.37/SarasaMonoSC-TTF-1.0.37.7z",
+  "archiveBytes": 65795710,
+  "archiveSha256": "6cb1d87a6611933707fbb785d31417c2995cea84bfa3ab4a6a843bdeed247594",
+  "archiveEntry": "SarasaMonoSC-Regular.ttf",
+  "comparison": "Official release entry is byte-identical to the bundled font; the local asset uses a lowercase, hyphenated filename.",
+  "license": "SIL Open Font License 1.1",
+  "licenseUrl": "https://raw.githubusercontent.com/be5invis/Sarasa-Gothic/13453a787893f2eba4a74fa2264f6c2f991679fc/LICENSE",
+  "licenseSha256": "32c932e0dbae4f6e6386964bbc2d04178707665a05ca65cf636241af13d50a53",
+  "fontChanged": false,
+  "localIntroductionCommit": "f5a5dbcd38b0275913d51980d4717103869f9418"
+}

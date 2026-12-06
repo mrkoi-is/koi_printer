@@ -5,12 +5,15 @@ import 'package:flutter/foundation.dart';
 import 'package:koi_printer/src/config/koi_print_config.dart';
 import 'package:koi_printer/src/koi_print_document_copies.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
+import 'package:koi_printer/src/koi_template_engine.dart';
+import 'package:koi_printer/src/model/koi_printer_profile.dart';
+import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
-/// 打印任务。
+/// Legacy call adapter. All jobs execute through submit().
 class KoiPrintJob {
-  /// 创建一个打印任务。
+  /// Creates a [KoiPrintJob] instance.
   KoiPrintJob({
     required this.documents,
     required this.config,
@@ -18,172 +21,529 @@ class KoiPrintJob {
     this.onComplete,
   });
 
-  /// 待打印的文档列表 (支持多联)。
+  /// Ordered documents preflighted together before the first write.
   final List<KoiPrintDocument> documents;
 
-  /// 打印配置。
+  /// Configuration used by the legacy request adapter.
   final KoiPrintConfig config;
 
-  /// 打印份数。
+  /// Positive number of job copies; independent of low-level PRINT quantity.
   final int copies;
 
-  /// 完成回调。
-  final void Function(KoiPrintResult result)? onComplete;
+  /// Optional callback invoked exactly once when the job terminates.
+  final void Function(KoiPrintResult)? onComplete;
 }
 
-/// 打印任务队列 — 替代旧 Queue + Future.delayed 模式。
-/// 来源: 旧 PrinterService 中的 cmds 队列 + delay 逻辑。
+class _PendingJob {
+  _PendingJob(
+    this.request,
+    this.adapter,
+    this.sessionId,
+    this.chunks,
+    this.diagnostics,
+  );
+  final KoiPrintRequest request;
+  final KoiPrinterAdapter adapter;
+  final int sessionId;
+  final List<List<List<int>>> chunks;
+  final List<KoiDiagnostic> diagnostics;
+  final complete = Completer<KoiPrintResult>();
+  final cancelSignal = Completer<void>();
+  bool cancelled = false;
+  bool started = false;
+}
+
+/// Preflight all documents, then serialize immutable jobs for a bound session.
 class KoiPrintJobQueue {
-  /// 创建任务队列。
-  KoiPrintJobQueue({this.adapter});
+  /// Creates a [KoiPrintJobQueue] instance.
+  KoiPrintJobQueue({KoiPrinterAdapter? adapter})
+    // Keep the public constructor parameter independent of the private field.
+    // ignore: prefer_initializing_formals
+    : _adapter = adapter;
 
-  /// 关联的适配器。
-  KoiPrinterAdapter? adapter;
+  KoiPrinterAdapter? _adapter;
 
-  final Queue<KoiPrintJob> _queue = Queue<KoiPrintJob>();
+  /// Replacing the target invalidates work for the previous adapter.
+  KoiPrinterAdapter? get adapter => _adapter;
+  set adapter(KoiPrinterAdapter? value) {
+    if (identical(value, _adapter)) return;
+    _adapter = value;
+    unawaited(clear());
+    final active = _active;
+    if (active != null) {
+      active.cancelled = true;
+      unawaited(
+        active.adapter.disconnect().then<void>(
+          (_) {
+            if (!active.cancelSignal.isCompleted) {
+              active.cancelSignal.complete();
+            }
+          },
+          onError: (Object _, StackTrace _) {
+            if (!active.cancelSignal.isCompleted) {
+              active.cancelSignal.complete();
+            }
+          },
+        ),
+      );
+    }
+  }
+
+  final _queue = Queue<_PendingJob>();
   final _idleWaiters = <Completer<void>>[];
-  bool _isProcessing = false;
+  _PendingJob? _active;
+  bool _processing = false;
+  bool _closed = false;
 
-  /// 当前队列长度。
+  /// Number of jobs currently waiting to execute.
   int get length => _queue.length;
 
-  /// 是否正在处理。
-  bool get isProcessing => _isProcessing;
+  /// Whether a job is executing.
+  bool get isProcessing => _processing;
 
-  /// Completes after the active job and all queued jobs have settled.
-  ///
-  /// Adapter replacement and unbinding use this barrier so an active print
-  /// cannot continue on a disposed connection or split across two adapters.
-  Future<void> waitUntilIdle() {
-    if (!_isProcessing && _queue.isEmpty) return Future<void>.value();
-    final completer = Completer<void>();
-    _idleWaiters.add(completer);
-    return completer.future;
-  }
-
-  /// 入队一个打印任务。
-  Future<KoiPrintResult> enqueue(KoiPrintJob job) async {
-    final completer = Completer<KoiPrintResult>();
-
-    _queue.add(
-      KoiPrintJob(
+  /// Adapts a legacy job to the unified request pipeline.
+  Future<KoiPrintResult> enqueue(
+    KoiPrintJob job, {
+    KoiPrinterProfile? profile,
+  }) async {
+    final result = await submit(
+      KoiPrintRequest(
         documents: job.documents,
-        config: job.config,
-        copies: job.copies,
-        onComplete: (result) {
-          try {
-            job.onComplete?.call(result);
-          } on Object catch (error) {
-            debugPrint('KoiPrintJobQueue: completion callback error: $error');
-          } finally {
-            if (!completer.isCompleted) completer.complete(result);
-          }
-        },
+        options: KoiPrintOptions(
+          copies: job.copies,
+          protocol: job.config.renderer.protocol,
+          qrStrategy: job.config.renderer.qrStrategy,
+          paperSize: job.config.paperSize,
+          cutBehavior: job.config.cutBehavior,
+        ),
       ),
+      profile: profile,
     );
-
-    if (!_isProcessing) {
-      unawaited(_processQueue());
-    }
-
-    return completer.future;
-  }
-
-  /// 处理队列中的任务。
-  Future<void> _processQueue() async {
-    _isProcessing = true;
-
-    try {
-      while (_queue.isNotEmpty) {
-        final job = _queue.removeFirst();
-        final result = await _executeJob(job);
-        _notifyCompletion(job, result);
-
-        // 仅在后续还有任务时才延迟, 避免最后一个任务产生孤儿定时器。
-        if (_queue.isNotEmpty) {
-          final delay = _delayForProfile(job.config.delayProfile);
-          if (delay > Duration.zero) {
-            await Future<void>.delayed(delay);
-          }
-        }
-      }
-    } finally {
-      _isProcessing = false;
-      if (_queue.isNotEmpty) {
-        unawaited(_processQueue());
-      } else {
-        _completeIdleWaiters();
-      }
-    }
-  }
-
-  void _notifyCompletion(KoiPrintJob job, KoiPrintResult result) {
     try {
       job.onComplete?.call(result);
     } on Object catch (error) {
-      debugPrint('KoiPrintJobQueue: completion callback error: $error');
+      debugPrint('KoiPrintJobQueue completion callback failed: $error');
+    }
+    return result;
+  }
+
+  /// Validates and snapshots the request before scheduling transmission.
+  Future<KoiPrintResult> submit(
+    KoiPrintRequest request, {
+    KoiPrinterProfile? profile,
+    KoiCommandRenderer? renderer,
+    KoiCutBehavior? userCutBehavior,
+  }) async {
+    final target = adapter;
+    final options = request.options;
+    if (_closed || target == null || !target.isReady) {
+      return KoiPrintFailure(
+        error: '打印机未连接或尚未就绪',
+        errorCode: 'disconnected',
+        jobId: request.jobId,
+      );
+    }
+    try {
+      if (options.copies <= 0 ||
+          request.documents.isEmpty ||
+          options.executionTimeout <= Duration.zero) {
+        throw const FormatException(
+          'A job needs documents and positive copies',
+        );
+      }
+      final ticketJob = request.documents.first is KoiTicketDocument;
+      if (request.documents.any(
+        (doc) => (doc is KoiTicketDocument) != ticketJob,
+      )) {
+        return KoiPrintFailure(
+          error: 'A job cannot mix ticket and label documents',
+          errorCode: 'validation',
+          jobId: request.jobId,
+          diagnostics: const [
+            KoiDiagnostic(
+              'protocolMismatch',
+              'One job requires one document type',
+              path: 'documents',
+              property: 'documentType',
+            ),
+          ],
+        );
+      }
+      final chunks = <List<List<int>>>[];
+      final diagnostics = <KoiDiagnostic>[];
+      for (
+        var documentIndex = 0;
+        documentIndex < request.documents.length;
+        documentIndex++
+      ) {
+        final source = request.documents[documentIndex];
+        // JSON cloning snapshots nested lists and image bytes before any await.
+        var doc = koiSnapshotDocument(source);
+        final expansion = const KoiTemplateEngine().expand(doc, request.data);
+        if (expansion.diagnostics.any((d) => d.isError)) {
+          return KoiPrintFailure(
+            error: expansion.diagnostics.join('\n'),
+            errorCode: 'template',
+            jobId: request.jobId,
+            diagnostics: expansion.diagnostics,
+          );
+        }
+        doc = expansion.document;
+        final protocol =
+            options.protocol ??
+            (doc is KoiTicketDocument
+                ? KoiCommandProtocol.escPos
+                : profile?.protocols
+                          .where((p) => p != KoiCommandProtocol.escPos)
+                          .firstOrNull ??
+                      KoiCommandProtocol.tspl);
+        if ((protocol == KoiCommandProtocol.escPos) !=
+            (doc is KoiTicketDocument)) {
+          return KoiPrintFailure(
+            error: 'Document is incompatible with $protocol',
+            errorCode: 'validation',
+            jobId: request.jobId,
+            diagnostics: [
+              KoiDiagnostic(
+                'protocolMismatch',
+                'Document type disagrees with protocol',
+                path: 'documents[$documentIndex]',
+                property: 'protocol',
+              ),
+            ],
+          );
+        }
+        if (profile != null && !profile.protocols.contains(protocol)) {
+          throw const FormatException(
+            'Profile does not support the requested protocol',
+          );
+        }
+        if (doc is KoiTicketDocument) {
+          doc = doc.copyWith(
+            elements: doc.elements.map((element) {
+              if (element is! KoiQrCodeElement) return element;
+              final encoding =
+                  options.qrEncoding ??
+                  (element.encodingExplicit
+                      ? element.encoding
+                      : profile?.qrEncoding);
+              return encoding == null
+                  ? element
+                  : element.copyWith(encoding: encoding);
+            }).toList(),
+          );
+          doc = doc.copyWith(
+            paperSize:
+                options.paperSize ??
+                (doc.paperSizeExplicit || profile == null
+                    ? doc.paperSize
+                    : KoiPaperSize(
+                        widthMm: profile.paperWidthMm,
+                        widthDots: profile.dotsPerLine,
+                        dpi: profile.dpi,
+                      )),
+          );
+          final explicitCut = doc.elements.any(
+            (element) => element is KoiCutElement,
+          );
+          final cut =
+              options.cutBehavior ?? (explicitCut ? null : userCutBehavior);
+          if (profile?.supportsCut == false &&
+              (options.cutBehavior == null
+                  ? explicitCut
+                  : options.cutBehavior != KoiCutBehavior.noCut)) {
+            throw const FormatException(
+              'Explicit cut on a printer without cutter',
+            );
+          }
+          if (profile?.supportsCut == false &&
+              cut != null &&
+              cut != KoiCutBehavior.noCut) {
+            diagnostics.add(
+              const KoiDiagnostic(
+                'cutOmitted',
+                'Automatic cut omitted because this printer has no cutter',
+                property: 'cutBehavior',
+                isError: false,
+              ),
+            );
+          }
+          var elements = doc.elements;
+          if (cut != null) {
+            elements = elements.where((e) => e is! KoiCutElement).toList();
+            if ((cut == KoiCutBehavior.cutPerCopy ||
+                    cut == KoiCutBehavior.cutAtEnd &&
+                        documentIndex == request.documents.length - 1) &&
+                profile?.supportsCut != false) {
+              elements.add(const KoiCutElement());
+            }
+          }
+          doc = doc.copyWith(elements: elements);
+          if (profile != null &&
+              doc.paperSize.widthDots > profile.dotsPerLine) {
+            throw const FormatException(
+              'Document exceeds printer printable width',
+            );
+          }
+        }
+        if (doc is KoiLabelDocument) {
+          final explicitCut = doc.elements.any(
+            (element) => element is KoiLabelCutElement,
+          );
+          final cut =
+              options.cutBehavior ?? (explicitCut ? null : userCutBehavior);
+          if (profile?.supportsCut == false &&
+              (options.cutBehavior == null
+                  ? explicitCut
+                  : options.cutBehavior != KoiCutBehavior.noCut)) {
+            throw const FormatException(
+              'Explicit cut on a printer without cutter',
+            );
+          }
+          if (cut != null) {
+            final elements = doc.elements
+                .where((element) => element is! KoiLabelCutElement)
+                .toList();
+            if ((cut == KoiCutBehavior.cutPerCopy ||
+                    cut == KoiCutBehavior.cutAtEnd &&
+                        documentIndex == request.documents.length - 1) &&
+                profile?.supportsCut != false) {
+              elements.add(const KoiLabelCutElement());
+            }
+            if (cut != KoiCutBehavior.noCut && profile?.supportsCut == false) {
+              diagnostics.add(
+                const KoiDiagnostic(
+                  'cutOmitted',
+                  'Automatic label cut omitted: printer has no cutter',
+                  property: 'cutBehavior',
+                  isError: false,
+                ),
+              );
+            }
+            doc = doc.copyWith(elements: elements);
+          }
+        }
+        if (renderer != null && renderer.protocol != protocol) {
+          throw const FormatException(
+            'Renderer protocol disagrees with request',
+          );
+        }
+        final normalized = normalizeKoiPrintDocumentCopies(doc);
+        final output = (renderer ?? KoiPrinterFactory.createRenderer(protocol))
+            .render(
+              normalized,
+              qrStrategy: options.qrStrategy,
+              context: KoiRenderContext(qrStrategy: profile?.bestQrStrategy),
+            );
+        if (!output.isValid) {
+          return KoiPrintFailure(
+            error: output.diagnostics.join('\n'),
+            errorCode: 'validation',
+            jobId: request.jobId,
+            diagnostics: output.diagnostics,
+          );
+        }
+        diagnostics.addAll(output.diagnostics);
+        chunks.add(output.chunks);
+      }
+      final pending = _PendingJob(
+        request,
+        target,
+        target.sessionId,
+        List.unmodifiable(chunks),
+        diagnostics,
+      );
+      _queue.add(pending);
+      if (!_processing) unawaited(_process());
+      return await pending.complete.future;
+    } on Object catch (error) {
+      return KoiPrintFailure(
+        error: error.toString(),
+        errorCode: 'validation',
+        jobId: request.jobId,
+      );
     }
   }
 
-  /// 执行单个打印任务。
-  Future<KoiPrintResult> _executeJob(KoiPrintJob job) async {
-    final currentAdapter = adapter;
-    if (currentAdapter == null || !currentAdapter.isReady) {
-      return const KoiPrintFailure(error: '打印机未连接');
-    }
-
+  Future<void> _process() async {
+    _processing = true;
     try {
-      final renderer = KoiPrinterFactory.createRenderer(
-        job.config.renderer.protocol,
-        qrStrategy: job.config.renderer.qrStrategy,
-      );
-
-      var totalBytes = 0;
-
-      for (var copy = 0; copy < job.copies; copy++) {
-        for (final doc in job.documents) {
-          final chunks = renderer.render(normalizeKoiPrintDocumentCopies(doc));
-          await currentAdapter.sendChunks(chunks);
-          totalBytes += chunks.fold<int>(0, (sum, chunk) => sum + chunk.length);
+      while (_queue.isNotEmpty) {
+        final job = _queue.removeFirst();
+        _active = job;
+        final clock = Stopwatch()..start();
+        var sent = 0;
+        var attempted = false;
+        try {
+          if (job.cancelled || _closed) {
+            throw const KoiConnectionException(
+              code: KoiConnectionErrorCode.cancelled,
+              operation: 'job',
+              message: 'Job cancelled',
+            );
+          }
+          for (var copy = 0; copy < job.request.options.copies; copy++) {
+            if (job.cancelled ||
+                job.adapter.sessionId != job.sessionId ||
+                !job.adapter.isReady) {
+              throw const KoiConnectionException(
+                code: KoiConnectionErrorCode.cancelled,
+                operation: 'job',
+                message: 'Target session changed',
+              );
+            }
+            for (final document in job.chunks) {
+              if (job.cancelled || job.adapter.sessionId != job.sessionId) {
+                throw StateError('Session changed');
+              }
+              job.started = true;
+              attempted = true;
+              final remaining =
+                  job.request.options.executionTimeout - clock.elapsed;
+              if (remaining <= Duration.zero) {
+                throw TimeoutException('Job execution deadline');
+              }
+              await Future.any<void>([
+                job.adapter.sendChunks(document),
+                job.cancelSignal.future.then(
+                  (_) => throw const KoiConnectionException(
+                    code: KoiConnectionErrorCode.cancelled,
+                    operation: 'job',
+                    message: 'Job cancelled',
+                  ),
+                ),
+              ]).timeout(
+                remaining,
+                onTimeout: () {
+                  unawaited(
+                    job.adapter.disconnect().catchError((Object _) {}),
+                  );
+                  throw TimeoutException('Job execution deadline');
+                },
+              );
+              sent += document.fold<int>(0, (s, c) => s + c.length);
+              if (job.cancelled) {
+                throw const KoiConnectionException(
+                  code: KoiConnectionErrorCode.cancelled,
+                  operation: 'job',
+                  message: 'Job cancelled during transfer',
+                );
+              }
+            }
+          }
+          job.complete.complete(
+            KoiPrintSuccess(
+              bytesSent: sent,
+              jobId: job.request.jobId,
+              diagnostics: job.diagnostics,
+            ),
+          );
+        } on Object catch (error) {
+          final cancelled =
+              job.cancelled ||
+              error is KoiConnectionException &&
+                  error.code == KoiConnectionErrorCode.cancelled;
+          job.complete.complete(
+            KoiPrintFailure(
+              error: error.toString(),
+              errorCode: cancelled ? 'cancelled' : 'transport',
+              jobId: job.request.jobId,
+              bytesSent:
+                  sent +
+                  (error is KoiConnectionException ? error.bytesSent : 0),
+              mayHavePrinted:
+                  attempted ||
+                  error is KoiConnectionException && error.mayHavePrinted,
+              isRetryable: !attempted,
+              cancelled: cancelled,
+            ),
+          );
+        } finally {
+          _active = null;
         }
       }
-
-      return KoiPrintSuccess(bytesSent: totalBytes);
-    } on Object catch (e, st) {
-      debugPrint('KoiPrintJobQueue: job error: $e\n$st');
-      return KoiPrintFailure(error: e.toString());
+    } finally {
+      _processing = false;
+      _notifyIdle();
     }
   }
 
-  /// 根据延迟配置计算任务间延迟。
-  /// 来源: 旧 XIIPrinterDelayConfig 的 delayed() 方法。
-  Duration _delayForProfile(KoiDelayProfile profile) {
-    return switch (profile) {
-      KoiDelayProfile.normal => const Duration(milliseconds: 20),
-      KoiDelayProfile.table2021 => const Duration(milliseconds: 200),
-      KoiDelayProfile.table2018 => const Duration(milliseconds: 500),
-    };
+  /// Cancels the matching job and disconnects an active partial transfer.
+  Future<void> cancel(String jobId) async {
+    for (final job in _queue.toList()) {
+      if (job.request.jobId == jobId) {
+        _queue.remove(job);
+        job.cancelled = true;
+        job.complete.complete(
+          KoiPrintFailure(
+            error: 'Job cancelled',
+            errorCode: 'cancelled',
+            jobId: jobId,
+            cancelled: true,
+          ),
+        );
+      }
+    }
+    final active = _active;
+    if (active != null && active.request.jobId == jobId) {
+      active.cancelled = true;
+      try {
+        await active.adapter.disconnect();
+      } finally {
+        if (!active.cancelSignal.isCompleted) active.cancelSignal.complete();
+      }
+    }
   }
 
-  /// 清空队列。
+  /// Cancels waiting jobs without silently losing their completion results.
   Future<List<KoiPrintResult>> clear() async {
-    final cancelled = <KoiPrintResult>[];
+    final results = <KoiPrintResult>[];
     while (_queue.isNotEmpty) {
       final job = _queue.removeFirst();
-      const result = KoiPrintFailure(error: '打印任务已取消');
-      cancelled.add(result);
-      _notifyCompletion(job, result);
+      final result = KoiPrintFailure(
+        error: 'Job cancelled',
+        errorCode: 'cancelled',
+        jobId: job.request.jobId,
+        cancelled: true,
+      );
+      job.complete.complete(result);
+      results.add(result);
     }
-    _completeIdleWaiters();
-    return cancelled;
+    _notifyIdle();
+    return results;
   }
 
-  void _completeIdleWaiters() {
-    if (_isProcessing || _queue.isNotEmpty) return;
-    final waiters = List<Completer<void>>.from(_idleWaiters);
-    _idleWaiters.clear();
-    for (final waiter in waiters) {
-      if (!waiter.isCompleted) waiter.complete();
+  /// Cancels waiting jobs and interrupts an active transfer without closing the
+  /// queue.
+  Future<void> interrupt() async {
+    await clear();
+    final active = _active;
+    if (active != null) await cancel(active.request.jobId);
+    await waitUntilIdle();
+  }
+
+  /// Stops new work and awaits cleanup of active resources.
+  Future<void> close() async {
+    _closed = true;
+    await clear();
+    final active = _active;
+    if (active != null) await cancel(active.request.jobId);
+    await waitUntilIdle();
+  }
+
+  /// Completes when all active and queued jobs have terminated.
+  Future<void> waitUntilIdle() {
+    if (!_processing && _queue.isEmpty) return Future.value();
+    final waiter = Completer<void>();
+    _idleWaiters.add(waiter);
+    return waiter.future;
+  }
+
+  void _notifyIdle() {
+    if (_processing || _queue.isNotEmpty) return;
+    for (final c in _idleWaiters) {
+      c.complete();
     }
+    _idleWaiters.clear();
   }
 }

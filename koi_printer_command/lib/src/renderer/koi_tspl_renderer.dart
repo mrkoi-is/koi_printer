@@ -1,24 +1,48 @@
-import 'dart:developer';
-
-import 'package:gbk_codec/gbk_codec.dart';
+import 'dart:convert';
 
 import 'package:image/image.dart' as img;
+import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
+import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_layout.dart';
+import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
 /// TSPL 指令渲染器。
 /// Converts [KoiLabelDocument] (positioned layout) into TSPL byte sequences.
 class KoiTsplRenderer implements KoiCommandRenderer {
   /// 创建 TSPL 渲染器实例。
-  const KoiTsplRenderer();
+  const KoiTsplRenderer({this.textEncoding = koiGbk});
+
+  /// Fallback encoder when the document has no code page declaration.
+  final Encoding textEncoding;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.tspl;
 
   @override
-  List<List<int>> render(
+  KoiRenderResult render(
+    KoiPrintDocument document, {
+    KoiRenderContext? context,
+    KoiQrRenderStrategy? qrStrategy,
+    int? dotsPerLine,
+  }) => koiCompile(
+    document,
+    protocol,
+    () =>
+        KoiTsplRenderer(
+          textEncoding: koiLabelEncoding(document, fallback: textEncoding),
+        )._render(
+          document,
+          qrStrategy: qrStrategy ?? context?.qrStrategy,
+          dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+        ),
+    dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+  );
+
+  List<List<int>> _render(
     KoiPrintDocument document, {
     KoiQrRenderStrategy? qrStrategy,
     int? dotsPerLine,
@@ -148,21 +172,54 @@ class KoiTsplRenderer implements KoiCommandRenderer {
             ),
           );
         case KoiLabelBlockTextElement():
-          final parts = [
-            'BLOCK ${element.x}',
-            '${element.y}',
-            '${element.width}',
-            '${element.height}',
-            '"${element.font}"',
-            '${element.rotation}',
-            '${element.xScale}',
-            '${element.yScale}',
-            '${element.space}',
-            '${element.align}',
-            '${element.fit}',
-            '"${element.text}"',
-          ];
-          commands.add(_cmd(parts.join(',')));
+          if (element.text.contains('\n')) {
+            final lines = KoiLayoutPlanner.blockLines(
+              element.text,
+              element.width,
+              element.xScale,
+            );
+            final advance = 24 * element.yScale + element.space;
+            for (var row = 0; row < lines.length; row++) {
+              if ((row + 1) * advance > element.height) break;
+              final offset = row * advance;
+              final (x, y) = switch (element.rotation) {
+                90 => (element.x + offset, element.y),
+                180 => (element.x, element.y - offset),
+                270 => (element.x - offset, element.y),
+                _ => (element.x, element.y + offset),
+              };
+              commands.addAll(
+                _render(
+                  KoiLabelDocument(
+                    elements: [
+                      element.copyWith(
+                        text: lines[row],
+                        x: x,
+                        y: y,
+                        height: advance,
+                      ),
+                    ],
+                  ),
+                ),
+              );
+            }
+          } else {
+            final parts = [
+              'BLOCK ${element.x}',
+              '${element.y}',
+              '${element.width}',
+              '${element.height}',
+              '"${element.font}"',
+              '${element.rotation}',
+              '${element.xScale}',
+              '${element.yScale}',
+              '${element.space}',
+              '${element.align}',
+              '${element.fit}',
+              '"${element.text}"',
+            ];
+            commands.add(_cmd(parts.join(',')));
+          }
         case KoiLabelBeepElement():
           commands.add(_cmd('BEEP ${element.level},${element.interval}'));
         case KoiLabelCutElement():
@@ -194,8 +251,12 @@ class KoiTsplRenderer implements KoiCommandRenderer {
   /// TSPL BITMAP 指令。
   List<List<int>> _renderBitmap(KoiLabelImageElement element) {
     try {
-      var image = img.decodeImage(element.imageBytes);
-      if (image == null) return [];
+      var image = koiNormalizeImage(
+        element.imageBytes,
+        width: element.width,
+        threshold: element.threshold,
+        dither: element.ditherMode,
+      );
 
       if (element.width != null && image.width > element.width!) {
         image = img.copyResize(image, width: element.width);
@@ -204,10 +265,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
       img.grayscale(image);
 
       // 根据 ditherMode 选择二值化算法
-      final binaryPixels =
-          element.ditherMode == KoiImageDitherMode.floydSteinberg
-          ? _floydSteinbergDither(image, element.threshold)
-          : _thresholdDither(image, element.threshold);
+      final binaryPixels = _thresholdDither(image, element.threshold);
 
       final widthBytes = (image.width + 7) ~/ 8;
       final heightPx = image.height;
@@ -226,7 +284,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
         }
       }
 
-      final header = gbk_bytes.encode(
+      final header = koiGbk.encode(
         'BITMAP ${element.x},${element.y},$widthBytes,$heightPx,0,',
       );
       return [
@@ -234,8 +292,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
       ];
       // 位图解码可能抛出多种异常类型 (image, codec 等)，记录日志以保证打印流程不中断。
     } on Object catch (e, st) {
-      log('Image Decode Error: $e\n$st', name: 'KoiTsplRenderer', error: e);
-      return [];
+      Error.throwWithStackTrace(e, st);
     }
   }
 
@@ -253,48 +310,8 @@ class KoiTsplRenderer implements KoiCommandRenderer {
 
   /// Floyd-Steinberg 误差扩散二值化 — 适合照片、渐变图像。
   /// 行业标准算法: 将量化误差按 7/16, 3/16, 5/16, 1/16 分配到相邻像素。
-  List<bool> _floydSteinbergDither(img.Image image, [int threshold = 128]) {
-    final w = image.width;
-    final h = image.height;
-    // 使用 double 精度缓冲区存储误差传播后的灰度值
-    final buffer = List<double>.generate(
-      w * h,
-      (i) => image.getPixel(i % w, i ~/ w).luminance.toDouble(),
-    );
-
-    final result = List<bool>.filled(w * h, false);
-
-    for (var y = 0; y < h; y++) {
-      for (var x = 0; x < w; x++) {
-        final idx = y * w + x;
-        final oldVal = buffer[idx];
-        final newVal = oldVal < threshold.toDouble() ? 0.0 : 255.0;
-        result[idx] = newVal == 0.0; // 黑点 = true
-        final error = oldVal - newVal;
-
-        // 向右传播 7/16
-        if (x + 1 < w) {
-          buffer[idx + 1] += error * 7.0 / 16.0;
-        }
-        // 左下 3/16
-        if (x - 1 >= 0 && y + 1 < h) {
-          buffer[(y + 1) * w + (x - 1)] += error * 3.0 / 16.0;
-        }
-        // 正下 5/16
-        if (y + 1 < h) {
-          buffer[(y + 1) * w + x] += error * 5.0 / 16.0;
-        }
-        // 右下 1/16
-        if (x + 1 < w && y + 1 < h) {
-          buffer[(y + 1) * w + (x + 1)] += error * 1.0 / 16.0;
-        }
-      }
-    }
-
-    return result;
-  }
 
   List<int> _cmd(String command) {
-    return gbk_bytes.encode('$command\r\n');
+    return textEncoding.encode('$command\r\n');
   }
 }

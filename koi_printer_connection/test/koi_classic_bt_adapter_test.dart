@@ -104,6 +104,7 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 20));
 
     expect(transport.connectCalls, 2);
+    expect(transport.connections.first.closeCalls, 1);
     expect(adapter.isReady, isTrue);
   });
 
@@ -289,6 +290,7 @@ class FakeClassicConnection implements KoiClassicConnection {
   final writeValues = <List<int>>[];
   int inputListenCount = 0;
   int writes = 0;
+  int closeCalls = 0;
   bool connected = true;
   Future<void> Function(List<int> bytes)? onWrite;
 
@@ -310,9 +312,10 @@ class FakeClassicConnection implements KoiClassicConnection {
 
   @override
   Future<void> close() async {
+    closeCalls++;
     connected = false;
-    await responses.close();
-    await connectionStates.close();
+    if (!responses.isClosed) await responses.close();
+    if (!connectionStates.isClosed) await connectionStates.close();
   }
 
   Future<void> dispose() async {

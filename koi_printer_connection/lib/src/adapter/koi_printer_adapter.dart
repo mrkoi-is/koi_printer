@@ -5,6 +5,12 @@ import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
 
 /// 打印机硬件状态。
 enum KoiPrinterHardwareState {
+  /// A device error was reported.
+  error,
+
+  /// This protocol has no configured status query.
+  unsupported,
+
   /// 就绪 (正常)。
   ready,
 
@@ -22,17 +28,19 @@ enum KoiPrinterHardwareState {
 }
 
 /// 打印机连接适配器接口。
-/// Adapter interface for printer connections.
 ///
 /// 实现:
-/// - KoiBleAdapter — BLE (Bluetooth Low Energy)
+/// - KoiBleAdapter — BLE (低功耗蓝牙)
 /// - KoiNetworkAdapter — TCP/IP 网络
 /// - KoiClassicBtAdapter — 经典蓝牙 SPP
 ///
-/// USB is intentionally not implemented in 0.2.0.
+/// 注意: USB OTG 暂未在 0.3.0 版本中实现。
 abstract interface class KoiPrinterAdapter {
   /// 当前连接状态。
   KoiConnectionState get state;
+
+  /// Changes whenever a connection session is replaced or closed.
+  int get sessionId;
 
   /// 连接状态流。
   Stream<KoiConnectionState> get stateStream;

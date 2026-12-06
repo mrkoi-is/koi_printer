@@ -1,7 +1,6 @@
 import 'package:koi_printer/koi_printer.dart';
 
 /// 发货条目数据模型。
-/// Data model for a single school shipment entry.
 class ShipmentEntry {
   /// 创建发货条目。
   const ShipmentEntry({
@@ -33,7 +32,6 @@ class ShipmentEntry {
 }
 
 /// 发货批次数据 — 一个省份下所有学校的集合。
-/// Represents a full shipment batch for a single province/region.
 class ShipmentBatch {
   /// 创建发货批次。
   const ShipmentBatch({
@@ -45,21 +43,18 @@ class ShipmentBatch {
   /// 省份/地区名称 (如 "湖北省")。
   final String province;
 
-  /// 所有学校条目。
+  /// 该省份下的各校条目。
   final List<ShipmentEntry> entries;
 
-  /// 每箱平板数量 (用于计算箱数)。
+  /// 每箱默认装箱量 (默认 10 台/箱)。
   final int tabletsPerBox;
 
-  /// 平板总数。
+  /// 该批次所有学校的平板总数。
   int get totalTablets => entries.fold(0, (sum, e) => sum + e.tabletCount);
 
-  /// 总箱数。
+  /// 该批次的估计总箱数。
   int get totalBoxes =>
-      entries.fold(0, (sum, e) => sum + _boxCount(e.tabletCount));
-
-  /// 计算单个条目的箱数。
-  int _boxCount(int tablets) => (tablets / tabletsPerBox).ceil();
+      entries.fold(0, (sum, e) => sum + (e.tabletCount / tabletsPerBox).ceil());
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -67,7 +62,6 @@ class ShipmentBatch {
 // ═══════════════════════════════════════════════════════════
 
 /// 发货小票模板 — 连续打印所有学校的发货信息。
-/// Shipment ticket template that prints one receipt per school entry.
 ///
 /// 打印布局 (80mm 小票):
 /// ```text

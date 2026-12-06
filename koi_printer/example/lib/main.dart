@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/screens/koi_device_management_screen.dart';
+import 'package:koi_printer_example/src/screens/koi_remote_receiver_screen.dart';
 import 'package:koi_printer_example/src/screens/koi_shipment_screen.dart';
 import 'package:koi_printer_example/src/template/koi_templates.dart';
 import 'package:provider/provider.dart';
@@ -95,6 +96,15 @@ class _MainScreenState extends State<MainScreen> {
           const KoiDeviceManagementScreen(),
         ],
       ),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const KoiRemoteReceiverScreen(),
+          ),
+        ),
+        icon: const Icon(Icons.wifi),
+        label: const Text('接收打样'),
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _currentIndex,
         onDestinationSelected: (v) => setState(() => _currentIndex = v),
@@ -122,31 +132,57 @@ class _PreviewScreenState extends State<PreviewScreen> {
   KoiPrintConfig _config = const KoiPrintConfig();
   int _templateIndex = 0;
 
-  final List<(String, KoiPrintTemplate<dynamic>)> _templates = [
-    ('TMS 动态模板 (JSON+Engine)', const KoiDynamicTemplateDemo()),
-    ('寄件小票 (多联)', const KoiSenderTicketTemplate()),
-    ('到件小票', const KoiReceiverTicketTemplate()),
-    ('交接单', const KoiDeliveryNoteTemplate()),
-    ('寄存凭条', const KoiDepositTemplate()),
-    ('退款凭证', const KoiFinanceTicketTemplate(isPayment: true)),
-    ('收款凭证', const KoiFinanceTicketTemplate()),
-    ('功能测试页', const KoiTestTicketTemplate()),
-    ('寄件标签 (6种样式)', const KoiSenderLabelTemplate()),
+  final List<_PreviewTemplate> _templates = [
+    _PreviewTemplate.ticket(
+      'TMS 动态模板 (JSON+Engine)',
+      (config) => const KoiDynamicTemplateDemo().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '寄件小票 (多联)',
+      (config) => const KoiSenderTicketTemplate().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '到件小票',
+      (config) => const KoiReceiverTicketTemplate().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '交接单',
+      (config) => const KoiDeliveryNoteTemplate().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '寄存凭条',
+      (config) => const KoiDepositTemplate().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '退款凭证',
+      (config) => const KoiFinanceTicketTemplate(
+        isPayment: true,
+      ).build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '收款凭证',
+      (config) => const KoiFinanceTicketTemplate().build(_mockData, config),
+    ),
+    _PreviewTemplate.ticket(
+      '功能测试页',
+      (config) => const KoiTestTicketTemplate().build(null, config),
+    ),
+    _PreviewTemplate.label(
+      '寄件标签 (6种样式)',
+      (config) => const KoiSenderLabelTemplate().build(_mockData, config),
+    ),
   ];
 
   @override
   Widget build(BuildContext context) {
-    final templateTuple = _templates[_templateIndex];
-    final isLabel = templateTuple.$1.contains('标签');
+    final template = _templates[_templateIndex];
+    final isLabel = template.isLabel;
 
     // Auto-adjust layout mode based on template type selection
     final effectiveConfig = _config;
 
     // Generate documents from template
-    final template = templateTuple.$2;
-    final docs = (templateTuple.$1 == '功能测试页')
-        ? template.build(null, effectiveConfig)
-        : template.build(_mockData, effectiveConfig);
+    final docs = template.build(effectiveConfig);
 
     return Scaffold(
       appBar: AppBar(
@@ -318,7 +354,7 @@ class _PreviewScreenState extends State<PreviewScreen> {
                   (i) => DropdownMenuItem(
                     value: i,
                     child: Text(
-                      _templates[i].$1,
+                      _templates[i].name,
                       style: const TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -404,6 +440,16 @@ class _PreviewScreenState extends State<PreviewScreen> {
       ),
     );
   }
+}
+
+class _PreviewTemplate {
+  const _PreviewTemplate.ticket(this.name, this.build) : isLabel = false;
+
+  const _PreviewTemplate.label(this.name, this.build) : isLabel = true;
+
+  final String name;
+  final bool isLabel;
+  final List<KoiPrintDocument> Function(KoiPrintConfig config) build;
 }
 
 class EditorDemoScreen extends StatefulWidget {

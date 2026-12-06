@@ -1,23 +1,23 @@
 # Koi Printer 打印机生态系统
 
 [![CI](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml/badge.svg)](https://github.com/mrkoi-is/koi_printer/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage->90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Coverage](https://img.shields.io/badge/coverage_gate-90%25-brightgreen.svg)](https://github.com/mrkoi-is/koi_printer)
 [![Flutter](https://img.shields.io/badge/Flutter-3.47.2-blue.svg)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.13.2-blue.svg)](https://dart.dev)
-[![Version](https://img.shields.io/badge/version-0.2.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
+[![Version](https://img.shields.io/badge/version-0.3.0-orange.svg)](https://github.com/mrkoi-is/koi_printer)
 
-Koi Printer 是专为 Flutter / Dart 生态打造的现代化、工业级打印解决方案。致力于解决多协议兼容繁琐、连接碎片化、打印阻塞与数据撕裂、排版模板无法在线更新等行业痛点。
+Koi Printer 是专为 Flutter / Dart 生态打造的现代化、打印工具库。致力于解决多协议兼容繁琐、连接碎片化、打印阻塞与数据撕裂、排版模板无法在线更新等行业痛点。
 
 ---
 
 ## 核心特性
 
 - **模板与指令完全解耦**：采用声明式设计，业务层只需维护打印数据模型，渲染器负责转换为目标指令字节流。
-- **多协议全覆盖**：原生支持热敏小票协议 **ESC/POS**、标签面单协议 **TSPL** 以及便携式移动面单协议 **CPCL**。
-- **工业级传输适配**：支持低功耗蓝牙（**BLE**）、经典蓝牙（**Classic Bluetooth SPP / iOS MFi**）与局域网网络打印（**TCP/IP RAW**）。
+- **原生协议编码**：原生支持热敏小票协议 **ESC/POS**、标签面单协议 **TSPL** 以及便携式移动面单协议 **CPCL**。
+- **会话隔离传输适配**：支持低功耗蓝牙（**BLE**）、经典蓝牙（**Classic Bluetooth SPP / iOS MFi**）与局域网网络打印（**TCP/IP RAW**）。
 - **双通道独立调度**：小票机（Ticket）与标签机（Label）独立并发队列控制，互不影响；内置 `waitUntilIdle` 屏障与任务取消机制。
 - **所见即所得零代码编辑器**：提供面向运营与业务人员的可视化模板设计器，支持拖拽排版、数据字段动态绑定、双模式预览与真机打样。
-- **极高稳定性保障**：核心单测覆盖率 >90%，严格防御并发竞争、重连交错与打印份数重复计算等边缘场景。
+- **行为回归与质量门槛**：会话切换、超时、取消、协议字节、旧模板与编辑器流程均有回归；每包覆盖率门槛为 90%，设备实测单独记录。
 
 ---
 
@@ -51,6 +51,8 @@ graph TD
 
 ## 开发与快速开始
 
+贡献代码或文档前，可先阅读 [贡献者入门](CONTRIBUTING.md)，了解公开入口、最小复现、质量检查与验证边界。
+
 本项目依赖已锚定至 **Flutter 3.47.2 / Dart 3.13.2**，全仓库共享根目录单一 `pubspec.lock`。
 
 ### 1. 环境准备与依赖安装
@@ -66,6 +68,18 @@ fvm flutter pub get
 flutter pub get
 ```
 
+### 无硬件运行编辑器
+
+当前工作版本 0.3.0 尚未发布，先使用本仓库源码；直接从 hosted 安装 0.3.0 目前无法解析。完成根目录依赖安装后执行：
+
+```bash
+cd koi_printer_editor
+flutter build web --no-pub --target example/lib/main.dart
+python3 -m http.server 8080 --bind 127.0.0.1 --directory build/web
+```
+
+在本地浏览器打开 `http://127.0.0.1:8080`，从“模板大厅”加载“简单收据 (Demo)”，通过“配置测试数据 (Mock Data)”修改示例 JSON，再开启“预览 (假数据)”。这条路径不需要打印机。工作台采用三栏桌面布局，窄窗口会压缩画布；浏览器验收使用 1440×1000 视口。
+
 ### 2. 配置本地 Git Hooks
 
 为确保代码规范及 CI 顺利通过，请在克隆项目后配置 Git 预提交钩子（自动执行 `dart format` 与 `flutter analyze`）：
@@ -77,11 +91,8 @@ git config core.hooksPath .githooks
 ### 3. 运行完整测试套件
 
 ```bash
-# 验证代码格式与静态分析
-flutter analyze --no-fatal-infos
-
-# 运行各包单元测试
-flutter test --concurrency=1
+# 格式、静态分析、四包覆盖率及 SDK 示例测试
+python3 tool/run_quality.py --repeat 3
 ```
 
 ---
@@ -135,13 +146,13 @@ final ticketDoc = KoiTicketDocument(
 );
 
 // 任务自动加入队列，安全并发执行
-final result = await manager.printTicketDocument(
-  ticketDoc,
-  config: const KoiPrintConfig(copies: 1),
-);
+final result = await manager.submit(KoiPrintRequest(
+  documents: [ticketDoc],
+  options: const KoiPrintOptions(copies: 1),
+));
 
 if (result is KoiPrintSuccess) {
-  print('打印成功，共发送 ${result.bytesWritten} 字节');
+  print('已传输至打印机，共发送 ${result.bytesSent} 字节');
 }
 ```
 

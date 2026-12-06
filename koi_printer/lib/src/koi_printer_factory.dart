@@ -2,8 +2,6 @@ import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
 /// 打印机工厂 — 根据协议和连接类型自动选择 renderer + adapter。
-/// Factory that creates the correct renderer and adapter
-/// based on protocol and connection type.
 class KoiPrinterFactory {
   const KoiPrinterFactory._(); // coverage:ignore-line
 
@@ -28,7 +26,7 @@ class KoiPrinterFactory {
       KoiConnectionType.classicBluetooth => KoiClassicBtAdapter(),
       KoiConnectionType.network => KoiNetworkAdapter(),
       KoiConnectionType.usb => throw UnimplementedError(
-        'USB connections are not supported in koi_printer 0.2.0.',
+        'USB connections are not supported in koi_printer 0.3.0.',
       ),
     };
   }

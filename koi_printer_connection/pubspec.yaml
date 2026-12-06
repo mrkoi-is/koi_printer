@@ -2,7 +2,7 @@ name: koi_printer_connection
 description: >
   Printer connection adapters for koi_printer.
   Supports BLE, Classic Bluetooth, and TCP/IP.
-version: 0.2.0
+version: 0.3.0
 resolution: workspace
 
 workspace:
@@ -19,7 +19,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_classic_bluetooth: 1.2.0
-  koi_printer_command: ^0.2.0
+  koi_printer_command: ^0.3.0
   meta: ^1.17.0
   universal_ble: 2.3.0
 

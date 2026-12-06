@@ -43,7 +43,7 @@ void main() {
       state.loadManifest(manifest, elements);
 
       expect(state.elements.length, 2);
-      expect(state.elements[0].id, 'e_0');
+      expect(state.elements[0].id, manifest.resolvedElementIds[0]);
       expect((state.elements[0].element as KoiTextElement).text, 'Hello');
     });
 

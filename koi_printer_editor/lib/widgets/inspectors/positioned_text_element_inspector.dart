@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
+import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 
 class PositionedTextElementInspector
     extends ElementInspectorBuilder<KoiPositionedTextElement> {
@@ -29,7 +30,7 @@ class PositionedTextElementInspector
               update(
                 context,
                 elementId,
-                KoiPositionedTextElement(
+                element.copyWith(
                   x: element.x,
                   y: element.y,
                   text: val,
@@ -48,7 +49,7 @@ class PositionedTextElementInspector
           Row(
             children: [
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.x.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -63,7 +64,7 @@ class PositionedTextElementInspector
                       update(
                         context,
                         elementId,
-                        KoiPositionedTextElement(
+                        element.copyWith(
                           x: x,
                           y: element.y,
                           text: element.text,
@@ -81,7 +82,7 @@ class PositionedTextElementInspector
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.y.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -96,7 +97,7 @@ class PositionedTextElementInspector
                       update(
                         context,
                         elementId,
-                        KoiPositionedTextElement(
+                        element.copyWith(
                           x: element.x,
                           y: y,
                           text: element.text,
@@ -119,7 +120,7 @@ class PositionedTextElementInspector
           Row(
             children: [
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.xScale.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -134,7 +135,7 @@ class PositionedTextElementInspector
                       update(
                         context,
                         elementId,
-                        KoiPositionedTextElement(
+                        element.copyWith(
                           x: element.x,
                           y: element.y,
                           text: element.text,
@@ -152,7 +153,7 @@ class PositionedTextElementInspector
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: TextFormField(
+                child: SyncedTextField(
                   initialValue: element.yScale.toString(),
                   keyboardType: TextInputType.number,
                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
@@ -167,7 +168,7 @@ class PositionedTextElementInspector
                       update(
                         context,
                         elementId,
-                        KoiPositionedTextElement(
+                        element.copyWith(
                           x: element.x,
                           y: element.y,
                           text: element.text,
@@ -186,27 +187,30 @@ class PositionedTextElementInspector
             ],
           ),
           const SizedBox(height: 16),
-          SwitchListTile(
-            title: const Text('加粗显示', style: TextStyle(fontSize: 14)),
-            value: element.bold,
-            contentPadding: EdgeInsets.zero,
-            onChanged: (val) {
-              update(
-                context,
-                elementId,
-                KoiPositionedTextElement(
-                  x: element.x,
-                  y: element.y,
-                  text: element.text,
-                  fontSize: element.fontSize,
-                  font: element.font,
-                  rotation: element.rotation,
-                  xScale: element.xScale,
-                  yScale: element.yScale,
-                  bold: val,
-                ),
-              );
-            },
+          Material(
+            type: MaterialType.transparency,
+            child: SwitchListTile(
+              title: const Text('加粗显示', style: TextStyle(fontSize: 14)),
+              value: element.bold,
+              contentPadding: EdgeInsets.zero,
+              onChanged: (val) {
+                update(
+                  context,
+                  elementId,
+                  element.copyWith(
+                    x: element.x,
+                    y: element.y,
+                    text: element.text,
+                    fontSize: element.fontSize,
+                    font: element.font,
+                    rotation: element.rotation,
+                    xScale: element.xScale,
+                    yScale: element.yScale,
+                    bold: val,
+                  ),
+                );
+              },
+            ),
           ),
         ],
       ),
