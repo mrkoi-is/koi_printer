@@ -48,6 +48,9 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final zplProfile = context.read<KoiPrinterManager>().profileDb?.findById(
+      exampleZplProfileId,
+    );
     return Scaffold(
       appBar: AppBar(title: const Text('打印机管理')),
       body: ListView(
@@ -80,6 +83,7 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
             ),
           _AddDeviceButton(
             onSelected: (type) => _addDevice(type, isLabel: true),
+            onAddZpl: zplProfile == null ? null : _addZplDevice,
           ),
         ],
       ),
@@ -104,14 +108,35 @@ class _KoiDeviceManagementScreenState extends State<KoiDeviceManagementScreen> {
 
     if (device == null || !mounted) return;
 
-    final bound = KoiBoundDevice(
-      name: device.name,
-      config: device.config ?? _defaultConfig(device, type),
+    await _saveDevice(
+      KoiDeviceInfo(
+        name: device.name,
+        config: device.config ?? _defaultConfig(device, type),
+      ),
+      isLabel: isLabel,
     );
+  }
 
+  Future<void> _addZplDevice() async {
+    final config = await showDialog<KoiNetworkConnectionConfig>(
+      context: context,
+      builder: (_) => const _ZplDeviceDialog(),
+    );
+    if (config == null || !mounted) return;
+    await _saveDevice(
+      KoiDeviceInfo(
+        name: config.deviceName,
+        config: config,
+        profileId: exampleZplProfileId,
+      ),
+      isLabel: true,
+    );
+  }
+
+  Future<void> _saveDevice(KoiDeviceInfo info, {required bool isLabel}) async {
+    final bound = KoiBoundDevice(name: info.name, config: info.config);
     final manager = context.read<KoiPrinterManager>();
     final storage = manager.storage;
-    final info = KoiDeviceInfo(name: bound.name, config: bound.config);
     final saved = await (isLabel
         ? storage.saveLabelPrinter(info)
         : storage.saveTicketPrinter(info));
@@ -208,6 +233,7 @@ class _DeviceTile extends StatelessWidget {
               final testConfig = examplePrintConfig(
                 const KoiPrintConfig(),
                 label: isLabel,
+                labelProfile: manager.labelProfile,
               );
               final docs = isLabel
                   ? const KoiSenderLabelTemplate().build({}, testConfig)
@@ -240,8 +266,9 @@ class _DeviceTile extends StatelessWidget {
 }
 
 class _AddDeviceButton extends StatelessWidget {
-  const _AddDeviceButton({required this.onSelected});
+  const _AddDeviceButton({required this.onSelected, this.onAddZpl});
   final ValueChanged<KoiConnectionType> onSelected;
+  final VoidCallback? onAddZpl;
 
   @override
   Widget build(BuildContext context) {
@@ -283,11 +310,90 @@ class _AddDeviceButton extends StatelessWidget {
                 onSelected(KoiConnectionType.network);
               },
             ),
+            if (onAddZpl case final addZpl?)
+              ListTile(
+                leading: const Icon(Icons.label_outline),
+                title: const Text('网络 ZPL II（203 dpi）'),
+                onTap: () {
+                  Navigator.pop(ctx);
+                  addZpl();
+                },
+              ),
           ],
         ),
       ),
     );
   }
+}
+
+class _ZplDeviceDialog extends StatefulWidget {
+  const _ZplDeviceDialog();
+
+  @override
+  State<_ZplDeviceDialog> createState() => _ZplDeviceDialogState();
+}
+
+class _ZplDeviceDialogState extends State<_ZplDeviceDialog> {
+  final _form = GlobalKey<FormState>();
+  late String _host;
+  late int _port;
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('网络 ZPL II 打印机'),
+    content: Form(
+      key: _form,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextFormField(
+            decoration: const InputDecoration(labelText: '主机名或 IP 地址'),
+            validator: (value) {
+              final host = value?.trim() ?? '';
+              return host.isEmpty || RegExp(r'[\s/]').hasMatch(host)
+                  ? '请输入主机名或 IP 地址'
+                  : null;
+            },
+            onSaved: (value) => _host = value!.trim(),
+          ),
+          TextFormField(
+            initialValue: '9100',
+            keyboardType: TextInputType.number,
+            decoration: const InputDecoration(labelText: 'TCP 端口'),
+            validator: (value) {
+              final port = int.tryParse(value?.trim() ?? '');
+              return port == null || port < 1 || port > 65535
+                  ? '请输入有效端口'
+                  : null;
+            },
+            onSaved: (value) => _port = int.parse(value!.trim()),
+          ),
+        ],
+      ),
+    ),
+    actions: [
+      TextButton(
+        onPressed: () => Navigator.pop(context),
+        child: const Text('取消'),
+      ),
+      FilledButton(
+        onPressed: () {
+          final form = _form.currentState!;
+          if (!form.validate()) return;
+          form.save();
+          Navigator.pop(
+            context,
+            KoiNetworkConnectionConfig(
+              deviceName: 'ZPL $_host',
+              host: _host,
+              port: _port,
+            ),
+          );
+        },
+        child: const Text('绑定打印机'),
+      ),
+    ],
+  );
 }
 
 // ── 数据模型 ──

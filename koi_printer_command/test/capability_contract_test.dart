@@ -31,6 +31,7 @@ void main() {
           ),
         ],
       ),
+      dotsPerLine: 5676, // Exact 253-character Code B width with quiet zones.
     );
     expect(output.isValid, isTrue);
     expect(

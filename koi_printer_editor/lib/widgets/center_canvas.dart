@@ -12,35 +12,31 @@ class CenterCanvas extends StatelessWidget {
     final state = context.watch<EditorState>();
 
     if (state.isPreviewMode) {
+      final document = state.document;
+      if (state.targetProtocol == KoiCommandProtocol.zpl &&
+          document is KoiLabelDocument) {
+        return _ZplLabelPreview(
+          document: document,
+          data: state.mockData,
+          bindingDiagnostics: state.manifest.bindingErrors,
+          paperWidthPx: state.paperWidthPx,
+        );
+      }
       try {
-        final doc = state.document;
         const engine = KoiTemplateEngine(allowUnresolved: true);
-        final expansion = engine.expand(doc, state.mockData);
+        final expansion = engine.expand(document, state.mockData);
         final expanded = expansion.document;
         final result = KoiPrinterFactory.createRenderer(state.targetProtocol)
             .render(expanded);
-        final diagnostics = [
-          ...state.manifest.bindingErrors,
-          ...expansion.diagnostics,
-          ...result.diagnostics,
-        ];
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              for (final diagnostic in diagnostics)
-                Text(
-                  diagnostic.toString(),
-                  style: const TextStyle(color: Colors.red),
-                ),
-              IgnorePointer(
-                child: KoiPreviewRenderer.build(
-                  document: expanded,
-                  paperWidthPx: state.paperWidthPx,
-                  fontFamily: 'SarasaMono',
-                ),
-              ),
-            ],
-          ),
+        return _buildPreview(
+          document: expanded,
+          diagnostics: [
+            ...state.manifest.bindingErrors,
+            ...expansion.diagnostics,
+            ...result.diagnostics,
+          ],
+          paperWidthPx: state.paperWidthPx,
+          protocol: state.targetProtocol,
         );
       } on Object catch (error) {
         return Center(child: Text('预览错误: $error'));
@@ -274,6 +270,119 @@ class CenterCanvas extends StatelessWidget {
   }
 }
 
+Widget _buildPreview({
+  required KoiPrintDocument? document,
+  required List<KoiDiagnostic> diagnostics,
+  required double paperWidthPx,
+  required KoiCommandProtocol protocol,
+}) => SingleChildScrollView(
+  child: Column(
+    children: [
+      for (final diagnostic in diagnostics)
+        Text(
+          diagnostic.toString(),
+          style: const TextStyle(color: Colors.red),
+        ),
+      if (document != null)
+        IgnorePointer(
+          child: KoiPreviewRenderer.build(
+            document: document,
+            paperWidthPx: paperWidthPx,
+            fontFamily: koiPrintingFontFamily,
+            labelProtocol: protocol,
+          ),
+        ),
+    ],
+  ),
+);
+
+typedef _ZplPreviewResult = ({
+  KoiLabelDocument? document,
+  List<KoiDiagnostic> diagnostics,
+});
+
+class _ZplLabelPreview extends StatefulWidget {
+  const _ZplLabelPreview({
+    required this.document,
+    required this.data,
+    required this.bindingDiagnostics,
+    required this.paperWidthPx,
+  });
+
+  final KoiLabelDocument document;
+  final Map<String, dynamic> data;
+  final List<KoiDiagnostic> bindingDiagnostics;
+  final double paperWidthPx;
+
+  @override
+  State<_ZplLabelPreview> createState() => _ZplLabelPreviewState();
+}
+
+class _ZplLabelPreviewState extends State<_ZplLabelPreview> {
+  late Future<_ZplPreviewResult> _preview;
+
+  @override
+  void initState() {
+    super.initState();
+    _preview = _prepare();
+  }
+
+  @override
+  void didUpdateWidget(_ZplLabelPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.document, widget.document) ||
+        !identical(oldWidget.data, widget.data)) {
+      _preview = _prepare();
+    }
+  }
+
+  Future<_ZplPreviewResult> _prepare() async {
+    const engine = KoiTemplateEngine(allowUnresolved: true);
+    const renderer = KoiZplRenderer();
+    final expansion = engine.expand(widget.document, widget.data);
+    final diagnostics = [...expansion.diagnostics];
+    if (diagnostics.any((diagnostic) => diagnostic.isError)) {
+      return (document: null, diagnostics: diagnostics);
+    }
+    final expanded = expansion.document as KoiLabelDocument;
+    diagnostics.addAll(renderer.validate(expanded, hostText: true));
+    if (diagnostics.any((diagnostic) => diagnostic.isError)) {
+      return (document: null, diagnostics: diagnostics);
+    }
+    try {
+      final document = await koiPrepareZplLabel(expanded);
+      final result = renderer.render(document);
+      diagnostics.addAll(result.diagnostics);
+      return (
+        document: result.isValid ? document : null,
+        diagnostics: diagnostics,
+      );
+    } on KoiZplPreparationException catch (error) {
+      return (document: null, diagnostics: [...diagnostics, error.diagnostic]);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<_ZplPreviewResult>(
+    future: _preview,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const Center(child: CircularProgressIndicator());
+      }
+      if (snapshot.hasError) {
+        return Center(child: Text('预览错误: ${snapshot.error}'));
+      }
+      final result = snapshot.requireData;
+      return _buildPreview(
+        document: result.document,
+        diagnostics: [...widget.bindingDiagnostics, ...result.diagnostics],
+        paperWidthPx: widget.paperWidthPx,
+        protocol: KoiCommandProtocol.zpl,
+      );
+    },
+  );
+}
+
 class _EditableElementWrap extends StatelessWidget {
   const _EditableElementWrap({
     required this.element,
@@ -312,7 +421,7 @@ class _EditableElementWrap extends StatelessWidget {
     final renderWidget = KoiPreviewRenderer.build(
       document: mockDoc,
       paperWidthPx: state.paperWidthPx,
-      fontFamily: 'SarasaMono',
+      fontFamily: koiPrintingFontFamily,
     );
 
     var child = renderWidget;
@@ -367,7 +476,7 @@ class _EditableElementWrap extends StatelessWidget {
                   final innerRender = KoiPreviewRenderer.build(
                     document: mockInnerDoc,
                     paperWidthPx: state.paperWidthPx,
-                    fontFamily: 'SarasaMono',
+                    fontFamily: koiPrintingFontFamily,
                   );
                   if (innerRender is Container && innerRender.child is Column) {
                     final col = innerRender.child! as Column;

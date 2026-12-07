@@ -582,7 +582,10 @@ void main() {
 
       // Use label document since TSPL renders labels
       const doc = KoiLabelDocument(
-        elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiPositionedTextElement(x: 0, y: 0, text: 'Label'),
+        ],
       );
       final result = await service.print(doc);
       expect(
@@ -612,7 +615,10 @@ void main() {
       );
 
       const doc = KoiLabelDocument(
-        elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiPositionedTextElement(x: 0, y: 0, text: 'Label'),
+        ],
       );
       final result = await service.print(doc);
       expect(
@@ -1069,7 +1075,10 @@ void main() {
       );
 
       const doc = KoiLabelDocument(
-        elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiPositionedTextElement(x: 0, y: 0, text: 'Label'),
+        ],
       );
       final result = await manager.printLabelDocument(
         doc,
@@ -1221,7 +1230,10 @@ class _TestLabelTemplate implements KoiLabelTemplate<String> {
   List<KoiLabelDocument> build(String data, KoiPrintConfig config) {
     return [
       const KoiLabelDocument(
-        elements: [KoiLabelSetupElement(widthMm: 60, heightMm: 40)],
+        elements: [
+          KoiLabelSetupElement(widthMm: 60, heightMm: 40),
+          KoiPositionedTextElement(x: 0, y: 0, text: 'Label'),
+        ],
       ),
     ];
   }

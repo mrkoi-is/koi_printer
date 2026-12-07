@@ -16,6 +16,7 @@
   - **ESC/POS**：热敏小票机通用协议（支持主流爱普生、芯烨、佳博、商米等设备），涵盖切刀、蜂鸣、钱箱、二维码多策略等指令。
   - **TSPL**：工业级标签打印机协议（如 TSC、芯烨标签机等），支持点阵定位、矩形框、反显、条形码、二维码与多级位图二值化。
   - **CPCL**：移动便携面单协议（如 Zebra 斑马、汉印等），支持动态换行、多字体缩放及移动单据排版。
+  - **ZPL II** 支持物流标签分页、条码、二维码、PDF417、图形及单色位图。Flutter SDK 可将中文转成位图后交给纯 Dart 渲染器。
 - **高级图像二值化**：支持普通灰度阈值二值化（Threshold Dither）与 Floyd-Steinberg 误差扩散抖动算法（Floyd-Steinberg Dither），显著提升热敏照片与图像打印质感。
 - **声明式文档模型**：统一的 `KoiTicketDocument`（小票流式布局）与 `KoiLabelDocument`（标签绝对坐标布局）。
 - **双向 JSON 序列化**：全套元素支持与 JSON 互相转换，方便从云端直接下发模板格式，支持动态 OTA 排版。
@@ -45,6 +46,11 @@ koi_printer_command/
 ---
 
 ## 快速使用
+
+ZPL 标签使用 `KoiZplRenderer().render(labelDoc)`。提供一个首部标签设置，按目标
+打印头分辨率配置 203 或 300 dpi。对 Unicode 或加粗文本，先使用 Flutter SDK
+的 `koiPrepareZplLabel` 处理已展开标签，或提供预先渲染的单色图片。
+[ZPL 元素能力表](../docs/remediation/0.3.0/CAPABILITIES.md#zpl-ii-物流标签)
 
 ### 1. 渲染 ESC/POS 小票
 

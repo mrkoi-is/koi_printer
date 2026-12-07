@@ -1,7 +1,7 @@
 /// koi_printer_command — 打印文档模型 + 指令渲染器。
 ///
 /// 小票文档 ([KoiTicketDocument]) → [KoiEscPosRenderer]
-/// 标签文档 ([KoiLabelDocument]) → [KoiTsplRenderer] / [KoiCpclRenderer]
+/// 标签文档 ([KoiLabelDocument]) → [KoiTsplRenderer] / [KoiCpclRenderer] / [KoiZplRenderer]
 library;
 
 import 'package:koi_printer_command/koi_printer_command.dart'
@@ -10,7 +10,8 @@ import 'package:koi_printer_command/koi_printer_command.dart'
         KoiEscPosRenderer,
         KoiLabelDocument,
         KoiTicketDocument,
-        KoiTsplRenderer;
+        KoiTsplRenderer,
+        KoiZplRenderer;
 
 // 调试与反汇编
 export 'src/debug/koi_escpos_disassembler.dart';
@@ -28,9 +29,11 @@ export 'src/renderer/koi_codepage.dart' show koiLabelEncoding;
 export 'src/renderer/koi_command_renderer.dart';
 export 'src/renderer/koi_cpcl_renderer.dart';
 export 'src/renderer/koi_esc_pos_renderer.dart';
+export 'src/renderer/koi_label_pages.dart';
 export 'src/renderer/koi_layout.dart';
 export 'src/renderer/koi_render_result.dart';
 export 'src/renderer/koi_tspl_renderer.dart';
+export 'src/renderer/koi_zpl_renderer.dart';
 export 'src/serialization/koi_json_serialization.dart';
 // 状态查询
 export 'src/status/koi_escpos_status_query.dart';

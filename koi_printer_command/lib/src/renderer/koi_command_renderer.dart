@@ -1,5 +1,5 @@
 import 'package:koi_printer_command/koi_printer_command.dart'
-    show KoiCpclRenderer, KoiEscPosRenderer, KoiTsplRenderer;
+    show KoiCpclRenderer, KoiEscPosRenderer, KoiTsplRenderer, KoiZplRenderer;
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
@@ -10,6 +10,7 @@ import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 /// - [KoiEscPosRenderer] — ESC/POS 小票协议 (接受 KoiTicketDocument)
 /// - [KoiTsplRenderer] — TSPL 标签协议 (接受 KoiLabelDocument)
 /// - [KoiCpclRenderer] — CPCL 便携标签协议 (接受 KoiLabelDocument)
+/// - [KoiZplRenderer] — ZPL II label protocol (accepts KoiLabelDocument)
 abstract interface class KoiCommandRenderer {
   /// 该渲染器对应的协议类型。
   KoiCommandProtocol get protocol;

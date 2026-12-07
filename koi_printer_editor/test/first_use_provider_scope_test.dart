@@ -6,7 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> mountInsideHome(WidgetTester tester, EditorState state) async {
+Future<void> mountInsideHome(
+  WidgetTester tester,
+  EditorState state, {
+  Widget body = const TopToolbar(),
+}) async {
   tester.view.physicalSize = const Size(1800, 1200);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.resetPhysicalSize);
@@ -16,7 +20,7 @@ Future<void> mountInsideHome(WidgetTester tester, EditorState state) async {
     MaterialApp(
       home: ChangeNotifierProvider.value(
         value: state,
-        child: const Scaffold(body: TopToolbar()),
+        child: Scaffold(body: body),
       ),
     ),
   );
@@ -74,6 +78,53 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox.shrink());
     state.dispose();
+  });
+
+  testWidgets('ZPL selector wires the label preview and its diagnostics', (
+    tester,
+  ) async {
+    final state = EditorState(
+      initialElements: [
+        EditorElement(
+          id: 'setup',
+          element: const KoiLabelSetupElement(widthMm: 74, heightMm: 45),
+        ),
+        EditorElement(
+          id: 'box',
+          element: const KoiLabelBoxElement(x: 8, y: 8, width: 40, height: 20),
+        ),
+        EditorElement(id: 'beep', element: const KoiLabelBeepElement()),
+      ],
+    );
+    addTearDown(state.dispose);
+    await mountInsideHome(
+      tester,
+      state,
+      body: const Column(
+        children: [
+          TopToolbar(),
+          Expanded(child: CenterCanvas()),
+        ],
+      ),
+    );
+    final protocol = find.byType(DropdownButton<KoiCommandProtocol>);
+    await tester.tap(protocol);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('ZPL').last);
+    await tester.pumpAndSettle();
+    expect(state.targetProtocol, KoiCommandProtocol.zpl);
+
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('elements[2]'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.tap(protocol);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('TSPL').last);
+    await tester.pumpAndSettle();
+    expect(state.targetProtocol, KoiCommandProtocol.tspl);
+    expect(find.textContaining('unsupported at elements[2]'), findsNothing);
   });
 }
 

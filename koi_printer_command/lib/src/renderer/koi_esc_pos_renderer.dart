@@ -62,6 +62,7 @@ const List<int> _cmdFeedN = [_esc, 0x64]; // ESC d n
 
 // 左边距
 const List<int> _cmdLeftMargin = [_gs, 0x4C]; // GS L nL nH
+const List<int> _cmdPrintWidth = [_gs, 0x57]; // GS W nL nH
 
 // 代码页
 const List<int> _cmdCodePage = [_esc, 0x74]; // ESC t n
@@ -147,6 +148,8 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       ticketDoc.codePage.value,
     ];
 
+    final printWidth = ticketDoc.paperSize.widthDots;
+    var leftMargin = 0;
     for (final element in ticketDoc.elements) {
       switch (element) {
         case KoiTextElement():
@@ -158,6 +161,8 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
             element,
             effectiveQrStrategy,
             forceQrStrategy,
+            printWidth: printWidth,
+            leftMargin: leftMargin,
           );
           if (qrChunks.length == 1) {
             bytes.addAll(qrChunks.first);
@@ -169,7 +174,13 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
             chunks.addAll(qrChunks);
           }
         case KoiBarcodeElement():
-          bytes.addAll(_renderBarcode(element));
+          bytes.addAll(
+            _renderBarcode(
+              element,
+              printWidth: printWidth,
+              leftMargin: leftMargin,
+            ),
+          );
         case KoiTicketImageElement():
           bytes.addAll(_renderImage(element, ticketDoc.paperSize));
         case KoiDividerElement():
@@ -183,6 +194,7 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
         case KoiCashDrawerElement():
           bytes.addAll(_renderCashDrawer(element));
         case KoiLeftMarginElement():
+          leftMargin = element.dots.clamp(0, 65535);
           bytes.addAll(_renderLeftMargin(element));
         case KoiRawBytesElement():
           bytes.addAll(element.bytes);
@@ -250,8 +262,10 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   List<List<int>> _renderQrCode(
     KoiQrCodeElement element,
     KoiQrRenderStrategy profileStrategy,
-    bool forceQrStrategy,
-  ) {
+    bool forceQrStrategy, {
+    required int printWidth,
+    required int leftMargin,
+  }) {
     // 优先级: 元素级别显式指定 > profile 策略 > 默认
     final strategy = forceQrStrategy
         ? profileStrategy
@@ -261,12 +275,24 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
         : profileStrategy;
 
     return switch (strategy) {
-      KoiQrRenderStrategy.normal => [_qrNormal(element)],
-      KoiQrRenderStrategy.legend => _qrLegend(element),
+      KoiQrRenderStrategy.normal => [
+        _qrNormal(element, printWidth: printWidth, leftMargin: leftMargin),
+      ],
+      KoiQrRenderStrategy.legend => _qrLegend(
+        element,
+        printWidth: printWidth,
+        leftMargin: leftMargin,
+      ),
       KoiQrRenderStrategy.original => [_qrOriginal(element)],
       KoiQrRenderStrategy.zk => [_qrZk(element)],
       KoiQrRenderStrategy.img => [_qrAsImage(element)],
-      KoiQrRenderStrategy.barcode => [_qrAsBarcode(element)],
+      KoiQrRenderStrategy.barcode => [
+        _renderBarcode(
+          KoiBarcodeElement(data: element.data, align: element.align),
+          printWidth: printWidth,
+          leftMargin: leftMargin,
+        ),
+      ],
     };
   }
 
@@ -278,11 +304,18 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
 
   /// 标准 QR (GS ( k) — 大多数现代打印机。
   /// 来源: 旧 QRCode 类。
-  List<int> _qrNormal(KoiQrCodeElement element) {
+  List<int> _qrNormal(
+    KoiQrCodeElement element, {
+    required int printWidth,
+    required int leftMargin,
+  }) {
     final textBytes = _qrPayload(element);
     final dataLen = textBytes.length + 3;
+    final quiet = KoiLayoutPlanner.qrQuietZoneModules * element.size.value;
 
     return <int>[
+      ..._feedDots(quiet),
+      ..._symbolArea(printWidth, leftMargin, quiet: quiet),
       ..._alignCmd(element.align),
       ..._cmdQrHeader,
       0x03,
@@ -303,36 +336,39 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       0x50,
       0x30,
       ...textBytes,
-      ..._cmdQrHeader,
-      0x03,
-      0x00,
-      0x31,
-      0x52,
-      0x30,
+      // Function 182 sends a reply and belongs in a separate query, if used.
       ..._cmdQrHeader,
       0x03,
       0x00,
       0x31,
       0x51,
       0x30,
+      ..._symbolArea(printWidth, leftMargin),
+      ..._feedDots(quiet),
     ]
     // FN 167: 设置 QR 模块大小
     // FN 169: 设置纠错等级
     // FN 180: 存储数据
-    // FN 182: 获取大小信息
     // FN 181: 打印 QR 码
     ;
   }
 
   /// V1 老台式机 — 需分块发送 (partition)。
   /// 来源: 旧 QRCodeV1 类。
-  List<List<int>> _qrLegend(KoiQrCodeElement element) {
+  List<List<int>> _qrLegend(
+    KoiQrCodeElement element, {
+    required int printWidth,
+    required int leftMargin,
+  }) {
     final chunks = <List<int>>[];
     final textBytes = _qrPayload(element);
+    final quiet = KoiLayoutPlanner.qrQuietZoneModules * element.size.value;
 
     // 初始化
     chunks
       ..add([_esc, 0x40])
+      ..add(_feedDots(quiet))
+      ..add(_symbolArea(printWidth, leftMargin, quiet: quiet))
       // 设置 QR 大小
       ..add([_gs, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x43, element.size.value])
       // 设置纠错等级
@@ -369,13 +405,14 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       chunks.add(textBytes.sublist(i, end).toList());
     }
 
-    // 居中 + 获取大小 + 打印
+    // Keep the legacy partitioned print stream write-only.
     chunks
-      ..add([_esc, 0x61, 0x01])
-      ..add([_gs, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x52, 0x30])
+      ..add(_alignCmd(element.align))
       ..add([_gs, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x51, 0x30])
       // 重置
-      ..add([_gs, 0x40]);
+      ..add([_gs, 0x40])
+      ..add(_symbolArea(printWidth, leftMargin))
+      ..add(_feedDots(quiet));
 
     return chunks;
   }
@@ -460,18 +497,15 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     }
   }
 
-  /// 降级为条形码。
-  List<int> _qrAsBarcode(KoiQrCodeElement element) {
-    return _renderBarcode(
-      KoiBarcodeElement(data: element.data, align: element.align),
-    );
-  }
-
   // ══════════════════════════════════════════════════════════
   // 条码渲染
   // ══════════════════════════════════════════════════════════
 
-  List<int> _renderBarcode(KoiBarcodeElement element) {
+  List<int> _renderBarcode(
+    KoiBarcodeElement element, {
+    required int printWidth,
+    required int leftMargin,
+  }) {
     List<int> barcodeData = utf8.encode(element.data);
     final barcodeType = _barcodeTypeValue(element.type);
 
@@ -484,6 +518,11 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     }
 
     return <int>[
+      ..._symbolArea(
+        printWidth,
+        leftMargin,
+        quiet: KoiLayoutPlanner.barcodeQuietZoneDots(element),
+      ),
       ..._alignCmd(element.align),
       _gs,
       0x48,
@@ -502,6 +541,7 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       barcodeType,
       barcodeData.length,
       ...barcodeData,
+      ..._symbolArea(printWidth, leftMargin),
     ]
     // HRI 文字位置
     // HRI 字体选择
@@ -876,4 +916,13 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   List<int> _renderLeftMargin(KoiLeftMarginElement element) {
     return [..._cmdLeftMargin, ..._intLowHigh(element.dots.clamp(0, 65535), 2)];
   }
+
+  List<int> _symbolArea(int printWidth, int leftMargin, {int quiet = 0}) => [
+    ..._cmdLeftMargin,
+    ..._intLowHigh(leftMargin + quiet, 2),
+    ..._cmdPrintWidth,
+    ..._intLowHigh(printWidth - leftMargin - 2 * quiet, 2),
+  ];
+
+  static List<int> _feedDots(int dots) => [_esc, 0x4A, dots]; // ESC J n
 }

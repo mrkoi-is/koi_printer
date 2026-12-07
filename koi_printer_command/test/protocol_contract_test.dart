@@ -44,7 +44,10 @@ void main() {
         ],
       ),
     )..throwIfInvalid();
-    expect(result.last, contains(0x82));
+    final text = result.chunks.singleWhere(
+      (chunk) => latin1.decode(chunk).startsWith('TEXT '),
+    );
+    expect(text, contains(0x82));
   });
 
   for (final width in [1, 8, 9, 16, 576]) {
@@ -133,11 +136,16 @@ void main() {
           ],
         ),
       )..throwIfInvalid();
-      final payload = result.last;
+      final command = renderer.protocol == KoiCommandProtocol.cpcl
+          ? 'EG '
+          : 'BITMAP ';
+      final payload = result.chunks.singleWhere(
+        (chunk) => latin1.decode(chunk).startsWith(command),
+      );
       if (renderer.protocol == KoiCommandProtocol.cpcl) {
         expect(ascii.decode(payload), endsWith('00\r\n'));
       } else {
-        expect(payload[payload.length - 3], 0);
+        expect(payload[payload.length - 3], 0xff);
       }
     }
     final preview = koiPreviewImageData(png(8, 1), width: 16);

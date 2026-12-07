@@ -1,12 +1,12 @@
 import 'dart:convert';
 
-import 'package:image/image.dart' as img;
 import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
 import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_label_pages.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
@@ -14,10 +14,17 @@ import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 /// Converts [KoiLabelDocument] (positioned layout) into TSPL byte sequences.
 class KoiTsplRenderer implements KoiCommandRenderer {
   /// 创建 TSPL 渲染器实例。
-  const KoiTsplRenderer({this.textEncoding = koiGbk});
+  const KoiTsplRenderer({
+    this.textEncoding = koiGbk,
+    this.bitmapOneIsBlack = false,
+  });
 
   /// Fallback encoder when the document has no code page declaration.
   final Encoding textEncoding;
+
+  /// Enables the inverse of the standard TSC BITMAP polarity for compatible
+  /// firmware that prints dots for a set bit.
+  final bool bitmapOneIsBlack;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.tspl;
@@ -31,14 +38,23 @@ class KoiTsplRenderer implements KoiCommandRenderer {
   }) => koiCompile(
     document,
     protocol,
-    () =>
-        KoiTsplRenderer(
-          textEncoding: koiLabelEncoding(document, fallback: textEncoding),
-        )._render(
-          document,
-          qrStrategy: qrStrategy ?? context?.qrStrategy,
-          dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
-        ),
+    () {
+      final encoder = KoiTsplRenderer(
+        textEncoding: koiLabelEncoding(document, fallback: textEncoding),
+        bitmapOneIsBlack: bitmapOneIsBlack,
+      );
+      return [
+        for (final page in koiPlanLabelPages(
+          document as KoiLabelDocument,
+          protocol,
+        ))
+          ...encoder._render(
+            page,
+            qrStrategy: qrStrategy ?? context?.qrStrategy,
+            dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+          ),
+      ];
+    },
     dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
   );
 
@@ -68,7 +84,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
             )
             ..add(_cmd('DIRECTION ${element.direction.value}'));
           if (element.density != null) {
-            commands.add(_cmd('DENSITY ${element.density!.clamp(0, 15)}'));
+            commands.add(_cmd('DENSITY ${element.density}'));
           }
           if (element.speed != null) {
             commands.add(_cmd('SPEED ${element.speed}'));
@@ -78,8 +94,9 @@ class KoiTsplRenderer implements KoiCommandRenderer {
               _cmd('REFERENCE ${element.referenceX},${element.referenceY}'),
             );
           }
-          if (element.codepage != null) {
-            commands.add(_cmd('CODEPAGE ${element.codepage}'));
+          final codePage = koiTsplCodePage(textEncoding);
+          if (codePage != null) {
+            commands.add(_cmd('CODEPAGE $codePage'));
           }
           commands.add(_cmd('CLS'));
 
@@ -95,10 +112,15 @@ class KoiTsplRenderer implements KoiCommandRenderer {
           ];
           commands.add(_cmd(parts.join(',')));
         case KoiPositionedBarcodeElement():
+          final type = switch (element.type.toUpperCase()) {
+            'CODABAR' => 'CODA',
+            'I2OF5' || 'ITF' => '25',
+            final value => value,
+          };
           final parts = [
             'BARCODE ${element.x}',
             '${element.y}',
-            '"${element.type}"',
+            '"$type"',
             '${element.height}',
             '${element.readable}',
             '${element.rotation}',
@@ -143,11 +165,8 @@ class KoiTsplRenderer implements KoiCommandRenderer {
         case KoiLabelImageElement():
           commands.addAll(_renderBitmap(element));
         case KoiLabelPrintElement():
-          if (element.sets > 1) {
-            commands.add(_cmd('PRINT ${element.copies},${element.sets}'));
-          } else {
-            commands.add(_cmd('PRINT ${element.copies}'));
-          }
+          final copies = element.copies == 1 ? '' : ',${element.copies}';
+          commands.add(_cmd('PRINT ${element.sets}$copies'));
         case KoiLabelCircleElement():
           commands.add(
             _cmd(
@@ -172,7 +191,8 @@ class KoiTsplRenderer implements KoiCommandRenderer {
             ),
           );
         case KoiLabelBlockTextElement():
-          if (element.text.contains('\n')) {
+          final defaultFont = element.font.toUpperCase() == 'TSS24.BF2';
+          if (defaultFont && element.fit == 0 && element.text.contains('\n')) {
             final lines = KoiLayoutPlanner.blockLines(
               element.text,
               element.width,
@@ -217,12 +237,12 @@ class KoiTsplRenderer implements KoiCommandRenderer {
               '${element.space}',
               '${element.align}',
               '${element.fit}',
-              '"${element.text}"',
+              '"${element.text.replaceAll('\n', r'\[L]')}"',
             ];
             commands.add(_cmd(parts.join(',')));
           }
         case KoiLabelBeepElement():
-          commands.add(_cmd('BEEP ${element.level},${element.interval}'));
+          commands.add(_cmd('SOUND ${element.level},${element.interval}'));
         case KoiLabelCutElement():
           commands.add(_cmd('CUT'));
         case KoiLabelFeedElement():
@@ -251,66 +271,31 @@ class KoiTsplRenderer implements KoiCommandRenderer {
 
   /// TSPL BITMAP 指令。
   List<List<int>> _renderBitmap(KoiLabelImageElement element) {
-    try {
-      var image = koiNormalizeImage(
-        element.imageBytes,
-        width: element.width,
-        threshold: element.threshold,
-        dither: element.ditherMode,
-      );
-
-      if (element.width != null && image.width > element.width!) {
-        image = img.copyResize(image, width: element.width);
-      }
-
-      img.grayscale(image);
-
-      // 根据 ditherMode 选择二值化算法
-      final binaryPixels = _thresholdDither(image, element.threshold);
-
-      final widthBytes = (image.width + 7) ~/ 8;
-      final heightPx = image.height;
-
-      final bitmapData = <int>[];
-      for (var y = 0; y < heightPx; y++) {
-        for (var bx = 0; bx < widthBytes; bx++) {
-          var byte = 0;
-          for (var bit = 0; bit < 8; bit++) {
-            final px = bx * 8 + bit;
-            if (px < image.width && binaryPixels[y * image.width + px]) {
-              byte |= 0x80 >> bit;
-            }
-          }
-          bitmapData.add(byte);
+    final image = koiNormalizeImage(
+      element.imageBytes,
+      width: element.width,
+      threshold: element.threshold,
+      dither: element.ditherMode,
+    );
+    final widthBytes = (image.width + 7) ~/ 8;
+    final heightPx = image.height;
+    final whiteByte = bitmapOneIsBlack ? 0x00 : 0xff;
+    final bitmapData = List<int>.filled(widthBytes * heightPx, whiteByte);
+    for (var y = 0; y < heightPx; y++) {
+      for (var x = 0; x < image.width; x++) {
+        // The shared preprocessor produces black (0) or white (255).
+        if (image.getPixel(x, y).luminance == 0) {
+          bitmapData[y * widthBytes + (x ~/ 8)] ^= 0x80 >> (x % 8);
         }
       }
-
-      final header = koiGbk.encode(
-        'BITMAP ${element.x},${element.y},$widthBytes,$heightPx,0,',
-      );
-      return [
-        <int>[...header, ...bitmapData, 0x0D, 0x0A],
-      ];
-      // 位图解码可能抛出多种异常类型 (image, codec 等)，记录日志以保证打印流程不中断。
-    } on Object catch (e, st) {
-      Error.throwWithStackTrace(e, st);
     }
+    final header = ascii.encode(
+      'BITMAP ${element.x},${element.y},$widthBytes,$heightPx,0,',
+    );
+    return [
+      <int>[...header, ...bitmapData, 0x0D, 0x0A],
+    ];
   }
-
-  /// 简单阈值二值化 — 适合文字、条码、Logo。
-  List<bool> _thresholdDither(img.Image image, [int threshold = 128]) {
-    final result = List<bool>.filled(image.width * image.height, false);
-    for (var y = 0; y < image.height; y++) {
-      for (var x = 0; x < image.width; x++) {
-        final pixel = image.getPixel(x, y);
-        result[y * image.width + x] = pixel.luminance < threshold;
-      }
-    }
-    return result;
-  }
-
-  /// Floyd-Steinberg 误差扩散二值化 — 适合照片、渐变图像。
-  /// 行业标准算法: 将量化误差按 7/16, 3/16, 5/16, 1/16 分配到相邻像素。
 
   List<int> _cmd(String command) {
     return textEncoding.encode('$command\r\n');

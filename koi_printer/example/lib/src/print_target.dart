@@ -1,6 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer/koi_printer.dart';
 
+/// Explicitly selected profile for a ZPL II printer connected over TCP.
+const exampleZplProfileId = 'zpl_203_tcp';
+
 /// A role can still be connected to the old printer while a rebind is pending.
 /// Check both the saved selection and the live endpoint before using it.
 KoiPrinterAdapter? boundPrinter(
@@ -23,13 +26,20 @@ KoiPrinterAdapter? boundPrinter(
   return mapEquals(config.toMap(), resolved.toMap()) ? adapter : null;
 }
 
-/// These examples use TSPL labels without a cutter and ESC/POS receipts.
+/// Selects the example label protocol from the connected printer profile.
 KoiPrintConfig examplePrintConfig(
   KoiPrintConfig config, {
   required bool label,
-}) => config.copyWith(
-  renderer: config.renderer.copyWith(
-    protocol: label ? KoiCommandProtocol.tspl : KoiCommandProtocol.escPos,
-  ),
-  cutBehavior: label ? KoiCutBehavior.noCut : config.cutBehavior,
-);
+  KoiPrinterProfile? labelProfile,
+}) {
+  var protocol = KoiCommandProtocol.escPos;
+  if (label) {
+    protocol = labelProfile?.protocols.contains(KoiCommandProtocol.zpl) == true
+        ? KoiCommandProtocol.zpl
+        : KoiCommandProtocol.tspl;
+  }
+  return config.copyWith(
+    renderer: config.renderer.copyWith(protocol: protocol),
+    cutBehavior: label ? KoiCutBehavior.noCut : config.cutBehavior,
+  );
+}

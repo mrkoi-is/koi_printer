@@ -8,6 +8,40 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
+  testWidgets('prints preview rows on separate label canvases', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: KoiPreviewRenderer.build(
+            document: const KoiLabelDocument(
+              elements: [
+                KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+                KoiPositionedTextElement(x: 1, y: 1, text: 'Row A'),
+                KoiLabelPrintElement(),
+                KoiPositionedTextElement(x: 1, y: 1, text: 'Row B'),
+              ],
+            ),
+            paperWidthPx: 400,
+            labelProtocol: KoiCommandProtocol.cpcl,
+          ),
+        ),
+      ),
+    );
+    Stack labelCanvas(String text) => tester
+        .widgetList<Stack>(
+          find.ancestor(
+            of: find.text(text),
+            matching: find.byType(Stack),
+          ),
+        )
+        .first;
+    expect(labelCanvas('Row A'), isNot(same(labelCanvas('Row B'))));
+    expect(
+      tester.getTopLeft(find.text('Row B')).dy,
+      greaterThan(tester.getTopLeft(find.text('Row A')).dy),
+    );
+    expect(tester.takeException(), isNull);
+  });
   testWidgets('label QR module count follows the selected byte encoding', (
     tester,
   ) async {

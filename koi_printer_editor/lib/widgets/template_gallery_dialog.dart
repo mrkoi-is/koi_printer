@@ -137,7 +137,7 @@ class _TemplateGalleryDialogState extends State<TemplateGalleryDialog> {
                               child: KoiPreviewRenderer.build(
                                 document: m.document,
                                 paperWidthPx: 380,
-                                fontFamily: 'SarasaMono',
+                                fontFamily: koiPrintingFontFamily,
                               ),
                             ),
                           ),

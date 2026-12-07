@@ -50,12 +50,40 @@ void main() {
       expect(profile.dotsPerLine, 576);
       expect(profile.dpi, 203);
       expect(profile.supportsCut, true);
+      expect(profile.cpclLegacyCut, isFalse);
+      expect(profile.tsplBitmapOneIsBlack, isFalse);
       expect(profile.supportsQrCode, true);
       expect(profile.bestQrStrategy, KoiQrRenderStrategy.normal);
       expect(profile.supportsChinese, true);
       expect(profile.characteristicFilter, isNull);
       expect(profile.maxMtu, isNull);
       expect(profile.delayProfile, KoiDelayProfile.normal);
+    });
+
+    test('round trips opt-in printer protocol variations', () {
+      final profile = KoiPrinterProfile.fromJson({
+        'id': 'verified-firmware',
+        'name': 'Verified firmware',
+        'cpclLegacyCut': true,
+        'tsplBitmapOneIsBlack': true,
+      });
+      expect(profile.toJson()['cpclLegacyCut'], isTrue);
+      expect(profile.toJson()['tsplBitmapOneIsBlack'], isTrue);
+      final cpcl = KoiPrinterFactory.createRenderer(
+        KoiCommandProtocol.cpcl,
+        profile: profile,
+      ) as KoiCpclRenderer;
+      expect(cpcl.allowLegacyCut, isTrue);
+      final tspl = KoiPrinterFactory.createRenderer(
+        KoiCommandProtocol.tspl,
+        profile: profile,
+      ) as KoiTsplRenderer;
+      expect(tspl.bitmapOneIsBlack, isTrue);
+      expect(profile.copyWith(cpclLegacyCut: false).cpclLegacyCut, isFalse);
+      expect(
+        profile.copyWith(tsplBitmapOneIsBlack: false).tsplBitmapOneIsBlack,
+        isFalse,
+      );
     });
 
     test(

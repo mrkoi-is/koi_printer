@@ -52,7 +52,7 @@ class LabelForEachElementInspector
               ),
               const SizedBox(height: 12),
               const Text(
-                '从组件库添加循环内容。每一行使用相同坐标，如需逐张打印，请在循环末尾添加“触发打印”。',
+                '从组件库添加循环内容。在循环末尾加入“触发打印”后，每条数据会生成一张独立标签。',
                 style: TextStyle(fontSize: 12),
               ),
               TextButton(

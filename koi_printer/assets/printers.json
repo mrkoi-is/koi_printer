@@ -120,5 +120,20 @@
     "bestQrStrategy": "normal",
     "supportsChinese": true,
     "delayProfile": "normal"
+  },
+  {
+    "id": "zpl_203_tcp",
+    "name": "ZPL 203 dpi (TCP)",
+    "vendor": "Generic",
+    "protocols": ["zpl"],
+    "connections": ["network"],
+    "paperWidthMm": 104,
+    "dotsPerLine": 832,
+    "dpi": 203,
+    "supportsCut": false,
+    "supportsQrCode": true,
+    "bestQrStrategy": "normal",
+    "supportsChinese": false,
+    "delayProfile": "normal"
   }
 ]

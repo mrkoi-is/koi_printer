@@ -82,6 +82,7 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
       return;
     }
     final manifest = state.manifest;
+    final protocol = state.targetProtocol;
     final id = _pendingId ?? 'proof_${DateTime.now().microsecondsSinceEpoch}';
     setState(() {
       _busy = true;
@@ -97,7 +98,7 @@ class _RemotePrintDialogState extends State<RemotePrintDialog> {
       final result = await _client.send(
         uri,
         manifest,
-        protocol: state.targetProtocol,
+        protocol: protocol,
         queryOnly: query,
         requestId: id,
         onStatus: (status) {

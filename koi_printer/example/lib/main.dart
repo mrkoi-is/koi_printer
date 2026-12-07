@@ -41,7 +41,12 @@ void main() async {
   final prefs = KoiUserPreferences(sharedPrefs);
 
   // Initialize Printer Manager and Auto-Connect
-  final manager = KoiPrinterManager(storage: storage);
+  final bundledProfiles = KoiPrinterProfileDb();
+  await bundledProfiles.loadFromAsset();
+  final profiles = KoiPrinterProfileDb();
+  final zplProfile = bundledProfiles.findById(exampleZplProfileId);
+  if (zplProfile != null) profiles.addProfile(zplProfile);
+  final manager = KoiPrinterManager(storage: storage, profileDb: profiles);
   manager.startAutoConnect();
 
   runApp(
@@ -179,7 +184,11 @@ class _PreviewScreenState extends State<PreviewScreen> {
     final template = _templates[_templateIndex];
     final isLabel = template.isLabel;
 
-    final effectiveConfig = examplePrintConfig(_config, label: isLabel);
+    final effectiveConfig = examplePrintConfig(
+      _config,
+      label: isLabel,
+      labelProfile: context.watch<KoiPrinterManager>().labelProfile,
+    );
 
     // Generate documents from template
     final docs = template.build(effectiveConfig);
@@ -402,7 +411,8 @@ class _PreviewScreenState extends State<PreviewScreen> {
                                 effectiveConfig.paperSize == KoiPaperSize.mm80
                                 ? 576
                                 : 384, // 动态适配纸张真实点数
-                            fontFamily: 'SarasaMono', // 启用严格 1:2 等宽点阵渲染
+                            fontFamily: koiPrintingFontFamily,
+                            labelProtocol: effectiveConfig.renderer.protocol,
                           ),
                         ),
                       ],

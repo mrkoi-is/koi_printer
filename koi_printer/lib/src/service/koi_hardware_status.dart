@@ -35,7 +35,7 @@ Future<KoiHardwareStatus> koiQueryHardwareStatus(
     final offlineBytes = await adapter.sendAndReceive(
       KoiEscPosStatusQuery.queryOfflineCause(),
     );
-    if (offlineBytes.length != 1 || (offlineBytes.single & 0x93) != 0x12) {
+    if (!KoiEscPosStatusQuery.isStatusResponse(offlineBytes)) {
       return const KoiHardwareStatus(state: KoiPrinterHardwareState.unknown);
     }
     final status = KoiEscPosStatusQuery.parseOfflineCause(offlineBytes.single);
@@ -47,15 +47,21 @@ Future<KoiHardwareStatus> koiQueryHardwareStatus(
     final raw = List<int>.of(offlineBytes);
     if (status.errorOccurred) {
       faults.add('deviceError');
-      final errors = await adapter.sendAndReceive(
-        KoiEscPosStatusQuery.queryErrorStatus(),
-      );
-      raw.addAll(errors);
-      if (errors.length == 1) {
-        final parsed = KoiEscPosStatusQuery.parseErrorStatus(errors.single);
-        if (parsed.cutterError) faults.add('cutterError');
-        if (parsed.unrecoverableError) faults.add('unrecoverableError');
-        if (parsed.autoRecoverableError) faults.add('autoRecoverableError');
+      try {
+        final errors = await adapter.sendAndReceive(
+          KoiEscPosStatusQuery.queryErrorStatus(),
+        );
+        raw.addAll(errors);
+        if (KoiEscPosStatusQuery.isStatusResponse(errors)) {
+          final parsed = KoiEscPosStatusQuery.parseErrorStatus(errors.single);
+          if (parsed.recoverableError) faults.add('recoverableError');
+          if (parsed.cutterError) faults.add('cutterError');
+          if (parsed.unrecoverableError) faults.add('unrecoverableError');
+          if (parsed.autoRecoverableError) faults.add('autoRecoverableError');
+        }
+      } on Object {
+        // The first reply already established a fault. Missing details do not
+        // invalidate it.
       }
     }
     return KoiHardwareStatus(

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:barcode_widget/barcode_widget.dart';
+import 'package:koi_printer/src/preview/koi_zpl_label.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
@@ -19,14 +20,25 @@ import 'package:qr_flutter/qr_flutter.dart';
 class KoiPreviewRenderer {
   const KoiPreviewRenderer._(); // coverage:ignore-line
 
-  /// 构建预览 Widget。
+  /// 构建预览 Widget，按 [labelProtocol] 分隔多张结构化标签。
   static Widget build({
     required KoiPrintDocument document,
     required double paperWidthPx,
     Color backgroundColor = Colors.white,
     Color textColor = Colors.black,
     String? fontFamily,
+    KoiCommandProtocol labelProtocol = KoiCommandProtocol.tspl,
   }) {
+    if (labelProtocol == KoiCommandProtocol.zpl &&
+        document is KoiLabelDocument &&
+        document.elements.any(_needsHostText)) {
+      return _ZplTextPreview(
+        document: document,
+        paperWidthPx: paperWidthPx,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
+      );
+    }
     return switch (document) {
       KoiTicketDocument() => _buildFlowPreview(
         document,
@@ -35,14 +47,19 @@ class KoiPreviewRenderer {
         textColor: textColor,
         fontFamily: fontFamily ?? 'monospace',
       ),
-      KoiLabelDocument() => _buildPositionedPreview(
+      KoiLabelDocument() => _buildLabelPreview(
         document,
+        protocol: labelProtocol,
         paperWidthPx: paperWidthPx,
         backgroundColor: backgroundColor,
         textColor: textColor,
       ),
     };
   }
+
+  static bool _needsHostText(KoiLabelElement element) =>
+      element is KoiPositionedTextElement ||
+      element is KoiLabelBlockTextElement;
 
   // ═══════════════════════════════════════════════════════════
   // 流式布局预览 (ESC/POS 小票)
@@ -307,9 +324,10 @@ class KoiPreviewRenderer {
       errorCorrectLevel: _qrLevel(e.correction),
     );
     final size = e.size.value * code.moduleCount.toDouble();
+    final quiet = e.size.value * KoiLayoutPlanner.qrQuietZoneModules.toDouble();
     return Container(
       alignment: _align(e.align),
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: EdgeInsets.fromLTRB(quiet, quiet + 4, quiet, quiet + 4),
       child: QrImageView.withQr(
         qr: code,
         errorCorrectionLevel: _qrLevel(e.correction),
@@ -392,6 +410,7 @@ class KoiPreviewRenderer {
     required KoiImageDitherMode dither,
     int? width,
     double scale = 1,
+    Color? inkColor,
   }) {
     try {
       final image = koiPreviewImageData(
@@ -399,12 +418,15 @@ class KoiPreviewRenderer {
         width: width,
         threshold: threshold,
         dither: dither,
+        transparentPaper: inkColor != null,
       );
       return Image.memory(
         image.bytes,
         width: image.widthDots * scale,
         height: image.heightDots * scale,
         fit: BoxFit.contain,
+        color: inkColor,
+        colorBlendMode: inkColor == null ? null : BlendMode.srcIn,
       );
     } on Object catch (error) {
       return Text('图片无法预览: $error', style: const TextStyle(color: Colors.red));
@@ -485,11 +507,40 @@ class KoiPreviewRenderer {
   // 坐标定位预览 (TSPL/CPCL 标签)
   // ═══════════════════════════════════════════════════════════
 
+  static Widget _buildLabelPreview(
+    KoiLabelDocument document, {
+    required KoiCommandProtocol protocol,
+    required double paperWidthPx,
+    required Color backgroundColor,
+    required Color textColor,
+  }) {
+    Widget page(KoiLabelDocument label) => _buildPositionedPreview(
+      label,
+      paperWidthPx: paperWidthPx,
+      backgroundColor: backgroundColor,
+      textColor: textColor,
+      protocol: protocol,
+    );
+    if (document.elements.firstOrNull is! KoiLabelSetupElement ||
+        document.elements.whereType<KoiLabelSetupElement>().length != 1 ||
+        koiHasRawLabelPrint(document, protocol)) {
+      return page(document);
+    }
+    final pages = koiPlanLabelPages(document, protocol);
+    if (pages.length == 1) return page(pages.single);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 12,
+      children: pages.map(page).toList(),
+    );
+  }
+
   static Widget _buildPositionedPreview(
     KoiLabelDocument document, {
     required double paperWidthPx,
     required Color backgroundColor,
     required Color textColor,
+    required KoiCommandProtocol protocol,
   }) {
     var labelWidth = paperWidthPx;
     var labelHeight = paperWidthPx * 0.6;
@@ -505,15 +556,48 @@ class KoiPreviewRenderer {
     final setup = document.elements
         .whereType<KoiLabelSetupElement>()
         .firstOrNull;
-    final scale =
-        labelWidth / ((setup?.widthMm ?? 80) * (setup?.dpi ?? 203) / 25.4);
+    final dpi = setup?.dpi ?? 203;
+    final zpl = protocol == KoiCommandProtocol.zpl;
+    final dotsPerMm = zpl ? koiZplDotsPerMillimeter(dpi) : dpi / 25.4;
+    final rawWidth = (setup?.widthMm ?? 80) * dotsPerMm;
+    final scale = labelWidth / (zpl ? rawWidth.round() : rawWidth);
+    if (zpl && setup != null) {
+      labelHeight = (setup.heightMm * dotsPerMm).round() * scale;
+    }
 
+    Widget fields = Stack(
+      children: document.elements
+          .map(
+            (e) => renderPositionedElement(
+              e,
+              textColor,
+              scale,
+              document: document,
+              protocol: protocol,
+            ),
+          )
+          .toList(),
+    );
+    if (zpl && setup != null) {
+      if (setup.referenceX != 0 || setup.referenceY != 0) {
+        fields = Transform.translate(
+          offset: Offset(setup.referenceX * scale, setup.referenceY * scale),
+          child: fields,
+        );
+      }
+      if (setup.direction == KoiLabelDirection.backward) {
+        fields = RotatedBox(quarterTurns: 2, child: fields);
+      }
+    }
     return Container(
       width: labelWidth,
       height: labelHeight,
+      foregroundDecoration: zpl
+          ? BoxDecoration(border: Border.all(color: Colors.grey.shade300))
+          : null,
       decoration: BoxDecoration(
         color: backgroundColor,
-        border: Border.all(color: Colors.grey.shade300),
+        border: zpl ? null : Border.all(color: Colors.grey.shade300),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -522,18 +606,8 @@ class KoiPreviewRenderer {
           ),
         ],
       ),
-      child: Stack(
-        children: document.elements
-            .map(
-              (e) => renderPositionedElement(
-                e,
-                textColor,
-                scale,
-                document: document,
-              ),
-            )
-            .toList(),
-      ),
+      clipBehavior: zpl ? Clip.hardEdge : Clip.none,
+      child: fields,
     );
   }
 
@@ -543,6 +617,7 @@ class KoiPreviewRenderer {
     Color textColor,
     double scale, {
     KoiLabelDocument? document,
+    KoiCommandProtocol protocol = KoiCommandProtocol.tspl,
   }) {
     return switch (element) {
       KoiPositionedTextElement() => _posText(element, textColor, scale),
@@ -552,11 +627,17 @@ class KoiPreviewRenderer {
         textColor,
         scale,
         document,
+        protocol,
       ),
       KoiLabelBoxElement() => _posBox(element, textColor, scale),
       KoiLabelLineElement() => _posLine(element, textColor, scale),
       KoiLabelReverseElement() => _posReverse(element, scale),
-      KoiLabelImageElement() => _posImage(element, textColor, scale),
+      KoiLabelImageElement() => _posImage(
+        element,
+        textColor,
+        scale,
+        transparentInk: protocol == KoiCommandProtocol.zpl,
+      ),
       KoiLabelBlockTextElement() => _posBlockText(element, textColor, scale),
       KoiLabelCircleElement() => _posCircle(element, textColor, scale),
       KoiLabelEllipseElement() => _posEllipse(element, textColor, scale),
@@ -566,7 +647,12 @@ class KoiPreviewRenderer {
     };
   }
 
-  static Widget _posImage(KoiLabelImageElement e, Color color, double scale) {
+  static Widget _posImage(
+    KoiLabelImageElement e,
+    Color color,
+    double scale, {
+    required bool transparentInk,
+  }) {
     if (e.imageBytes.isEmpty) {
       return Positioned(
         left: e.x * scale,
@@ -588,6 +674,7 @@ class KoiPreviewRenderer {
         threshold: e.threshold,
         dither: e.ditherMode,
         scale: scale,
+        inkColor: transparentInk ? color : null,
       ),
     );
   }
@@ -675,7 +762,16 @@ class KoiPreviewRenderer {
     Color color,
     double scale,
     KoiLabelDocument? document,
+    KoiCommandProtocol protocol,
   ) {
+    if (protocol == KoiCommandProtocol.zpl && KoiZplRenderer.usesQrBitmap(e)) {
+      return _posImage(
+        KoiZplRenderer.qrBitmap(e),
+        color,
+        scale,
+        transparentInk: true,
+      );
+    }
     final correction = switch (e.eccLevel) {
       'L' => KoiQrCorrection.low,
       'Q' => KoiQrCorrection.quartile,
@@ -685,7 +781,10 @@ class KoiPreviewRenderer {
     // Preserve the exact label payload, including the default GBK code page.
     final List<int> bytes;
     try {
-      final encoding = document == null ? koiGbk : koiLabelEncoding(document);
+      final encoding = switch (protocol) {
+        KoiCommandProtocol.zpl => utf8,
+        _ => document == null ? koiGbk : koiLabelEncoding(document),
+      };
       bytes = encoding.encode(e.data);
     } on Object catch (error) {
       if (error is! FormatException && error is! UnsupportedError) rethrow;
@@ -919,6 +1018,64 @@ class KoiPreviewRenderer {
 }
 
 /// 斜线绘制器。
+class _ZplTextPreview extends StatefulWidget {
+  const _ZplTextPreview({
+    required this.document,
+    required this.paperWidthPx,
+    required this.backgroundColor,
+    required this.textColor,
+  });
+
+  final KoiLabelDocument document;
+  final double paperWidthPx;
+  final Color backgroundColor;
+  final Color textColor;
+
+  @override
+  State<_ZplTextPreview> createState() => _ZplTextPreviewState();
+}
+
+class _ZplTextPreviewState extends State<_ZplTextPreview> {
+  late Future<KoiLabelDocument> _document;
+
+  @override
+  void initState() {
+    super.initState();
+    _document = koiPrepareZplLabel(widget.document);
+  }
+
+  @override
+  void didUpdateWidget(_ZplTextPreview oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.document, widget.document)) {
+      _document = koiPrepareZplLabel(widget.document);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<KoiLabelDocument>(
+    future: _document,
+    builder: (context, snapshot) {
+      if (snapshot.connectionState != ConnectionState.done) {
+        return const CircularProgressIndicator();
+      }
+      if (snapshot.hasError) {
+        return Text(
+          snapshot.error.toString(),
+          style: const TextStyle(color: Colors.red),
+        );
+      }
+      return KoiPreviewRenderer.build(
+        document: snapshot.requireData,
+        paperWidthPx: widget.paperWidthPx,
+        backgroundColor: widget.backgroundColor,
+        textColor: widget.textColor,
+        labelProtocol: KoiCommandProtocol.zpl,
+      );
+    },
+  );
+}
+
 class _DiagonalPainter extends CustomPainter {
   const _DiagonalPainter({
     required this.from,

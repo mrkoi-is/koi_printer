@@ -12,6 +12,7 @@ class FakeClient extends KoiRemotePrintClient {
   final Map<String, dynamic>? response;
   bool queried = false;
   final ids = <String?>[];
+  final protocols = <KoiCommandProtocol?>[];
   @override
   String? get requestId => 'proof-test';
   @override
@@ -26,6 +27,7 @@ class FakeClient extends KoiRemotePrintClient {
   }) async {
     queried = queryOnly;
     ids.add(requestId);
+    protocols.add(protocol);
     onStatus?.call('accepted');
     if (response == null && !queryOnly) throw StateError('Connection lost');
     return response ?? {'status': 'unknown'};
@@ -154,5 +156,34 @@ void main() {
     expect(client.ids, ['pending-proof']);
     expect((await SharedPreferences.getInstance()).getString(key), isNull);
     expect(find.text('发送打样'), findsOneWidget);
+  });
+
+  testWidgets('remote proofing uses the editor label protocol', (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'koi_last_remote_ip': 'ws://127.0.0.1:8080',
+    });
+    final state = EditorState(
+      initialElements: [
+        EditorElement(
+          id: 'setup',
+          element: const KoiLabelSetupElement(widthMm: 74, heightMm: 45),
+        ),
+      ],
+    )..setTargetProtocol(KoiCommandProtocol.zpl);
+    addTearDown(state.dispose);
+    final client = FakeClient({'status': 'transferred', 'bytesSent': 10});
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: state,
+        child: MaterialApp(
+          home: Scaffold(body: RemotePrintDialog(client: client)),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('发送打样'));
+    await tester.pumpAndSettle();
+    expect(client.protocols, [KoiCommandProtocol.zpl]);
+    expect(find.textContaining('已传输至打印机'), findsOneWidget);
   });
 }

@@ -10,7 +10,7 @@
 
 ## 架构组成
 
-- **`koi_printer_command`** (纯 Dart): 打印指令集、数据模型 (`KoiPrintElement` / `KoiPrintDocument`)、以及各协议渲染器 (`ESC/POS`, `TSPL`, `CPCL`) 和 JSON 序列化功能。
+- **`koi_printer_command`** 提供纯 Dart 数据模型、JSON 序列化和 ESC/POS、TSPL、CPCL、ZPL 渲染器。
 - **`koi_printer_connection`** (Plugin): 硬件通信聚合层，支持 BLE (`KoiBleAdapter`)、Classic Bluetooth (`KoiClassicBtAdapter`)、局域网 (`KoiNetworkAdapter`) 以及全局扫码枪键盘监听 (`KoiKeyboardScanner`)，自带 MTU 分片、单输入流响应协调和可取消重连。
 - **`koi_printer`** (当前包): 面向业务开发的终极门面。
 
@@ -95,6 +95,18 @@ class PrinterPreview extends StatelessWidget {
   );
 }
 ```
+
+## ZPL 物流标签
+
+用 ZPL 设备能力配置连接标签打印机后，在 `KoiPrintRequest.options` 中传入
+`KoiPrintOptions(protocol: KoiCommandProtocol.zpl)`。SDK 会展开模板、准备中文位图、
+检查全部页面并排队发送。编辑器预览和 SDK 中文输出共用内置 Sarasa 字体，打印机侧
+无需安装中文字库。调试时可向 `KoiPreviewRenderer.build` 传入
+`labelProtocol: KoiCommandProtocol.zpl`。
+
+示例应用在 **设置 → 标签打印机 → 添加打印机** 中提供 203 dpi 的网络 ZPL II 配置。
+连接支持 ZPL 的设备后，可在 **接收打样** 中选择标签打印机和 ZPL。设备分辨率应与
+模板一致。实际出纸、介质定位和扫码结果留待真机验证。 [ZPL 元素能力表](../docs/remediation/0.3.0/CAPABILITIES.md#zpl-ii-物流标签)
 
 ## 0.3.0 迁移
 

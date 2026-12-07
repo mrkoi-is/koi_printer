@@ -12,6 +12,9 @@ import 'package:zxing2/qrcode.dart' as zxing;
 class KoiLayoutPlanner {
   const KoiLayoutPlanner._();
 
+  /// Blank modules required on each side of a QR Code symbol.
+  static const qrQuietZoneModules = 4;
+
   /// Wraps block text using 12-dot Latin and 24-dot CJK native cell metrics.
   static List<String> blockLines(String text, int widthDots, int xScale) {
     if (widthDots <= 0 || xScale <= 0) {
@@ -106,7 +109,8 @@ class KoiLayoutPlanner {
     int moduleDots = 6,
   }) {
     final matrix = _qrCode(data, correction).matrix!;
-    final width = matrix.width * moduleDots;
+    final quietZone = qrQuietZoneModules * moduleDots;
+    final width = matrix.width * moduleDots + quietZone * 2;
     final image = img.Image(width: width, height: width);
     img.fill(image, color: img.ColorRgb8(255, 255, 255));
     for (var y = 0; y < matrix.height; y++) {
@@ -115,8 +119,8 @@ class KoiLayoutPlanner {
           for (var dy = 0; dy < moduleDots; dy++) {
             for (var dx = 0; dx < moduleDots; dx++) {
               image.setPixelRgb(
-                x * moduleDots + dx,
-                y * moduleDots + dy,
+                quietZone + x * moduleDots + dx,
+                quietZone + y * moduleDots + dy,
                 0,
                 0,
                 0,
@@ -137,6 +141,50 @@ class KoiLayoutPlanner {
     latin1.decode(payload),
     _qrLevel(correction),
   ).matrix!.width;
+
+  /// A lower bound for the requested ESC/POS bar pattern, in print dots.
+  ///
+  /// Code 128 uses Code Set B without shifts, matching the ESC/POS renderer.
+  /// Binary symbologies assume the narrowest supported 2:1 ratio. Some
+  /// firmware uses wider GS w units or a larger wide-to-narrow ratio.
+  static int barcodePatternDots(KoiBarcodeElement element) {
+    final text = element.data;
+    final modules = switch (element.type) {
+      KoiBarcodeType.upcA || KoiBarcodeType.jan13 => 95,
+      KoiBarcodeType.upcE => 51,
+      KoiBarcodeType.jan8 => 67,
+      KoiBarcodeType.code128 =>
+        (text.length - (text.startsWith('{B') ? 2 : 0) + 2) * 11 + 13,
+      // Each character has three wide and six narrow elements. Include
+      // start/stop and the inter-character gaps.
+      KoiBarcodeType.code39 => (text.length + 2) * 12 + text.length + 1,
+      KoiBarcodeType.code93 => (_code93SymbolCount(text) + 4) * 9 + 1,
+      // Each digit has two wide and three narrow elements, plus start/stop.
+      KoiBarcodeType.itf => text.length * 7 + 8,
+      KoiBarcodeType.codabar => text.length * 10 - 1,
+    };
+    return modules * element.width;
+  }
+
+  static int _code93SymbolCount(String text) {
+    const direct = r'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ-. $/+%';
+    return text.codeUnits.fold(
+      0,
+      (count, c) => count + (direct.contains(String.fromCharCode(c)) ? 1 : 2),
+    );
+  }
+
+  /// Symmetric horizontal inset for a native barcode, based on the larger
+  /// quiet-zone requirement for its two ends.
+  static int barcodeQuietZoneDots(KoiBarcodeElement element) {
+    final modules = switch (element.type) {
+      KoiBarcodeType.upcA || KoiBarcodeType.upcE => 9,
+      KoiBarcodeType.jan13 => 11,
+      KoiBarcodeType.jan8 => 7,
+      _ => 10,
+    };
+    return modules * element.width;
+  }
 
   static zxing.ErrorCorrectionLevel _qrLevel(KoiQrCorrection correction) =>
       switch (correction) {

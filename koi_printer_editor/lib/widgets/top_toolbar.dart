@@ -89,6 +89,10 @@ class TopToolbar extends StatelessWidget {
                   value: KoiCommandProtocol.cpcl,
                   child: Text('CPCL'),
                 ),
+                DropdownMenuItem(
+                  value: KoiCommandProtocol.zpl,
+                  child: Text('ZPL'),
+                ),
               ],
               onChanged: (value) {
                 if (value != null) state.setTargetProtocol(value);
@@ -219,7 +223,7 @@ class TopToolbar extends StatelessWidget {
                                 child: SelectableText(
                                   jsonStr,
                                   style: const TextStyle(
-                                    fontFamily: 'SarasaMono',
+                                    fontFamily: koiPrintingFontFamily,
                                     fontSize: 12,
                                   ),
                                 ),
@@ -456,7 +460,10 @@ class TopToolbar extends StatelessWidget {
               controller: ctrl,
               maxLines: null,
               expands: true,
-              style: const TextStyle(fontFamily: 'SarasaMono', fontSize: 13),
+              style: const TextStyle(
+                fontFamily: koiPrintingFontFamily,
+                fontSize: 13,
+              ),
               decoration: const InputDecoration(
                 border: OutlineInputBorder(),
                 hintText: '{\n  "key": "value"\n}',

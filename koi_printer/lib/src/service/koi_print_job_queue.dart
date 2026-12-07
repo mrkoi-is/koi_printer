@@ -7,6 +7,7 @@ import 'package:koi_printer/src/koi_print_document_copies.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/koi_template_engine.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
+import 'package:koi_printer/src/preview/koi_zpl_label.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
@@ -39,13 +40,15 @@ class _PendingJob {
     this.request,
     this.adapter,
     this.sessionId,
-    this.chunks,
+    this.transfers,
+    this.zplPages,
     this.diagnostics,
   );
   final KoiPrintRequest request;
   final KoiPrinterAdapter adapter;
   final int sessionId;
-  final List<List<List<int>>> chunks;
+  final List<_PreparedTransfer> transfers;
+  final List<_ZplPage> zplPages;
   final List<KoiDiagnostic> diagnostics;
   final complete = Completer<KoiPrintResult>();
   final cancelSignal = Completer<void>();
@@ -53,15 +56,37 @@ class _PendingJob {
   bool started = false;
 }
 
+typedef _PreparedTransfer = ({
+  List<List<int>> chunks,
+  List<List<int>>? finalCopyChunks,
+});
+
+typedef _ZplPage = ({
+  KoiLabelDocument document,
+  KoiRenderResult Function(KoiPrintDocument) render,
+  String path,
+  bool raw,
+});
+
 /// Preflight all documents, then serialize immutable jobs for a bound session.
 class KoiPrintJobQueue {
   /// Creates a [KoiPrintJobQueue] instance.
-  KoiPrintJobQueue({KoiPrinterAdapter? adapter})
+  ///
+  /// [prepareZplLabel] prepares a single expanded ZPL page before encoding.
+  KoiPrintJobQueue({
+    KoiPrinterAdapter? adapter,
+    Future<KoiLabelDocument> Function(KoiLabelDocument) prepareZplLabel =
+        koiPrepareZplLabel,
+  })
     // Keep the public constructor parameter independent of the private field.
     // ignore: prefer_initializing_formals
-    : _adapter = adapter;
+    : _adapter = adapter,
+       // The constructor also exposes the prep callback by its public name.
+       // ignore: prefer_initializing_formals
+       _prepareZplLabel = prepareZplLabel;
 
   KoiPrinterAdapter? _adapter;
+  final Future<KoiLabelDocument> Function(KoiLabelDocument) _prepareZplLabel;
 
   /// Replacing the target invalidates work for the previous adapter.
   KoiPrinterAdapter? get adapter => _adapter;
@@ -72,6 +97,10 @@ class KoiPrintJobQueue {
     final active = _active;
     if (active != null) {
       active.cancelled = true;
+      if (!active.started) {
+        if (!active.cancelSignal.isCompleted) active.cancelSignal.complete();
+        return;
+      }
       unawaited(
         active.adapter.disconnect().then<void>(
           (_) {
@@ -143,6 +172,7 @@ class KoiPrintJobQueue {
         jobId: request.jobId,
       );
     }
+    final sessionId = target.sessionId;
     try {
       if (options.copies <= 0 ||
           request.documents.isEmpty ||
@@ -169,7 +199,8 @@ class KoiPrintJobQueue {
           ],
         );
       }
-      final chunks = <List<List<int>>>[];
+      final transfers = <_PreparedTransfer>[];
+      final zplPages = <_ZplPage>[];
       final diagnostics = <KoiDiagnostic>[];
       for (
         var documentIndex = 0;
@@ -243,42 +274,6 @@ class KoiPrintJobQueue {
                         dpi: profile.dpi,
                       )),
           );
-          final explicitCut = doc.elements.any(
-            (element) => element is KoiCutElement,
-          );
-          final cut =
-              options.cutBehavior ?? (explicitCut ? null : userCutBehavior);
-          if (profile?.supportsCut == false &&
-              (options.cutBehavior == null
-                  ? explicitCut
-                  : options.cutBehavior != KoiCutBehavior.noCut)) {
-            throw const FormatException(
-              'Explicit cut on a printer without cutter',
-            );
-          }
-          if (profile?.supportsCut == false &&
-              cut != null &&
-              cut != KoiCutBehavior.noCut) {
-            diagnostics.add(
-              const KoiDiagnostic(
-                'cutOmitted',
-                'Automatic cut omitted because this printer has no cutter',
-                property: 'cutBehavior',
-                isError: false,
-              ),
-            );
-          }
-          var elements = doc.elements;
-          if (cut != null) {
-            elements = elements.where((e) => e is! KoiCutElement).toList();
-            if ((cut == KoiCutBehavior.cutPerCopy ||
-                    cut == KoiCutBehavior.cutAtEnd &&
-                        documentIndex == request.documents.length - 1) &&
-                profile?.supportsCut != false) {
-              elements.add(const KoiCutElement());
-            }
-          }
-          doc = doc.copyWith(elements: elements);
           if (profile != null &&
               doc.paperSize.widthDots > profile.dotsPerLine) {
             throw const FormatException(
@@ -286,71 +281,121 @@ class KoiPrintJobQueue {
             );
           }
         }
-        if (doc is KoiLabelDocument) {
-          final explicitCut = doc.elements.any(
-            (element) => element is KoiLabelCutElement,
-          );
-          final cut =
-              options.cutBehavior ?? (explicitCut ? null : userCutBehavior);
-          if (profile?.supportsCut == false &&
-              (options.cutBehavior == null
-                  ? explicitCut
-                  : options.cutBehavior != KoiCutBehavior.noCut)) {
-            throw const FormatException(
-              'Explicit cut on a printer without cutter',
-            );
-          }
-          if (cut != null) {
-            final elements = doc.elements
-                .where((element) => element is! KoiLabelCutElement)
-                .toList();
-            if ((cut == KoiCutBehavior.cutPerCopy ||
-                    cut == KoiCutBehavior.cutAtEnd &&
-                        documentIndex == request.documents.length - 1) &&
-                profile?.supportsCut != false) {
-              elements.add(const KoiLabelCutElement());
-            }
-            if (cut != KoiCutBehavior.noCut && profile?.supportsCut == false) {
-              diagnostics.add(
-                const KoiDiagnostic(
-                  'cutOmitted',
-                  'Automatic label cut omitted: printer has no cutter',
-                  property: 'cutBehavior',
-                  isError: false,
-                ),
-              );
-            }
-            doc = doc.copyWith(elements: elements);
-          }
-        }
         if (renderer != null && renderer.protocol != protocol) {
           throw const FormatException(
             'Renderer protocol disagrees with request',
           );
         }
+        final compiler =
+            renderer ??
+            KoiPrinterFactory.createRenderer(protocol, profile: profile);
         final normalized = normalizeKoiPrintDocumentCopies(doc);
-        final output = (renderer ?? KoiPrinterFactory.createRenderer(protocol))
-            .render(
-              normalized,
-              qrStrategy: options.qrStrategy,
-              context: KoiRenderContext(qrStrategy: profile?.bestQrStrategy),
-            );
-        if (!output.isValid) {
-          return KoiPrintFailure(
-            error: output.diagnostics.join('\n'),
-            errorCode: 'validation',
-            jobId: request.jobId,
-            diagnostics: output.diagnostics,
+        final cut = _resolveCut(
+          normalized,
+          compiler,
+          profile,
+          options.cutBehavior,
+          userCutBehavior,
+          diagnostics,
+        );
+        final prepared = cut == null ? normalized : _withoutCut(normalized);
+        final rawLabel =
+            prepared is KoiLabelDocument &&
+            koiHasRawLabelPrint(prepared, protocol);
+        if (rawLabel && cut != null && cut != KoiCutBehavior.noCut) {
+          throw const FormatException(
+            'A label with raw print commands must control its own cut commands',
           );
         }
-        diagnostics.addAll(output.diagnostics);
-        chunks.add(output.chunks);
+        KoiRenderResult render(KoiPrintDocument page) => compiler.render(
+          page,
+          qrStrategy: options.qrStrategy,
+          context: KoiRenderContext(
+            qrStrategy: profile?.bestQrStrategy,
+            dotsPerLine: protocol == KoiCommandProtocol.zpl
+                ? profile?.dotsPerLine
+                : null,
+          ),
+        );
+
+        if (protocol == KoiCommandProtocol.zpl &&
+            prepared is KoiLabelDocument) {
+          final problem = _zplProfileProblem(
+            prepared,
+            profile,
+            target.connectionType,
+            raw: rawLabel,
+            copies: options.copies,
+            path: 'documents[$documentIndex]',
+          );
+          if (problem != null) {
+            return _diagnosticFailure(request.jobId, problem);
+          }
+          final errors = const KoiZplRenderer().validate(
+            prepared,
+            hostText: true,
+            dotsPerLine: profile?.dotsPerLine,
+          );
+          if (errors.any((diagnostic) => diagnostic.isError)) {
+            return _diagnosticsFailure(request.jobId, [
+              for (final error in errors)
+                _atZplLocation('documents[$documentIndex]', error),
+            ]);
+          }
+          zplPages.addAll([
+            for (final (pageIndex, page) in koiPlanLabelPages(
+              prepared,
+              protocol,
+              requirePrint: true,
+            ).indexed)
+              (
+                document: page,
+                render: render,
+                path: 'documents[$documentIndex].pages[$pageIndex]',
+                raw: rawLabel,
+              ),
+          ]);
+          continue;
+        }
+
+        final pages = prepared is KoiLabelDocument
+            ? koiPlanLabelPages(prepared, protocol, requirePrint: true)
+            : [prepared];
+        for (var pageIndex = 0; pageIndex < pages.length; pageIndex++) {
+          final page = pages[pageIndex];
+          final cutAtEnd =
+              cut == KoiCutBehavior.cutAtEnd &&
+              documentIndex == request.documents.length - 1 &&
+              pageIndex == pages.length - 1;
+          final cutEveryPass =
+              cut == KoiCutBehavior.cutPerCopy ||
+              cutAtEnd && options.copies == 1;
+          final output = render(cutEveryPass ? _withCut(page, protocol) : page);
+          if (!output.isValid) {
+            return _validationFailure(request.jobId, output);
+          }
+          diagnostics.addAll(output.diagnostics);
+          List<List<int>>? finalCopyChunks;
+          if (cutAtEnd && !cutEveryPass) {
+            final finalOutput = render(_withCut(page, protocol));
+            if (!finalOutput.isValid) {
+              return _validationFailure(request.jobId, finalOutput);
+            }
+            diagnostics.addAll(finalOutput.diagnostics);
+            finalCopyChunks = finalOutput.chunks;
+          }
+          transfers.add((
+            chunks: output.chunks,
+            finalCopyChunks: finalCopyChunks,
+          ));
+        }
       }
       final pending = _PendingJob(
         request,
         target,
-        target.sessionId,
-        List.unmodifiable(chunks),
+        sessionId,
+        List.unmodifiable(transfers),
+        List.unmodifiable(zplPages),
         diagnostics,
       );
       _queue.add(pending);
@@ -365,6 +410,230 @@ class KoiPrintJobQueue {
     }
   }
 
+  static KoiPrintFailure _validationFailure(
+    String jobId,
+    KoiRenderResult output,
+  ) => _diagnosticsFailure(jobId, output.diagnostics);
+
+  static KoiPrintFailure _diagnosticsFailure(
+    String jobId,
+    List<KoiDiagnostic> diagnostics,
+  ) => KoiPrintFailure(
+    error: diagnostics.join('\n'),
+    errorCode: 'validation',
+    jobId: jobId,
+    diagnostics: diagnostics,
+  );
+
+  static KoiPrintFailure _diagnosticFailure(
+    String jobId,
+    KoiDiagnostic error,
+  ) => _diagnosticsFailure(jobId, [error]);
+
+  static KoiDiagnostic _atZplLocation(String path, KoiDiagnostic diagnostic) =>
+      KoiDiagnostic(
+        diagnostic.code,
+        diagnostic.message,
+        path: diagnostic.path == 'document' ? path : '$path.${diagnostic.path}',
+        property: diagnostic.property,
+        isError: diagnostic.isError,
+      );
+
+  static KoiDiagnostic? _zplProfileProblem(
+    KoiLabelDocument document,
+    KoiPrinterProfile? profile,
+    KoiConnectionType connection, {
+    required bool raw,
+    required int copies,
+    required String path,
+  }) {
+    if (raw && copies != 1) {
+      return KoiDiagnostic(
+        'unsupported',
+        'A raw ZPL format controls its own quantity',
+        path: path,
+        property: 'copies',
+      );
+    }
+    if (profile != null && !profile.connections.contains(connection)) {
+      return KoiDiagnostic(
+        'unsupported',
+        'Printer profile does not support this connection for ZPL',
+        path: path,
+        property: 'connection',
+      );
+    }
+    if (raw) return null;
+    final setup = document.elements.firstOrNull;
+    if (setup is! KoiLabelSetupElement) return null;
+    if (profile != null && setup.dpi != profile.dpi) {
+      return KoiDiagnostic(
+        'dpiMismatch',
+        'Label DPI does not match the selected printer',
+        path: '$path.elements[0]',
+        property: 'dpi',
+      );
+    }
+    if (profile?.supportsQrCode == false) {
+      for (final (index, element) in document.elements.indexed) {
+        if (element is KoiPositionedQrCodeElement) {
+          return KoiDiagnostic(
+            'unsupported',
+            'Printer profile does not support ZPL QR codes',
+            path: '$path.elements[$index]',
+            property: 'type',
+          );
+        }
+      }
+    }
+    return null;
+  }
+
+  static KoiCutBehavior? _resolveCut(
+    KoiPrintDocument document,
+    KoiCommandRenderer renderer,
+    KoiPrinterProfile? profile,
+    KoiCutBehavior? requested,
+    KoiCutBehavior? preference,
+    List<KoiDiagnostic> diagnostics,
+  ) {
+    final explicit = switch (document) {
+      KoiTicketDocument(:final elements) => elements.any(
+        (e) => e is KoiCutElement,
+      ),
+      KoiLabelDocument(:final elements) => elements.any(
+        (e) => e is KoiLabelCutElement,
+      ),
+    };
+    final cut = requested ?? (explicit ? null : preference);
+    final supported =
+        profile?.supportsCut != false &&
+        renderer.protocol != KoiCommandProtocol.zpl &&
+        (renderer is! KoiCpclRenderer || renderer.allowLegacyCut);
+    if (supported || cut == KoiCutBehavior.noCut) return cut;
+    if (requested != null || explicit) {
+      throw const FormatException(
+        'Explicit cut is unsupported by the target printer or protocol',
+      );
+    }
+    if (cut != null) {
+      diagnostics.add(
+        const KoiDiagnostic(
+          'cutOmitted',
+          'Automatic cut omitted because the target does not support it',
+          property: 'cutBehavior',
+          isError: false,
+        ),
+      );
+    }
+    return KoiCutBehavior.noCut;
+  }
+
+  static KoiPrintDocument _withoutCut(KoiPrintDocument document) =>
+      switch (document) {
+        KoiTicketDocument(:final elements) => document.copyWith(
+          elements: elements.where((e) => e is! KoiCutElement).toList(),
+        ),
+        KoiLabelDocument(:final elements) => document.copyWith(
+          elements: elements.where((e) => e is! KoiLabelCutElement).toList(),
+        ),
+      };
+
+  static KoiPrintDocument _withCut(
+    KoiPrintDocument document,
+    KoiCommandProtocol protocol,
+  ) {
+    switch (document) {
+      case KoiTicketDocument(:final elements):
+        return document.copyWith(
+          elements: [...elements, const KoiCutElement()],
+        );
+      case KoiLabelDocument(:final elements):
+        final end = protocol == KoiCommandProtocol.cpcl
+            ? elements.indexWhere((e) => e is KoiLabelPrintElement)
+            : elements.length;
+        final updated = [...elements]..insert(end, const KoiLabelCutElement());
+        return document.copyWith(elements: updated);
+    }
+  }
+
+  void _ensureBoundJob(_PendingJob job) {
+    if (job.cancelled ||
+        _closed ||
+        !identical(job.adapter, adapter) ||
+        job.adapter.sessionId != job.sessionId ||
+        !job.adapter.isReady) {
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.cancelled,
+        operation: 'job',
+        message: 'Target session changed or job cancelled',
+      );
+    }
+  }
+
+  Future<List<_PreparedTransfer>?> _prepareZplTransfers(
+    _PendingJob job,
+    Stopwatch clock,
+  ) async {
+    final transfers = <_PreparedTransfer>[];
+    for (final page in job.zplPages) {
+      _ensureBoundJob(job);
+      try {
+        var prepared = page.document;
+        if (!page.raw) {
+          final remaining =
+              job.request.options.executionTimeout - clock.elapsed;
+          if (remaining <= Duration.zero) {
+            throw TimeoutException('Job execution deadline');
+          }
+          prepared = await Future.any<KoiLabelDocument>([
+            _prepareZplLabel(prepared),
+            job.cancelSignal.future.then(
+              (_) => throw const KoiConnectionException(
+                code: KoiConnectionErrorCode.cancelled,
+                operation: 'job',
+                message: 'Job cancelled during label preparation',
+              ),
+            ),
+          ]).timeout(remaining);
+          _ensureBoundJob(job);
+        }
+        final output = page.render(prepared);
+        final diagnostics = [
+          for (final item in output.diagnostics)
+            _atZplLocation(page.path, item),
+        ];
+        if (!output.isValid) {
+          job.complete.complete(
+            _diagnosticsFailure(job.request.jobId, diagnostics),
+          );
+          return null;
+        }
+        job.diagnostics.addAll(diagnostics);
+        transfers.add((chunks: output.chunks, finalCopyChunks: null));
+      } on KoiZplPreparationException catch (error) {
+        _ensureBoundJob(job);
+        job.complete.complete(
+          _diagnosticFailure(
+            job.request.jobId,
+            _atZplLocation(page.path, error.diagnostic),
+          ),
+        );
+        return null;
+      } on FormatException catch (error) {
+        _ensureBoundJob(job);
+        job.complete.complete(
+          _diagnosticFailure(
+            job.request.jobId,
+            KoiDiagnostic('encoding', error.message, path: page.path),
+          ),
+        );
+        return null;
+      }
+    }
+    return transfers;
+  }
+
   Future<void> _process() async {
     _processing = true;
     try {
@@ -375,34 +644,26 @@ class KoiPrintJobQueue {
         var sent = 0;
         var attempted = false;
         try {
-          if (job.cancelled || _closed) {
-            throw const KoiConnectionException(
-              code: KoiConnectionErrorCode.cancelled,
-              operation: 'job',
-              message: 'Job cancelled',
-            );
-          }
+          _ensureBoundJob(job);
+          final transfers = job.zplPages.isEmpty
+              ? job.transfers
+              : await _prepareZplTransfers(job, clock);
+          if (transfers == null) continue;
           for (var copy = 0; copy < job.request.options.copies; copy++) {
-            if (job.cancelled ||
-                job.adapter.sessionId != job.sessionId ||
-                !job.adapter.isReady) {
-              throw const KoiConnectionException(
-                code: KoiConnectionErrorCode.cancelled,
-                operation: 'job',
-                message: 'Target session changed',
-              );
-            }
-            for (final document in job.chunks) {
-              if (job.cancelled || job.adapter.sessionId != job.sessionId) {
-                throw StateError('Session changed');
-              }
-              job.started = true;
-              attempted = true;
+            _ensureBoundJob(job);
+            final lastCopy = copy == job.request.options.copies - 1;
+            for (final transfer in transfers) {
+              final document = lastCopy
+                  ? transfer.finalCopyChunks ?? transfer.chunks
+                  : transfer.chunks;
+              _ensureBoundJob(job);
               final remaining =
                   job.request.options.executionTimeout - clock.elapsed;
               if (remaining <= Duration.zero) {
                 throw TimeoutException('Job execution deadline');
               }
+              job.started = true;
+              attempted = true;
               await Future.any<void>([
                 job.adapter.sendChunks(document),
                 job.cancelSignal.future.then(
@@ -487,6 +748,10 @@ class KoiPrintJobQueue {
     final active = _active;
     if (active != null && active.request.jobId == jobId) {
       active.cancelled = true;
+      if (!active.started) {
+        if (!active.cancelSignal.isCompleted) active.cancelSignal.complete();
+        return;
+      }
       try {
         await active.adapter.disconnect();
       } finally {

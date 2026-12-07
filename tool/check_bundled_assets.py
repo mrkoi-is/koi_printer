@@ -12,10 +12,10 @@ import struct
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
-package = root / 'koi_printer_editor'
+package = root / 'koi_printer'
 fonts = package / 'assets/fonts'
 output = root / 'docs/remediation/0.3.0/font-review'
-web = package / 'build/web'
+web = root / 'koi_printer_editor/build/web'
 proof = json.loads((fonts / 'PROVENANCE.json').read_text())
 font = fonts / proof['font']
 data = font.read_bytes()
@@ -44,13 +44,13 @@ assert any(n['id'] == 1 and n['value'] == proof['family'] for n in names)
 assert any(n['id'] == 5 and n['value'].startswith('Version ' + proof['version'] + ';') for n in names)
 
 distribution = root / 'docs/remediation/0.3.0/distribution'
-payload = json.loads((distribution / 'payload-sha256.json').read_text())['koi_printer_editor']
+payload = json.loads((distribution / 'payload-sha256.json').read_text())['koi_printer']
 for relative in ['assets/fonts/' + proof['font'], 'assets/fonts/OFL.txt',
                  'assets/fonts/NOTICES', 'assets/fonts/PROVENANCE.json']:
     assert relative in payload, 'Missing from actual Pub file list: ' + relative
     assert hashlib.sha256((package / relative).read_bytes()).hexdigest() == payload[relative]
 payload_bytes = sum((package / p).stat().st_size for p in payload)
-pub_log = (distribution / 'koi_printer_editor-dry-run.log').read_text()
+pub_log = (distribution / 'koi_printer-dry-run.log').read_text()
 compressed_pub = re.search(r'Total compressed archive size: (.+)\.', pub_log).group(1)
 
 web_files = [p for p in web.rglob('*') if p.is_file()]

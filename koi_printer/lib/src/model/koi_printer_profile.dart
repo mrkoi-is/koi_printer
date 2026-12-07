@@ -27,6 +27,8 @@ class KoiPrinterProfile {
     this.dotsPerLine = 576,
     this.dpi = 203,
     this.supportsCut = true,
+    this.cpclLegacyCut = false,
+    this.tsplBitmapOneIsBlack = false,
     this.supportsQrCode = true,
     this.bestQrStrategy = KoiQrRenderStrategy.normal,
     this.qrEncoding,
@@ -54,6 +56,8 @@ class KoiPrinterProfile {
       dotsPerLine: j['dotsPerLine'] as int? ?? 576,
       dpi: j['dpi'] as int? ?? 203,
       supportsCut: j['supportsCut'] as bool? ?? true,
+      cpclLegacyCut: j['cpclLegacyCut'] as bool? ?? false,
+      tsplBitmapOneIsBlack: j['tsplBitmapOneIsBlack'] as bool? ?? false,
       supportsQrCode: j['supportsQrCode'] as bool? ?? true,
       bestQrStrategy: _parseStrategy(j['bestQrStrategy']),
       qrEncoding: j['qrEncoding'] == null
@@ -93,6 +97,12 @@ class KoiPrinterProfile {
   /// 硬件是否支持自动切纸。
   final bool supportsCut;
 
+  /// This firmware accepts the legacy CPCL CUT command.
+  final bool cpclLegacyCut;
+
+  /// This firmware uses one bits for black TSPL bitmap dots.
+  final bool tsplBitmapOneIsBlack;
+
   /// 硬件是否支持原生打印二维码指令。
   final bool supportsQrCode;
 
@@ -129,6 +139,8 @@ class KoiPrinterProfile {
     'dotsPerLine': dotsPerLine,
     'dpi': dpi,
     'supportsCut': supportsCut,
+    if (cpclLegacyCut) 'cpclLegacyCut': true,
+    if (tsplBitmapOneIsBlack) 'tsplBitmapOneIsBlack': true,
     'supportsQrCode': supportsQrCode,
     'bestQrStrategy': bestQrStrategy.name,
     if (qrEncoding != null) 'qrEncoding': qrEncoding!.name,
@@ -150,6 +162,8 @@ class KoiPrinterProfile {
     int? dotsPerLine,
     int? dpi,
     bool? supportsCut,
+    bool? cpclLegacyCut,
+    bool? tsplBitmapOneIsBlack,
     bool? supportsQrCode,
     KoiQrRenderStrategy? bestQrStrategy,
     Object? qrEncoding = _profileUnchanged,
@@ -168,6 +182,8 @@ class KoiPrinterProfile {
     dotsPerLine: dotsPerLine ?? this.dotsPerLine,
     dpi: dpi ?? this.dpi,
     supportsCut: supportsCut ?? this.supportsCut,
+    cpclLegacyCut: cpclLegacyCut ?? this.cpclLegacyCut,
+    tsplBitmapOneIsBlack: tsplBitmapOneIsBlack ?? this.tsplBitmapOneIsBlack,
     supportsQrCode: supportsQrCode ?? this.supportsQrCode,
     bestQrStrategy: bestQrStrategy ?? this.bestQrStrategy,
     qrEncoding: identical(qrEncoding, _profileUnchanged)

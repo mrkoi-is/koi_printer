@@ -108,7 +108,7 @@ python3 ../tool/check_coverage.py .
 
 Fake 适配器、TCP/WebSocket 回环和 Web 构建可以验证软件行为；出纸、中文效果、扫码、毫米尺寸、BLE/经典蓝牙及不同固件仍需设备记录。[HARDWARE.md](docs/remediation/0.3.0/HARDWARE.md) 列出设备矩阵和记录项，未测项保留“待真机验证”。
 
-编辑器捆绑的 Sarasa Mono SC 字体使用 OFL 1.1，项目代码的 MIT 许可不替代字体许可。原始文本、归属和来源分别见 [OFL.txt](koi_printer_editor/assets/fonts/OFL.txt)、[字体说明](koi_printer_editor/assets/fonts/README.md) 与 [PROVENANCE.json](koi_printer_editor/assets/fonts/PROVENANCE.json)。字体资源变化可结合 [资源检查工具](tool/check_bundled_assets.py) 核对实际 Pub/Web 声明和体积。
+SDK 与编辑器共用 SDK 资产中的 Sarasa Mono SC 字体。原始文本、归属和来源见 [OFL.txt](koi_printer/assets/fonts/OFL.txt)、[字体说明](koi_printer/assets/fonts/README.md) 与 [PROVENANCE.json](koi_printer/assets/fonts/PROVENANCE.json)。可通过 [资源检查工具](tool/check_bundled_assets.py) 核对实际 Pub/Web 声明和体积。
 
 非发布分发检查已有入口：
 

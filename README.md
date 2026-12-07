@@ -13,7 +13,7 @@ Koi Printer 是专为 Flutter / Dart 生态打造的现代化、打印工具库�
 ## 核心特性
 
 - **模板与指令完全解耦**：采用声明式设计，业务层只需维护打印数据模型，渲染器负责转换为目标指令字节流。
-- **原生协议编码**：原生支持热敏小票协议 **ESC/POS**、标签面单协议 **TSPL** 以及便携式移动面单协议 **CPCL**。
+- **原生协议编码**覆盖 ESC/POS 小票、TSPL 标签、CPCL 便携面单和 ZPL II 物流标签。
 - **会话隔离传输适配**：支持低功耗蓝牙（**BLE**）、经典蓝牙（**Classic Bluetooth SPP / iOS MFi**）与局域网网络打印（**TCP/IP RAW**）。
 - **双通道独立调度**：小票机（Ticket）与标签机（Label）独立并发队列控制，互不影响；内置 `waitUntilIdle` 屏障与任务取消机制。
 - **所见即所得零代码编辑器**：提供面向运营与业务人员的可视化模板设计器，支持拖拽排版、数据字段动态绑定、双模式预览与真机打样。
@@ -42,7 +42,7 @@ graph TD
 
 | 子包 | 类型 | 说明 |
 | :--- | :--- | :--- |
-| [`koi_printer_command`](./koi_printer_command) | 纯 Dart 包 | 打印抽象元素、文档模型、JSON 序列化以及各协议（ESC/POS、TSPL、CPCL）指令渲染器。 |
+| [`koi_printer_command`](./koi_printer_command) | 纯 Dart 包 | 打印抽象元素、文档模型、JSON 序列化和 ESC/POS、TSPL、CPCL、ZPL 渲染器。 |
 | [`koi_printer_connection`](./koi_printer_connection) | Flutter 插件 | 硬件连接适配器层（BLE、经典蓝牙、TCP 网络），内置扫描器、全局扫码枪键盘劫持与统一异常体系。 |
 | [`koi_printer`](./koi_printer) | Flutter 包 | 面向业务的上层管理门面：双机独立管理、打印任务队列调度、模板编译引擎、设备能力库与持久化存储。 |
 | [`koi_printer_editor`](./koi_printer_editor) | Flutter 包 | 所见即所得的可视化模板设计器组件，支持画布拖拽、属性检查器、数据绑定与真机打样。 |

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 
@@ -5,7 +7,7 @@ import 'mock_printer_adapter.dart';
 
 class StatusAdapter extends MockPrinterAdapter {
   StatusAdapter(this.responses) : super(initialState: KoiConnectionState.ready);
-  final List<List<int>> responses;
+  final List<Object> responses;
   final requests = <List<int>>[];
   @override
   Future<List<int>> sendAndReceive(
@@ -13,7 +15,9 @@ class StatusAdapter extends MockPrinterAdapter {
     Duration timeout = const Duration(seconds: 2),
   }) async {
     requests.add(List.of(bytes));
-    return responses.removeAt(0);
+    final response = responses.removeAt(0);
+    if (response is Exception) throw response;
+    return response as List<int>;
   }
 }
 
@@ -48,6 +52,47 @@ void main() {
         [16, 4, 2],
         [16, 4, 3],
       ]);
+    },
+  );
+  test(
+    'DLE EOT reports a recoverable fault from a valid detail reply',
+    () async {
+      final adapter = StatusAdapter([
+        [0x52],
+        [0x16],
+      ]);
+      addTearDown(adapter.dispose);
+      final status = await koiQueryHardwareStatus(
+        adapter,
+        KoiCommandProtocol.escPos,
+      );
+      expect(status.state, KoiPrinterHardwareState.error);
+      expect(status.faults, {'deviceError', 'recoverableError'});
+      expect(status.raw, [0x52, 0x16]);
+    },
+  );
+
+  test(
+    'invalid or unavailable error details cannot invent new faults',
+    () async {
+      for (final details in <Object>[
+        [0xff],
+        [0x16, 0x16],
+        TimeoutException('no details'),
+      ]) {
+        final adapter = StatusAdapter([
+          [0x52],
+          details,
+        ]);
+        addTearDown(adapter.dispose);
+        final status = await koiQueryHardwareStatus(
+          adapter,
+          KoiCommandProtocol.escPos,
+        );
+        expect(status.state, KoiPrinterHardwareState.error);
+        expect(status.faults, {'deviceError'});
+        expect(status.raw, [0x52, if (details is List<int>) ...details]);
+      }
     },
   );
   test('CON-04 malformed response is unknown; unsupported protocol '

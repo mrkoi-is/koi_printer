@@ -72,7 +72,7 @@ void main() {
       expect(result.status, 'transferred');
       expect(
         String.fromCharCodes(adapter.sentChunks.single.first),
-        startsWith('! 0 203 203'),
+        startsWith('! 0 200 200'),
       );
       await service.dispose();
     },

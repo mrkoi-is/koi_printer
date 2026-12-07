@@ -39,6 +39,7 @@
 ### 5. 远程真机即时打样
 - 内置 `RemotePrintDialog` 与可注入的 `KoiTemplateRepository`，默认存入本地模板库；
 - 通过 WebSocket 连接 SDK example 的“接收打样”页面，再由该页面选择的打印机执行；显示接收与传输回执，支持查询和取消。结果未知或可能部分出纸时，先查询原作业或核对打印结果，再决定是否重新发送。
+- 打开内置物流模板，在工具栏选择 **ZPL** 后查看中文和条码预览。远程打样沿用该协议。接收端先绑定明确支持 ZPL 的标签打印机，并以 ZPL 模式启动接收。 [SDK 设备设置](../koi_printer/README.md#zpl-物流标签)
 
 ---
 
@@ -112,4 +113,4 @@ Manifest v2 保留稳定元素 ID、物理纸张、分组和示例数据，继�
 
 ## Bundled font and application notices
 
-The preview bundles unmodified Sarasa Mono SC Regular 1.0.37 (25,545,512 bytes / 24.36 MiB), under the SIL Open Font License 1.1. See [font provenance and attribution](assets/fonts/README.md), [full font license](assets/fonts/OFL.txt), and [verified upstream hashes](assets/fonts/PROVENANCE.json). Flutter bundles its component notice through `flutter.licenses`; the project code retains its existing MIT license. No Chinese glyphs were removed.
+The editor and SDK use the same unmodified Sarasa Mono SC Regular 1.0.37 from the SDK's shared assets. See the [font provenance and attribution](../koi_printer/assets/fonts/README.md), [license](../koi_printer/assets/fonts/OFL.txt), and [verified upstream hashes](../koi_printer/assets/fonts/PROVENANCE.json).

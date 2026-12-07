@@ -2122,6 +2122,28 @@ Encoding koiLabelEncoding(
   return page == KoiCodePage.gbk ? koiGbk : _PageEncoding(page);
 }
 
+/// Returns the TSC CODEPAGE argument for an encoder with a known mapping.
+///
+/// Unrecognized custom encoders rely on the printer's externally set code page.
+String? koiTsplCodePage(Encoding encoding) => switch (encoding) {
+  KoiGbkEncoding() => '936',
+  Utf8Codec() => 'UTF-8',
+  AsciiCodec() => '437',
+  Latin1Codec() => '8859-1',
+  _PageEncoding(:final page) => switch (page) {
+    KoiCodePage.pc437 => '437',
+    KoiCodePage.pc850 => '850',
+    KoiCodePage.pc860 => '860',
+    KoiCodePage.pc863 => '863',
+    KoiCodePage.pc865 => '865',
+    KoiCodePage.wpc1252 => '1252',
+    KoiCodePage.pc866 => '866',
+    KoiCodePage.pc852 => '852',
+    _ => null,
+  },
+  _ => null,
+};
+
 class _PageEncoding extends Encoding {
   const _PageEncoding(this.page);
   final KoiCodePage page;

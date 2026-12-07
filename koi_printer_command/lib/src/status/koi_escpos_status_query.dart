@@ -29,6 +29,13 @@ class KoiEscPosStatusQuery {
   static Uint8List queryPaperStatus() =>
       Uint8List.fromList([..._dleEotPrefix, 4]);
 
+  /// Checks the fixed bits of a one-byte Epson DLE EOT response.
+  static bool isStatusResponse(List<int> bytes) =>
+      bytes.length == 1 &&
+      bytes.single >= 0 &&
+      bytes.single <= 0xff &&
+      (bytes.single & 0x93) == 0x12;
+
   /// 解析 DLE EOT n=2 的响应字节。
   /// 返回 [KoiEscPosOfflineStatus]。
   static KoiEscPosOfflineStatus parseOfflineCause(int responseByte) {
@@ -44,6 +51,7 @@ class KoiEscPosStatusQuery {
   /// 返回 [KoiEscPosErrorStatus]。
   static KoiEscPosErrorStatus parseErrorStatus(int responseByte) {
     return KoiEscPosErrorStatus(
+      recoverableError: (responseByte & 0x04) != 0,
       cutterError: (responseByte & 0x08) != 0,
       unrecoverableError: (responseByte & 0x20) != 0,
       autoRecoverableError: (responseByte & 0x40) != 0,
@@ -97,7 +105,11 @@ class KoiEscPosErrorStatus {
     required this.cutterError,
     required this.unrecoverableError,
     required this.autoRecoverableError,
+    this.recoverableError = false,
   });
+
+  /// Recoverable error (bit 2 on Epson models that report this detail).
+  final bool recoverableError;
 
   /// 切刀故障。
   final bool cutterError;
@@ -111,7 +123,7 @@ class KoiEscPosErrorStatus {
   @override
   String toString() =>
       'ErrorStatus(cutter=$cutterError, unrecoverable=$unrecoverableError, '
-      'autoRecoverable=$autoRecoverableError)';
+      'autoRecoverable=$autoRecoverableError, recoverable=$recoverableError)';
 }
 
 /// ESC/POS 纸张状态。

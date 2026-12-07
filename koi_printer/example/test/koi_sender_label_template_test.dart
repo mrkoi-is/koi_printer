@@ -3,6 +3,8 @@ import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_example/src/template/label/koi_sender_label_template.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   group('KoiSenderLabelTemplate', () {
     const template = KoiSenderLabelTemplate();
     final mockData = <String, dynamic>{
@@ -35,6 +37,49 @@ void main() {
         expect(text, contains('BARCODE '));
         expect(text, contains(mockData['waybillNo']));
         expect(text.trim(), endsWith('PRINT 1'));
+      });
+
+      test('renders ${style.name} as a complete ZPL logistics label', () async {
+        final data = {
+          ...mockData,
+          'items': List.generate(
+            4,
+            (index) => {'name': '货品$index', 'count': index, 'weight': 1.0},
+          ),
+        };
+        final doc = template
+            .build(data, KoiPrintConfig(labelStyle: style))
+            .single;
+        final prepared = await koiPrepareZplLabel(doc);
+        final output = const KoiZplRenderer().render(prepared);
+        expect(output.isValid, isTrue, reason: output.diagnostics.join('\n'));
+        final zpl = String.fromCharCodes(output.expand((chunk) => chunk));
+        expect(RegExp(r'\^XA').allMatches(zpl), hasLength(1));
+        expect(RegExp(r'\^XZ').allMatches(zpl), hasLength(1));
+        expect(zpl, allOf(contains('^PW640'), contains('^LL400')));
+        expect(zpl, allOf(contains('^GFA'), contains('^BC')));
+        expect(zpl, contains('YT1234567890987'));
+        switch (style) {
+          case KoiLabelStyle.style2:
+            expect(zpl, contains('^BQ'));
+            expect(RegExp('YT1234567890987').allMatches(zpl), hasLength(2));
+            expect(zpl, contains('^FO230,180^GFA'));
+          case KoiLabelStyle.style3:
+            final reverse = zpl.indexOf('^FR');
+            expect(reverse, greaterThan(zpl.indexOf('^GFA')));
+            expect(reverse, lessThan(zpl.indexOf('^BC')));
+          case KoiLabelStyle.style4:
+            expect(zpl, allOf(contains('^BQ'), contains('^BY1')));
+          case KoiLabelStyle.style5:
+            for (final y in [135, 170, 205]) {
+              expect(zpl, contains('^FO25,$y^GFA'));
+            }
+            expect(zpl, isNot(contains('^FO25,240^GFA')));
+          case KoiLabelStyle.style6:
+            expect(zpl, contains('^BCN,110'));
+          case KoiLabelStyle.style1:
+            expect(zpl, contains('^FO110,280^GFA'));
+        }
       });
     }
 

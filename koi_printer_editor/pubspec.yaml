@@ -36,10 +36,3 @@ flutter:
   uses-material-design: true
   assets:
     - assets/templates/
-    - assets/fonts/OFL.txt
-  licenses:
-    - assets/fonts/NOTICES
-  fonts:
-    - family: SarasaMono
-      fonts:
-        - asset: assets/fonts/sarasa-mono-sc-regular.ttf

@@ -34,7 +34,12 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
       protocol: _protocol,
     );
     if (controller == null) {
-      setState(() => _message = '请先在设置中连接目标打印机');
+      final target = boundPrinter(manager, label: _label);
+      setState(() {
+        _message = target?.isReady == true && _label
+            ? '当前标签打印机配置不支持 ${_protocol.name.toUpperCase()}'
+            : '请先在设置中连接目标打印机';
+      });
       return;
     }
     final server = widget.createServer(controller);
@@ -73,7 +78,26 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
           SwitchListTile(
             title: const Text('使用标签打印机'),
             value: _label,
-            onChanged: _canConfigure ? (v) => setState(() => _label = v) : null,
+            onChanged: !_canConfigure
+                ? null
+                : (value) => setState(() {
+                    _label = value;
+                    final profile = context
+                        .read<KoiPrinterManager>()
+                        .labelProfile;
+                    if (_label &&
+                        profile != null &&
+                        !profile.protocols.contains(_protocol)) {
+                      _protocol =
+                          profile.protocols
+                              .where(
+                                (protocol) =>
+                                    protocol != KoiCommandProtocol.escPos,
+                              )
+                              .firstOrNull ??
+                          KoiCommandProtocol.tspl;
+                    }
+                  }),
           ),
           if (_label)
             DropdownButton<KoiCommandProtocol>(
@@ -86,6 +110,10 @@ class _KoiRemoteReceiverScreenState extends State<KoiRemoteReceiverScreen> {
                 DropdownMenuItem(
                   value: KoiCommandProtocol.cpcl,
                   child: Text('CPCL'),
+                ),
+                DropdownMenuItem(
+                  value: KoiCommandProtocol.zpl,
+                  child: Text('ZPL'),
                 ),
               ],
               onChanged: _canConfigure
@@ -133,10 +161,26 @@ KoiRemotePrintController? createReceiverController(
   if (target == null || !target.isReady) return null;
   final session = target.sessionId;
   final targetProtocol = label ? protocol : KoiCommandProtocol.escPos;
+  final profile = label ? manager.labelProfile : manager.ticketProfile;
+  String? selectedProfileId() =>
+      (label
+              ? manager.storage.getLabelPrinter()
+              : manager.storage.getTicketPrinter())
+          ?.profileId;
+  final bindingProfileId = selectedProfileId();
+  if (label &&
+      (targetProtocol == KoiCommandProtocol.escPos ||
+          (targetProtocol == KoiCommandProtocol.zpl && profile == null) ||
+          (profile != null && !profile.protocols.contains(targetProtocol)) ||
+          (bindingProfileId != null && bindingProfileId != profile?.id))) {
+    return null;
+  }
   return KoiRemotePrintController(
     submit: (request) async {
       if (!identical(boundPrinter(manager, label: label), target) ||
           target.sessionId != session ||
+          selectedProfileId() != bindingProfileId ||
+          (label ? manager.labelProfile : manager.ticketProfile) != profile ||
           !target.isReady) {
         return const KoiPrintFailure(error: '打印机连接已变更，请重新启动接收');
       }

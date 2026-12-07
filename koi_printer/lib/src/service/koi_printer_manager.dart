@@ -173,24 +173,14 @@ class KoiPrinterManager extends ChangeNotifier {
   Future<void> connectLabelPrinter(
     KoiConnectionConfig config, {
     String? profileId,
-  }) async {
-    _ensureActive();
-    final device = KoiDeviceInfo(
+  }) => _bindLabelPrinter(
+    KoiDeviceInfo(
       name: config.deviceName,
       config: config,
       profileId: profileId,
-    );
-    final adapter = await _ticketAdapterFor(device, ticket: false);
-    await _labelQueue.waitUntilIdle();
-    _ensureActive();
-    await adapter.connect(
-      koiResolveConnectionConfig(config, resolveProfile(device)),
-    );
-    _ensureActive();
-    _labelProfile = resolveProfile(device);
-    _labelQueue.adapter = adapter;
-    notifyListeners();
-  }
+    ),
+    reuse: false,
+  );
 
   /// 绑定小票打印机适配器。
   void setTicketAdapter(KoiPrinterAdapter adapter) {
@@ -286,7 +276,17 @@ class KoiPrinterManager extends ChangeNotifier {
             copies: copies,
           )
         : KoiPrintConfig(deviceRole: deviceRole, copies: copies);
-    return base.applyProfile(profile);
+    final configured = base.applyProfile(profile);
+    final zplLabel =
+        (deviceRole == KoiDeviceRole.labelDesktop ||
+            deviceRole == KoiDeviceRole.labelPortable) &&
+        profile?.protocols.length == 1 &&
+        profile?.protocols.single == KoiCommandProtocol.zpl;
+    if (!zplLabel) return configured;
+    return configured.copyWith(
+      renderer: configured.renderer.copyWith(protocol: KoiCommandProtocol.zpl),
+      cutBehavior: KoiCutBehavior.noCut,
+    );
   }
 
   // ── 状态查询 ──
@@ -420,20 +420,37 @@ class KoiPrinterManager extends ChangeNotifier {
     if (device == null) return;
 
     try {
-      final adapter = await _ticketAdapterFor(device, ticket: false);
-      if (_isConnectingOrReady(adapter)) return;
-
-      _ensureActive();
-      await adapter.connect(
-        koiResolveConnectionConfig(device.config, resolveProfile(device)),
-      );
-      _ensureActive();
-      // 连接成功后自动识别型号
-      _labelProfile = resolveProfile(device);
+      await _bindLabelPrinter(device, reuse: true);
     } on Object catch (e) {
       debugPrint('KoiPrinterManager: label connect error: $e');
     }
   }
+
+  Future<void> _bindLabelPrinter(KoiDeviceInfo device, {required bool reuse}) =>
+      _serializeBinding(() async {
+        final profile = resolveProfile(device);
+        final config = koiResolveConnectionConfig(device.config, profile);
+        final adapter = await _resolveAdapterFor(
+          device.copyWith(config: config),
+          ticket: false,
+        );
+        final live = _isConnectingOrReady(adapter);
+        final profileChanged = !identical(_labelProfile, profile);
+        if (live && !profileChanged && reuse) return;
+        if (live && profileChanged) {
+          await _labelQueue.interrupt();
+          _ensureActive();
+          await adapter.disconnect();
+        } else {
+          await _labelQueue.waitUntilIdle();
+        }
+        _ensureActive();
+        await adapter.connect(config);
+        _ensureActive();
+        _labelProfile = profile;
+        _labelQueue.adapter = adapter;
+        notifyListeners();
+      });
 
   /// 确保自动重连不会复用过期绑定的适配器。
   /// 相同传输通道的已断开适配器可以通过 connect 重新配置，但指向不同端点的活跃连接必须先被释放。

@@ -27,15 +27,19 @@ import 'package:koi_printer_command/src/renderer/koi_cpcl_renderer.dart'
     as library13;
 import 'package:koi_printer_command/src/renderer/koi_esc_pos_renderer.dart'
     as library14;
-import 'package:koi_printer_command/src/renderer/koi_layout.dart' as library15;
+import 'package:koi_printer_command/src/renderer/koi_label_pages.dart'
+    as library15;
+import 'package:koi_printer_command/src/renderer/koi_layout.dart' as library16;
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart'
-    as library16;
-import 'package:koi_printer_command/src/renderer/koi_tspl_renderer.dart'
     as library17;
-import 'package:koi_printer_command/src/serialization/koi_json_serialization.dart'
+import 'package:koi_printer_command/src/renderer/koi_tspl_renderer.dart'
     as library18;
-import 'package:koi_printer_command/src/status/koi_escpos_status_query.dart'
+import 'package:koi_printer_command/src/renderer/koi_zpl_renderer.dart'
     as library19;
+import 'package:koi_printer_command/src/serialization/koi_json_serialization.dart'
+    as library20;
+import 'package:koi_printer_command/src/status/koi_escpos_status_query.dart'
+    as library21;
 import 'package:test/test.dart';
 
 void main() {

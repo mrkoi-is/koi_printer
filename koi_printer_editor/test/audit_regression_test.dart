@@ -138,9 +138,12 @@ void main() {
         ],
       ),
     );
-    expect(String.fromCharCodes(chunks.last.take(11)), 'EG 1 1 0 0 ');
+    final image = chunks.singleWhere(
+      (chunk) => String.fromCharCodes(chunk.take(3)) == 'EG ',
+    );
+    expect(String.fromCharCodes(image.take(11)), 'EG 1 1 0 0 ');
     expect(
-      String.fromCharCodes(chunks.last.skip(11).take(2)),
+      String.fromCharCodes(image.skip(11).take(2)),
       'FF',
     ); // EG requires ASCII 'FF' here
   });

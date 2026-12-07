@@ -1,3 +1,4 @@
+import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 
@@ -9,13 +10,19 @@ class KoiPrinterFactory {
   static KoiCommandRenderer createRenderer(
     KoiCommandProtocol protocol, {
     KoiQrRenderStrategy qrStrategy = KoiQrRenderStrategy.normal,
+    KoiPrinterProfile? profile,
   }) {
     return switch (protocol) {
       KoiCommandProtocol.escPos => KoiEscPosRenderer(
         defaultStrategy: qrStrategy,
       ),
-      KoiCommandProtocol.tspl => const KoiTsplRenderer(),
-      KoiCommandProtocol.cpcl => const KoiCpclRenderer(),
+      KoiCommandProtocol.tspl => KoiTsplRenderer(
+        bitmapOneIsBlack: profile?.tsplBitmapOneIsBlack ?? false,
+      ),
+      KoiCommandProtocol.cpcl => KoiCpclRenderer(
+        allowLegacyCut: profile?.cpclLegacyCut ?? false,
+      ),
+      KoiCommandProtocol.zpl => const KoiZplRenderer(),
     };
   }
 

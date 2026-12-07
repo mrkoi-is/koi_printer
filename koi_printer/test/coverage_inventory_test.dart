@@ -12,17 +12,18 @@ import 'package:koi_printer/src/koi_printer_service.dart' as library7;
 import 'package:koi_printer/src/koi_template_engine.dart' as library8;
 import 'package:koi_printer/src/model/koi_printer_profile.dart' as library9;
 import 'package:koi_printer/src/preview/koi_preview_renderer.dart' as library10;
-import 'package:koi_printer/src/service/koi_hardware_status.dart' as library11;
-import 'package:koi_printer/src/service/koi_print_job_queue.dart' as library12;
-import 'package:koi_printer/src/service/koi_print_request.dart' as library13;
-import 'package:koi_printer/src/service/koi_printer_manager.dart' as library14;
-import 'package:koi_printer/src/service/koi_remote_protocol.dart' as library15;
-import 'package:koi_printer/src/service/koi_remote_server.dart' as library16;
-import 'package:koi_printer/src/storage/koi_printer_storage.dart' as library17;
-import 'package:koi_printer/src/template/koi_print_template.dart' as library18;
+import 'package:koi_printer/src/preview/koi_zpl_label.dart' as library11;
+import 'package:koi_printer/src/service/koi_hardware_status.dart' as library12;
+import 'package:koi_printer/src/service/koi_print_job_queue.dart' as library13;
+import 'package:koi_printer/src/service/koi_print_request.dart' as library14;
+import 'package:koi_printer/src/service/koi_printer_manager.dart' as library15;
+import 'package:koi_printer/src/service/koi_remote_protocol.dart' as library16;
+import 'package:koi_printer/src/service/koi_remote_server.dart' as library17;
+import 'package:koi_printer/src/storage/koi_printer_storage.dart' as library18;
+import 'package:koi_printer/src/template/koi_print_template.dart' as library19;
 import 'package:koi_printer/src/template/koi_template_manifest.dart'
-    as library19;
-import 'package:koi_printer/src/template/koi_template_scope.dart' as library20;
+    as library20;
+import 'package:koi_printer/src/template/koi_template_scope.dart' as library21;
 
 void main() {
   test('coverage source inventory loads', () {});

@@ -14,6 +14,12 @@
 - 使用 `jobId`、`bytesSent`、`diagnostics`、`mayHavePrinted` 判断结果；写入后失败不得自动重放整个作业。`bytesSent` 仅计已完成底层写入，不猜测未完成写入是否被设备接收。
 - `KoiPrintOptions.executionTimeout` 默认 120 秒，从出队开始计算；等待队列时间不占用执行期限。
 
+结构化标签末尾有绘制内容时会自动补齐 `PRINT`。显式 `KoiLabelPrintElement` 可在循环中分隔每张标签，CPCL 每张重新开始会话，TSPL 每张重新清空缓冲。SDK 拒绝只有 Setup 或辅助指令的打印请求。低层渲染器仍可用于生成 Setup 或辅助指令片段。
+
+需要手写 `PRINT` 或 `END` 的原生命令应自行管理标签边界和切纸。一个文档内混用原生和结构化打印触发命令会报错。SDK 的 `cutAtEnd` 在整批最后一张或最后一联切纸，包含多份任务。明确要求切纸时，设备或协议不支持该命令会返回诊断。
+
+Zebra Link-OS 的 CPCL 会话头使用 `200 200`。标签 Setup 的 DPI 用来计算宽高点数。已确认支持旧式 CUT 的设备可在型号配置开启 `cpclLegacyCut`。部分 TSPL 兼容机使用一位为黑，可在核对固件后开启 `tsplBitmapOneIsBlack`。两项默认关闭。
+
 ## 连接和释放
 
 自定义 `KoiPrinterAdapter` 需实现 `sessionId`：每次设备连接或连接失效时更换编号。SDK 会在每次传输前验证目标和编号。底层适配器还必须将活动 I/O 绑定不可变连接引用。

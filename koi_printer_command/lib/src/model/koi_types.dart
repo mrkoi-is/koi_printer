@@ -10,6 +10,9 @@ enum KoiCommandProtocol {
 
   /// CPCL 协议 (便携标签打印机)
   cpcl,
+
+  /// Zebra ZPL II label protocol.
+  zpl,
 }
 
 /// 纸张尺寸。

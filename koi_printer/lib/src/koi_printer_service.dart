@@ -77,7 +77,11 @@ class KoiPrinterService {
   /// 当前实际使用的渲染器。
   KoiCommandRenderer get _renderer =>
       _customRenderer ??
-      KoiPrinterFactory.createRenderer(_protocol, qrStrategy: _qrStrategy);
+      KoiPrinterFactory.createRenderer(
+        _protocol,
+        qrStrategy: _qrStrategy,
+        profile: _matchedProfile,
+      );
 
   /// 当前连接状态。
   KoiConnectionState get connectionState => _adapter.state;

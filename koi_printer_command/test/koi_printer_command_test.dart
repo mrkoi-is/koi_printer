@@ -310,11 +310,10 @@ void main() {
       );
 
       final chunks = renderer.render(doc);
-      // SIZE + GAP + DIRECTION + CLS = 4 commands
-      expect(chunks.length, 4);
-
-      final directionCmd = String.fromCharCodes(chunks[2]);
-      expect(directionCmd, contains('DIRECTION 0'));
+      expect(
+        chunks.map(String.fromCharCodes),
+        containsAllInOrder(['DIRECTION 0\r\n', 'CODEPAGE 936\r\n', 'CLS\r\n']),
+      );
     });
 
     test('renders positioned text', () {
@@ -327,12 +326,13 @@ void main() {
       );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 5);
-
-      // 验证包含 TEXT 指令
-      final text = String.fromCharCodes(chunks.last);
-      expect(text, contains('TEXT'));
-      expect(text, contains('Hello'));
+      expect(
+        chunks.map(String.fromCharCodes),
+        containsAllInOrder([
+          'TEXT 10,20,"TSS24.BF2",0,1,1,"Hello"\r\n',
+          'PRINT 1\r\n',
+        ]),
+      );
     });
 
     test('renders QR code', () {
@@ -345,10 +345,10 @@ void main() {
       );
 
       final chunks = renderer.render(doc);
-      expect(chunks.length, 5);
-
-      final text = String.fromCharCodes(chunks.last);
-      expect(text, contains('QRCODE'));
+      expect(
+        chunks.map(String.fromCharCodes),
+        containsAllInOrder(['QRCODE 10,20,L,6,A,0,"test"\r\n', 'PRINT 1\r\n']),
+      );
     });
 
     test('renders BLINE for black mark paper', () {
@@ -421,8 +421,12 @@ void main() {
       );
 
       final chunks = renderer.render(doc);
-      // ! + PAGE-WIDTH + ENCODING = 3 commands
-      expect(chunks.length, 3);
+      expect(chunks.map(String.fromCharCodes), [
+        '! 0 200 200 240 1\r\n',
+        'PAGE-WIDTH 320\r\n',
+        'ENCODING GB18030\r\n',
+        'SETMAG 0 0\r\n',
+      ]);
     });
 
     test('renders print command with form', () {
@@ -435,8 +439,10 @@ void main() {
       );
 
       final chunks = renderer.render(doc);
-      // FORM + PRINT = 2 commands
-      expect(chunks.length, 5);
+      expect(
+        chunks.map(String.fromCharCodes),
+        containsAllInOrder(['! 0 200 200 240 2\r\n', 'FORM\r\n', 'PRINT\r\n']),
+      );
     });
   });
 

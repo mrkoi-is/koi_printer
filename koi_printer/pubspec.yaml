@@ -1,6 +1,6 @@
 name: koi_printer
 description: >-
-  Flutter printer SDK for ESC/POS, TSPL, CPCL protocols.
+  Flutter printer SDK for ESC/POS, TSPL, CPCL, and ZPL protocols.
   Supports BLE, Classic Bluetooth, and TCP/IP connections
   with template engine and WYSIWYG preview.
 version: 0.3.0
@@ -35,3 +35,10 @@ dev_dependencies:
 flutter:
   assets:
     - assets/printers.json
+    - assets/fonts/OFL.txt
+  licenses:
+    - assets/fonts/NOTICES
+  fonts:
+    - family: SarasaMono
+      fonts:
+        - asset: assets/fonts/sarasa-mono-sc-regular.ttf

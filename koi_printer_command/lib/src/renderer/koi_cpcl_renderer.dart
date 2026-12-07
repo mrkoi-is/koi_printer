@@ -7,6 +7,7 @@ import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
 import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_label_pages.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
@@ -14,10 +15,21 @@ import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 /// Converts [KoiLabelDocument] (positioned layout) into CPCL byte sequences.
 class KoiCpclRenderer implements KoiCommandRenderer {
   /// 创建 CPCL 渲染器实例。
-  const KoiCpclRenderer({this.textEncoding = koiGbk});
+  const KoiCpclRenderer({
+    this.textEncoding = koiGbk,
+    this.allowLegacyCut = false,
+  });
 
   /// Fallback encoder when the document has no code page declaration.
+  ///
+  /// A custom encoding without a known CPCL selector relies on the device's
+  /// externally configured character set.
   final Encoding textEncoding;
+
+  /// Enables the old CPCL CUT command for a device known to support it.
+  ///
+  /// Link-OS removed this command. Keep this disabled for Link-OS devices.
+  final bool allowLegacyCut;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.cpcl;
@@ -31,14 +43,23 @@ class KoiCpclRenderer implements KoiCommandRenderer {
   }) => koiCompile(
     document,
     protocol,
-    () =>
-        KoiCpclRenderer(
-          textEncoding: koiLabelEncoding(document, fallback: textEncoding),
-        )._render(
-          document,
-          qrStrategy: qrStrategy ?? context?.qrStrategy,
-          dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
-        ),
+    () {
+      final encoder = KoiCpclRenderer(
+        textEncoding: koiLabelEncoding(document, fallback: textEncoding),
+        allowLegacyCut: allowLegacyCut,
+      );
+      return [
+        for (final page in koiPlanLabelPages(
+          document as KoiLabelDocument,
+          protocol,
+        ))
+          ...encoder._render(
+            page,
+            qrStrategy: qrStrategy ?? context?.qrStrategy,
+            dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+          ),
+      ];
+    },
     dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
   );
 
@@ -64,16 +85,15 @@ class KoiCpclRenderer implements KoiCommandRenderer {
       switch (element) {
         case KoiLabelSetupElement():
           final heightDots = (element.heightMm * element.dpi / 25.4).round();
+          final widthDots =
+              dotsPerLine ?? (element.widthMm * element.dpi / 25.4).round();
           commands
-            ..add(_cmd('! 0 ${element.dpi} ${element.dpi} $heightDots $copies'))
-            ..add(
-              _cmd(
-                'PAGE-WIDTH ${(element.widthMm * element.dpi / 25.4).round()}',
-              ),
-            );
-          // 字符编码: 优先使用用户指定的 codepage，否则默认 GB18030
-          final encoding = element.codepage ?? 'GB18030';
-          commands.add(_cmd('ENCODING $encoding'));
+            // The protocol resolution is independent of the physical head.
+            ..add(_cmd('! 0 200 200 $heightDots $copies'))
+            ..add(_cmd('PAGE-WIDTH $widthDots'));
+          final encodingCommand = _encodingCommand(element.codepage);
+          if (encodingCommand != null) commands.add(_cmd(encodingCommand));
+          commands.add(_cmd('SETMAG 0 0'));
           if (element.speed != null) {
             commands.add(_cmd('SPEED ${element.speed!.round()}'));
           }
@@ -88,9 +108,14 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             commands.add(_cmd('SETBOLD 1'));
           }
           final textCmd = _rotatedTextCommand(element.rotation);
+          final (font, size) = _textFont(
+            element.font,
+            element.fontSize,
+            element.text,
+          );
           commands.add(
             _cmd(
-              '$textCmd ${element.font} ${element.fontSize} '
+              '$textCmd $font $size '
               '${element.x} ${element.y} ${element.text}',
             ),
           );
@@ -98,18 +123,26 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             commands.add(_cmd('SETBOLD 0'));
           }
           if (element.xScale != 1 || element.yScale != 1) {
-            commands.add(_cmd('SETMAG 1 1'));
+            commands.add(_cmd('SETMAG 0 0'));
           }
         case KoiPositionedBarcodeElement():
           final direction = element.rotation == 90 ? 'VBARCODE' : 'BARCODE';
-          if (element.readable != 0) commands.add(_cmd('BARCODE-TEXT 0 0 0'));
-          commands.add(
-            _cmd(
-              '$direction ${element.type} ${element.narrow} ${element.wide} '
-              '${element.height} '
-              '${element.x} ${element.y} ${element.data}',
-            ),
-          );
+          final (type, width, ratio, data) = _barcodeParameters(element);
+          commands
+            ..add(
+              _cmd(
+                element.readable == 0
+                    ? 'BARCODE-TEXT OFF'
+                    : 'BARCODE-TEXT 0 0 0',
+              ),
+            )
+            ..add(
+              _cmd(
+                '$direction $type $width $ratio '
+                '${element.height} '
+                '${element.x} ${element.y} $data',
+              ),
+            );
           if (element.readable != 0) commands.add(_cmd('BARCODE-TEXT OFF'));
         case KoiPositionedQrCodeElement():
           final size = element.cellSize;
@@ -129,7 +162,8 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           commands.add(
             _cmd(
               'INVERSE-LINE ${element.x} ${element.y} '
-              '${element.x + element.width} ${element.y} ${element.height}',
+              '${element.x + element.width - 1} ${element.y} '
+              '${element.height - 1}',
             ),
           );
         case KoiLabelLineElement():
@@ -150,6 +184,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           commands.add(_cmd(element.command));
         case KoiLabelBlockTextElement():
           final textCmd = _rotatedTextCommand(element.rotation);
+          final (font, size) = _textFont(element.font, 0, element.text);
           if (element.xScale != 1 || element.yScale != 1) {
             commands.add(_cmd('SETMAG ${element.xScale} ${element.yScale}'));
           }
@@ -175,13 +210,13 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             };
             commands.add(
               _cmd(
-                '$textCmd ${element.font} 0 '
+                '$textCmd $font $size '
                 '$xOffset $yOffset ${lines[i]}',
               ),
             );
           }
           if (element.xScale != 1 || element.yScale != 1) {
-            commands.add(_cmd('SETMAG 1 1'));
+            commands.add(_cmd('SETMAG 0 0'));
           }
         case KoiLabelDiagonalElement():
           commands.add(
@@ -196,23 +231,24 @@ class KoiCpclRenderer implements KoiCommandRenderer {
         case KoiLabelFeedElement():
           commands.add(_cmd('POSTFEED ${element.dots}'));
         case KoiLabelCutElement():
+          if (!allowLegacyCut) {
+            throw const FormatException(
+              'CPCL CUT requires a printer with explicit legacy CUT support',
+            );
+          }
           commands.add(_cmd('CUT'));
         case KoiLabelPdf417Element():
-          // CPCL PDF417 多行格式:
-          // PDF417 direction xPos yPos [xDot yDot cols rows ecc binary]
-          // data
-          // ENDPDF417
-          final dir = element.rotation == 90 ? 'V' : 'H';
+          final command = element.rotation == 90 ? 'VBARCODE' : 'BARCODE';
           commands
             ..add(
               _cmd(
-                'PDF417 $dir ${element.x} ${element.y} '
-                '2 6 ${element.columns} ${element.rows} '
-                '${element.errorLevel} 0',
+                '$command PDF-417 ${element.x} ${element.y} XD 2 YD 6 '
+                'C ${element.columns} R ${element.rows} '
+                'S ${element.errorLevel}',
               ),
             )
             ..add(_cmd(element.data))
-            ..add(_cmd('ENDPDF417'));
+            ..add(_cmd('ENDPDF'));
         case KoiLabelCircleElement():
         case KoiLabelEllipseElement():
         case KoiLabelForEachElement():
@@ -221,6 +257,78 @@ class KoiCpclRenderer implements KoiCommandRenderer {
     }
 
     return commands;
+  }
+
+  String? _encodingCommand(String? declaredPage) => switch (textEncoding) {
+    KoiGbkEncoding() => 'ENCODING GB18030',
+    Utf8Codec() => 'ENCODING UTF-8',
+    AsciiCodec() => 'COUNTRY USA',
+    _ when textEncoding.name == 'pc850' => 'COUNTRY CP850',
+    _ when declaredPage == null => null,
+    _ => throw UnsupportedError('No verified CPCL selector for $declaredPage'),
+  };
+
+  // The label model's default is the name and dot height of a TSPL font.
+  // Map it to documented CPCL fonts. Explicit CPCL font names are preserved.
+  (String, int) _textFont(String font, int size, String text) {
+    if (font.toUpperCase() != 'TSS24.BF2') return (font, size);
+    final usesChineseFont = text.runes.any(
+      (rune) =>
+          (rune >= 0x3000 && rune <= 0x303f) ||
+          (rune >= 0x3400 && rune <= 0x9fff) ||
+          (rune >= 0xf900 && rune <= 0xfaff) ||
+          (rune >= 0xff00 && rune <= 0xffef),
+    );
+    return (usesChineseFont ? 'GBUNSG24.CPF' : '7', size == 24 ? 0 : size);
+  }
+
+  (String, int, int, String) _barcodeParameters(
+    KoiPositionedBarcodeElement element,
+  ) {
+    final type = switch (element.type.toUpperCase()) {
+      'ITF' => 'I2OF5',
+      final type => type,
+    };
+    final usesRatio = const {'39', 'I2OF5', 'CODABAR'}.contains(type);
+    if (!usesRatio &&
+        !const {'128', '93', 'EAN13', 'EAN8', 'UPCA', 'UPCE'}.contains(type)) {
+      throw FormatException('Unsupported CPCL barcode type: $type');
+    }
+    // CPCL adds one dot to the narrow-bar width specified in the command.
+    final width = element.narrow - 1;
+    var ratio = 2;
+    // The model defaults to narrow=wide=2. Preserve the historic CPCL
+    // default of 2.5:1 for that specific pair.
+    if (usesRatio && (element.narrow != 2 || element.wide != 2)) {
+      final scaled = element.wide * 10;
+      final tenths = scaled ~/ element.narrow;
+      ratio = switch (tenths) {
+        15 => 0,
+        20 => 1,
+        25 => 2,
+        30 => 3,
+        35 => 4,
+        >= 21 && <= 29 => tenths,
+        _ => -1,
+      };
+      if (scaled % element.narrow != 0 || ratio < 0) {
+        throw const FormatException(
+          'Wide and narrow bars do not match a CPCL barcode ratio',
+        );
+      }
+    }
+    final data = type == 'UPCA' && element.data.length == 11
+        ? _appendUpcCheckDigit(element.data)
+        : element.data;
+    return (type, width, ratio, data);
+  }
+
+  String _appendUpcCheckDigit(String data) {
+    var sum = 0;
+    for (var i = 0; i < data.length; i++) {
+      sum += (data.codeUnitAt(i) - 0x30) * (i.isEven ? 3 : 1);
+    }
+    return '$data${(10 - sum % 10) % 10}';
   }
 
   String _rotatedTextCommand(int rotation) {

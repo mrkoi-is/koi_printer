@@ -212,7 +212,9 @@ void main() {
         final doc = KoiTicketDocument(
           elements: [
             KoiQrCodeElement(
-              data: 'https://test.com/a-very-long-url-that-exceeds-twenty-characters', // Hits _qrNormal chunkSize limit
+              data: strategy == KoiQrRenderStrategy.barcode
+                  ? 'ABC123' // Code 128 must fit with its quiet zones.
+                  : 'https://test.com/a-very-long-url', // Spans legacy QR chunks.
               strategy: strategy,
               encoding: strategy == KoiQrRenderStrategy.zk
                   ? KoiQrEncoding.gbk
@@ -511,7 +513,7 @@ void main() {
         output.contains('BLOCK 5,5,100,50,"TSS24.BF2",0,1,1,1,1,1,"Block"'),
         isTrue,
       );
-      expect(output.contains('BEEP 2,200'), isTrue);
+      expect(output.contains('SOUND 2,200'), isTrue);
       expect(output.contains('FEED 50'), isTrue);
       expect(output.contains('CUT'), isTrue);
       expect(output.contains('PRINT 2,2'), isTrue);
@@ -685,7 +687,7 @@ void main() {
       expect(output.contains('SETMAG 2 2'), isTrue);
       expect(output.contains('SETBOLD 1'), isTrue);
       expect(output.contains('SETBOLD 0'), isTrue);
-      expect(output.contains('SETMAG 1 1'), isTrue);
+      expect(output.contains('SETMAG 0 0'), isTrue);
     });
 
     test('renders barcode, QR, box, reverse, line elements', () {
@@ -707,12 +709,12 @@ void main() {
       );
       final chunks = renderer.render(doc);
       final output = String.fromCharCodes(chunks.expand((c) => c).toList());
-      expect(output.contains('BARCODE 128 2 2 50 10 10 ABC'), isTrue);
+      expect(output.contains('BARCODE 128 1 2 50 10 10 ABC'), isTrue);
       expect(output.contains('BARCODE QR 20 20 M 2 U 4'), isTrue);
       expect(output.contains('LA,QR'), isTrue);
       expect(output.contains('ENDQR'), isTrue);
       expect(output.contains('BOX 5 5 55 55 2'), isTrue);
-      expect(output.contains('INVERSE-LINE 10 10 40 10 30'), isTrue);
+      expect(output.contains('INVERSE-LINE 10 10 39 10 29'), isTrue);
       expect(output.contains('LINE 0 0 99 0 1'), isTrue);
       expect(output.contains('FORM'), isTrue);
     });
@@ -751,7 +753,7 @@ void main() {
       );
 
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('TEXT TSS24.BF2 24 0 0 default'));
+      expect(output, contains('TEXT 7 0 0 0 default'));
       expect(output, contains('EG 1 3 5 5'));
     });
 
@@ -968,11 +970,11 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      // 会话头格式: ! offset hRes vRes height quantity (默认 dpi=203)
-      expect(output, contains('! 0 203 203'));
+      // 会话头格式: ! offset hRes vRes height quantity (点数按物理 dpi=203)
+      expect(output, contains('! 0 200 200'));
       expect(output, contains(' 3\r\n'));
       // 确认是会话头的 3，而不是其他地方
-      final headerMatch = RegExp(r'! 0 203 203 \d+ 3');
+      final headerMatch = RegExp(r'! 0 200 200 \d+ 3');
       expect(headerMatch.hasMatch(output), isTrue);
     });
 
@@ -984,11 +986,11 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      final headerMatch = RegExp(r'! 0 203 203 \d+ 1');
+      final headerMatch = RegExp(r'! 0 200 200 \d+ 1');
       expect(headerMatch.hasMatch(output), isTrue);
     });
 
-    test('会话头根据 DPI 动态生成分辨率', () {
+    test('物理 DPI 改变标签点数，不改变协议分辨率', () {
       const doc = KoiLabelDocument(
         elements: [
           KoiLabelSetupElement(widthMm: 40, heightMm: 30, dpi: 300),
@@ -996,7 +998,7 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('! 0 300 300'));
+      expect(output, contains('! 0 200 200 354 1'));
     });
 
     test('完整 Setup: speed + density + codepage 全部输出', () {
@@ -1014,7 +1016,7 @@ void main() {
       final output = _cpclOutput(renderer, doc);
       expect(output, contains('SPEED 4'));
       expect(output, contains('TONE 10'));
-      expect(output, contains('ENCODING CP850'));
+      expect(output, contains('COUNTRY CP850'));
     });
   });
 
@@ -1039,7 +1041,7 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('TEXT TSS24.BF2 0 20 30 Hello'));
+      expect(output, contains('TEXT 7 0 20 30 Hello'));
     });
 
     test('BlockTextElement 超长文本自动折行输出多行 TEXT 指令', () {
@@ -1057,8 +1059,8 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('TEXT TSS24.BF2 0 10 20 ABCDE'));
-      expect(output, contains('TEXT TSS24.BF2 0 10 44 12345'));
+      expect(output, contains('TEXT 7 0 10 20 ABCDE'));
+      expect(output, contains('TEXT 7 0 10 44 12345'));
     });
 
     test('BlockTextElement 带缩放输出 SETMAG', () {
@@ -1078,7 +1080,7 @@ void main() {
       );
       final output = _cpclOutput(renderer, doc);
       expect(output, contains('SETMAG 2 3'));
-      expect(output, contains('SETMAG 1 1'));
+      expect(output, contains('SETMAG 0 0'));
     });
 
     test('BlockTextElement 带旋转使用 TEXT90', () {
@@ -1101,9 +1103,9 @@ void main() {
 
     test('BlockTextElement 旋转后按方向推进换行坐标', () {
       const expectedSecondLine = <int, String>{
-        90: 'TEXT90 TSS24.BF2 0 74 50 12345',
-        180: 'TEXT180 TSS24.BF2 0 50 26 12345',
-        270: 'TEXT270 TSS24.BF2 0 26 50 12345',
+        90: 'TEXT90 7 0 74 50 12345',
+        180: 'TEXT180 7 0 50 26 12345',
+        270: 'TEXT270 7 0 26 50 12345',
       };
 
       for (final entry in expectedSecondLine.entries) {
@@ -1123,7 +1125,7 @@ void main() {
         final output = _cpclOutput(renderer, doc);
         expect(
           output,
-          contains('TEXT${entry.key} TSS24.BF2 0 50 50 ABCDE'),
+          contains('TEXT${entry.key} 7 0 50 50 ABCDE'),
         );
         expect(output, contains(entry.value));
       }
@@ -1144,8 +1146,8 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('TEXT TSS24.BF2 0 10 20 ABCDE'));
-      expect(output, contains('TEXT TSS24.BF2 0 10 48 12345'));
+      expect(output, contains('TEXT 7 0 10 20 ABCDE'));
+      expect(output, contains('TEXT 7 0 10 48 12345'));
     });
 
     test('DiagonalElement 转译为 LINE 指令', () {
@@ -1201,15 +1203,22 @@ void main() {
       expect(output, contains('POSTFEED 150'));
     });
 
-    test('CutElement 转译为 CUT', () {
+    test('CPCL cutting requires explicit legacy support', () {
       const doc = KoiLabelDocument(
         elements: [
           KoiLabelSetupElement(widthMm: 40, heightMm: 30),
           KoiLabelCutElement(),
+          KoiLabelPrintElement(),
         ],
       );
-      final output = _cpclOutput(renderer, doc);
-      expect(output, contains('CUT'));
+      final unsupported = renderer.render(doc);
+      expect(unsupported.isValid, isFalse);
+      expect(unsupported.chunks, isEmpty);
+      final output = _cpclOutput(
+        const KoiCpclRenderer(allowLegacyCut: true),
+        doc,
+      );
+      expect(output, endsWith('CUT\r\nFORM\r\nPRINT\r\n'));
     });
 
     test('CircleElement 被静默忽略', () {
@@ -1275,24 +1284,23 @@ void main() {
           ),
           KoiLabelBeepElement(interval: 500),
           KoiLabelFeedElement(dots: 80),
-          KoiLabelCutElement(),
           KoiLabelPrintElement(copies: 2),
         ],
       );
       final output = _cpclOutput(renderer, doc);
 
       // Setup
-      expect(output, contains('! 0 203 203'));
-      expect(RegExp(r'! 0 203 203 \d+ 2').hasMatch(output), isTrue);
+      expect(output, contains('! 0 200 200'));
+      expect(RegExp(r'! 0 200 200 \d+ 2').hasMatch(output), isTrue);
       expect(output, contains('ENCODING GB18030'));
       expect(output, contains('TONE 5'));
 
       // 新增元素
-      expect(output, contains('TEXT TSS24.BF2 0 10 10 Paragraph'));
+      expect(output, contains('TEXT 7 0 10 10 Paragraph'));
       expect(output, contains('LINE 0 0 100 100 2'));
       expect(output, contains('BEEP'));
       expect(output, contains('POSTFEED 80'));
-      expect(output, contains('CUT'));
+      expect(output, isNot(contains('CUT')));
 
       // Circle/Ellipse 不应出现对应指令
       expect(output, isNot(contains('CIRCLE')));
@@ -1375,9 +1383,12 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('PDF417 H 100 200 2 6 5 10 3 0'));
+      expect(
+        output,
+        contains('BARCODE PDF-417 100 200 XD 2 YD 6 C 5 R 10 S 3'),
+      );
       expect(output, contains('CPCL-DATA'));
-      expect(output, contains('ENDPDF417'));
+      expect(output, contains('ENDPDF\r\n'));
     });
 
     test('旋转 90° 使用 V 方向', () {
@@ -1388,7 +1399,7 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('PDF417 V 0 0'));
+      expect(output, contains('VBARCODE PDF-417 0 0'));
     });
 
     test('默认旋转 0° 使用 H 方向', () {
@@ -1399,7 +1410,7 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('PDF417 H 0 0'));
+      expect(output, contains('BARCODE PDF-417 0 0'));
     });
   });
 
