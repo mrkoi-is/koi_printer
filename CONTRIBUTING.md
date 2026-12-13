@@ -73,14 +73,20 @@ python3 tool/run_quality.py --repeat 3 --output build/quality/my-change-stabilit
 
 [run_quality.py](tool/run_quality.py) 执行锁定依赖解析、覆盖率库存与 README 示例生成、格式检查、静态分析、覆盖率门槛工具测试、四包测试及 SDK example 测试。它保存命令、退出码、LCOV、统计和源码哈希；运行期间源码变化会使整轮证据失效。CI 当前步骤见 [ci.yml](.github/workflows/ci.yml)，本地通过不能替代远端 CI 的实际结果。
 
+### 跨平台稳定性复验
+
+[复跑清单](docs/reviews/2026-12-12-stability/reproduce.md)涵盖浏览器、Android 与 iOS 模拟器、进程中断、TCP 回环、压力测试和独立的 SQLite 对照测试。全量质量脚本会构建 Web 应用，浏览器和模拟器中的实际运行需要单独执行。每次保留新的结果目录，按版本摘要关联各项记录。
+
+### 单包覆盖率
+
 单包覆盖率需要先清理旧产物并记录源码清单。command 使用 Dart 测试，显式转换 VM 原始数据为 LCOV：
 
 ```bash
 cd koi_printer_command
 python3 ../tool/coverage_start.py .
-dart test --coverage=coverage/raw --concurrency=1
+dart test --coverage=coverage/raw --branch-coverage --concurrency=1
 dart run coverage:format_coverage --lcov --in=coverage/raw --out=coverage/lcov.info --packages=../.dart_tool/package_config.json --report-on=lib
-python3 ../tool/check_coverage.py .
+python3 ../tool/check_coverage.py . --require-branches
 ```
 
 Flutter 包可用下面的 editor 示例；此段也从仓库根目录开始：
@@ -94,7 +100,7 @@ python3 ../tool/check_coverage.py .
 
 `coverage_start.py` 会重建该包的 `coverage/` 目录。单包手动运行前，库存导入文件可在根目录通过 `python3 tool/generate_coverage_loaders.py` 更新；修改 README Dart 示例后，通过 `python3 tool/generate_readme_compile_test.py` 同步可编译样例。这两步也由完整质量入口执行。
 
-每包已有门槛为 **90%**。源码清单覆盖 `lib/**/*.dart`，库存导入让未被业务用例触达的文件也进入覆盖率采集；统计依据 LCOV 的 `DA` 行。缺报告、陈旧清单、旧 LCOV、零分母、遗漏可执行源码或未经允许的 `coverage:ignore` 会失败。逐文件 hit/total 也会写入报告。
+每包的行覆盖率门槛为 **90%**，根据 LCOV 的 `DA` 行计算。源码清单覆盖 `lib/**/*.dart`，库存导入让未被业务用例触达的文件也进入覆盖率采集。缺报告、陈旧清单、旧 LCOV、零分母、遗漏可执行源码或未经允许的 `coverage:ignore` 会失败。command 还根据 LCOV 的 `BRDA` 记录报告分支覆盖率和各文件的未覆盖行号，缺少分支记录时全量检查会失败。
 
 当前例外只按 [coverage_policy.json](tool/coverage_policy.json) 解释：
 

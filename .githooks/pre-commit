@@ -8,19 +8,31 @@ NC='\033[0m' # No Color
 
 echo -e "${YELLOW}Running pre-commit hooks...${NC}"
 
+# Include tracked and newly staged Dart files, excluding ignored build snapshots.
+dart_files=()
+while IFS= read -r -d '' file; do
+  if [[ -f "$file" ]]; then
+    dart_files+=("$file")
+  fi
+done < <(git ls-files -z -- '*.dart')
+if [[ ${#dart_files[@]} -eq 0 ]]; then
+  echo "No Dart source files found in the index."
+  exit 1
+fi
+
 # Check formatting
 echo -e "${YELLOW}Checking Dart formatting...${NC}"
-dart format --output=none --set-exit-if-changed .
+dart format --output=none --set-exit-if-changed "${dart_files[@]}"
 if [ $? -ne 0 ]; then
   echo -e "${RED}Error: Code formatting failed.${NC}"
-  echo -e "Please run '${GREEN}dart format .${NC}' to format your code before committing."
+  echo -e "Please run '${GREEN}dart format <file>${NC}' to format your code before committing."
   exit 1
 fi
 
 # Run flutter analyze. Very Good Analysis reports existing info-level lint debt;
 # keep errors and warnings blocking while allowing the migration to proceed.
 echo -e "${YELLOW}Running flutter analyze...${NC}"
-flutter analyze --no-fatal-infos
+flutter analyze --no-pub --no-fatal-infos "${dart_files[@]}"
 if [ $? -ne 0 ]; then
   echo -e "${RED}Error: flutter analyze failed.${NC}"
   echo -e "Please fix the linting issues before committing."

@@ -1,0 +1,202 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io';
+
+import 'package:ffi/ffi.dart';
+import 'package:koi_printer/src/service/koi_remote_receipt_store.dart';
+
+/// Local receipt journal with atomic replacement and exclusive locking.
+/// Pass a file path in the receiver application's private support directory.
+class KoiRemoteFileReceiptStore implements KoiRemoteReceiptStore {
+  KoiRemoteFileReceiptStore._(this._file, this.receiverId);
+
+  /// Opens or creates a durable journal at [path]. A corrupt journal fails
+  /// closed so that previously accepted jobs cannot be mistaken for new ones.
+  static Future<KoiRemoteFileReceiptStore> open(String path) async {
+    final file = File(path).absolute;
+    await file.parent.create(recursive: true);
+    final receiverId = await _withLock(file, () async {
+      if (file.existsSync()) return (await _read(file)).receiverId;
+      final receiverId = koiNewRemoteReceiverId();
+      await _write(file, receiverId, {});
+      return receiverId;
+    });
+    return KoiRemoteFileReceiptStore._(file, receiverId);
+  }
+
+  final File _file;
+  static const _maxUnresolved = 4096;
+
+  @override
+  final String receiverId;
+
+  @override
+  Future<KoiRemoteReceipt?> find(String requestId, DateTime now) async {
+    final record = (await _load()).records[requestId];
+    return record != null && record.isRetainedAt(now) ? record : null;
+  }
+
+  @override
+  Future<({KoiRemoteReceipt receipt, bool created})> reserve(
+    KoiRemoteReceipt candidate,
+  ) => _withLock(_file, () async {
+    final records = (await _load()).records
+      ..removeWhere(
+        (_, receipt) => !receipt.isRetainedAt(candidate.reservedAt),
+      );
+    final existing = records[candidate.requestId];
+    if (existing != null) return (receipt: existing, created: false);
+    // Reservations past their initial window still block replay. They no
+    // longer count against admission, even though their outcome is unknown.
+    final recent = records.values.where(
+      (receipt) =>
+          receipt.isUnresolved &&
+          receipt.expiresAt.isAfter(candidate.reservedAt),
+    );
+    if (recent.length >= _maxUnresolved) {
+      throw StateError('Too many recent unresolved print receipts');
+    }
+    records[candidate.requestId] = candidate;
+    await _write(_file, receiverId, records);
+    return (receipt: candidate, created: true);
+  });
+
+  @override
+  Future<void> save(KoiRemoteReceipt receipt) => _withLock(_file, () async {
+    final records = (await _load()).records;
+    final existing = records[receipt.requestId];
+    if (existing == null || !existing.isSameReservation(receipt)) {
+      throw StateError('Receipt reservation no longer exists');
+    }
+    records[receipt.requestId] = receipt;
+    await _write(_file, receiverId, records);
+  });
+
+  Future<({String receiverId, Map<String, KoiRemoteReceipt> records})>
+  _load() async {
+    final journal = await _read(_file);
+    if (journal.receiverId != receiverId) {
+      throw StateError('The receipt journal belongs to a different receiver');
+    }
+    return journal;
+  }
+
+  static Future<({String receiverId, Map<String, KoiRemoteReceipt> records})>
+  _read(File file) async {
+    final json = jsonDecode(await file.readAsString()) as Map<String, dynamic>;
+    if (json['version'] != 1) {
+      throw const FormatException('Unsupported receipt journal version');
+    }
+    return (
+      receiverId: json['receiverId'] as String,
+      records: (json['records'] as Map<String, dynamic>).map((id, record) {
+        final receipt = KoiRemoteReceipt.fromJson(
+          record as Map<String, dynamic>,
+        );
+        if (receipt.requestId != id) {
+          throw const FormatException('Receipt ID does not match the journal');
+        }
+        return MapEntry(id, receipt);
+      }),
+    );
+  }
+
+  static Future<void> _write(
+    File file,
+    String receiverId,
+    Map<String, KoiRemoteReceipt> records,
+  ) async {
+    // Keep the temporary file on the same filesystem as the receiver journal.
+    final temporaryDirectory = await file.parent.createTemp('.koi-receipt-');
+    final staged = File.fromUri(temporaryDirectory.uri.resolve('journal.json'));
+    try {
+      await staged.writeAsString(
+        jsonEncode({
+          'version': 1,
+          'receiverId': receiverId,
+          'records': records.map(
+            (id, receipt) => MapEntry(id, receipt.toJson()),
+          ),
+        }),
+        flush: true,
+      );
+      await staged.rename(file.path);
+    } finally {
+      await temporaryDirectory.delete(recursive: true);
+    }
+  }
+
+  // Queue local requests in the order they entered this isolate.
+  static final _operations = <String, Completer<void>>{};
+
+  static Future<T> _withLock<T>(File file, Future<T> Function() action) async {
+    final path = file.path;
+    final previous = _operations[path];
+    final completed = Completer<void>();
+    _operations[path] = completed;
+    try {
+      await previous?.future;
+      final lockFile = File('$path.lock');
+      if (!Platform.isWindows) return await _withUnixLock(lockFile, action);
+      final lock = await lockFile.open(mode: FileMode.append);
+      try {
+        await lock.lock(FileLock.blockingExclusive);
+        return await action();
+      } finally {
+        await lock.close();
+      }
+    } finally {
+      completed.complete();
+      if (identical(_operations[path], completed)) {
+        _operations.remove(path);
+      }
+    }
+  }
+
+  // Unlike fcntl locks, flock locks each open file description. Independent
+  // isolates in one process must therefore acquire separate locks. The kernel
+  // releases the lock when its descriptor closes, including on process exit.
+  static final _unix = Platform.isAndroid
+      ? DynamicLibrary.open('libc.so')
+      : DynamicLibrary.process();
+  static final int Function(Pointer<Utf8>, int) _open = _unix
+      .lookupFunction<
+        Int Function(Pointer<Utf8>, Int),
+        int Function(Pointer<Utf8>, int)
+      >('open');
+  static final int Function(int, int) _flock = _unix
+      .lookupFunction<Int Function(Int, Int), int Function(int, int)>('flock');
+  static final int Function(int) _close = _unix
+      .lookupFunction<Int Function(Int), int Function(int)>('close');
+
+  static Future<T> _withUnixLock<T>(
+    File lock,
+    Future<T> Function() action,
+  ) async {
+    await lock.create();
+    const readWrite = 2; // O_RDWR, existing lock file.
+    const exclusiveNonblocking = 2 | 4; // LOCK_EX | LOCK_NB.
+    final descriptor = using(
+      (arena) => _open(lock.path.toNativeUtf8(allocator: arena), readWrite),
+    );
+    if (descriptor < 0) {
+      throw FileSystemException('Could not open the receipt lock', lock.path);
+    }
+    try {
+      final wait = Stopwatch()..start();
+      while (_flock(descriptor, exclusiveNonblocking) != 0) {
+        if (wait.elapsed >= const Duration(seconds: 5)) {
+          throw FileSystemException(
+            'Could not acquire the receipt lock',
+            lock.path,
+          );
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 10));
+      }
+      return await action();
+    } finally {
+      _close(descriptor);
+    }
+  }
+}

@@ -21,97 +21,13 @@ jobs:
           flutter-version: '3.50.1'
           channel: 'stable'
 
-      - name: Get dependencies (Pub Workspace)
-        run: flutter pub get --enforce-lockfile
+      - name: Validate packages and build the editor without devices
+        run: python3 tool/run_quality.py --output build/quality/ci
 
-      - name: Load complete coverage inventory
-        run: |
-          python3 tool/generate_coverage_loaders.py
-          python3 tool/generate_readme_compile_test.py
-
-      - name: Verify Formatting (koi_printer_command)
-        working-directory: koi_printer_command
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Verify Formatting (koi_printer_connection)
-        working-directory: koi_printer_connection
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Verify Formatting (koi_printer)
-        working-directory: koi_printer
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Verify Formatting (koi_printer_editor)
-        working-directory: koi_printer_editor
-        run: dart format --output=none --set-exit-if-changed .
-
-      - name: Analyze (koi_printer_command)
-        working-directory: koi_printer_command
-        run: dart analyze
-
-      - name: Analyze (koi_printer_connection)
-        working-directory: koi_printer_connection
-        run: flutter analyze --no-pub
-
-      - name: Analyze (koi_printer)
-        working-directory: koi_printer
-        run: flutter analyze --no-pub
-
-      - name: Analyze (koi_printer_editor)
-        working-directory: koi_printer_editor
-        run: flutter analyze --no-pub
-
-      - name: Analyze (koi_printer/example)
-        working-directory: koi_printer/example
-        run: flutter analyze --no-pub
-
-      - name: Analyze editor and connection examples
-        run: flutter analyze --no-pub koi_printer_editor/example/lib koi_printer_connection/example/lib
-
-      - name: Verify coverage failure detection
-        run: python3 -m unittest tool.test_coverage_gate
-
-      - name: Run Tests (koi_printer_command)
-        working-directory: koi_printer_command
-        run: |
-          python3 ../tool/coverage_start.py .
-          dart test --coverage=coverage/raw --concurrency=1
-          dart run coverage:format_coverage --lcov --in=coverage/raw --out=coverage/lcov.info --packages=../.dart_tool/package_config.json --report-on=lib
-
-      - name: Check coverage (koi_printer_command)
-        working-directory: koi_printer_command
-        run: python3 ../tool/check_coverage.py .
-
-      - name: Run Tests (koi_printer_connection)
-        working-directory: koi_printer_connection
-        run: |
-          python3 ../tool/coverage_start.py .
-          flutter test --coverage --concurrency=1
-
-      - name: Check coverage (koi_printer_connection)
-        working-directory: koi_printer_connection
-        run: python3 ../tool/check_coverage.py .
-
-      - name: Run Tests (koi_printer)
-        working-directory: koi_printer
-        run: |
-          python3 ../tool/coverage_start.py .
-          flutter test --coverage --concurrency=1
-
-      - name: Check coverage (koi_printer)
-        working-directory: koi_printer
-        run: python3 ../tool/check_coverage.py .
-
-      - name: Run Tests (koi_printer_editor)
-        working-directory: koi_printer_editor
-        run: |
-          python3 ../tool/coverage_start.py .
-          flutter test --coverage --concurrency=1
-
-      - name: Check coverage (koi_printer_editor)
-        working-directory: koi_printer_editor
-        run: python3 ../tool/check_coverage.py .
-
-      - name: Test SDK example
-        working-directory: koi_printer/example
-        run: flutter test
+      - name: Upload regression logs and evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: printer-quality
+          path: build/quality/ci/
+          if-no-files-found: warn

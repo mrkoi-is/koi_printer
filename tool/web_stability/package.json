@@ -1,0 +1,10 @@
+{
+  "name": "koi-editor-browser-regression",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "dependencies": {
+    "express": "5.3.0",
+    "playwright": "1.65.1",
+    "ws": "8.23.0"
+  }
+}
