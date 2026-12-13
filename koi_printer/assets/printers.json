@@ -135,5 +135,40 @@
     "bestQrStrategy": "normal",
     "supportsChinese": false,
     "delayProfile": "normal"
+  },
+  {
+    "id": "epson_tm_t88iv",
+    "name": "Epson TM-T88IV",
+    "vendor": "Epson",
+    "protocols": ["escPos"],
+    "connections": ["network", "usb"],
+    "paperWidthMm": 80,
+    "dotsPerLine": 512,
+    "dpi": 180,
+    "escPosCapabilities": {
+      "codePageSlots": {"wpc1252": 16},
+      "barcodeWidths": {
+        "2": {"narrow": 2, "wide": 5},
+        "3": {"narrow": 3, "wide": 8},
+        "4": {"narrow": 4, "wide": 10},
+        "5": {"narrow": 5, "wide": 13},
+        "6": {"narrow": 6, "wide": 16}
+      },
+      "cutModes": ["partial"]
+    }
+  },
+  {
+    "id": "citizen_ct_s651",
+    "name": "Citizen CT-S651",
+    "vendor": "Citizen",
+    "protocols": ["escPos"],
+    "connections": ["network", "usb"],
+    "paperWidthMm": 80,
+    "dotsPerLine": 640,
+    "dpi": 203,
+    "escPosCapabilities": {
+      "codePageSlots": {"wpc1252": 9},
+      "imageModes": ["bitImage", "raster", "graphics"]
+    }
   }
 ]

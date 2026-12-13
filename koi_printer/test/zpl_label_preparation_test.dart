@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:barcode_widget/barcode_widget.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
@@ -70,6 +72,192 @@ void main() {
     expect((rotated.x, rotated.y), (66, 90));
     expect((rotatedPixels.width, rotatedPixels.height), (14, 28));
   });
+
+  test(
+    'ZPL block spacing extends line advance and leaves a blank gap',
+    () async {
+      const document = KoiLabelDocument(
+        elements: [
+          _setup,
+          KoiLabelBlockTextElement(
+            x: 20,
+            y: 20,
+            width: 96,
+            height: 60,
+            text: 'AB\nCD\nEF',
+            space: 12,
+          ),
+        ],
+      );
+      final native = const KoiZplRenderer().render(document);
+      expect(native.isValid, isTrue);
+      final wire = ascii.decode(native.chunks.single);
+      expect(wire, contains('^FO20,20'));
+      expect(wire, contains('^FO20,56'));
+      expect(wire, isNot(contains('^FO20,92')));
+      final prepared = await koiPrepareZplLabel(document);
+      final bitmap = prepared.elements[1] as KoiLabelImageElement;
+      final pixels = await _decode(bitmap.imageBytes);
+      expect(pixels.height, 60);
+      expect(pixels.inkFromRows(0, 24), greaterThan(0));
+      expect(pixels.inkFromRows(24, 36), 0);
+      expect(pixels.inkFromRows(36, 60), greaterThan(0));
+    },
+  );
+
+  test('ZPL previews use the printed Code 128 width and retail aliases', () {
+    const cases = [
+      (
+        field: KoiPositionedBarcodeElement(
+          x: 60,
+          y: 30,
+          data: '123456789012345678',
+          readable: 0,
+        ),
+        width: 466.0,
+        name: 'CODE 128',
+      ),
+      (
+        field: KoiPositionedBarcodeElement(
+          x: 60,
+          y: 30,
+          type: 'JAN13',
+          data: '490123456789',
+          readable: 0,
+        ),
+        width: 190.0,
+        name: 'EAN 13',
+      ),
+      (
+        field: KoiPositionedBarcodeElement(
+          x: 60,
+          y: 30,
+          type: 'CODA',
+          data: 'C123D',
+          readable: 0,
+        ),
+        width: 102.0,
+        name: 'CODABAR',
+      ),
+    ];
+    for (final entry in cases) {
+      final view = KoiPreviewRenderer.renderPositionedElement(
+        entry.field,
+        Colors.black,
+        1,
+        protocol: KoiCommandProtocol.zpl,
+      ) as Positioned;
+      final box = (view.child as Transform).child! as SizedBox;
+      final code = box.child! as BarcodeWidget;
+      expect(box.width, entry.width, reason: entry.field.type);
+      expect(code.barcode.name, entry.name);
+      expect(() => code.barcode.verifyBytes(code.data), returnsNormally);
+    }
+  });
+
+  test(
+    'ZPL preview leaves the printed bar height and puts the caption below',
+    () {
+      const field = KoiPositionedBarcodeElement(
+        x: 60,
+        y: 30,
+        data: '12345678',
+      );
+      final view = KoiPreviewRenderer.renderPositionedElement(
+        field,
+        Colors.black,
+        1,
+        protocol: KoiCommandProtocol.zpl,
+      ) as Positioned;
+      final box = (view.child as Transform).child! as SizedBox;
+      final children = (box.child! as Stack).children;
+      final bars = children[0] as SizedBox;
+      final caption = children[1] as Positioned;
+      expect(bars.height, 60);
+      expect((bars.child! as BarcodeWidget).drawText, isFalse);
+      expect(caption.top, greaterThan(bars.height!));
+      expect(box.height, caption.top! + caption.height!);
+      expect(((caption.child as FittedBox).child! as Text).data, '12345678');
+    },
+  );
+
+  test('ZPL QR preview uses the numeric plan and quiet zone', () {
+    const field = KoiPositionedQrCodeElement(
+      x: 80,
+      y: 80,
+      data: '123456789012345678901234567890',
+    );
+    final view = KoiPreviewRenderer.renderPositionedElement(
+      field,
+      Colors.black,
+      1,
+      protocol: KoiCommandProtocol.zpl,
+    ) as Positioned;
+    final image = view.child as Image;
+    expect((view.left, view.top), (56, 56));
+    expect((image.width, image.height), (174, 174));
+  });
+
+  test('ZPL PDF417 preview draws each row selected by the wire encoder', () {
+    const field = KoiLabelPdf417Element(
+      x: 50,
+      y: 20,
+      width: 480,
+      height: 80,
+      data: 'DATA',
+    );
+    for (final rows in [6, 10]) {
+      final view = KoiPreviewRenderer.renderPositionedElement(
+        field.copyWith(width: 240, rows: rows),
+        Colors.black,
+        1,
+        protocol: KoiCommandProtocol.zpl,
+      ) as Positioned;
+      final box = (view.child as Transform).child! as SizedBox;
+      final code = box.child! as BarcodeWidget;
+      expect((box.width, box.height), (240, rows * 6));
+      final bars = code.barcode
+          .makeBytes(code.data, width: box.width!, height: box.height!)
+          .whereType<BarcodeBar>()
+          .toList();
+      expect(bars.map((bar) => bar.top).toSet(), {
+        for (var row = 0; row < rows; row++) row * 6,
+      });
+      expect(
+        bars.every((bar) => bar.height == 6 && bar.width % 2 == 0),
+        isTrue,
+      );
+      expect(bars.where((bar) => bar.right == 240), hasLength(rows));
+    }
+  });
+
+  test(
+    'ZPL Code39 preview paints the requested narrow and wide dot counts',
+    () {
+      const field = KoiPositionedBarcodeElement(
+        x: 50,
+        y: 50,
+        data: 'AB12',
+        type: '39',
+        wide: 5,
+        readable: 0,
+      );
+      final view = KoiPreviewRenderer.renderPositionedElement(
+        field,
+        Colors.black,
+        1,
+        protocol: KoiCommandProtocol.zpl,
+      ) as Positioned;
+      final box = (view.child as Transform).child! as SizedBox;
+      final code = box.child! as BarcodeWidget;
+      final bars = code.barcode
+          .makeBytes(code.data, width: box.width!, height: box.height!)
+          .whereType<BarcodeBar>()
+          .toList();
+      expect(bars.map((bar) => bar.width).toSet(), {2, 5});
+      expect(bars.last.right, 172);
+    },
+  );
 
   test('reports a missing glyph with the original element position', () async {
     await expectLater(

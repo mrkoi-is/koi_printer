@@ -40,6 +40,37 @@ class _SessionAdapter extends MockPrinterAdapter {
   }
 }
 
+class _DelayedLabelAdapter extends MockPrinterAdapter {
+  _DelayedLabelAdapter({this.shouldRecover = false})
+    : super(connectionType: KoiConnectionType.network);
+
+  final bool shouldRecover;
+  final entered = Completer<void>();
+  final release = Completer<void>();
+  final attemptedHosts = <String>[];
+  Future<void> Function()? onReady;
+  var _connecting = false;
+
+  @override
+  KoiConnectionState get state =>
+      _connecting ? KoiConnectionState.connecting : super.state;
+
+  @override
+  Future<void> connect(KoiConnectionConfig config) async {
+    final host = (config as KoiNetworkConnectionConfig).host;
+    attemptedHosts.add(host);
+    if (attemptedHosts.length == 1) {
+      _connecting = true;
+      entered.complete();
+      await release.future;
+      _connecting = false;
+      if (!shouldRecover) throw StateError('Printer is offline');
+    }
+    await super.connect(config);
+    await onReady?.call();
+  }
+}
+
 List<String> _writes(MockPrinterAdapter adapter) => [
   for (final chunks in adapter.sentChunks)
     String.fromCharCodes(chunks.expand((bytes) => bytes)),
@@ -53,6 +84,139 @@ void main() {
     adapter = _SessionAdapter();
     addTearDown(adapter.dispose);
   });
+
+  for (final ticket in [true, false]) {
+    group(ticket ? 'ticket' : 'label', () {
+      const first = KoiNetworkConnectionConfig(
+        deviceName: 'First',
+        host: 'first.local',
+      );
+      const second = KoiNetworkConnectionConfig(
+        deviceName: 'Second',
+        host: 'second.local',
+      );
+      const receipt = KoiTicketDocument(
+        elements: [KoiTextElement(text: 'receipt')],
+      );
+      final label = _label('PARCEL');
+      final protocol = ticket
+          ? KoiCommandProtocol.escPos
+          : KoiCommandProtocol.zpl;
+      final config = KoiPrintConfig(
+        renderer: KoiRendererConfig(protocol: protocol),
+        cutBehavior: KoiCutBehavior.noCut,
+      );
+      late _SessionAdapter current;
+      late _SessionAdapter replacement;
+      late KoiPrinterManager manager;
+      late KoiPrinterStorage storage;
+      const profileId = 'changed-profile';
+
+      setUp(() async {
+        SharedPreferences.setMockInitialValues({});
+        storage = KoiPrinterStorage(await SharedPreferences.getInstance());
+        current = _SessionAdapter();
+        replacement = _SessionAdapter(
+          initialState: KoiConnectionState.disconnected,
+        );
+        await current.connect(first);
+        final profiles = KoiPrinterProfileDb()
+          ..addProfile(
+            KoiPrinterProfile(
+              id: profileId,
+              name: 'Profile',
+              vendor: '',
+              protocols: [protocol],
+              connections: const [KoiConnectionType.network],
+              dotsPerLine: 832,
+            ),
+          );
+        manager = KoiPrinterManager(
+          storage: storage,
+          profileDb: profiles,
+          ticketAdapter: ticket ? current : null,
+          labelAdapter: ticket ? null : current,
+          adapterFactory: (_) => replacement,
+        );
+      });
+
+      tearDown(() async {
+        await manager.close();
+        await replacement.dispose();
+      });
+
+      Future<KoiPrintResult> submit() => manager.submit(
+        KoiPrintRequest(
+          documents: [if (ticket) receipt else label],
+          options: KoiPrintOptions(protocol: protocol),
+        ),
+      );
+
+      Future<KoiPrintResult> legacy() => ticket
+          ? manager.printTicketDocument(receipt, config: config)
+          : manager.printLabelDocument(label, config: config);
+
+      Future<void> rejectDuring(Future<void> transition) async {
+        final results = await Future.wait([submit(), legacy()]);
+        for (final result in results) {
+          expect(result, isA<KoiPrintFailure>());
+          expect(result.bytesSent, isZero);
+          expect(result.mayHavePrinted, isFalse);
+        }
+        await transition;
+      }
+
+      test(
+        'manual rebind closes both submission routes synchronously',
+        () async {
+          await rejectDuring(
+            ticket
+                ? manager.connectTicketPrinter(second)
+                : manager.connectLabelPrinter(second),
+          );
+          expect(current.sentChunks, isEmpty);
+          expect(replacement.config?.toMap(), second.toMap());
+          expect(await submit(), isA<KoiPrintSuccess>());
+          expect(replacement.sentChunks, hasLength(1));
+        },
+      );
+
+      test('disconnect closes both submission routes synchronously', () async {
+        await rejectDuring(
+          ticket
+              ? manager.disconnectTicketPrinter()
+              : manager.disconnectLabelPrinter(),
+        );
+        expect(current.sentChunks, isEmpty);
+        expect(current.isReady, isFalse);
+      });
+
+      test(
+        'healthy ticks admit work but stored profile changes close it',
+        () async {
+          final save = ticket
+              ? storage.saveTicketPrinter
+              : storage.saveLabelPrinter;
+          const device = KoiDeviceInfo(name: 'First', config: first);
+          await save(device);
+          final sameBinding = manager.connectAll();
+          expect(await submit(), isA<KoiPrintSuccess>());
+          await sameBinding;
+          expect(current.sentChunks, hasLength(1));
+
+          await save(device.copyWith(profileId: profileId));
+          await rejectDuring(manager.connectAll());
+          expect(current.sentChunks, hasLength(1));
+          expect(
+            (ticket ? manager.ticketProfile : manager.labelProfile)?.id,
+            profileId,
+          );
+          expect(await submit(), isA<KoiPrintSuccess>());
+          expect(current.sentChunks, hasLength(2));
+        },
+      );
+    });
+  }
 
   test(
     'profile auto-selects ZPL and applies only the queue copy count',
@@ -75,6 +239,115 @@ void main() {
         expect(write, contains('^PW640'));
         expect(write, isNot(contains('^PQ3')));
       }
+    },
+  );
+
+  test(
+    'offline label retries coalesce and a new stored binding wins',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = KoiPrinterStorage(await SharedPreferences.getInstance());
+      final labelAdapter = _DelayedLabelAdapter();
+      final ticketAdapter = MockPrinterAdapter(
+        connectionType: KoiConnectionType.network,
+      );
+      final manager = KoiPrinterManager(
+        storage: storage,
+        labelAdapter: labelAdapter,
+        ticketAdapter: ticketAdapter,
+      );
+      addTearDown(() async {
+        if (!labelAdapter.release.isCompleted) labelAdapter.release.complete();
+        await manager.close();
+      });
+
+      const old = KoiNetworkConnectionConfig(
+        deviceName: 'Label',
+        host: 'offline.local',
+      );
+      const replacement = KoiNetworkConnectionConfig(
+        deviceName: 'Label',
+        host: 'replacement.local',
+      );
+      await storage.saveLabelPrinter(
+        const KoiDeviceInfo(name: 'Label', config: old),
+      );
+      final startup = manager.connectAll();
+      await labelAdapter.entered.future;
+      final tickOne = manager.connectAll();
+      final tickTwo = manager.connectAll();
+
+      await manager
+          .connectTicketPrinter(
+            const KoiNetworkConnectionConfig(
+              deviceName: 'Receipt',
+              host: 'receipt.local',
+            ),
+          )
+          .timeout(const Duration(seconds: 2));
+      expect(ticketAdapter.isReady, isTrue);
+
+      await storage.saveLabelPrinter(
+        const KoiDeviceInfo(name: 'Label', config: replacement),
+      );
+      final bindReplacement = manager.connectAll();
+      labelAdapter.release.complete();
+      await Future.wait([startup, tickOne, tickTwo, bindReplacement]);
+      expect(labelAdapter.attemptedHosts, [
+        'offline.local',
+        'replacement.local',
+      ]);
+      expect(labelAdapter.config?.toMap(), replacement.toMap());
+      expect(labelAdapter.isReady, isTrue);
+    },
+  );
+
+  test(
+    'explicit disconnect invalidates an outstanding label connect',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final storage = KoiPrinterStorage(await SharedPreferences.getInstance());
+      final labelAdapter = _DelayedLabelAdapter(shouldRecover: true);
+      final manager = KoiPrinterManager(
+        storage: storage,
+        labelAdapter: labelAdapter,
+      );
+      final writesWhileBinding = <KoiPrintResult>[];
+      labelAdapter.onReady = () async {
+        writesWhileBinding.add(
+          await manager.submit(
+            KoiPrintRequest(documents: [_label('SUSPENDED')], options: _zpl),
+          ),
+        );
+      };
+      addTearDown(() async {
+        if (!labelAdapter.release.isCompleted) labelAdapter.release.complete();
+        await manager.close();
+      });
+      await storage.saveLabelPrinter(
+        const KoiDeviceInfo(
+          name: 'Label',
+          config: KoiNetworkConnectionConfig(
+            deviceName: 'Label',
+            host: 'label.local',
+          ),
+        ),
+      );
+      final startup = manager.connectAll();
+      await labelAdapter.entered.future;
+      final pendingTick = manager.connectAll();
+      await manager.disconnectAll();
+      labelAdapter.release.complete();
+      await Future.wait([startup, pendingTick]);
+      expect(labelAdapter.attemptedHosts, ['label.local']);
+      expect(labelAdapter.isReady, isFalse);
+
+      await manager.connectAll();
+      expect(labelAdapter.attemptedHosts, ['label.local', 'label.local']);
+      expect(labelAdapter.isReady, isTrue);
+      expect(writesWhileBinding, hasLength(2));
+      expect(writesWhileBinding.map((result) => result.bytesSent), [0, 0]);
+      expect(labelAdapter.sentChunks, isEmpty);
     },
   );
 
@@ -263,6 +536,32 @@ void main() {
     expect(result.bytesSent, isZero);
     expect(_writes(adapter), isEmpty);
   });
+
+  test(
+    'a second-page ZPL geometry error keeps its field and sends zero bytes',
+    () async {
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(queue.close);
+      const doc = KoiLabelDocument(
+        elements: [
+          _setup,
+          KoiLabelLineElement(x: 12, y: 8, width: 20, height: 1),
+          KoiLabelPrintElement(),
+          KoiPositionedQrCodeElement(x: 15, y: 50, data: 'A', cellSize: 4),
+        ],
+      );
+      final result = await queue.submit(
+        KoiPrintRequest(documents: [doc], options: _zpl),
+      );
+      expect(result, isA<KoiPrintFailure>());
+      expect(
+        result.diagnostics.single.path,
+        'documents[0].pages[1].elements[1]',
+      );
+      expect(result.bytesSent, isZero);
+      expect(_writes(adapter), isEmpty);
+    },
+  );
 
   test(
     'the public single-printer service renders implicit ZPL labels',

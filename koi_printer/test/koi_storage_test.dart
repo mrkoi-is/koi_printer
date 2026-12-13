@@ -54,11 +54,55 @@ void main() {
       expect(config.port, 9101);
     });
 
+    test(
+      'A1-04 legacy network migration preserves IPv6 and explicit ports',
+      () {
+        for (final (address, host, port) in [
+          ('2001:db8::1234', '2001:db8::1234', 9100),
+          ('[2001:db8::1234]', '2001:db8::1234', 9100),
+          ('[2001:db8::1234]:9201', '2001:db8::1234', 9201),
+          ('fe80::1234%en0', 'fe80::1234%en0', 9100),
+          ('192.168.1.1:9101', '192.168.1.1', 9101),
+          ('label.local', 'label.local', 9100),
+          ('label.local:9200', 'label.local', 9200),
+        ]) {
+          final device = KoiDeviceInfo.fromMap({
+            'name': 'Legacy',
+            'address': address,
+            'connectionType': 'network',
+          });
+          final restored = KoiDeviceInfo.fromJson(device.toJson());
+          final config = restored.config as KoiNetworkConnectionConfig;
+          expect((config.host, config.port), (host, port), reason: address);
+        }
+      },
+    );
+
     test('unknown legacy transport is rejected', () {
       expect(
         () => KoiDeviceInfo.fromMap({'name': 'Printer', 'address': 'addr'}),
         throwsFormatException,
       );
+    });
+
+    test('malformed legacy endpoints fail instead of guessing a port', () {
+      for (final address in [
+        '[2001:db8::a',
+        '[2001:db8::a]suffix',
+        '[2001:db8::a]:x',
+        'label.local:65536',
+        ':9100',
+      ]) {
+        expect(
+          () => KoiDeviceInfo.fromMap({
+            'name': 'Legacy',
+            'address': address,
+            'connectionType': 'network',
+          }),
+          throwsFormatException,
+          reason: address,
+        );
+      }
     });
 
     test('toJson and fromJson roundtrip', () {

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:koi_printer/koi_printer.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
@@ -11,27 +12,144 @@ class KoiRemotePrintClient {
   });
   final Duration connectTimeout;
   final Duration ackTimeout;
-  WebSocketChannel? _channel;
   String? _requestId;
-  bool _cancelRequested = false;
-  bool _submitted = false;
+  void Function()? _cancel;
+  Future<void> Function()? _close;
+  String? _connectingPrintId;
+
+  /// A request still waiting for its socket, cleared before handing off a frame.
+  String? get connectingPrintId => _connectingPrintId;
+
+  static String newRequestId() {
+    final random = Random.secure();
+    final suffix = List.generate(
+      16,
+      (_) => random.nextInt(256).toRadixString(16).padLeft(2, '0'),
+    ).join();
+    return 'proof_$suffix';
+  }
+
+  static void _validateReceipt(
+    Map<String, dynamic> reply, {
+    required bool queryOnly,
+  }) {
+    final receiver = reply['receiverId'];
+    final bytes = reply['bytesSent'];
+    final expiry = reply['expiresAt'];
+    final phase = reply['phase'];
+    final confirmation = reply['confirmationLevel'];
+    final possible = reply['mayHavePrinted'];
+    if (reply['protocolVersion'] != 1 ||
+        receiver is! String ||
+        receiver.trim().isEmpty ||
+        bytes is! int ||
+        bytes < 0 ||
+        possible is! bool ||
+        (reply['status'] != 'transferred' && confirmation != 'none') ||
+        (queryOnly && reply['status'] != 'unknown' && expiry == null) ||
+        (expiry != null &&
+            (expiry is! String || DateTime.tryParse(expiry) == null))) {
+      throw const FormatException('Invalid v1 print receipt');
+    }
+    final valid = switch (reply['status']) {
+      'accepted' =>
+        expiry != null && (phase == 'accepted' || phase == 'transmitting'),
+      'transferred' =>
+        expiry != null &&
+            possible &&
+            ((phase == 'transferred' && confirmation == 'transport') ||
+                (phase == 'deviceConfirmed' && confirmation == 'device')),
+      'failed' =>
+        (phase == 'rejected' && !possible && bytes == 0) ||
+            (phase == 'unknown' && possible),
+      'cancelled' =>
+        (phase == 'cancelled' && !possible && bytes == 0) ||
+            (phase == 'unknown' && possible),
+      'unknown' => phase == 'unknown',
+      _ => false,
+    };
+    if (!valid) throw const FormatException('Inconsistent v1 print receipt');
+  }
+
   Future<Map<String, dynamic>> send(
     Uri address,
     KoiTemplateManifest manifest, {
     void Function(String)? onStatus,
+    void Function(Map<String, dynamic>)? onReceipt,
     KoiCommandProtocol? protocol,
+    String? expectedProfileId,
+    bool? rasterizeLabelChinese,
+    int copies = 1,
+    KoiPaperSize? paperSize,
     Duration executionTimeout = const Duration(seconds: 130),
     String? requestId,
+    String? receiverId,
     bool queryOnly = false,
   }) async {
-    final id = requestId ?? 'proof_${DateTime.now().microsecondsSinceEpoch}';
+    if (_close != null) throw StateError('A remote request is already open');
+    final id = requestId ?? newRequestId();
     _requestId = id;
-    _cancelRequested = false;
-    _submitted = false;
+    var peer = receiverId;
+    var cancelled = false;
+    var detached = false;
+    var submitted = false;
     final channel = WebSocketChannel.connect(address);
-    _channel = channel;
+    _connectingPrintId = queryOnly ? null : id;
+    final finished = Completer<void>();
+    final connectingCancellation = Completer<void>();
     final accepted = Completer<void>();
     final terminal = Completer<Map<String, dynamic>>();
+    Map<String, dynamic> cancelledLookup() => {
+      'requestId': id,
+      'status': 'unknown',
+      'lookupCancelled': true,
+    };
+
+    void finishWaiting(Map<String, dynamic> result) {
+      if (!accepted.isCompleted) accepted.complete();
+      if (!terminal.isCompleted) terminal.complete(result);
+    }
+
+    _cancel = () {
+      if (cancelled || detached || terminal.isCompleted) return;
+      cancelled = true;
+      if (!submitted) {
+        connectingCancellation.complete();
+      } else if (queryOnly) {
+        finishWaiting(cancelledLookup());
+      } else {
+        channel.sink.add(
+          jsonEncode({
+            'protocolVersion': 1,
+            'requestId': id,
+            'receiverId': ?peer,
+            'type': 'cancel',
+          }),
+        );
+      }
+    };
+
+    _close = () {
+      detached = true;
+      if (!submitted) {
+        if (!connectingCancellation.isCompleted) {
+          connectingCancellation.complete();
+        }
+      } else {
+        finishWaiting(
+          queryOnly
+              ? cancelledLookup()
+              : {
+                  'requestId': id,
+                  'receiverId': ?peer,
+                  'status': 'unknown',
+                  'mayHavePrinted': true,
+                },
+        );
+      }
+      return finished.future;
+    };
+
     void fail(Object error, StackTrace stack) {
       if (!accepted.isCompleted) accepted.complete();
       if (!terminal.isCompleted) terminal.completeError(error, stack);
@@ -51,7 +169,19 @@ class KoiRemotePrintClient {
         try {
           final response = jsonDecode(raw as String) as Map<String, dynamic>;
           if (response['requestId'] != id) return;
+          if (terminal.isCompleted || detached || (cancelled && queryOnly)) {
+            return;
+          }
+          _validateReceipt(response, queryOnly: queryOnly);
+          final responseReceiver = response['receiverId'] as String?;
+          if (peer != null && peer != responseReceiver) {
+            throw StateError(
+              'Reply belongs to a different or unidentified receiver',
+            );
+          }
+          peer ??= responseReceiver;
           final status = response['status'] as String;
+          onReceipt?.call(response);
           onStatus?.call(status);
           if (!accepted.isCompleted) accepted.complete();
           if (status != 'accepted' && !terminal.isCompleted) {
@@ -70,13 +200,23 @@ class KoiRemotePrintClient {
       ),
     );
     try {
-      await channel.ready.timeout(connectTimeout);
-      if (_cancelRequested) {
+      try {
+        await Future.any([
+          channel.ready,
+          connectingCancellation.future,
+        ]).timeout(connectTimeout);
+      } on Object {
+        if (!cancelled && !detached) rethrow;
+      }
+      _connectingPrintId = null;
+      if (cancelled || detached) {
         // Cancelling a lookup says nothing about the original print job.
-        if (queryOnly) return {'requestId': id, 'status': 'unknown'};
+        if (queryOnly) return cancelledLookup();
         return {
           'requestId': id,
+          'receiverId': ?receiverId,
           'status': 'cancelled',
+          'bytesSent': 0,
           'mayHavePrinted': false,
         };
       }
@@ -84,15 +224,24 @@ class KoiRemotePrintClient {
         jsonEncode({
           'protocolVersion': 1,
           'requestId': id,
+          'receiverId': ?receiverId,
           'type': queryOnly ? 'status' : 'print',
           if (!queryOnly) 'manifest': manifest.toJson(),
           'options': {
-            'copies': 1,
+            'copies': copies,
+            if (paperSize != null)
+              'paperSize': {
+                'widthMm': paperSize.widthMm,
+                'widthDots': paperSize.widthDots,
+                'dpi': paperSize.dpi,
+              },
             if (protocol != null) 'protocol': protocol.name,
+            'expectedProfileId': ?expectedProfileId,
+            'rasterizeLabelChinese': ?rasterizeLabelChinese,
           },
         }),
       );
-      _submitted = true;
+      submitted = true;
       await accepted.future.timeout(ackTimeout);
       final result = await outcome.timeout(executionTimeout);
       if (result.error != null) {
@@ -100,27 +249,31 @@ class KoiRemotePrintClient {
       }
       return result.value!;
     } finally {
-      await subscription.cancel();
-      await channel.sink.close();
-      if (identical(_channel, channel)) _channel = null;
+      _connectingPrintId = null;
+      _cancel = null;
+      try {
+        await subscription.cancel();
+        final closed = channel.sink.close();
+        if (!submitted) {
+          // An unfinished upgrade can keep the sink close future pending.
+          unawaited(
+            closed.then<void>((_) {}, onError: (Object _, StackTrace _) {}),
+          );
+        } else {
+          await closed;
+        }
+      } finally {
+        _close = null;
+        finished.complete();
+      }
     }
   }
 
   String? get requestId => _requestId;
-  void cancel() {
-    _cancelRequested = true;
-    if (!_submitted) return;
-    _channel?.sink.add(
-      jsonEncode({
-        'protocolVersion': 1,
-        'requestId': _requestId,
-        'type': 'cancel',
-      }),
-    );
-  }
 
-  Future<void> close() async {
-    await _channel?.sink.close();
-    _channel = null;
-  }
+  /// Only an explicit cancellation of a submitted print sends a cancel frame.
+  void cancel() => _cancel?.call();
+
+  /// Stop waiting locally without cancelling a print already handed to the socket.
+  Future<void> close() => _close?.call() ?? Future<void>.value();
 }

@@ -36,8 +36,8 @@ class KoiPrinterService {
   /// [protocol] 指令协议。
   /// [connectionType] 连接类型。
   /// [profileDb] 可选, 传入后连接时自动识别型号并调整 QR 策略。
-  /// [qrStrategy] QR 码渲染策略 (仅 ESC/POS, 若传了 profileDb 会被覆盖)。
-  /// [renderer] 可选, 自定义渲染器 (覆盖 protocol 默认值)。
+  /// [qrStrategy] ESC/POS 默认二维码策略，作业未指定时优先于机型策略。
+  /// [renderer] 可选，自定义渲染器的协议必须与作业最终使用的协议一致。
   /// [adapter] 可选, 自定义适配器 (覆盖 connectionType 默认值)。
   KoiPrinterService({
     required KoiCommandProtocol protocol,
@@ -50,13 +50,11 @@ class KoiPrinterService {
   }) : // private fields keep public constructor names stable
        // ignore: prefer_initializing_formals // public protocol parameter
        _protocol = protocol,
-       _qrStrategy = qrStrategy ?? KoiQrRenderStrategy.normal,
        _customRenderer = renderer,
        _adapter = adapter ?? KoiPrinterFactory.createAdapter(connectionType),
        _defaultQrStrategy = qrStrategy;
 
   final KoiCommandProtocol _protocol;
-  KoiQrRenderStrategy _qrStrategy;
   final KoiCommandRenderer? _customRenderer;
   final KoiPrinterAdapter _adapter;
   final KoiQrRenderStrategy? _defaultQrStrategy;
@@ -74,14 +72,8 @@ class KoiPrinterService {
   /// 当前已匹配的打印机 Profile。
   KoiPrinterProfile? get matchedProfile => _matchedProfile;
 
-  /// 当前实际使用的渲染器。
-  KoiCommandRenderer get _renderer =>
-      _customRenderer ??
-      KoiPrinterFactory.createRenderer(
-        _protocol,
-        qrStrategy: _qrStrategy,
-        profile: _matchedProfile,
-      );
+  // An adapter can report ready before connect() finishes binding a profile.
+  int _pendingConnections = 0;
 
   /// 当前连接状态。
   KoiConnectionState get connectionState => _adapter.state;
@@ -90,15 +82,13 @@ class KoiPrinterService {
   Stream<KoiConnectionState> get connectionStateStream => _adapter.stateStream;
 
   /// 是否已就绪。
-  bool get isReady => _adapter.isReady;
+  bool get isReady => _pendingConnections == 0 && _adapter.isReady;
 
   /// 连接到打印机。
   ///
   /// 如果设置了 [profileDb], 连接成功后会自动识别打印机型号,
   /// 并调整 QR 策略和其他能力参数。
   Future<void> connect(KoiConnectionConfig config) async {
-    _matchedProfile = null;
-    _qrStrategy = _defaultQrStrategy ?? KoiQrRenderStrategy.normal;
     final explicit = profileId == null ? null : profileDb?.findById(profileId!);
     if (profileId != null && explicit == null) {
       throw FormatException('Unknown printer profile ID: $profileId');
@@ -110,12 +100,18 @@ class KoiPrinterService {
                 config.writeCharacteristicUuid != null
             ? profileDb?.findByCharacteristic(config.writeCharacteristicUuid!)
             : null);
-    await _adapter.connect(koiResolveConnectionConfig(config, resolved));
-    _matchedProfile = resolved;
-    _qrStrategy =
-        _defaultQrStrategy ??
-        resolved?.bestQrStrategy ??
-        KoiQrRenderStrategy.normal;
+    final target = koiResolveConnectionConfig(config, resolved);
+    _pendingConnections++;
+    try {
+      await _adapter.connect(target);
+      _matchedProfile = resolved;
+    } on Object {
+      // A rejected configuration can leave the previous session usable.
+      if (!_adapter.isReady) _matchedProfile = null;
+      rethrow;
+    } finally {
+      _pendingConnections--;
+    }
   }
 
   /// 断开连接。
@@ -155,19 +151,32 @@ class KoiPrinterService {
   );
 
   /// Unified, preflighted job entry point.
-  Future<KoiPrintResult> submit(KoiPrintRequest request) => _queue.submit(
-    KoiPrintRequest(
-      jobId: request.jobId,
-      documents: request.documents,
-      data: request.data,
-      options: request.options.copyWith(
-        protocol: request.options.protocol ?? _protocol,
-        qrStrategy: request.options.qrStrategy ?? _defaultQrStrategy,
+  Future<KoiPrintResult> submit(KoiPrintRequest request) {
+    if (_pendingConnections != 0) {
+      return Future.value(
+        KoiPrintFailure(
+          error: '打印机连接正在切换',
+          errorCode: 'disconnected',
+          jobId: request.jobId,
+        ),
+      );
+    }
+    return _queue.submit(
+      KoiPrintRequest(
+        jobId: request.jobId,
+        documents: request.documents,
+        data: request.data,
+        onTransferProgress: request.onTransferProgress,
+        expectedProfileId: request.expectedProfileId,
+        options: request.options.copyWith(
+          protocol: request.options.protocol ?? _protocol,
+          qrStrategy: request.options.qrStrategy ?? _defaultQrStrategy,
+        ),
       ),
-    ),
-    profile: _matchedProfile,
-    renderer: _renderer,
-  );
+      profile: _matchedProfile,
+      renderer: _customRenderer,
+    );
+  }
 
   /// Cancels the matching job and disconnects an active partial transfer.
   Future<void> cancel(String jobId) => _queue.cancel(jobId);

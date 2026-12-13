@@ -1,9 +1,11 @@
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/data_binding_field.dart';
 import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class PositionedQrCodeElementInspector
     extends ElementInspectorBuilder<KoiPositionedQrCodeElement> {
@@ -13,6 +15,13 @@ class PositionedQrCodeElementInspector
     String elementId,
     KoiPositionedQrCodeElement element,
   ) {
+    final protocol = context.select<EditorState, KoiCommandProtocol>(
+      (state) => state.targetProtocol,
+    );
+    final rotations = protocol == KoiCommandProtocol.cpcl
+        ? const [0, 90]
+        : const [0, 90, 180, 270];
+    const corrections = ['L', 'M', 'Q', 'H'];
     return SingleChildScrollView(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -26,6 +35,7 @@ class PositionedQrCodeElementInspector
           DataBindingField(
             text: element.data,
             allowExpression: false,
+            staticMaxLines: protocol == KoiCommandProtocol.tspl ? 3 : 1,
             onUpdate: (val) {
               update(context, elementId, element.copyWith(data: val));
             },
@@ -60,6 +70,40 @@ class PositionedQrCodeElementInspector
             value: element.cellSize,
             onChanged: (v) =>
                 update(context, elementId, element.copyWith(cellSize: v)),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<String>(
+            key: ValueKey(element.eccLevel),
+            initialValue: corrections.contains(element.eccLevel)
+                ? element.eccLevel
+                : null,
+            decoration: const InputDecoration(labelText: '纠错等级'),
+            items: [
+              for (final correction in corrections)
+                DropdownMenuItem(value: correction, child: Text(correction)),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                update(context, elementId, element.copyWith(eccLevel: value));
+              }
+            },
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<int>(
+            key: ValueKey((protocol, element.rotation)),
+            initialValue: rotations.contains(element.rotation)
+                ? element.rotation
+                : null,
+            decoration: const InputDecoration(labelText: '旋转角度'),
+            items: [
+              for (final rotation in rotations)
+                DropdownMenuItem(value: rotation, child: Text('$rotation°')),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                update(context, elementId, element.copyWith(rotation: value));
+              }
+            },
           ),
         ],
       ),

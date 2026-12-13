@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
+import 'package:koi_printer_editor/widgets/native_command_dialog.dart';
 import 'package:koi_printer_editor/widgets/remote_print_dialog.dart';
 import 'package:koi_printer_editor/widgets/template_gallery_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -102,6 +103,16 @@ class TopToolbar extends StatelessWidget {
             message: '预览按点宽与 DPI 缩放，打印机原生字体与固件码图可能存在差异',
             child: Icon(Icons.info_outline, size: 16),
           ),
+          if (state.isPreviewMode)
+            IconButton(
+              icon: Icon(
+                state.previewProfile == null
+                    ? Icons.settings_outlined
+                    : Icons.settings,
+              ),
+              tooltip: '预览机型 · ${state.previewProfile?.name ?? '通用'}',
+              onPressed: () => _choosePreviewProfile(context, state),
+            ),
           if (state.manifest.migrationDiagnostics.isNotEmpty)
             Tooltip(
               message: state.manifest.migrationDiagnostics.join('\n'),
@@ -143,6 +154,18 @@ class TopToolbar extends StatelessWidget {
             icon: const Icon(Icons.data_object),
             tooltip: '配置测试数据 (Mock Data)',
             onPressed: () => _showMockDataEditor(context, state),
+          ),
+          IconButton(
+            icon: const Icon(Icons.terminal),
+            tooltip: '配置原生指令',
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (_) => NativeCommandDialog(
+                initialProtocol: state.isTicketMode
+                    ? KoiCommandProtocol.escPos
+                    : state.targetProtocol,
+              ),
+            ),
           ),
           const SizedBox(width: 16),
           // Undo / Redo
@@ -261,6 +284,66 @@ class TopToolbar extends StatelessWidget {
     );
   }
 
+  Future<void> _choosePreviewProfile(
+    BuildContext context,
+    EditorState state,
+  ) async {
+    final database = KoiPrinterProfileDb();
+    try {
+      await database.loadFromAsset();
+    } on Object catch (error) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('无法加载机型配置 $error')));
+      }
+      return;
+    }
+    if (!context.mounted) return;
+    final profiles = database.profiles.where(
+      (profile) => profile.protocols.contains(state.targetProtocol),
+    );
+    final selected = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => SimpleDialog(
+        title: const Text('预览机型'),
+        children: [
+          SimpleDialogOption(
+            onPressed: () => Navigator.pop(dialogContext, ''),
+            child: const Text('通用'),
+          ),
+          if (state.targetProtocol == KoiCommandProtocol.tspl ||
+              state.targetProtocol == KoiCommandProtocol.cpcl)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(dialogContext, 'host-text'),
+              child: Row(
+                children: [
+                  Icon(
+                    state.rasterizeLabelChinese
+                        ? Icons.check_box
+                        : Icons.check_box_outline_blank,
+                  ),
+                  const SizedBox(width: 8),
+                  const Text('强制在主机渲染中文'),
+                ],
+              ),
+            ),
+          for (final profile in profiles)
+            SimpleDialogOption(
+              onPressed: () => Navigator.pop(dialogContext, profile.id),
+              child: Text(profile.name),
+            ),
+        ],
+      ),
+    );
+    if (context.mounted && selected != null) {
+      if (selected == 'host-text') {
+        state.setRasterizeLabelChinese(!state.rasterizeLabelChinese);
+      } else {
+        state.setPreviewProfile(database.findById(selected));
+      }
+    }
+  }
+
   void _showSaveToCloudDialog(BuildContext context, EditorState state) {
     final idCtrl = TextEditingController(text: state.currentManifestId);
     final nameCtrl = TextEditingController(text: state.currentManifestName);
@@ -368,6 +451,10 @@ class TopToolbar extends StatelessWidget {
   }
 
   void _showMetadataEditor(BuildContext context, EditorState state) {
+    var ticketCodePage = switch (state.document) {
+      KoiTicketDocument(:final codePage) => codePage,
+      KoiLabelDocument() => null,
+    };
     final idCtrl = TextEditingController(text: state.currentManifestId);
     final nameCtrl = TextEditingController(text: state.currentManifestName);
     final categoryCtrl = TextEditingController(
@@ -382,6 +469,7 @@ class TopToolbar extends StatelessWidget {
       builder: (ctx) {
         return AlertDialog(
           title: const Text('模板基础设置 (Metadata)'),
+          scrollable: true,
           content: SizedBox(
             width: 400,
             child: Column(
@@ -409,6 +497,25 @@ class TopToolbar extends StatelessWidget {
                   ),
                   maxLines: 3,
                 ),
+                if (ticketCodePage != null) ...[
+                  const SizedBox(height: 8),
+                  DropdownButtonFormField<KoiCodePage>(
+                    initialValue: ticketCodePage,
+                    decoration: const InputDecoration(labelText: '小票字符代码页'),
+                    items: [
+                      for (final page in KoiCodePage.values)
+                        DropdownMenuItem(
+                          value: page,
+                          child: Text(
+                            page == KoiCodePage.thai42
+                                ? 'Thai42（泰语机型）'
+                                : page.name.toUpperCase(),
+                          ),
+                        ),
+                    ],
+                    onChanged: (page) => ticketCodePage = page,
+                  ),
+                ],
               ],
             ),
           ),
@@ -432,6 +539,7 @@ class TopToolbar extends StatelessWidget {
                   name: name,
                   category: categoryCtrl.text.trim(),
                   description: descCtrl.text.trim(),
+                  ticketCodePage: ticketCodePage,
                 );
                 Navigator.pop(ctx);
               },

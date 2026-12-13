@@ -8,11 +8,284 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
+  testWidgets('CPCL preview prepends zero to six EAN-8 digits', (tester) async {
+    const field = KoiPositionedBarcodeElement(
+      x: 40,
+      y: 40,
+      type: 'EAN8',
+      data: '123456',
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              KoiPreviewRenderer.renderPositionedElement(
+                field,
+                Colors.black,
+                1,
+                protocol: KoiCommandProtocol.cpcl,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final barcode = tester.widget<BarcodeWidget>(find.byType(BarcodeWidget));
+    expect(String.fromCharCodes(barcode.data), '0123456');
+  });
+
+  test('CPCL vertical barcodes rotate around the documented origin', () {
+    const field = KoiPositionedBarcodeElement(
+      x: 10,
+      y: 200,
+      rotation: 90,
+      data: 'VERT',
+    );
+    for (final (protocol, y, sin) in const [
+      (KoiCommandProtocol.cpcl, 202.0, -1.0),
+      (KoiCommandProtocol.tspl, 200.0, 1.0),
+      (KoiCommandProtocol.zpl, 200.0, 1.0),
+    ]) {
+      final preview = KoiPreviewRenderer.renderPositionedElement(
+        field,
+        Colors.black,
+        1,
+        protocol: protocol,
+      ) as Positioned;
+      expect(preview.left, 10);
+      expect(preview.top, y);
+      expect((preview.child as Transform).transform.entry(1, 0), sin);
+    }
+  });
+
+  testWidgets('ESC/POS previews Code 39 guards once', (tester) async {
+    const document = KoiTicketDocument(
+      elements: [
+        KoiBarcodeElement(type: KoiBarcodeType.code39, data: 'ABC'),
+        KoiBarcodeElement(type: KoiBarcodeType.code39, data: '*ABC*'),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: KoiPreviewRenderer.build(document: document, paperWidthPx: 384),
+        ),
+      ),
+    );
+    final widget = find.byType(BarcodeWidget);
+    final previews = tester.widgetList<BarcodeWidget>(widget).toList();
+    expect(
+      previews.map((item) => String.fromCharCodes(item.data)),
+      ['ABC', 'ABC'],
+    );
+    expect(tester.getSize(widget.first), tester.getSize(widget.last));
+  });
+
+  test(
+    'PDF417 preview follows the native rotation for each label protocol',
+    () {
+      const pdf = KoiLabelPdf417Element(
+        x: 30,
+        y: 300,
+        data: 'TEST',
+        width: 400,
+        height: 300,
+        rotation: 90,
+      );
+      for (final (protocol, sign) in const [
+        (KoiCommandProtocol.cpcl, -1.0),
+        (KoiCommandProtocol.tspl, -1.0),
+        (KoiCommandProtocol.zpl, 1.0),
+      ]) {
+        final preview = KoiPreviewRenderer.renderPositionedElement(
+          pdf,
+          Colors.black,
+          1,
+          protocol: protocol,
+        ) as Positioned;
+        expect(
+          (preview.child as Transform).transform.entry(1, 0),
+          closeTo(sign, 0.001),
+        );
+      }
+    },
+  );
+
+  testWidgets(
+    'CPCL previews the same compact numeric QR geometry as validation',
+    (tester) async {
+      const symbol = KoiPositionedQrCodeElement(
+        x: 589,
+        y: 20,
+        cellSize: 2,
+        data: '123456789012345678901234567890',
+      );
+      const document = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 80, heightMm: 50),
+          symbol,
+        ],
+      );
+      const KoiCpclRenderer().render(document).throwIfInvalid();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Stack(
+              children: [
+                KoiPreviewRenderer.renderPositionedElement(
+                  symbol,
+                  Colors.blue,
+                  1,
+                  document: document,
+                  protocol: KoiCommandProtocol.cpcl,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      final image = find.byType(Image);
+      expect(tester.getSize(image), const Size(58, 58));
+      expect(tester.getTopLeft(image), const Offset(581, 12));
+      expect(tester.widget<Image>(image).color, Colors.blue);
+    },
+  );
+
+  testWidgets('CPCL vertical QR preview shares the native quiet-zone bounds', (
+    tester,
+  ) async {
+    const symbol = KoiPositionedQrCodeElement(
+      x: 30,
+      y: 320,
+      cellSize: 12,
+      data: 'ABC',
+      rotation: 90,
+    );
+    const placed = KoiPositionedQrCodeElement(
+      x: 60,
+      y: 320,
+      cellSize: 12,
+      data: 'ABC',
+      rotation: 90,
+    );
+    const document = KoiLabelDocument(
+      elements: [
+        KoiLabelSetupElement(widthMm: 80, heightMm: 50),
+        placed,
+      ],
+    );
+    expect(KoiLayoutPlanner.cpclQrBox(symbol, 21).left, -18);
+    const KoiCpclRenderer().render(document).throwIfInvalid();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Stack(
+            children: [
+              KoiPreviewRenderer.renderPositionedElement(
+                placed,
+                Colors.blue,
+                1,
+                document: document,
+                protocol: KoiCommandProtocol.cpcl,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    final image = find.byType(RotatedBox);
+    expect(tester.getSize(image), const Size(348, 348));
+    expect(tester.getTopLeft(image), const Offset(12, 20));
+    expect(tester.widget<RotatedBox>(image).quarterTurns, 3);
+  });
+
+  testWidgets('rotated TSPL BLOCK preview follows the second wire anchor', (
+    tester,
+  ) async {
+    for (final rotation in [90, 270]) {
+      final block = KoiLabelBlockTextElement(
+        x: 80,
+        y: 80,
+        width: 80,
+        height: 70,
+        text: 'D1\nD2',
+        rotation: rotation,
+        space: 7,
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: Stack(
+              children: [
+                KoiPreviewRenderer.renderPositionedElement(
+                  block,
+                  Colors.black,
+                  1,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      final text = tester.renderObject<RenderBox>(find.text('D1\nD2'));
+      final advance =
+          text.localToGlobal(const Offset(0, 31)) -
+          text.localToGlobal(Offset.zero);
+      final rendered = const KoiTsplRenderer().render(
+        KoiLabelDocument(
+          elements: [
+            const KoiLabelSetupElement(widthMm: 80, heightMm: 50),
+            block,
+          ],
+        ),
+      )..throwIfInvalid();
+      final second = rendered.chunks
+          .map(String.fromCharCodes)
+          .singleWhere(
+            (line) => line.startsWith('BLOCK ') && line.endsWith('"D2"\r\n'),
+          );
+      final fields = second.substring('BLOCK '.length).split(',');
+      expect(advance.dx, closeTo(int.parse(fields[0]) - block.x, 0.01));
+      expect(advance.dy, closeTo(int.parse(fields[1]) - block.y, 0.01));
+      expect(advance.dx, closeTo(rotation == 90 ? -31 : 31, 0.01));
+    }
+  });
+
   // ════════════════════════════════════════════════════════════
   //  Ticket Preview (Flow Layout / 小票预览)
   // ════════════════════════════════════════════════════════════
 
   group('KoiPreviewRenderer ticket', () {
+    testWidgets('columns and dividers share the reduced receipt width', (
+      tester,
+    ) async {
+      const document = KoiTicketDocument(
+        paperSize: KoiPaperSize(widthMm: 58, widthDots: 320),
+        codePage: KoiCodePage.wpc1252,
+        elements: [
+          KoiLeftMarginElement(dots: 60),
+          KoiTextRowElement(columns: [KoiTextColumn(text: 'Total ¥')]),
+          KoiDividerElement(),
+          KoiLeftMarginElement(),
+          KoiDividerElement(),
+        ],
+      );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: KoiPreviewRenderer.build(
+              document: document,
+              paperWidthPx: 320,
+            ),
+          ),
+        ),
+      );
+      expect(find.text('Total ¥${' ' * 14}'), findsOneWidget);
+      expect(find.text('-' * 21), findsOneWidget);
+      expect(find.text('-' * 26), findsOneWidget);
+    });
+
     testWidgets('renders empty ticket document', (tester) async {
       const doc = KoiTicketDocument(elements: []);
       final widget = KoiPreviewRenderer.build(document: doc, paperWidthPx: 384);

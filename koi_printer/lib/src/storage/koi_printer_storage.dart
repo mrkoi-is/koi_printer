@@ -102,15 +102,42 @@ class KoiDeviceInfo {
     String name,
     String address,
   ) {
-    final separator = address.lastIndexOf(':');
-    final host = separator > 0 ? address.substring(0, separator) : address;
-    final parsedPort = separator > 0
-        ? int.tryParse(address.substring(separator + 1))
-        : null;
+    final input = address.trim();
+    final firstColon = input.indexOf(':');
+    final lastColon = input.lastIndexOf(':');
+    final String host;
+    String? portText;
+    if (input.startsWith('[')) {
+      final closing = input.indexOf(']');
+      if (closing < 0) throw const FormatException('Unclosed IPv6 address');
+      host = input.substring(1, closing);
+      final suffix = input.substring(closing + 1);
+      if (suffix.isNotEmpty) {
+        if (!suffix.startsWith(':')) {
+          throw const FormatException('Invalid IPv6 endpoint suffix');
+        }
+        portText = suffix.substring(1);
+      }
+      Uri.parseIPv6Address(host.split('%').first);
+    } else if (firstColon != lastColon) {
+      // Use brackets to distinguish an IPv6 literal from its port.
+      host = input;
+      Uri.parseIPv6Address(host.split('%').first);
+    } else if (firstColon != -1) {
+      host = input.substring(0, firstColon);
+      portText = input.substring(firstColon + 1);
+    } else {
+      host = input;
+    }
+    if (host.isEmpty) throw const FormatException('Printer host is missing');
+    final port = portText == null ? 9100 : int.tryParse(portText);
+    if (port == null || port < 1 || port > 65535) {
+      throw const FormatException('Invalid printer port');
+    }
     return KoiNetworkConnectionConfig(
       deviceName: name,
       host: host,
-      port: parsedPort ?? 9100,
+      port: port,
     );
   }
 }

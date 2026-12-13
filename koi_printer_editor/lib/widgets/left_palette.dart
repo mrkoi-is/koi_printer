@@ -318,7 +318,14 @@ class _ComponentsTab extends StatelessWidget {
             label: 'PDF417 (二维)',
             onAdd: () => _addNode(
               context,
-              const KoiLabelPdf417Element(x: 10, y: 10, data: 'PDF417'),
+              KoiLabelPdf417Element(
+                x: 10,
+                y: 10,
+                data: 'PDF417',
+                width: state.targetProtocol == KoiCommandProtocol.zpl
+                    ? 248
+                    : 200,
+              ),
             ),
           ),
           _PaletteItem(

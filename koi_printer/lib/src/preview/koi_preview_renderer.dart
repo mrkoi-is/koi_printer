@@ -1,11 +1,22 @@
+import 'dart:async';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:barcode_widget/barcode_widget.dart';
+import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer/src/preview/koi_zpl_label.dart';
+import 'package:koi_printer/src/service/koi_document_preflight.dart';
+import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+
+/// Ready-to-display pages plus errors and warnings with print job paths.
+typedef KoiPreviewPreparation = ({
+  List<KoiPrintDocument> pages,
+  List<KoiDiagnostic> diagnostics,
+});
 
 /// 预览渲染器 — 将 [KoiPrintDocument] 渲染为 Flutter Widget 视觉预览。
 ///
@@ -20,6 +31,75 @@ import 'package:qr_flutter/qr_flutter.dart';
 class KoiPreviewRenderer {
   const KoiPreviewRenderer._(); // coverage:ignore-line
 
+  /// Expands a document and validates the same pages as a queued print.
+  ///
+  /// Tickets are available synchronously. Label pages can require host font
+  /// loading. Set [allowUnresolved] only for editing incomplete templates.
+  /// Copy scheduling, automatic cuts and connection checks remain with the
+  /// queue. Pass the prepared pages to [build] for layout.
+  static FutureOr<KoiPreviewPreparation> prepare({
+    required KoiPrintDocument document,
+    Map<String, dynamic> data = const {},
+    KoiPrintOptions options = const KoiPrintOptions(),
+    KoiPrinterProfile? profile,
+    bool allowUnresolved = false,
+  }) {
+    try {
+      final plan = planKoiDocument(
+        document,
+        data: data,
+        options: options,
+        profile: profile,
+        allowUnresolved: allowUnresolved,
+      );
+      if (document is KoiLabelDocument) return _prepareLabels(plan);
+      final result = plan.render(plan.pages.single);
+      return (
+        pages: result.isValid ? plan.pages : const <KoiPrintDocument>[],
+        diagnostics: [
+          ...plan.diagnostics,
+          for (final issue in result.diagnostics)
+            atPrintLocation(plan.pagePath(0), issue),
+        ],
+      );
+    } on KoiPreflightException catch (error) {
+      return (
+        pages: const <KoiPrintDocument>[],
+        diagnostics: error.diagnostics,
+      );
+    }
+  }
+
+  static Future<KoiPreviewPreparation> _prepareLabels(
+    KoiDocumentPlan plan,
+  ) async {
+    final pages = <KoiLabelDocument>[];
+    final diagnostics = [...plan.diagnostics];
+    for (final (index, page) in plan.pages.indexed) {
+      final path = plan.pagePath(index);
+      try {
+        final label = page as KoiLabelDocument;
+        final prepare = plan.preparationFor(label);
+        final prepared = prepare == null ? label : await prepare(label);
+        final result = plan.render(prepared);
+        diagnostics.addAll(
+          result.diagnostics.map((issue) => atPrintLocation(path, issue)),
+        );
+        if (result.isValid) {
+          pages.add(prepared);
+          continue;
+        }
+      } on KoiZplPreparationException catch (error) {
+        diagnostics.add(atPrintLocation(path, error.diagnostic));
+      } on FormatException catch (error) {
+        diagnostics.add(KoiDiagnostic('encoding', error.message, path: path));
+      }
+      // A partial set of pages should never look like a printable job.
+      return (pages: const <KoiPrintDocument>[], diagnostics: diagnostics);
+    }
+    return (pages: pages, diagnostics: diagnostics);
+  }
+
   /// 构建预览 Widget，按 [labelProtocol] 分隔多张结构化标签。
   static Widget build({
     required KoiPrintDocument document,
@@ -28,15 +108,30 @@ class KoiPreviewRenderer {
     Color textColor = Colors.black,
     String? fontFamily,
     KoiCommandProtocol labelProtocol = KoiCommandProtocol.tspl,
+    bool rasterizeChinese = false,
+    int? dotsPerLine,
+    KoiPrinterProfile? profile,
   }) {
-    if (labelProtocol == KoiCommandProtocol.zpl &&
-        document is KoiLabelDocument &&
-        document.elements.any(_needsHostText)) {
-      return _ZplTextPreview(
+    final useHostChinese =
+        rasterizeChinese ||
+        profile?.rasterizeLabelChinese == true ||
+        profile?.supportsChinese == false;
+    if (document is KoiLabelDocument &&
+        document.elements.any(
+          (element) => koiLabelNeedsHostText(
+            element,
+            protocol: labelProtocol,
+            rasterizeChinese: useHostChinese,
+          ),
+        )) {
+      return _HostTextPreview(
         document: document,
         paperWidthPx: paperWidthPx,
         backgroundColor: backgroundColor,
         textColor: textColor,
+        protocol: labelProtocol,
+        rasterizeChinese: useHostChinese,
+        dotsPerLine: dotsPerLine ?? profile?.dotsPerLine,
       );
     }
     return switch (document) {
@@ -46,6 +141,7 @@ class KoiPreviewRenderer {
         backgroundColor: backgroundColor,
         textColor: textColor,
         fontFamily: fontFamily ?? 'monospace',
+        profile: profile,
       ),
       KoiLabelDocument() => _buildLabelPreview(
         document,
@@ -57,10 +153,6 @@ class KoiPreviewRenderer {
     };
   }
 
-  static bool _needsHostText(KoiLabelElement element) =>
-      element is KoiPositionedTextElement ||
-      element is KoiLabelBlockTextElement;
-
   // ═══════════════════════════════════════════════════════════
   // 流式布局预览 (ESC/POS 小票)
   // ═══════════════════════════════════════════════════════════
@@ -71,7 +163,41 @@ class KoiPreviewRenderer {
     required Color backgroundColor,
     required Color textColor,
     required String fontFamily,
+    required KoiPrinterProfile? profile,
   }) {
+    final printWidth = !document.paperSizeExplicit && profile != null
+        ? profile.dotsPerLine
+        : document.paperSize.widthDots;
+    var margin = 0;
+    final children = <Widget>[];
+    for (final element in document.elements) {
+      if (element is KoiLeftMarginElement) {
+        margin = element.dots.clamp(0, printWidth);
+        continue;
+      }
+      final availableWidth = printWidth - margin;
+      children.add(
+        Padding(
+          padding: EdgeInsets.only(left: margin.toDouble()),
+          child: element is KoiTextRowElement
+              ? _layoutRow(
+                  element,
+                  availableWidth,
+                  textColor,
+                  fontFamily,
+                  document.codePage,
+                )
+              : _flowElement(
+                  element,
+                  textColor,
+                  availableWidth.toDouble(),
+                  fontFamily,
+                  profile,
+                  document.codePage,
+                ),
+        ),
+      );
+    }
     return Container(
       width: paperWidthPx,
       decoration: BoxDecoration(
@@ -89,28 +215,11 @@ class KoiPreviewRenderer {
         fit: BoxFit.fitWidth,
         alignment: Alignment.topLeft,
         child: SizedBox(
-          width: document.paperSize.widthDots.toDouble(),
+          width: printWidth.toDouble(),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             mainAxisSize: MainAxisSize.min,
-            children: document.elements
-                .map(
-                  (e) => e is KoiTextRowElement
-                      ? _layoutRow(
-                          e,
-                          document.paperSize.widthDots,
-                          textColor,
-                          fontFamily,
-                          document.codePage,
-                        )
-                      : _flowElement(
-                          e,
-                          textColor,
-                          document.paperSize.widthDots.toDouble(),
-                          fontFamily,
-                        ),
-                )
-                .toList(),
+            children: children,
           ),
         ),
       ),
@@ -129,12 +238,7 @@ class KoiPreviewRenderer {
       children: [
         for (var i = 0; i < segments.length; i++)
           SizedBox(
-            width:
-                segments[i].runes.fold<int>(
-                  0,
-                  (n, r) => n + KoiLayoutPlanner.textCells(r, codePage),
-                ) *
-                12.0,
+            width: KoiLayoutPlanner.textCellCount(segments[i], codePage) * 12.0,
             child: FittedBox(
               fit: BoxFit.scaleDown,
               alignment: Alignment.centerLeft,
@@ -186,18 +290,37 @@ class KoiPreviewRenderer {
     Color textColor,
     double paperWidth,
     String fontFamily,
+    KoiPrinterProfile? profile,
+    KoiCodePage codePage,
   ) {
+    final capabilities =
+        profile?.escPosCapabilities ?? const KoiEscPosCapabilities();
     return switch (element) {
       KoiTextElement() => _flowText(element, textColor, fontFamily),
       KoiTextRowElement() => _flowTextRow(element, textColor, fontFamily),
-      KoiQrCodeElement() => _flowQrCode(element, textColor, fontFamily),
-      KoiBarcodeElement() => _flowBarcode(element, textColor, fontFamily),
-      KoiTicketImageElement() => _flowImage(element, paperWidth.round()),
+      KoiQrCodeElement() => _flowQrCode(
+        element,
+        textColor,
+        fontFamily,
+        profile,
+      ),
+      KoiBarcodeElement() => _flowBarcode(
+        element,
+        textColor,
+        fontFamily,
+        capabilities,
+      ),
+      KoiTicketImageElement() => _flowImage(
+        element,
+        paperWidth.round(),
+        capabilities,
+      ),
       KoiDividerElement() => _flowDivider(
         element,
         textColor,
         paperWidth,
         fontFamily,
+        codePage,
       ),
       KoiSpacerElement() => _flowSpacer(element),
       KoiCutElement() => _flowCut(textColor),
@@ -289,20 +412,49 @@ class KoiPreviewRenderer {
     KoiQrCodeElement e,
     Color color,
     String fontFamily,
+    KoiPrinterProfile? profile,
   ) {
-    if (e.strategy == KoiQrRenderStrategy.barcode) {
+    final capabilities =
+        profile?.escPosCapabilities ?? const KoiEscPosCapabilities();
+    final (:strategy, :payloadRaster, :supported) = koiEscPosQrPlan(
+      e,
+      profile?.bestQrStrategy ?? KoiQrRenderStrategy.normal,
+      false,
+      supportsNativeQr: profile?.supportsQrCode ?? true,
+    );
+    if (!supported ||
+        strategy == KoiQrRenderStrategy.img &&
+            capabilities.qrImageMode == null) {
+      return Text('当前机型不支持该二维码模式', style: TextStyle(color: color));
+    }
+    if (strategy == KoiQrRenderStrategy.barcode) {
       return _flowBarcode(
         KoiBarcodeElement(data: e.data, align: e.align),
         color,
         fontFamily,
+        capabilities,
       );
     }
-    if (e.strategy == KoiQrRenderStrategy.img) {
-      final raster = KoiLayoutPlanner.qrImage(
-        e.data,
-        correction: e.correction,
-        moduleDots: e.size.value,
-      );
+    final encoding = e.encodingExplicit
+        ? e.encoding
+        : profile?.qrEncoding ?? e.encoding;
+    final payload =
+        e.rawData ??
+        (encoding == KoiQrEncoding.gbk
+            ? koiGbk.encode(e.data)
+            : utf8.encode(e.data));
+    if (strategy == KoiQrRenderStrategy.img) {
+      final raster = payloadRaster
+          ? KoiLayoutPlanner.qrPayloadImage(
+              payload,
+              correction: e.correction,
+              moduleDots: e.size.value,
+            )
+          : KoiLayoutPlanner.qrImage(
+              e.data,
+              correction: e.correction,
+              moduleDots: e.size.value,
+            );
       return Container(
         alignment: _align(e.align),
         padding: const EdgeInsets.symmetric(vertical: 4),
@@ -314,11 +466,6 @@ class KoiPreviewRenderer {
         ),
       );
     }
-    final payload =
-        e.rawData ??
-        (e.encoding == KoiQrEncoding.gbk
-            ? koiGbk.encode(e.data)
-            : utf8.encode(e.data));
     final code = QrCode.fromUint8List(
       data: Uint8List.fromList(payload),
       errorCorrectLevel: _qrLevel(e.correction),
@@ -369,38 +516,84 @@ class KoiPreviewRenderer {
     KoiBarcodeElement e,
     Color color,
     String fontFamily,
+    KoiEscPosCapabilities capabilities,
   ) {
-    final data = e.type == KoiBarcodeType.code128 && e.data.startsWith('{B')
-        ? e.data.substring(2)
-        : e.data;
-    return Container(
-      alignment: _align(e.align),
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: SizedBox(
-        height: e.height.toDouble(),
-        width: _barcodeWidth(_barcode(e.type), data, e.width),
-        child: BarcodeWidget(
-          barcode: _barcode(e.type),
-          data: data,
-          color: color,
-          drawText: e.textPosition != KoiBarcodeTextPosition.none,
-          style: TextStyle(
-            fontFamily: fontFamily,
-            fontSize: 14,
-            fontWeight: FontWeight.bold,
-            letterSpacing: 2,
-            color: color,
-          ),
-          textPadding: 4,
-          errorBuilder: (context, error) => Center(
-            child: Text(
-              '条码数据错误:\n${e.data}',
-              style: const TextStyle(color: Colors.red, fontSize: 12),
-              textAlign: TextAlign.center,
-            ),
+    final data = switch (e.type) {
+      KoiBarcodeType.code128 when e.data.startsWith('{B') => e.data.substring(
+        2,
+      ),
+      KoiBarcodeType.code39 =>
+        KoiLayoutPlanner.escPosCode39Data(e.data) ?? e.data,
+      _ => e.data,
+    };
+    final widths = capabilities.barcodeWidths[e.width];
+    final code93 = e.type == KoiBarcodeType.code93;
+    final runs = widths == null && !code93
+        ? const <int>[]
+        : koiBinaryBarcodeRuns(
+            e.type,
+            data,
+            narrow: widths?.narrow ?? e.width,
+            wide: widths?.wide ?? e.width,
+          );
+    final pattern = _barcode(e.type);
+    final width = runs.isEmpty
+        ? _barcodeWidth(pattern, data, widths?.narrow ?? e.width)
+        : runs.fold<int>(0, (sum, run) => sum + run).toDouble();
+    final labelStyle = TextStyle(
+      fontFamily: fontFamily,
+      fontSize: 14,
+      fontWeight: FontWeight.bold,
+      letterSpacing: 2,
+      color: color,
+    );
+    final caption = code93
+        ? String.fromCharCodes(
+            data.codeUnits.map((byte) => byte < 32 || byte == 127 ? 32 : byte),
+          )
+        : data;
+    final symbol = SizedBox(
+      height: e.height.toDouble(),
+      width: width,
+      child: BarcodeWidget(
+        barcode: runs.isEmpty
+            ? pattern
+            : _DotBarcodePattern(
+                name: pattern.name,
+                width: width.round(),
+                rows: [runs],
+              ),
+        data: data,
+        color: color,
+        drawText: runs.isEmpty && e.textPosition != KoiBarcodeTextPosition.none,
+        style: labelStyle,
+        textPadding: 4,
+        errorBuilder: (context, error) => Center(
+          child: Text(
+            '条码数据错误\n${e.data}',
+            style: const TextStyle(color: Colors.red, fontSize: 12),
+            textAlign: TextAlign.center,
           ),
         ),
       ),
+    );
+    return Container(
+      alignment: _align(e.align),
+      padding: const EdgeInsets.symmetric(vertical: 8),
+      child: runs.isEmpty
+          ? symbol
+          : Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (e.textPosition == KoiBarcodeTextPosition.above ||
+                    e.textPosition == KoiBarcodeTextPosition.both)
+                  Text(caption, style: labelStyle),
+                symbol,
+                if (e.textPosition == KoiBarcodeTextPosition.below ||
+                    e.textPosition == KoiBarcodeTextPosition.both)
+                  Text(caption, style: labelStyle),
+              ],
+            ),
     );
   }
 
@@ -433,13 +626,21 @@ class KoiPreviewRenderer {
     }
   }
 
-  static Widget _flowImage(KoiTicketImageElement e, int paperWidth) {
+  static Widget _flowImage(
+    KoiTicketImageElement e,
+    int paperWidth,
+    KoiEscPosCapabilities capabilities,
+  ) {
     return Container(
       alignment: _align(e.align),
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: _previewImage(
         e.imageBytes,
-        width: e.width ?? paperWidth,
+        width: capabilities.imageWidth(
+          e.renderMode,
+          paperWidth,
+          requestedDots: e.width,
+        ),
         threshold: e.threshold,
         dither: e.ditherMode,
       ),
@@ -451,12 +652,12 @@ class KoiPreviewRenderer {
     Color color,
     double paperWidthPx,
     String fontFamily,
+    KoiCodePage codePage,
   ) {
-    final charsPerLine = (paperWidthPx / 12).floor();
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 2),
       child: Text(
-        e.char * charsPerLine,
+        KoiLayoutPlanner.divider(e, paperWidthPx.round(), codePage: codePage),
         maxLines: 1,
         softWrap: false,
         overflow: TextOverflow.clip,
@@ -558,7 +759,11 @@ class KoiPreviewRenderer {
         .firstOrNull;
     final dpi = setup?.dpi ?? 203;
     final zpl = protocol == KoiCommandProtocol.zpl;
-    final dotsPerMm = zpl ? koiZplDotsPerMillimeter(dpi) : dpi / 25.4;
+    final dotsPerMm = switch (protocol) {
+      KoiCommandProtocol.zpl => koiZplDotsPerMillimeter(dpi),
+      KoiCommandProtocol.tspl => KoiLayoutPlanner.tsplDotsPerMillimeter(dpi),
+      _ => dpi / 25.4,
+    };
     final rawWidth = (setup?.widthMm ?? 80) * dotsPerMm;
     final scale = labelWidth / (zpl ? rawWidth.round() : rawWidth);
     if (zpl && setup != null) {
@@ -578,7 +783,7 @@ class KoiPreviewRenderer {
           )
           .toList(),
     );
-    if (zpl && setup != null) {
+    if ((zpl || protocol == KoiCommandProtocol.tspl) && setup != null) {
       if (setup.referenceX != 0 || setup.referenceY != 0) {
         fields = Transform.translate(
           offset: Offset(setup.referenceX * scale, setup.referenceY * scale),
@@ -620,8 +825,18 @@ class KoiPreviewRenderer {
     KoiCommandProtocol protocol = KoiCommandProtocol.tspl,
   }) {
     return switch (element) {
-      KoiPositionedTextElement() => _posText(element, textColor, scale),
-      KoiPositionedBarcodeElement() => _posBarcode(element, textColor, scale),
+      KoiPositionedTextElement() => _posText(
+        element,
+        textColor,
+        scale,
+        protocol,
+      ),
+      KoiPositionedBarcodeElement() => _posBarcode(
+        element,
+        textColor,
+        scale,
+        protocol,
+      ),
       KoiPositionedQrCodeElement() => _posQr(
         element,
         textColor,
@@ -636,13 +851,25 @@ class KoiPreviewRenderer {
         element,
         textColor,
         scale,
-        transparentInk: protocol == KoiCommandProtocol.zpl,
+        transparentInk:
+            protocol == KoiCommandProtocol.zpl ||
+            element is KoiPreparedLabelTextImageElement,
       ),
-      KoiLabelBlockTextElement() => _posBlockText(element, textColor, scale),
+      KoiLabelBlockTextElement() => _posBlockText(
+        element,
+        textColor,
+        scale,
+        protocol,
+      ),
       KoiLabelCircleElement() => _posCircle(element, textColor, scale),
       KoiLabelEllipseElement() => _posEllipse(element, textColor, scale),
       KoiLabelDiagonalElement() => _posDiagonal(element, textColor, scale),
-      KoiLabelPdf417Element() => _posPdf417(element, textColor, scale),
+      KoiLabelPdf417Element() => _posPdf417(
+        element,
+        textColor,
+        scale,
+        protocol,
+      ),
       _ => const SizedBox.shrink(),
     };
   }
@@ -695,12 +922,13 @@ class KoiPreviewRenderer {
     KoiPositionedTextElement e,
     Color color,
     double scale,
+    KoiCommandProtocol protocol,
   ) {
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
       child: Transform.rotate(
-        angle: e.rotation * 3.141592653589793 / 180,
+        angle: koiLabelClockwiseRotation(protocol, e.rotation) * math.pi / 180,
         alignment: Alignment.topLeft,
         child: Transform.scale(
           scaleX: e.xScale.toDouble(),
@@ -724,34 +952,140 @@ class KoiPreviewRenderer {
     KoiPositionedBarcodeElement e,
     Color color,
     double scale,
+    KoiCommandProtocol protocol,
   ) {
+    final zpl = protocol == KoiCommandProtocol.zpl;
+    final cpclVertical =
+        protocol == KoiCommandProtocol.cpcl && e.rotation == 90;
+    final Barcode barcode;
+    final String data;
+    final double width;
+    final double height;
+    ({String text, int x, int y, int width, int height})? caption;
+    if (zpl) {
+      try {
+        final (:layout, :runs) = KoiZplRenderer.linearBarcodePattern(e);
+        final base = switch (layout.type) {
+          '128' => _barcode(KoiBarcodeType.code128),
+          'CODABAR' => Barcode.codabar(explicitStartStop: true),
+          _ => _labelBarcode(layout.type),
+        };
+        barcode = runs.isEmpty
+            ? base
+            : _DotBarcodePattern(
+                name: base.name,
+                width: layout.widthDots,
+                rows: [runs],
+              );
+        data = layout.displayData;
+        width = layout.widthDots.toDouble();
+        height = layout.heightDots.toDouble();
+        if (layout.captionText case final text?) {
+          caption = (
+            text: text,
+            x: layout.captionOffsetDots,
+            y: e.height + layout.captionGapDots,
+            width: layout.captionWidthDots,
+            height: layout.captionHeightDots,
+          );
+        }
+      } on FormatException catch (error) {
+        return Positioned(
+          left: e.x * scale,
+          top: e.y * scale,
+          child: Text(
+            error.message,
+            style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+          ),
+        );
+      }
+    } else {
+      final base = _labelBarcode(e.type);
+      data =
+          protocol == KoiCommandProtocol.cpcl &&
+              e.type.toUpperCase() == 'EAN8' &&
+              e.data.length == 6
+          ? '0${e.data}'
+          : e.data;
+      final runs = const {'93', 'CODE93'}.contains(e.type.toUpperCase())
+          ? koiBinaryBarcodeRuns(
+              KoiBarcodeType.code93,
+              data,
+              narrow: e.narrow,
+              wide: e.narrow,
+            )
+          : const <int>[];
+      if (runs.isEmpty) {
+        barcode = base;
+        width = _barcodeWidth(barcode, data, e.narrow);
+      } else {
+        final dots = runs.fold(0, (sum, run) => sum + run);
+        barcode = _DotBarcodePattern(
+          name: base.name,
+          width: dots,
+          rows: [runs],
+        );
+        width = dots.toDouble();
+      }
+      height = e.height.toDouble();
+    }
+    final pattern = BarcodeWidget(
+      barcode: barcode,
+      data: data,
+      drawText: !zpl && e.readable != 0,
+      color: color,
+      style: TextStyle(
+        fontFamily: 'monospace',
+        fontSize: 10 * scale,
+        color: color,
+      ),
+      errorBuilder: (context, error) => Center(
+        child: Text(
+          '条码错误: ${e.data}',
+          style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
     return Positioned(
       left: e.x * scale,
-      top: e.y * scale,
+      // CPCL VBARCODE uses a counterclockwise rotation and adds two dots to Y.
+      top: (e.y + (cpclVertical ? 2 : 0)) * scale,
       child: Transform.rotate(
-        angle: e.rotation * 3.141592653589793 / 180,
+        angle: (cpclVertical ? -e.rotation : e.rotation) * math.pi / 180,
         alignment: Alignment.topLeft,
         child: SizedBox(
-          width: _barcodeWidth(_labelBarcode(e.type), e.data, e.narrow) * scale,
-          height: e.height * scale,
-          child: BarcodeWidget(
-            barcode: _labelBarcode(e.type),
-            data: e.data,
-            drawText: e.readable != 0,
-            color: color,
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: 10 * scale,
-              color: color,
-            ),
-            errorBuilder: (context, error) => Center(
-              child: Text(
-                '条码错误: ${e.data}',
-                style: TextStyle(color: Colors.red, fontSize: 10 * scale),
-                textAlign: TextAlign.center,
-              ),
-            ),
-          ),
+          width: width * scale,
+          height: height * scale,
+          child: caption == null
+              ? pattern
+              : Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    SizedBox(
+                      width: width * scale,
+                      height: e.height * scale,
+                      child: pattern,
+                    ),
+                    Positioned(
+                      left: caption.x * scale,
+                      top: caption.y * scale,
+                      width: caption.width * scale,
+                      height: caption.height * scale,
+                      child: FittedBox(
+                        fit: BoxFit.fill,
+                        child: Text(
+                          caption.text,
+                          maxLines: 1,
+                          style: TextStyle(
+                            fontFamily: 'monospace',
+                            color: color,
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
         ),
       ),
     );
@@ -764,7 +1098,7 @@ class KoiPreviewRenderer {
     KoiLabelDocument? document,
     KoiCommandProtocol protocol,
   ) {
-    if (protocol == KoiCommandProtocol.zpl && KoiZplRenderer.usesQrBitmap(e)) {
+    if (protocol == KoiCommandProtocol.zpl) {
       return _posImage(
         KoiZplRenderer.qrBitmap(e),
         color,
@@ -781,10 +1115,7 @@ class KoiPreviewRenderer {
     // Preserve the exact label payload, including the default GBK code page.
     final List<int> bytes;
     try {
-      final encoding = switch (protocol) {
-        KoiCommandProtocol.zpl => utf8,
-        _ => document == null ? koiGbk : koiLabelEncoding(document),
-      };
+      final encoding = document == null ? koiGbk : koiLabelEncoding(document);
       bytes = encoding.encode(e.data);
     } on Object catch (error) {
       if (error is! FormatException && error is! UnsupportedError) rethrow;
@@ -792,6 +1123,43 @@ class KoiPreviewRenderer {
         left: e.x * scale,
         top: e.y * scale,
         child: const Text('二维码编码不支持', style: TextStyle(color: Colors.red)),
+      );
+    }
+    if (protocol == KoiCommandProtocol.cpcl &&
+        e.cellSize >= 1 &&
+        e.cellSize <= 65535 &&
+        (e.rotation == 0 || e.rotation == 90)) {
+      final ({Uint8List bytes, int widthDots}) raster;
+      try {
+        raster = KoiLayoutPlanner.qrPayloadImage(
+          bytes,
+          correction: correction,
+          moduleDots: 1,
+        );
+      } on Exception {
+        return Positioned(
+          left: e.x * scale,
+          top: e.y * scale,
+          child: const Text('二维码数据超出容量', style: TextStyle(color: Colors.red)),
+        );
+      }
+      final box = KoiLayoutPlanner.cpclQrBox(
+        e,
+        raster.widthDots - 2 * KoiLayoutPlanner.qrQuietZoneModules,
+      );
+      return Positioned(
+        left: box.left * scale,
+        top: box.top * scale,
+        child: RotatedBox(
+          quarterTurns: e.rotation == 90 ? 3 : 0,
+          child: _previewImage(
+            raster.bytes,
+            threshold: KoiDitherThreshold.defaultValue,
+            dither: KoiImageDitherMode.threshold,
+            scale: scale * e.cellSize,
+            inkColor: color,
+          ),
+        ),
       );
     }
     final code = QrCode.fromUint8List(
@@ -850,6 +1218,7 @@ class KoiPreviewRenderer {
     KoiLabelBlockTextElement e,
     Color color,
     double scale,
+    KoiCommandProtocol protocol,
   ) {
     final textAlign = switch (e.align) {
       1 => TextAlign.center,
@@ -857,27 +1226,40 @@ class KoiPreviewRenderer {
       3 => TextAlign.justify,
       _ => TextAlign.left,
     };
-    final fontSize = 24.0 * scale * e.yScale.clamp(1, 10) * 0.6;
+    final lineHeight = 24.0 * scale * e.yScale.clamp(1, 10);
+    final fontSize = lineHeight * 0.6;
+    final justify = e.align == 3;
 
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
       child: Transform.rotate(
-        angle: e.rotation * 3.141592653589793 / 180,
+        angle: koiLabelClockwiseRotation(protocol, e.rotation) * math.pi / 180,
         alignment: Alignment.topLeft,
         child: SizedBox(
           width: e.width * scale,
           height: e.height * scale,
           child: Text(
-            KoiLayoutPlanner.blockLines(e.text, e.width, e.xScale).join('\n'),
-            softWrap: false,
+            justify
+                ? e.text
+                : KoiLayoutPlanner.blockLines(
+                    e.text,
+                    e.width,
+                    e.xScale,
+                  ).join('\n'),
+            softWrap: justify,
             overflow: TextOverflow.clip,
             textAlign: textAlign,
+            strutStyle: StrutStyle(
+              fontSize: lineHeight,
+              height: 1,
+              leading: e.space > 0 ? e.space * scale / lineHeight : 0,
+              forceStrutHeight: true,
+            ),
             style: TextStyle(
               fontFamily: 'monospace',
               fontSize: fontSize,
               color: color,
-              letterSpacing: e.space > 0 ? e.space * scale : 0,
             ),
           ),
         ),
@@ -969,19 +1351,53 @@ class KoiPreviewRenderer {
     KoiLabelPdf417Element e,
     Color color,
     double scale,
+    KoiCommandProtocol protocol,
   ) {
+    final Barcode barcode;
+    final int width;
+    final int height;
+    try {
+      if (protocol == KoiCommandProtocol.zpl) {
+        final pattern = KoiZplRenderer.pdf417Pattern(e);
+        width = pattern.plan.widthDots;
+        height = pattern.plan.heightDots;
+        barcode = _DotBarcodePattern(
+          name: 'PDF417',
+          width: width ~/ pattern.plan.moduleDots,
+          rows: pattern.rows.map(_DotBarcodePattern.moduleRuns).toList(),
+        );
+      } else {
+        width = e.width;
+        height = e.height;
+        barcode = Barcode.pdf417();
+      }
+    } on FormatException catch (error) {
+      return Positioned(
+        left: e.x * scale,
+        top: e.y * scale,
+        child: Text(
+          error.message,
+          style: TextStyle(color: Colors.red, fontSize: 10 * scale),
+        ),
+      );
+    }
+    final rotation = switch (protocol) {
+      KoiCommandProtocol.cpcl || KoiCommandProtocol.tspl => -e.rotation,
+      _ => e.rotation,
+    };
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
       child: Transform.rotate(
-        angle: e.rotation * 3.141592653589793 / 180,
+        angle: rotation * math.pi / 180,
         alignment: Alignment.topLeft,
         child: SizedBox(
-          width: e.width * scale,
-          height: e.height * scale,
+          width: width * scale,
+          height: height * scale,
           child: BarcodeWidget(
-            barcode: Barcode.pdf417(),
+            barcode: barcode,
             data: e.data,
+            drawText: false,
             color: color,
             errorBuilder: (context, error) => Center(
               child: Text(
@@ -1017,38 +1433,53 @@ class KoiPreviewRenderer {
   }
 }
 
-/// 斜线绘制器。
-class _ZplTextPreview extends StatefulWidget {
-  const _ZplTextPreview({
+class _HostTextPreview extends StatefulWidget {
+  const _HostTextPreview({
     required this.document,
     required this.paperWidthPx,
     required this.backgroundColor,
     required this.textColor,
+    required this.protocol,
+    required this.rasterizeChinese,
+    required this.dotsPerLine,
   });
 
   final KoiLabelDocument document;
   final double paperWidthPx;
   final Color backgroundColor;
   final Color textColor;
+  final KoiCommandProtocol protocol;
+  final bool rasterizeChinese;
+  final int? dotsPerLine;
 
   @override
-  State<_ZplTextPreview> createState() => _ZplTextPreviewState();
+  State<_HostTextPreview> createState() => _HostTextPreviewState();
 }
 
-class _ZplTextPreviewState extends State<_ZplTextPreview> {
+class _HostTextPreviewState extends State<_HostTextPreview> {
   late Future<KoiLabelDocument> _document;
+
+  Future<KoiLabelDocument> _prepare() => koiPrepareLabel(
+    widget.document,
+    protocol: widget.protocol,
+    rasterizeChinese: widget.rasterizeChinese,
+    dotsPerLine: widget.dotsPerLine,
+  );
 
   @override
   void initState() {
     super.initState();
-    _document = koiPrepareZplLabel(widget.document);
+    _document = _prepare();
   }
 
   @override
-  void didUpdateWidget(_ZplTextPreview oldWidget) {
+  void didUpdateWidget(_HostTextPreview oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!identical(oldWidget.document, widget.document)) {
-      _document = koiPrepareZplLabel(widget.document);
+    if (!identical(oldWidget.document, widget.document) ||
+        oldWidget.protocol != widget.protocol ||
+        oldWidget.rasterizeChinese != widget.rasterizeChinese ||
+        oldWidget.dotsPerLine != widget.dotsPerLine) {
+      _document = _prepare();
     }
   }
 
@@ -1065,15 +1496,88 @@ class _ZplTextPreviewState extends State<_ZplTextPreview> {
           style: const TextStyle(color: Colors.red),
         );
       }
-      return KoiPreviewRenderer.build(
-        document: snapshot.requireData,
+      return KoiPreviewRenderer._buildLabelPreview(
+        snapshot.requireData,
         paperWidthPx: widget.paperWidthPx,
         backgroundColor: widget.backgroundColor,
         textColor: widget.textColor,
-        labelProtocol: KoiCommandProtocol.zpl,
+        protocol: widget.protocol,
       );
     },
   );
+}
+
+/// Adapts the command renderer's integer barcode geometry to BarcodeWidget.
+class _DotBarcodePattern extends Barcode {
+  const _DotBarcodePattern({
+    required this.name,
+    required this.width,
+    required this.rows,
+  });
+
+  @override
+  final String name;
+  final int width;
+  final List<List<int>> rows;
+
+  @override
+  Iterable<int> get charSet => Iterable.generate(95, (index) => index + 32);
+
+  @override
+  Iterable<BarcodeElement> makeBytes(
+    Uint8List data, {
+    required double width,
+    required double height,
+    bool drawText = false,
+    double? fontHeight,
+    double? textPadding,
+  }) sync* {
+    final dx = width / this.width;
+    final labelHeight = drawText ? fontHeight ?? height * 0.2 : 0.0;
+    final labelPadding = drawText ? textPadding ?? height * 0.05 : 0.0;
+    final dy = math.max(0, height - labelHeight - labelPadding) / rows.length;
+    for (var y = 0; y < rows.length; y++) {
+      var x = 0;
+      final runs = rows[y];
+      for (var i = 0; i < runs.length; i++) {
+        final length = runs[i];
+        if (i.isEven) {
+          yield BarcodeBar(
+            left: x * dx,
+            top: y * dy,
+            width: length * dx,
+            height: dy,
+            black: true,
+          );
+        }
+        x += length;
+      }
+    }
+    if (drawText) {
+      yield BarcodeText(
+        left: 0,
+        top: height - labelHeight,
+        width: width,
+        height: labelHeight,
+        text: utf8.decode(data),
+        align: BarcodeTextAlign.center,
+      );
+    }
+  }
+
+  static List<int> moduleRuns(Uint8List modules) {
+    final runs = <int>[0];
+    var ink = 1;
+    for (final module in modules) {
+      if (module == ink) {
+        runs[runs.length - 1]++;
+      } else {
+        runs.add(1);
+        ink = module;
+      }
+    }
+    return runs;
+  }
 }
 
 class _DiagonalPainter extends CustomPainter {

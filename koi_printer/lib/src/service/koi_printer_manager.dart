@@ -4,7 +4,6 @@ import 'package:flutter/foundation.dart';
 import 'package:koi_printer/src/config/koi_print_config.dart';
 import 'package:koi_printer/src/config/koi_user_preferences.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
-import 'package:koi_printer/src/koi_template_engine.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer/src/service/koi_hardware_status.dart';
 import 'package:koi_printer/src/service/koi_print_job_queue.dart';
@@ -13,6 +12,37 @@ import 'package:koi_printer/src/storage/koi_printer_storage.dart';
 import 'package:koi_printer/src/template/koi_print_template.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
+
+class _PrinterBinding {
+  Future<void> tail = Future<void>.value();
+  int generation = 0;
+  Object? transition;
+  bool createdByManager = false;
+  ({KoiDeviceInfo device, int generation, Future<void> done})? automatic;
+  StreamSubscription<KoiConnectionState>? _states;
+
+  void watch(KoiPrinterAdapter? adapter, VoidCallback notify) {
+    if (_states != null) joinCleanup(unsubscribe());
+    _states = adapter?.stateStream.listen((_) => notify());
+  }
+
+  Future<void> unsubscribe() async {
+    final cancellation = _states?.cancel();
+    _states = null;
+    await cancellation;
+  }
+
+  // A synchronous adapter setter cannot await cleanup. Keep it with the
+  // binding so a subsequent connect or close always joins that work.
+  void joinCleanup(Future<void> cleanup) {
+    tail = Future.wait([tail, cleanup]).then<void>(
+      (_) {},
+      onError: (Object error, StackTrace _) {
+        debugPrint('Replaced printer cleanup: $error');
+      },
+    );
+  }
+}
 
 /// 打印机管理器 — 同时管理小票机 + 标签机。
 /// Dual-printer manager supporting ticket + label printers simultaneously.
@@ -51,8 +81,10 @@ class KoiPrinterManager extends ChangeNotifier {
        _adapterFactory = adapterFactory ?? KoiPrinterFactory.createAdapter {
     _ticketQueue = KoiPrintJobQueue(adapter: _ticketAdapter);
     _labelQueue = KoiPrintJobQueue(adapter: _labelAdapter);
-    _watchTicketAdapter();
-    _watchLabelAdapter();
+    _ticketProfile = _attachedProfile(_ticketAdapter);
+    _labelProfile = _attachedProfile(_labelAdapter);
+    _ticketBinding.watch(_ticketAdapter, notifyListeners);
+    _labelBinding.watch(_labelAdapter, notifyListeners);
   }
 
   /// 设备存储。
@@ -69,9 +101,8 @@ class KoiPrinterManager extends ChangeNotifier {
   final KoiPrinterAdapter Function(KoiConnectionType) _adapterFactory;
   late final KoiPrintJobQueue _ticketQueue;
   late final KoiPrintJobQueue _labelQueue;
-  Future<void> _bindingTail = Future<void>.value();
-  StreamSubscription<KoiConnectionState>? _ticketStateSubscription;
-  StreamSubscription<KoiConnectionState>? _labelStateSubscription;
+  final _ticketBinding = _PrinterBinding();
+  final _labelBinding = _PrinterBinding();
   bool _disposed = false;
   Future<void>? _closeTask;
   bool _notifierDisposed = false;
@@ -86,8 +117,6 @@ class KoiPrinterManager extends ChangeNotifier {
   }
 
   Timer? _autoConnectTimer;
-
-  final _templateEngine = const KoiTemplateEngine();
 
   /// 当前已匹配到的小票打印机 Profile (连接后自动识别)。
   KoiPrinterProfile? _ticketProfile;
@@ -121,7 +150,10 @@ class KoiPrinterManager extends ChangeNotifier {
 
   /// 连接所有已绑定的打印机。
   Future<void> connectAll() async {
-    await Future.wait([_connectTicket(), _connectLabel()]);
+    await Future.wait([
+      _connectStoredPrinter(ticket: true),
+      _connectStoredPrinter(ticket: false),
+    ]);
   }
 
   /// 断开所有打印机。
@@ -131,93 +163,97 @@ class KoiPrinterManager extends ChangeNotifier {
   }
 
   /// 取消小票队列并断开小票打印机。
-  Future<void> disconnectTicketPrinter() async {
-    await _ticketQueue.interrupt();
-    await _ticketAdapter?.disconnect();
-    _ticketProfile = null;
-    notifyListeners();
-  }
+  Future<void> disconnectTicketPrinter() => _disconnectPrinter(ticket: true);
 
   /// 取消标签队列并断开标签打印机。
-  Future<void> disconnectLabelPrinter() async {
-    await _labelQueue.interrupt();
-    await _labelAdapter?.disconnect();
-    _labelProfile = null;
-    notifyListeners();
+  Future<void> disconnectLabelPrinter() => _disconnectPrinter(ticket: false);
+
+  Future<void> _disconnectPrinter({required bool ticket}) {
+    final binding = _bindingFor(ticket);
+    final generation = ++binding.generation;
+    final disconnect = _duringBinding(binding, () async {
+      await _queueFor(ticket).interrupt();
+      if (generation != binding.generation) return;
+      await _adapterFor(ticket)?.disconnect();
+      if (generation != binding.generation) return;
+      _setProfile(ticket, null);
+    });
+    // Cancel the current link promptly. A new binding still waits for cleanup.
+    binding.tail = Future.wait([binding.tail, disconnect]).then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    return disconnect;
   }
 
   /// 连接小票打印机。
   Future<void> connectTicketPrinter(
     KoiConnectionConfig config, {
     String? profileId,
-  }) async {
-    _ensureActive();
-    final device = KoiDeviceInfo(
-      name: config.deviceName,
-      config: config,
-      profileId: profileId,
-    );
-    final adapter = await _ticketAdapterFor(device, ticket: true);
-    await _ticketQueue.waitUntilIdle();
-    _ensureActive();
-    await adapter.connect(
-      koiResolveConnectionConfig(config, resolveProfile(device)),
-    );
-    _ensureActive();
-    _ticketProfile = resolveProfile(device);
-    _ticketQueue.adapter = adapter;
-    notifyListeners();
-  }
+  }) => _connectPrinter(config, profileId, ticket: true);
 
   /// 连接标签打印机。
   Future<void> connectLabelPrinter(
     KoiConnectionConfig config, {
     String? profileId,
-  }) => _bindLabelPrinter(
+  }) => _connectPrinter(config, profileId, ticket: false);
+
+  Future<void> _connectPrinter(
+    KoiConnectionConfig config,
+    String? profileId, {
+    required bool ticket,
+  }) => _bindPrinter(
     KoiDeviceInfo(
       name: config.deviceName,
       config: config,
       profileId: profileId,
     ),
+    ticket: ticket,
     reuse: false,
+    generation: ++_bindingFor(ticket).generation,
   );
 
   /// 绑定小票打印机适配器。
-  void setTicketAdapter(KoiPrinterAdapter adapter) {
+  void setTicketAdapter(KoiPrinterAdapter adapter) =>
+      _setAdapter(adapter, ticket: true);
+
+  /// 绑定标签打印机适配器。
+  void setLabelAdapter(KoiPrinterAdapter adapter) =>
+      _setAdapter(adapter, ticket: false);
+
+  void _setAdapter(KoiPrinterAdapter adapter, {required bool ticket}) {
     _ensureActive();
     if (adapter.state == KoiConnectionState.disposed) {
       throw ArgumentError('Adapter is disposed');
     }
-    final config = adapter.config;
-    final profile = config == null
-        ? null
-        : resolveProfile(
-            KoiDeviceInfo(name: config.deviceName, config: config),
-          );
-    _ticketProfile = profile;
-    _ticketAdapter = adapter;
-    _ticketQueue.adapter = adapter;
-    _watchTicketAdapter();
+    final binding = _bindingFor(ticket);
+    final previous = _adapterFor(ticket);
+    final replaced = !identical(previous, adapter);
+    binding.generation++;
+    _setProfile(ticket, _attachedProfile(adapter));
+    _attachAdapter(adapter, ticket: ticket);
+    if (replaced) {
+      // Manual replacement returns an injected adapter to its caller. A
+      // factory-created adapter has no other owner to release its link.
+      final owned = binding.createdByManager;
+      binding.createdByManager = false;
+      if (owned &&
+          previous != null &&
+          !identical(previous, _adapterFor(!ticket))) {
+        binding.joinCleanup(Future<void>.sync(previous.dispose));
+      }
+    }
+    binding.transition = null;
     notifyListeners();
   }
 
-  /// 绑定标签打印机适配器。
-  void setLabelAdapter(KoiPrinterAdapter adapter) {
-    _ensureActive();
-    if (adapter.state == KoiConnectionState.disposed) {
-      throw ArgumentError('Adapter is disposed');
-    }
-    final config = adapter.config;
-    final profile = config == null
+  KoiPrinterProfile? _attachedProfile(KoiPrinterAdapter? adapter) {
+    final config = adapter?.config;
+    return config == null
         ? null
         : resolveProfile(
             KoiDeviceInfo(name: config.deviceName, config: config),
           );
-    _labelProfile = profile;
-    _labelAdapter = adapter;
-    _labelQueue.adapter = adapter;
-    _watchLabelAdapter();
-    notifyListeners();
   }
 
   // ── 自动连接 ──
@@ -277,34 +313,58 @@ class KoiPrinterManager extends ChangeNotifier {
           )
         : KoiPrintConfig(deviceRole: deviceRole, copies: copies);
     final configured = base.applyProfile(profile);
-    final zplLabel =
-        (deviceRole == KoiDeviceRole.labelDesktop ||
-            deviceRole == KoiDeviceRole.labelPortable) &&
-        profile?.protocols.length == 1 &&
-        profile?.protocols.single == KoiCommandProtocol.zpl;
-    if (!zplLabel) return configured;
+    if (deviceRole != KoiDeviceRole.labelDesktop &&
+        deviceRole != KoiDeviceRole.labelPortable) {
+      return configured;
+    }
+    final protocol =
+        profile?.protocols
+            .where((value) => value != KoiCommandProtocol.escPos)
+            .firstOrNull ??
+        KoiCommandProtocol.tspl;
     return configured.copyWith(
-      renderer: configured.renderer.copyWith(protocol: KoiCommandProtocol.zpl),
-      cutBehavior: KoiCutBehavior.noCut,
+      renderer: configured.renderer.copyWith(protocol: protocol),
+      cutBehavior: protocol == KoiCommandProtocol.zpl
+          ? KoiCutBehavior.noCut
+          : null,
     );
   }
 
   // ── 状态查询 ──
 
   /// 查询小票打印机硬件状态。
-  Future<KoiPrinterHardwareState> checkTicketStatus() async {
-    final adapter = _ticketAdapter;
-    return adapter == null
-        ? KoiPrinterHardwareState.unknown
-        : (await koiQueryHardwareStatus(
-            adapter,
-            KoiCommandProtocol.escPos,
-          )).state;
-  }
+  Future<KoiPrinterHardwareState> checkTicketStatus() =>
+      _checkStatus(KoiCommandProtocol.escPos, ticket: true);
 
-  /// 查询标签打印机硬件状态。
-  Future<KoiPrinterHardwareState> checkLabelStatus() async {
-    return KoiPrinterHardwareState.unsupported;
+  /// Queries the label printer using [protocol] or its single-protocol profile.
+  Future<KoiPrinterHardwareState> checkLabelStatus({
+    KoiCommandProtocol? protocol,
+  }) => _checkStatus(
+    protocol ?? _labelProfile?.protocols.singleOrNull,
+    ticket: false,
+  );
+
+  Future<KoiPrinterHardwareState> _checkStatus(
+    KoiCommandProtocol? protocol, {
+    required bool ticket,
+  }) async {
+    final binding = _bindingFor(ticket);
+    final adapter = _adapterFor(ticket);
+    if (_disposed ||
+        binding.transition != null ||
+        adapter == null ||
+        !adapter.isReady) {
+      return KoiPrinterHardwareState.unknown;
+    }
+    if (protocol == null) return KoiPrinterHardwareState.unsupported;
+    final generation = binding.generation;
+    final result = await koiQueryHardwareStatus(adapter, protocol);
+    return !_disposed &&
+            binding.transition == null &&
+            generation == binding.generation &&
+            identical(adapter, _adapterFor(ticket))
+        ? result.state
+        : KoiPrinterHardwareState.unknown;
   }
 
   // ── 打印 ──
@@ -316,7 +376,7 @@ class KoiPrinterManager extends ChangeNotifier {
     required KoiPrintConfig config,
   }) async {
     final documents = template.build(data, config);
-    return _enqueueTicket(documents, config);
+    return _enqueue(documents, config, ticket: true);
   }
 
   /// 打印小票 (文档模式 — 支持 ForEach 模板变量)。
@@ -325,10 +385,7 @@ class KoiPrinterManager extends ChangeNotifier {
     required KoiPrintConfig config,
     Map<String, dynamic>? templateData,
   }) async {
-    final expanded = templateData != null
-        ? _templateEngine.expandTicket(document, templateData)
-        : document;
-    return _enqueueTicket([expanded], config);
+    return _enqueue([document], config, ticket: true, data: templateData);
   }
 
   /// 打印标签 (模板模式)。
@@ -338,7 +395,7 @@ class KoiPrinterManager extends ChangeNotifier {
     required KoiPrintConfig config,
   }) async {
     final documents = template.build(data, config);
-    return _enqueueLabel(documents, config);
+    return _enqueue(documents, config, ticket: false);
   }
 
   /// 打印标签 (文档模式)。
@@ -347,18 +404,19 @@ class KoiPrinterManager extends ChangeNotifier {
     required KoiPrintConfig config,
     Map<String, dynamic>? templateData,
   }) async {
-    return _enqueueLabel([
-      _templateEngine.expandLabel(document, templateData ?? const {}),
-    ], config);
+    return _enqueue([document], config, ticket: false, data: templateData);
   }
 
   /// Validates and snapshots the request before scheduling transmission.
   Future<KoiPrintResult> submit(KoiPrintRequest request) {
     _ensureActive();
     final ticket = request.documents.firstOrNull is KoiTicketDocument;
-    return (ticket ? _ticketQueue : _labelQueue).submit(
+    if (_bindingFor(ticket).transition != null) {
+      return Future.value(_bindingInProgress(request.jobId));
+    }
+    return _queueFor(ticket).submit(
       request,
-      profile: ticket ? _ticketProfile : _labelProfile,
+      profile: _profileFor(ticket),
       userCutBehavior: preferences == null
           ? null
           : preferences!.isCutEnabled(KoiCutBehavior.cutPerCopy)
@@ -373,140 +431,225 @@ class KoiPrinterManager extends ChangeNotifier {
 
   // ── 内部方法 ──
 
-  Future<KoiPrintResult> _enqueueTicket(
-    List<KoiTicketDocument> docs,
-    KoiPrintConfig config,
-  ) async {
-    return _ticketQueue.enqueue(
-      KoiPrintJob(documents: docs, config: config, copies: config.copies),
-      profile: _ticketProfile,
+  Future<KoiPrintResult> _enqueue(
+    List<KoiPrintDocument> docs,
+    KoiPrintConfig config, {
+    required bool ticket,
+    Map<String, dynamic>? data,
+  }) {
+    _ensureActive();
+    if (_bindingFor(ticket).transition != null) {
+      return Future.value(_bindingInProgress());
+    }
+    return _queueFor(ticket).enqueue(
+      KoiPrintJob(
+        documents: docs,
+        config: config,
+        copies: config.copies,
+        data: data ?? const {},
+      ),
+      profile: _profileFor(ticket),
     );
   }
 
-  Future<KoiPrintResult> _enqueueLabel(
-    List<KoiLabelDocument> docs,
-    KoiPrintConfig config,
-  ) async {
-    return _labelQueue.enqueue(
-      KoiPrintJob(documents: docs, config: config, copies: config.copies),
-      profile: _labelProfile,
-    );
-  }
-
-  Future<void> _connectTicket() async {
-    if (_disposed) return;
-    final device = storage.getTicketPrinter();
-    if (device == null) return;
-
-    try {
-      final adapter = await _ticketAdapterFor(device, ticket: true);
-      if (_isConnectingOrReady(adapter)) return;
-
-      _ensureActive();
-      await adapter.connect(
-        koiResolveConnectionConfig(device.config, resolveProfile(device)),
+  static KoiPrintFailure _bindingInProgress([String jobId = '']) =>
+      KoiPrintFailure(
+        error: '打印机连接正在切换',
+        errorCode: 'disconnected',
+        jobId: jobId,
       );
-      _ensureActive();
-      // 连接成功后自动识别型号
-      _ticketProfile = resolveProfile(device);
-    } on Object catch (e) {
-      debugPrint('KoiPrinterManager: ticket connect error: $e');
+
+  _PrinterBinding _bindingFor(bool ticket) =>
+      ticket ? _ticketBinding : _labelBinding;
+
+  KoiPrintJobQueue _queueFor(bool ticket) =>
+      ticket ? _ticketQueue : _labelQueue;
+
+  KoiPrinterAdapter? _adapterFor(bool ticket) =>
+      ticket ? _ticketAdapter : _labelAdapter;
+
+  KoiPrinterProfile? _profileFor(bool ticket) =>
+      ticket ? _ticketProfile : _labelProfile;
+
+  KoiDeviceInfo? _storedPrinter(bool ticket) =>
+      ticket ? storage.getTicketPrinter() : storage.getLabelPrinter();
+
+  void _setProfile(bool ticket, KoiPrinterProfile? profile) {
+    if (ticket) {
+      _ticketProfile = profile;
+    } else {
+      _labelProfile = profile;
     }
   }
 
-  Future<void> _connectLabel() async {
-    if (_disposed) return;
-    final device = storage.getLabelPrinter();
-    if (device == null) return;
-
+  Future<void> _duringBinding(
+    _PrinterBinding binding,
+    Future<void> Function() connect,
+  ) async {
+    // Close admission in the caller's turn, before any wait on the old link.
+    final token = binding.transition = Object();
     try {
-      await _bindLabelPrinter(device, reuse: true);
-    } on Object catch (e) {
-      debugPrint('KoiPrinterManager: label connect error: $e');
+      await connect();
+    } finally {
+      if (identical(binding.transition, token)) {
+        binding.transition = null;
+        notifyListeners();
+      }
     }
   }
 
-  Future<void> _bindLabelPrinter(KoiDeviceInfo device, {required bool reuse}) =>
-      _serializeBinding(() async {
-        final profile = resolveProfile(device);
-        final config = koiResolveConnectionConfig(device.config, profile);
-        final adapter = await _resolveAdapterFor(
-          device.copyWith(config: config),
-          ticket: false,
+  Future<void> _connectStoredPrinter({required bool ticket}) async {
+    if (_disposed) return;
+    final device = _storedPrinter(ticket);
+    if (device == null) return;
+    final binding = _bindingFor(ticket);
+    final generation = binding.generation;
+    final pending = binding.automatic;
+    if (pending != null &&
+        pending.generation == generation &&
+        _sameDevice(pending.device, device)) {
+      return pending.done;
+    }
+    final done =
+        _bindPrinter(
+          device,
+          ticket: ticket,
+          reuse: true,
+          generation: generation,
+        ).then<void>(
+          (_) {},
+          onError: (Object error, StackTrace _) {
+            if (error is KoiConnectionException &&
+                error.code == KoiConnectionErrorCode.cancelled) {
+              return;
+            }
+            final role = ticket ? 'ticket' : 'label';
+            debugPrint('KoiPrinterManager: $role connect error: $error');
+          },
         );
-        final live = _isConnectingOrReady(adapter);
-        final profileChanged = !identical(_labelProfile, profile);
-        if (live && !profileChanged && reuse) return;
-        if (live && profileChanged) {
-          await _labelQueue.interrupt();
-          _ensureActive();
-          await adapter.disconnect();
-        } else {
-          await _labelQueue.waitUntilIdle();
-        }
-        _ensureActive();
-        await adapter.connect(config);
-        _ensureActive();
-        _labelProfile = profile;
-        _labelQueue.adapter = adapter;
-        notifyListeners();
-      });
+    binding.automatic = (device: device, generation: generation, done: done);
+    try {
+      await done;
+    } finally {
+      if (identical(binding.automatic?.done, done)) binding.automatic = null;
+    }
+  }
 
-  /// 确保自动重连不会复用过期绑定的适配器。
-  /// 相同传输通道的已断开适配器可以通过 connect 重新配置，但指向不同端点的活跃连接必须先被释放。
-  Future<KoiPrinterAdapter> _ticketAdapterFor(
+  Future<void> _bindPrinter(
     KoiDeviceInfo device, {
     required bool ticket,
-  }) => _serializeBinding(
-    () => _resolveAdapterFor(device, ticket: ticket),
-  );
+    required bool reuse,
+    required int generation,
+  }) async {
+    _ensureActive();
+    final binding = _bindingFor(ticket);
+    final queue = _queueFor(ticket);
+    final profile = resolveProfile(device);
+    final config = koiResolveConnectionConfig(device.config, profile)
+      ..validate();
+    final resolved = device.copyWith(config: config);
+
+    bool isCurrent() =>
+        !_disposed &&
+        generation == binding.generation &&
+        (!reuse || _sameDevice(device, _storedPrinter(ticket)));
+
+    void ensureCurrent() {
+      _ensureActive();
+      if (isCurrent()) return;
+      throw const KoiConnectionException(
+        code: KoiConnectionErrorCode.cancelled,
+        operation: 'connect',
+        message: 'Printer selection changed',
+      );
+    }
+
+    bool canReuse(KoiPrinterAdapter? adapter) =>
+        reuse &&
+        adapter != null &&
+        _isConnectingOrReady(adapter) &&
+        !_needsAdapterReplacement(adapter, resolved) &&
+        identical(_profileFor(ticket), profile) &&
+        identical(queue.adapter, adapter);
+
+    if (canReuse(_adapterFor(ticket))) return;
+    await _duringBinding(binding, () {
+      final operation = binding.tail.then((_) async {
+        ensureCurrent();
+        if (canReuse(_adapterFor(ticket))) return;
+        final adapter = await _resolveAdapterFor(
+          resolved,
+          ticket: ticket,
+          ensureCurrent: ensureCurrent,
+        );
+        ensureCurrent();
+        if (_isConnectingOrReady(adapter) &&
+            !identical(_profileFor(ticket), profile)) {
+          await queue.interrupt();
+          ensureCurrent();
+          await adapter.disconnect();
+        } else {
+          await queue.waitUntilIdle();
+        }
+        ensureCurrent();
+        // READY can arrive before connect returns. Attach the queue only
+        // after confirming the connection and profile are still current.
+        queue.adapter = null;
+        await adapter.connect(config);
+        if (!isCurrent()) await adapter.disconnect();
+        ensureCurrent();
+        _setProfile(ticket, profile);
+        queue.adapter = adapter;
+      });
+      binding.tail = operation.then<void>(
+        (_) {},
+        onError: (Object _, StackTrace _) {},
+      );
+      return operation;
+    });
+  }
+
+  bool _sameDevice(KoiDeviceInfo first, KoiDeviceInfo? second) =>
+      second != null &&
+      first.name == second.name &&
+      first.profileId == second.profileId &&
+      _sameConnectionConfig(first.config, second.config);
 
   Future<KoiPrinterAdapter> _resolveAdapterFor(
     KoiDeviceInfo device, {
     required bool ticket,
+    required void Function() ensureCurrent,
   }) async {
-    _ensureActive();
-    var current = ticket ? _ticketAdapter : _labelAdapter;
+    ensureCurrent();
+    var current = _adapterFor(ticket);
     if (!_needsAdapterReplacement(current, device)) return current!;
 
     final previous = current;
-    final queue = ticket ? _ticketQueue : _labelQueue;
-    await queue.interrupt();
-    _ensureActive();
-    current = ticket ? _ticketAdapter : _labelAdapter;
+    await _queueFor(ticket).interrupt();
+    ensureCurrent();
+    current = _adapterFor(ticket);
     if (!identical(current, previous) &&
         !_needsAdapterReplacement(current, device)) {
       return current!;
     }
 
     await current?.dispose();
-    _ensureActive();
+    ensureCurrent();
     final replacement = _adapterFactory(device.connectionType);
-    if (ticket) {
-      _ticketAdapter = replacement;
-      _ticketQueue.adapter = replacement;
-      _watchTicketAdapter();
-    } else {
-      _labelAdapter = replacement;
-      _labelQueue.adapter = replacement;
-      _watchLabelAdapter();
-    }
+    _bindingFor(ticket).createdByManager = true;
+    _attachAdapter(replacement, ticket: ticket);
     notifyListeners();
     return replacement;
   }
 
-  void _watchTicketAdapter() {
-    unawaited(_ticketStateSubscription?.cancel());
-    _ticketStateSubscription = _ticketAdapter?.stateStream.listen((_) {
-      if (!_disposed) notifyListeners();
-    });
-  }
-
-  void _watchLabelAdapter() {
-    unawaited(_labelStateSubscription?.cancel());
-    _labelStateSubscription = _labelAdapter?.stateStream.listen((_) {
-      if (!_disposed) notifyListeners();
-    });
+  void _attachAdapter(KoiPrinterAdapter adapter, {required bool ticket}) {
+    if (ticket) {
+      _ticketAdapter = adapter;
+    } else {
+      _labelAdapter = adapter;
+    }
+    _queueFor(ticket).adapter = adapter;
+    _bindingFor(ticket).watch(adapter, notifyListeners);
   }
 
   bool _needsAdapterReplacement(
@@ -519,18 +662,6 @@ class KoiPrinterManager extends ChangeNotifier {
         (_isConnectingOrReady(current) &&
             current.config != null &&
             !_sameConnectionConfig(current.config!, device.config));
-  }
-
-  Future<T> _serializeBinding<T>(Future<T> Function() operation) {
-    final result = _bindingTail.then((_) {
-      _ensureActive();
-      return operation();
-    });
-    _bindingTail = result.then<void>(
-      (_) {},
-      onError: (Object _, StackTrace _) {},
-    );
-    return result;
   }
 
   bool _isConnectingOrReady(KoiPrinterAdapter adapter) {
@@ -609,8 +740,8 @@ class KoiPrinterManager extends ChangeNotifier {
 
     await attempt(() async {
       await Future.wait([
-        _ticketStateSubscription?.cancel() ?? Future<void>.value(),
-        _labelStateSubscription?.cancel() ?? Future<void>.value(),
+        _ticketBinding.unsubscribe(),
+        _labelBinding.unsubscribe(),
       ]);
     });
     await attempt(() async {
@@ -622,7 +753,9 @@ class KoiPrinterManager extends ChangeNotifier {
         _labelAdapter?.dispose() ?? Future<void>.value(),
       ]);
     });
-    await attempt(() => _bindingTail);
+    await attempt(() async {
+      await Future.wait([_ticketBinding.tail, _labelBinding.tail]);
+    });
     if (firstError != null) Error.throwWithStackTrace(firstError!, firstStack!);
   }
 

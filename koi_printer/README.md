@@ -105,8 +105,56 @@ class PrinterPreview extends StatelessWidget {
 `labelProtocol: KoiCommandProtocol.zpl`。
 
 示例应用在 **设置 → 标签打印机 → 添加打印机** 中提供 203 dpi 的网络 ZPL II 配置。
-连接支持 ZPL 的设备后，可在 **接收打样** 中选择标签打印机和 ZPL。设备分辨率应与
-模板一致。实际出纸、介质定位和扫码结果留待真机验证。 [ZPL 元素能力表](../docs/remediation/0.3.0/CAPABILITIES.md#zpl-ii-物流标签)
+在设备上设置并校准实际使用的介质模式，将分辨率设为与模板一致。连接后在
+**接收打样** 中选择标签打印机和 ZPL。实际出纸、介质定位和扫码结果留待真机验证。
+[ZPL 元素能力表](../docs/remediation/0.3.0/CAPABILITIES.md#zpl-ii-物流标签)
+
+## TSPL、CPCL 中文与打样机型
+
+需要使用主机字体时，可在请求中设置 `KoiPrintOptions(rasterizeLabelChinese: true)`。
+也可在自定义 `KoiPrinterProfile` 中设置 `rasterizeLabelChinese`。在编辑器的预览机型
+菜单里可以选择目标机型并打开同一选项。旧 TSPL 两端对齐模板沿用原有对齐值，打样时
+使用内置 Sarasa 字体栅格化。远程接收端核对编辑器选定的机型后再发送作业。
+
+## 预览与提交
+
+编辑器预览和打印队列共用文档预检。小票纸宽依次采用作业覆盖值、模板显式值和机型默认值，
+最终宽度不得超过机型有效点宽。预览可保留尚未绑定的占位符，提交时校验整单。
+`KoiPrinterService.submit` 以作业显式协议为准，未指定时使用服务默认协议。
+机型或自定义渲染器与最终协议冲突时，作业在写入前返回诊断。
+
+## 远程回执与重启查单
+
+原生 SDK 内置 SQLite。示例把回执保存在应用支持目录的
+`koi-remote-receipts.sqlite3`。首次启用时创建空库和新的接收端 ID，
+不读取或覆盖旧 JSON 测试日志。同一库重开后沿用原接收端 ID。
+
+自建接收端用 `await KoiRemoteFileReceiptStore.open(path)` 打开数据库，
+再把实例传给 `KoiRemotePrintController` 的 `receiptStore`。
+停止时先执行 `await server.close()`，等接单和回执写入结束后，
+由打开方执行 `await store.close()`。若启动失败，也要释放已打开的存储。
+默认控制器仍使用内存存储，支持注入自定义实现。Web 端只能发送打样请求。
+
+本机联调时可用 `KoiRemotePrintServer.loopback(controller)`，监听地址为
+`127.0.0.1`。默认构造器继续用于局域网接收。
+
+控制器以同一份请求快照计算内容指纹和构造作业，预留成功后才能入队。
+在回执保留期内，相同请求 ID、相同内容只查询原作业，改动份数等参数会返回冲突。
+终态默认保留 7 天，可通过 `retention` 调整。
+未决作业始终保留以防重放，超过初始期限后不再占用近期 4,096 条未决名额。
+关闭编辑器窗口不会取消已发送的作业。结果未知时按原 ID 查单并核对出纸，
+系统不会自动补打。
+
+普通 TCP/BLE 完成传输时显示「已发送」。只有原连接会话提供与该请求对应的设备
+证据时，才显示「设备已确认」。切换会话后，旧作业的超时和取消不会断开新会话。
+
+| 接收进程中断前的最后一次写入 | 重启后按原 ID 查询 |
+| --- | --- |
+| 仅预留 | 返回 `unknown`，保留防重记录 |
+| 传输进度 | 返回 `unknown`、`mayHavePrinted=true` 和已保存的累计字节数 |
+| 已保存最终结果，客户端未收到 | 返回原终态，沿用接收端身份和确认等级 |
+
+查询不到记录时也需要人工核对。传输字节数无法证明实际出纸张数。
 
 ## 0.3.0 迁移
 

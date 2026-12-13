@@ -36,14 +36,17 @@ class KoiPrintConfig {
     this.deviceRole = KoiDeviceRole.ticketDesktop,
     this.paperSize = KoiPaperSize.mm80,
     this.renderer = const KoiRendererConfig(),
-    this.cutBehavior = KoiCutBehavior.cutPerCopy,
+    KoiCutBehavior? cutBehavior,
     this.printStyle = KoiPrintStyle.normal,
     this.labelStyle = KoiLabelStyle.style1,
     this.delayProfile = KoiDelayProfile.normal,
     this.stubType = KoiStubType.withStub,
     this.headerEmptyLines = 0,
     this.copies = 1,
-  });
+  })
+    // Keep the public cutBehavior parameter separate from the private field.
+    // ignore: prefer_initializing_formals
+    : _cutBehavior = cutBehavior;
 
   /// 从用户偏好设置 [KoiUserPreferences] 构建打印配置。
   ///
@@ -64,7 +67,7 @@ class KoiPrintConfig {
       paperSize: paperSize,
       renderer: renderer,
       cutBehavior: prefs.isCutEnabled(KoiCutBehavior.cutPerCopy)
-          ? KoiCutBehavior.cutPerCopy
+          ? null
           : KoiCutBehavior.noCut,
       printStyle: prefs.printStyle,
       labelStyle: prefs.labelStyle,
@@ -84,8 +87,13 @@ class KoiPrintConfig {
   /// 渲染器配置 (协议 + QR 策略)。
   final KoiRendererConfig renderer;
 
-  /// 切纸行为。
-  final KoiCutBehavior cutBehavior;
+  final KoiCutBehavior? _cutBehavior;
+
+  /// 切纸行为。未显式设置时，兼容旧版的逐份切纸默认值。
+  KoiCutBehavior get cutBehavior => _cutBehavior ?? KoiCutBehavior.cutPerCopy;
+
+  /// Whether the caller explicitly chose a cut behavior.
+  bool get hasExplicitCutBehavior => _cutBehavior != null;
 
   /// 打印样式 (标准/大字)。
   final KoiPrintStyle printStyle;
@@ -122,7 +130,7 @@ class KoiPrintConfig {
       deviceRole: deviceRole ?? this.deviceRole,
       paperSize: paperSize ?? this.paperSize,
       renderer: renderer ?? this.renderer,
-      cutBehavior: cutBehavior ?? this.cutBehavior,
+      cutBehavior: cutBehavior ?? _cutBehavior,
       printStyle: printStyle ?? this.printStyle,
       labelStyle: labelStyle ?? this.labelStyle,
       delayProfile: delayProfile ?? this.delayProfile,
@@ -144,7 +152,7 @@ class KoiPrintConfig {
     return copyWith(
       renderer: renderer.copyWith(qrStrategy: profile.bestQrStrategy),
       delayProfile: profile.delayProfile,
-      cutBehavior: profile.supportsCut ? cutBehavior : KoiCutBehavior.noCut,
+      cutBehavior: profile.supportsCut ? null : KoiCutBehavior.noCut,
       paperSize: KoiPaperSize(
         widthDots: profile.dotsPerLine,
         widthMm: profile.paperWidthMm,

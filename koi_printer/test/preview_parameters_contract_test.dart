@@ -8,6 +8,138 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 void main() {
+  test('ticket paper and QR use request, template then model', () async {
+    const profile = KoiPrinterProfile(
+      id: 'narrow',
+      name: 'Narrow',
+      vendor: 'Test',
+      protocols: [KoiCommandProtocol.escPos],
+      connections: [KoiConnectionType.ble],
+      paperWidthMm: 58,
+      dotsPerLine: 384,
+      qrEncoding: KoiQrEncoding.gbk,
+    );
+    const ticket = KoiTicketDocument(
+      elements: [
+        KoiQrCodeElement(data: 'A'),
+        KoiQrCodeElement(data: 'B', encoding: KoiQrEncoding.utf8),
+      ],
+    );
+    final defaults = await KoiPreviewRenderer.prepare(
+      document: ticket,
+      profile: profile,
+    );
+    expect(defaults.diagnostics, isEmpty);
+    final resolved = defaults.pages.single as KoiTicketDocument;
+    expect(resolved.paperSize, KoiPaperSize.mm58);
+    expect(
+      resolved.elements.whereType<KoiQrCodeElement>().map((e) => e.encoding),
+      [KoiQrEncoding.gbk, KoiQrEncoding.utf8],
+    );
+    const narrow = KoiPaperSize(widthMm: 50, widthDots: 320);
+    final selected = await KoiPreviewRenderer.prepare(
+      document: ticket.copyWith(paperSize: narrow),
+      profile: profile,
+    );
+    expect((selected.pages.single as KoiTicketDocument).paperSize, narrow);
+    final override = await KoiPreviewRenderer.prepare(
+      document: ticket.copyWith(paperSize: KoiPaperSize.mm80),
+      profile: profile,
+      options: const KoiPrintOptions(
+        paperSize: KoiPaperSize.mm58,
+        qrEncoding: KoiQrEncoding.gbk,
+        qrStrategy: KoiQrRenderStrategy.barcode,
+      ),
+    );
+    final page = override.pages.single as KoiTicketDocument;
+    expect(page.paperSize, KoiPaperSize.mm58);
+    expect(
+      page.elements.whereType<KoiQrCodeElement>().map((e) => e.encoding),
+      everyElement(KoiQrEncoding.gbk),
+    );
+    expect(
+      page.elements.whereType<KoiQrCodeElement>().map((e) => e.strategy),
+      everyElement(KoiQrRenderStrategy.barcode),
+    );
+    final tooWide = await KoiPreviewRenderer.prepare(
+      document: ticket,
+      profile: profile,
+      options: const KoiPrintOptions(
+        paperSize: KoiPaperSize(widthMm: 58, widthDots: 385),
+      ),
+    );
+    expect(tooWide.pages, isEmpty);
+    expect(tooWide.diagnostics.single.code, 'paperWidth');
+    expect(ticket.paperSizeExplicit, isFalse);
+  });
+
+  test('only draft previews permit missing template values', () async {
+    const ticket = KoiTicketDocument(
+      elements: [
+        KoiTextElement(text: 'Order {{id}}'),
+      ],
+    );
+    final draft = await KoiPreviewRenderer.prepare(
+      document: ticket,
+      allowUnresolved: true,
+    );
+    final prepared = draft.pages.single as KoiTicketDocument;
+    expect((prepared.elements.single as KoiTextElement).text, 'Order {{id}}');
+    expect(draft.diagnostics.single.isError, isFalse);
+    final strict = await KoiPreviewRenderer.prepare(document: ticket);
+    expect(strict.pages, isEmpty);
+    expect(strict.diagnostics.single.isError, isTrue);
+    expect(strict.diagnostics.single.path, draft.diagnostics.single.path);
+  });
+
+  testWidgets('each protocol previews the physical width of Code 93 shifts', (
+    tester,
+  ) async {
+    for (final protocol in KoiCommandProtocol.values) {
+      final isTicket = protocol == KoiCommandProtocol.escPos;
+      final document = isTicket
+          ? const KoiTicketDocument(
+              elements: [
+                KoiBarcodeElement(type: KoiBarcodeType.code93, data: 'Aa'),
+              ],
+            )
+          : const KoiLabelDocument(
+              elements: [
+                KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+                KoiPositionedBarcodeElement(
+                  x: 30,
+                  y: 20,
+                  type: '93',
+                  data: 'Aa',
+                ),
+              ],
+            );
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: KoiPreviewRenderer.build(
+              document: document,
+              paperWidthPx: 400,
+              labelProtocol: protocol,
+            ),
+          ),
+        ),
+      );
+      final finder = find.byType(BarcodeWidget);
+      final widget = tester.widget<BarcodeWidget>(finder);
+      expect(widget.data, [65, 97]);
+      final dotScale = switch (protocol) {
+        KoiCommandProtocol.escPos => 1.0,
+        KoiCommandProtocol.cpcl => 3.78 * 25.4 / 203,
+        _ => 3.78 / 8,
+      };
+      expect(tester.getSize(finder).width, closeTo(128 * dotScale, 0.001));
+      final bars = widget.barcode.make('Aa', width: 128, height: 40).toList();
+      expect(bars.last.right, 128, reason: '$protocol');
+      expect(tester.takeException(), isNull, reason: '$protocol');
+    }
+  });
+
   testWidgets('prints preview rows on separate label canvases', (tester) async {
     await tester.pumpWidget(
       MaterialApp(
@@ -42,14 +174,25 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
-  testWidgets('label QR module count follows the selected byte encoding', (
+  testWidgets('TSPL QR size follows the selected encoding and head density', (
     tester,
   ) async {
     const data = '测试中文运单';
-    for (final page in [null, 'UTF-8', '437']) {
+    for (final (dpi, dotsPerMillimeter, page) in [
+      (203, 8, null),
+      (203, 8, 'UTF-8'),
+      (203, 8, '437'),
+      (300, 12, 'UTF-8'),
+      (600, 24, 'UTF-8'),
+    ]) {
       final document = KoiLabelDocument(
         elements: [
-          KoiLabelSetupElement(widthMm: 40, heightMm: 30, codepage: page),
+          KoiLabelSetupElement(
+            widthMm: 40,
+            heightMm: 30,
+            dpi: dpi,
+            codepage: page,
+          ),
           const KoiPositionedQrCodeElement(
             x: 0,
             y: 0,
@@ -82,7 +225,8 @@ void main() {
       final view = tester.widget<QrImageView>(find.byType(QrImageView));
       expect(
         view.size,
-        closeTo(4 * code.moduleCount * 3.78 * 25.4 / 203, 0.001),
+        closeTo(4 * code.moduleCount * 3.78 / dotsPerMillimeter, 0.001),
+        reason: '$dpi dpi / ${page ?? 'GBK'}',
       );
     }
   });

@@ -44,7 +44,10 @@ export 'src/service/koi_hardware_status.dart';
 export 'src/service/koi_print_job_queue.dart';
 export 'src/service/koi_print_request.dart';
 export 'src/service/koi_printer_manager.dart';
+export 'src/service/koi_remote_file_receipt_store_stub.dart'
+    if (dart.library.io) 'src/service/koi_remote_file_receipt_store.dart';
 export 'src/service/koi_remote_protocol.dart';
+export 'src/service/koi_remote_receipt_store.dart';
 export 'src/service/koi_remote_server_stub.dart'
     if (dart.library.io) 'src/service/koi_remote_server.dart';
 // 存储

@@ -37,8 +37,34 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
   String? _selectedElementId;
   bool _explicitMode = false;
   KoiCommandProtocol _labelProtocol = KoiCommandProtocol.tspl;
+  KoiPrinterProfile? _previewProfile;
+  bool _rasterizeLabelChinese = false;
   KoiCommandProtocol get targetProtocol =>
       isTicketMode ? KoiCommandProtocol.escPos : _labelProtocol;
+  KoiPrinterProfile? get previewProfile {
+    final profile = _previewProfile;
+    return profile != null && profile.protocols.contains(targetProtocol)
+        ? profile
+        : null;
+  }
+
+  void setPreviewProfile(KoiPrinterProfile? profile) {
+    if (identical(_previewProfile, profile)) return;
+    _previewProfile = profile;
+    notifyListeners();
+  }
+
+  bool get rasterizeLabelChinese =>
+      _rasterizeLabelChinese &&
+      (targetProtocol == KoiCommandProtocol.tspl ||
+          targetProtocol == KoiCommandProtocol.cpcl);
+
+  void setRasterizeLabelChinese(bool value) {
+    if (_rasterizeLabelChinese == value) return;
+    _rasterizeLabelChinese = value;
+    notifyListeners();
+  }
+
   void setTargetProtocol(KoiCommandProtocol value) {
     if (value == KoiCommandProtocol.escPos) return;
     _labelProtocol = value;
@@ -91,10 +117,9 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
   double get labelScale => _labelScale;
   bool get isTicketMode => document is KoiTicketDocument;
   bool get isModeExplicitlySet => _explicitMode;
-  double get paperWidthPx =>
-      (document is KoiTicketDocument
-          ? (document as KoiTicketDocument).paperSize.widthMm
-          : 80) *
+  double get paperWidthPx => paperWidthFor(document);
+  double paperWidthFor(KoiPrintDocument page) =>
+      (page is KoiTicketDocument ? page.paperSize.widthMm : 80) *
       4.75 *
       _ticketZoom;
   String? get selectedElementId => _selectedElementId;
@@ -208,12 +233,18 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
     String? name,
     String? category,
     String? description,
+    KoiCodePage? ticketCodePage,
   }) => _change(
     () => _manifest = _manifest.copyWith(
       id: id,
       name: name,
       category: category,
       description: description,
+      document: switch (document) {
+        final KoiTicketDocument ticket when ticketCodePage != null =>
+          ticket.copyWith(codePage: ticketCodePage),
+        final current => current,
+      },
     ),
   );
   void loadTemplate(List<EditorElement> items) {

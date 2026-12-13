@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_command.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
@@ -12,35 +14,14 @@ class CenterCanvas extends StatelessWidget {
     final state = context.watch<EditorState>();
 
     if (state.isPreviewMode) {
-      final document = state.document;
-      if (state.targetProtocol == KoiCommandProtocol.zpl &&
-          document is KoiLabelDocument) {
-        return _ZplLabelPreview(
-          document: document,
-          data: state.mockData,
-          bindingDiagnostics: state.manifest.bindingErrors,
-          paperWidthPx: state.paperWidthPx,
-        );
-      }
-      try {
-        const engine = KoiTemplateEngine(allowUnresolved: true);
-        final expansion = engine.expand(document, state.mockData);
-        final expanded = expansion.document;
-        final result = KoiPrinterFactory.createRenderer(state.targetProtocol)
-            .render(expanded);
-        return _buildPreview(
-          document: expanded,
-          diagnostics: [
-            ...state.manifest.bindingErrors,
-            ...expansion.diagnostics,
-            ...result.diagnostics,
-          ],
-          paperWidthPx: state.paperWidthPx,
-          protocol: state.targetProtocol,
-        );
-      } on Object catch (error) {
-        return Center(child: Text('预览错误: $error'));
-      }
+      return _PreparedPreview(
+        document: state.document,
+        data: state.mockData,
+        bindingDiagnostics: state.manifest.bindingErrors,
+        protocol: state.targetProtocol,
+        profile: state.previewProfile,
+        rasterizeChinese: state.rasterizeLabelChinese,
+      );
     }
     return Container(
       color: Colors.grey[200],
@@ -184,8 +165,11 @@ class CenterCanvas extends StatelessWidget {
     for (final e in state.elements) {
       if (e.element is KoiLabelSetupElement) {
         final setup = e.element as KoiLabelSetupElement;
-        final dotsW = setup.widthMm / 25.4 * setup.dpi;
-        final dotsH = setup.heightMm / 25.4 * setup.dpi;
+        final dotsPerMm = state.targetProtocol == KoiCommandProtocol.tspl
+            ? KoiLayoutPlanner.tsplDotsPerMillimeter(setup.dpi)
+            : setup.dpi / 25.4;
+        final dotsW = setup.widthMm * dotsPerMm;
+        final dotsH = setup.heightMm * dotsPerMm;
         labelWidth = dotsW * scale;
         labelHeight = dotsH * scale;
         break;
@@ -270,56 +254,29 @@ class CenterCanvas extends StatelessWidget {
   }
 }
 
-Widget _buildPreview({
-  required KoiPrintDocument? document,
-  required List<KoiDiagnostic> diagnostics,
-  required double paperWidthPx,
-  required KoiCommandProtocol protocol,
-}) => SingleChildScrollView(
-  child: Column(
-    children: [
-      for (final diagnostic in diagnostics)
-        Text(
-          diagnostic.toString(),
-          style: const TextStyle(color: Colors.red),
-        ),
-      if (document != null)
-        IgnorePointer(
-          child: KoiPreviewRenderer.build(
-            document: document,
-            paperWidthPx: paperWidthPx,
-            fontFamily: koiPrintingFontFamily,
-            labelProtocol: protocol,
-          ),
-        ),
-    ],
-  ),
-);
-
-typedef _ZplPreviewResult = ({
-  KoiLabelDocument? document,
-  List<KoiDiagnostic> diagnostics,
-});
-
-class _ZplLabelPreview extends StatefulWidget {
-  const _ZplLabelPreview({
+class _PreparedPreview extends StatefulWidget {
+  const _PreparedPreview({
     required this.document,
     required this.data,
     required this.bindingDiagnostics,
-    required this.paperWidthPx,
+    required this.protocol,
+    required this.profile,
+    required this.rasterizeChinese,
   });
 
-  final KoiLabelDocument document;
+  final KoiPrintDocument document;
   final Map<String, dynamic> data;
   final List<KoiDiagnostic> bindingDiagnostics;
-  final double paperWidthPx;
+  final KoiCommandProtocol protocol;
+  final KoiPrinterProfile? profile;
+  final bool rasterizeChinese;
 
   @override
-  State<_ZplLabelPreview> createState() => _ZplLabelPreviewState();
+  State<_PreparedPreview> createState() => _PreparedPreviewState();
 }
 
-class _ZplLabelPreviewState extends State<_ZplLabelPreview> {
-  late Future<_ZplPreviewResult> _preview;
+class _PreparedPreviewState extends State<_PreparedPreview> {
+  late FutureOr<KoiPreviewPreparation> _preview;
 
   @override
   void initState() {
@@ -328,58 +285,70 @@ class _ZplLabelPreviewState extends State<_ZplLabelPreview> {
   }
 
   @override
-  void didUpdateWidget(_ZplLabelPreview oldWidget) {
+  void didUpdateWidget(_PreparedPreview oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(oldWidget.document, widget.document) ||
-        !identical(oldWidget.data, widget.data)) {
+        !identical(oldWidget.data, widget.data) ||
+        oldWidget.protocol != widget.protocol ||
+        !identical(oldWidget.profile, widget.profile) ||
+        oldWidget.rasterizeChinese != widget.rasterizeChinese) {
       _preview = _prepare();
     }
   }
 
-  Future<_ZplPreviewResult> _prepare() async {
-    const engine = KoiTemplateEngine(allowUnresolved: true);
-    const renderer = KoiZplRenderer();
-    final expansion = engine.expand(widget.document, widget.data);
-    final diagnostics = [...expansion.diagnostics];
-    if (diagnostics.any((diagnostic) => diagnostic.isError)) {
-      return (document: null, diagnostics: diagnostics);
-    }
-    final expanded = expansion.document as KoiLabelDocument;
-    diagnostics.addAll(renderer.validate(expanded, hostText: true));
-    if (diagnostics.any((diagnostic) => diagnostic.isError)) {
-      return (document: null, diagnostics: diagnostics);
-    }
-    try {
-      final document = await koiPrepareZplLabel(expanded);
-      final result = renderer.render(document);
-      diagnostics.addAll(result.diagnostics);
-      return (
-        document: result.isValid ? document : null,
-        diagnostics: diagnostics,
-      );
-    } on KoiZplPreparationException catch (error) {
-      return (document: null, diagnostics: [...diagnostics, error.diagnostic]);
-    }
-  }
+  FutureOr<KoiPreviewPreparation> _prepare() => KoiPreviewRenderer.prepare(
+    document: widget.document,
+    data: widget.data,
+    profile: widget.profile,
+    allowUnresolved: true,
+    options: KoiPrintOptions(
+      protocol: widget.protocol,
+      rasterizeLabelChinese: widget.rasterizeChinese ? true : null,
+    ),
+  );
 
   @override
-  Widget build(BuildContext context) => FutureBuilder<_ZplPreviewResult>(
-    future: _preview,
-    builder: (context, snapshot) {
-      if (snapshot.connectionState != ConnectionState.done) {
-        return const Center(child: CircularProgressIndicator());
-      }
-      if (snapshot.hasError) {
-        return Center(child: Text('预览错误: ${snapshot.error}'));
-      }
-      final result = snapshot.requireData;
-      return _buildPreview(
-        document: result.document,
-        diagnostics: [...widget.bindingDiagnostics, ...result.diagnostics],
-        paperWidthPx: widget.paperWidthPx,
-        protocol: KoiCommandProtocol.zpl,
-      );
-    },
+  Widget build(BuildContext context) {
+    final preview = _preview;
+    if (preview is KoiPreviewPreparation) return _buildPages(preview);
+    return FutureBuilder<KoiPreviewPreparation>(
+      future: preview,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snapshot.hasError) {
+          return Center(child: Text('预览错误: ${snapshot.error}'));
+        }
+        return _buildPages(snapshot.requireData);
+      },
+    );
+  }
+
+  Widget _buildPages(KoiPreviewPreparation result) => SingleChildScrollView(
+    child: Column(
+      spacing: 12,
+      children: [
+        for (final diagnostic in [
+          ...widget.bindingDiagnostics,
+          ...result.diagnostics,
+        ])
+          Text(
+            diagnostic.toString(),
+            style: const TextStyle(color: Colors.red),
+          ),
+        for (final page in result.pages)
+          IgnorePointer(
+            child: KoiPreviewRenderer.build(
+              document: page,
+              paperWidthPx: context.read<EditorState>().paperWidthFor(page),
+              fontFamily: koiPrintingFontFamily,
+              labelProtocol: widget.protocol,
+              profile: widget.profile,
+            ),
+          ),
+      ],
+    ),
   );
 }
 
@@ -458,13 +427,25 @@ class _EditableElementWrap extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(
-                  '🔄 列表循环区域 (数组: ${forEachElement.listKey})',
-                  style: TextStyle(
-                    color: isHovering ? Colors.blue : Colors.orange,
-                    fontSize: 12,
-                    fontWeight: FontWeight.bold,
-                  ),
+                Row(
+                  children: [
+                    Icon(
+                      Icons.repeat,
+                      size: 14,
+                      color: isHovering ? Colors.blue : Colors.orange,
+                    ),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        '列表循环区域 (数组: ${forEachElement.listKey})',
+                        style: TextStyle(
+                          color: isHovering ? Colors.blue : Colors.orange,
+                          fontSize: 12,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
                 Divider(color: isHovering ? Colors.blue : Colors.orange),
                 ...forEachElement.templates.map((t) {

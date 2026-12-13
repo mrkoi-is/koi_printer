@@ -69,10 +69,18 @@ void main() {
       isNull,
     );
 
+    final journal = await Directory.systemTemp.createTemp('koi-proofing-');
+    addTearDown(() => journal.delete(recursive: true));
+    final legacy = File('${journal.path}/koi-remote-receipts.json');
+    await legacy.writeAsString('legacy');
+    final store = await openReceiverReceiptStore(directory: journal.uri);
+    addTearDown(store.close);
+    expect(await legacy.readAsString(), 'legacy');
     final controller = createReceiverController(
       manager,
       label: true,
       protocol: KoiCommandProtocol.zpl,
+      receiptStore: store,
     );
     expect(controller, isNotNull);
     final receiver = KoiRemotePrintServer(controller!);
@@ -100,7 +108,11 @@ void main() {
           'requestId': id,
           'type': 'print',
           'manifest': (template ?? manifest).toJson(),
-          'options': {'protocol': protocol, 'copies': 1},
+          'options': {
+            'protocol': protocol,
+            'copies': 1,
+            'expectedProfileId': exampleZplProfileId,
+          },
         }),
       );
       final replies = <Map<String, dynamic>>[];
@@ -120,11 +132,22 @@ void main() {
     expect(mismatch.last['error'], contains('协议'));
 
     final valid = await send('zpl-proof');
+    expect(valid.first['phase'], 'accepted');
+    expect(valid.first['status'], 'accepted');
     expect(
-      valid.map((reply) => reply['status']),
-      ['accepted', 'transferred'],
+      valid.last['status'],
+      'transferred',
       reason: valid.last['error']?.toString(),
     );
+    expect(valid.last['confirmationLevel'], 'transport');
+    for (final progress in valid.skip(1).take(valid.length - 2)) {
+      expect(progress['status'], 'accepted');
+      expect(progress['phase'], 'transmitting');
+      expect(
+        progress['bytesSent'],
+        inInclusiveRange(1, valid.last['bytesSent'] as int),
+      );
+    }
     final duplicate = await send('zpl-proof');
     expect(duplicate.single, valid.last);
 
@@ -146,6 +169,36 @@ void main() {
       diagnostics.map((entry) => entry['path']),
       contains(contains('elements')),
     );
+
+    await responses.cancel();
+    await ws.close();
+    await receiver.close();
+    await store.close();
+    final reopened = await openReceiverReceiptStore(directory: journal.uri);
+    addTearDown(reopened.close);
+    expect(reopened.receiverId, store.receiverId);
+    final restarted = KoiRemotePrintServer(
+      createReceiverController(
+        manager,
+        label: true,
+        protocol: KoiCommandProtocol.zpl,
+        receiptStore: reopened,
+      )!,
+    );
+    final restartPort = Uri.parse((await restarted.start()).first).port;
+    addTearDown(restarted.close);
+    final lookup = await WebSocket.connect('ws://127.0.0.1:$restartPort');
+    addTearDown(lookup.close);
+    final lookupReply = lookup.first.timeout(timeout);
+    lookup.add(
+      jsonEncode({
+        'protocolVersion': 1,
+        'requestId': 'zpl-proof',
+        'type': 'status',
+        'receiverId': store.receiverId,
+      }),
+    );
+    expect(jsonDecode(await lookupReply as String), valid.last);
 
     await manager.close();
     await drained.future.timeout(timeout);
@@ -172,5 +225,15 @@ void main() {
     expect(pixels.length, byteCount * 2);
     expect(pixels, contains(RegExp('[1-9A-Fa-f]')));
     expect(pixels, contains('00'));
+    if (Platform.environment['KOI_PROOF_ARTIFACT_DIR'] case final target?) {
+      final directory = Directory(target)..createSync(recursive: true);
+      File('${directory.path}/sample.zpl').writeAsBytesSync(printed);
+      File('${directory.path}/template.json').writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert(manifest.toJson()),
+      );
+      File('${directory.path}/receipt.json').writeAsStringSync(
+        const JsonEncoder.withIndent('  ').convert(valid.last),
+      );
+    }
   });
 }

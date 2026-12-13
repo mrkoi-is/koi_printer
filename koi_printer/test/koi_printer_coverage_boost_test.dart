@@ -250,7 +250,7 @@ void main() {
       );
       expect(
         await manager.checkLabelStatus(),
-        KoiPrinterHardwareState.unsupported,
+        KoiPrinterHardwareState.unknown,
       );
 
       // Profile resolution

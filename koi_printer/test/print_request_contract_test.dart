@@ -28,7 +28,101 @@ void main() {
         ),
       );
       expect(result.diagnostics.single.code, 'invalidText');
+      expect(result.diagnostics.single.path, 'documents[1].elements[0]');
       expect(result.bytesSent, 0);
+      expect(adapter.sentChunks, isEmpty);
+    },
+  );
+  test(
+    'A1-05 second receipt QR diagnostics keep the document location',
+    () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(adapter.dispose);
+      addTearDown(queue.close);
+      final result = await queue.submit(
+        KoiPrintRequest(
+          documents: const [
+            KoiTicketDocument(
+              elements: [KoiTextElement(text: 'Valid receipt')],
+            ),
+            KoiTicketDocument(elements: [KoiQrCodeElement(data: '')]),
+          ],
+        ),
+      );
+      final diagnostic = result.diagnostics.single;
+      expect(diagnostic.code, 'invalidQr');
+      expect(diagnostic.path, 'documents[1].elements[0]');
+      expect(result.bytesSent, 0);
+      expect(adapter.sentChunks, isEmpty);
+    },
+  );
+  test(
+    'A1-03 label paper overrides fail before SDK or remote writes',
+    () async {
+      final adapter = MockPrinterAdapter(
+        initialState: KoiConnectionState.ready,
+      );
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(adapter.dispose);
+      addTearDown(queue.close);
+      const label = KoiLabelDocument(
+        elements: [
+          KoiLabelSetupElement(widthMm: 80, heightMm: 50),
+          KoiPositionedTextElement(x: 12, y: 12, text: 'FIRST'),
+        ],
+      );
+      const manifest = KoiTemplateManifest(
+        id: 'label',
+        name: 'Label',
+        document: label,
+      );
+      final receiver = KoiRemotePrintController(
+        submit: queue.submit,
+        cancel: queue.cancel,
+      );
+      for (final protocol in [
+        KoiCommandProtocol.tspl,
+        KoiCommandProtocol.cpcl,
+        KoiCommandProtocol.zpl,
+      ]) {
+        final direct = await queue.submit(
+          KoiPrintRequest(
+            documents: [label],
+            options: KoiPrintOptions(
+              protocol: protocol,
+              paperSize: KoiPaperSize.mm58,
+            ),
+          ),
+        );
+        expect(direct, isA<KoiPrintFailure>());
+        expect(direct.bytesSent, isZero);
+        final diagnostic = direct.diagnostics.single;
+        expect(diagnostic.code, 'unsupported');
+        expect(diagnostic.property, 'paperSize');
+        expect(diagnostic.path, 'documents[0].elements[0]');
+        final replies = <Map<String, dynamic>>[];
+        await receiver.handle({
+          'protocolVersion': 1,
+          'type': 'print',
+          'requestId': protocol.name,
+          'manifest': manifest.toJson(),
+          'options': {
+            'protocol': protocol.name,
+            'paperSize': {'widthMm': 58, 'widthDots': 384, 'dpi': 203},
+          },
+        }, replies.add);
+        expect(replies.last['status'], 'failed');
+        expect(replies.last['bytesSent'], isZero);
+        final remote = (replies.last['diagnostics'] as List)
+            .cast<Map<String, dynamic>>()
+            .single;
+        expect(remote['code'], diagnostic.code);
+        expect(remote['path'], diagnostic.path);
+        expect(remote['property'], diagnostic.property);
+      }
       expect(adapter.sentChunks, isEmpty);
     },
   );
@@ -249,21 +343,166 @@ void main() {
     gate.complete();
     await Future<void>.delayed(Duration.zero);
   });
-  test('CON-04 label status does not transmit ESC/POS queries', () async {
+  test('CON-04 TSPL status does not interpret an ESC/POS reply', () async {
     final adapter = MockPrinterAdapter(initialState: KoiConnectionState.ready);
     addTearDown(adapter.dispose);
     final status = await koiQueryHardwareStatus(
       adapter,
       KoiCommandProtocol.tspl,
     );
-    expect(status.state, KoiPrinterHardwareState.unsupported);
-    expect(status.raw, isEmpty);
+    expect(status.state, KoiPrinterHardwareState.unknown);
+    expect(status.raw, [0x12]);
     await adapter.disconnect();
     final unknown = await koiQueryHardwareStatus(
       adapter,
       KoiCommandProtocol.escPos,
     );
     expect(unknown.state, KoiPrinterHardwareState.unknown);
+  });
+
+  test(
+    'queue exposes transport bytes and job-correlated device evidence',
+    () async {
+      final adapter = _ReportingAdapter();
+      addTearDown(adapter.dispose);
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(queue.close);
+      final progress = <int>[];
+      final result = await queue.submit(
+        KoiPrintRequest(
+          jobId: 'proof-123',
+          documents: const [
+            KoiTicketDocument(elements: [KoiTextElement(text: 'Label')]),
+          ],
+          onTransferProgress: progress.add,
+        ),
+      );
+      expect(result, isA<KoiPrintSuccess>());
+      expect((result as KoiPrintSuccess).deviceConfirmed, true);
+      expect(adapter.confirmedJobId, 'proof-123');
+      expect(progress, [2, result.bytesSent]);
+    },
+  );
+
+  for (final duringConfirmation in [false, true]) {
+    test(
+      'new session cannot confirm earlier job (waiting: $duringConfirmation)',
+      () async {
+        final adapter = _ReportingAdapter();
+        final queue = KoiPrintJobQueue(adapter: adapter);
+        addTearDown(adapter.dispose);
+        addTearDown(queue.close);
+        if (duringConfirmation) adapter.confirmGate = Completer<bool>();
+        final future = queue.submit(
+          KoiPrintRequest(
+            jobId: 'changing-session',
+            documents: const [
+              KoiTicketDocument(elements: [KoiTextElement(text: 'Label')]),
+            ],
+            onTransferProgress: (bytes) {
+              if (!duringConfirmation && bytes > 2) adapter.generation++;
+            },
+          ),
+        );
+        if (duringConfirmation) {
+          await adapter.confirmStarted.future;
+          adapter.generation++;
+          adapter.confirmGate!.complete(true);
+        }
+        final result = await future as KoiPrintSuccess;
+        expect(result.bytesSent, greaterThan(2));
+        expect(result.deviceConfirmed, isFalse);
+        expect(
+          adapter.confirmedJobId,
+          duringConfirmation ? 'changing-session' : null,
+        );
+        expect(adapter.sendCallCount, 1);
+      },
+    );
+  }
+
+  test(
+    'late progress from an earlier document cannot inflate the next',
+    () async {
+      final adapter = _DelayedProgressAdapter();
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(adapter.dispose);
+      addTearDown(queue.close);
+      final progress = <int>[];
+      final result = await queue.submit(
+        KoiPrintRequest(
+          documents: [
+            KoiTicketDocument(elements: [KoiTextElement(text: 'first ' * 20)]),
+            const KoiTicketDocument(elements: [KoiTextElement(text: 'x')]),
+          ],
+          onTransferProgress: progress.add,
+        ),
+      );
+      expect(result, isA<KoiPrintSuccess>());
+      expect(progress, [
+        adapter.firstLength,
+        adapter.firstLength + 1,
+        result.bytesSent,
+      ]);
+    },
+  );
+
+  for (final action in ['timeout', 'cancel', 'replace']) {
+    test('$action for an old job leaves the new session connected', () async {
+      final pending = Completer<void>();
+      final started = Completer<void>();
+      final adapter = _ReportingAdapter(pending: pending);
+      final queue = KoiPrintJobQueue(adapter: adapter);
+      addTearDown(adapter.dispose);
+      addTearDown(queue.close);
+      final result = queue.submit(
+        KoiPrintRequest(
+          jobId: 'old',
+          documents: const [
+            KoiTicketDocument(elements: [KoiTextElement(text: 'Label')]),
+          ],
+          onTransferProgress: (_) => started.complete(),
+          options: const KoiPrintOptions(
+            executionTimeout: Duration(milliseconds: 100),
+          ),
+        ),
+      );
+      await started.future;
+      adapter.generation++;
+      if (action == 'cancel') await queue.cancel('old');
+      if (action == 'replace') queue.adapter = null;
+      final failed = await result;
+      expect(failed, isA<KoiPrintFailure>());
+      expect(failed.bytesSent, 2);
+      pending.complete();
+      expect(adapter.disconnects, 0);
+    });
+  }
+
+  test('queue preserves observed bytes when a transfer times out', () async {
+    final gate = Completer<void>();
+    final adapter = _ReportingAdapter(pending: gate);
+    addTearDown(adapter.dispose);
+    final queue = KoiPrintJobQueue(adapter: adapter);
+    addTearDown(queue.close);
+    final progress = <int>[];
+    final result = await queue.submit(
+      KoiPrintRequest(
+        documents: const [
+          KoiTicketDocument(elements: [KoiTextElement(text: 'Label')]),
+        ],
+        onTransferProgress: progress.add,
+        options: const KoiPrintOptions(
+          executionTimeout: Duration(milliseconds: 40),
+        ),
+      ),
+    );
+    expect(result, isA<KoiPrintFailure>());
+    expect(result.mayHavePrinted, true);
+    expect(result.bytesSent, 2);
+    expect(progress, [2]);
+    expect(adapter.confirmedJobId, isNull);
+    gate.complete();
   });
 }
 
@@ -295,4 +534,73 @@ class _PartialAdapter extends MockPrinterAdapter {
         bytesSent: 7,
         mayHavePrinted: true,
       );
+}
+
+class _DelayedProgressAdapter extends MockPrinterAdapter
+    implements KoiProgressPrinterAdapter {
+  _DelayedProgressAdapter() : super(initialState: KoiConnectionState.ready);
+  void Function(int)? previous;
+  late final int firstLength;
+
+  @override
+  Future<void> sendChunksWithProgress(
+    List<List<int>> chunks,
+    void Function(int bytesSent) onProgress,
+  ) async {
+    if (previous == null) {
+      firstLength = chunks.expand((chunk) => chunk).length;
+      previous = onProgress;
+    } else {
+      previous!(firstLength);
+      onProgress(1);
+    }
+    await super.sendChunks(chunks);
+  }
+}
+
+class _ReportingAdapter extends MockPrinterAdapter
+    implements KoiProgressPrinterAdapter, KoiDeviceReceiptPrinterAdapter {
+  _ReportingAdapter({this.pending})
+    : super(initialState: KoiConnectionState.ready);
+
+  final Completer<void>? pending;
+  String? confirmedJobId;
+  int generation = 0;
+  int disconnects = 0;
+
+  @override
+  Future<void> disconnect() {
+    disconnects++;
+    return super.disconnect();
+  }
+
+  final confirmStarted = Completer<void>();
+  Completer<bool>? confirmGate;
+
+  @override
+  int get sessionId => generation;
+
+  @override
+  Future<void> sendChunksWithProgress(
+    List<List<int>> chunks,
+    void Function(int bytesSent) onProgress,
+  ) async {
+    onProgress(2);
+    if (pending != null) {
+      await pending!.future;
+    } else {
+      await super.sendChunks(chunks);
+    }
+  }
+
+  @override
+  Future<bool> confirmPrintJob(
+    String jobId, {
+    required Duration timeout,
+  }) async {
+    confirmedJobId = jobId;
+    confirmStarted.complete();
+    if (confirmGate != null) return confirmGate!.future;
+    return true;
+  }
 }

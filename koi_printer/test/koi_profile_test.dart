@@ -2,7 +2,10 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 
+import 'mock_printer_adapter.dart';
+
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   // ════════════════════════════════════════════════════════════
   //  KoiPrinterProfile
   // ════════════════════════════════════════════════════════════
@@ -51,6 +54,7 @@ void main() {
       expect(profile.dpi, 203);
       expect(profile.supportsCut, true);
       expect(profile.cpclLegacyCut, isFalse);
+      expect(profile.cpclBinaryGraphics, isFalse);
       expect(profile.tsplBitmapOneIsBlack, isFalse);
       expect(profile.supportsQrCode, true);
       expect(profile.bestQrStrategy, KoiQrRenderStrategy.normal);
@@ -65,15 +69,25 @@ void main() {
         'id': 'verified-firmware',
         'name': 'Verified firmware',
         'cpclLegacyCut': true,
+        'cpclBinaryGraphics': true,
         'tsplBitmapOneIsBlack': true,
+        'escPosCapabilities': {'selectQrModel2': true},
       });
       expect(profile.toJson()['cpclLegacyCut'], isTrue);
+      expect(profile.toJson()['cpclBinaryGraphics'], isTrue);
       expect(profile.toJson()['tsplBitmapOneIsBlack'], isTrue);
+      expect(profile.toJson()['escPosCapabilities'], {'selectQrModel2': true});
+      final escPos = KoiPrinterFactory.createRenderer(
+        KoiCommandProtocol.escPos,
+        profile: profile,
+      ) as KoiEscPosRenderer;
+      expect(escPos.capabilities.selectQrModel2, isTrue);
       final cpcl = KoiPrinterFactory.createRenderer(
         KoiCommandProtocol.cpcl,
         profile: profile,
       ) as KoiCpclRenderer;
       expect(cpcl.allowLegacyCut, isTrue);
+      expect(cpcl.useBinaryGraphics, isTrue);
       final tspl = KoiPrinterFactory.createRenderer(
         KoiCommandProtocol.tspl,
         profile: profile,
@@ -81,10 +95,108 @@ void main() {
       expect(tspl.bitmapOneIsBlack, isTrue);
       expect(profile.copyWith(cpclLegacyCut: false).cpclLegacyCut, isFalse);
       expect(
+        profile.copyWith(cpclBinaryGraphics: false).cpclBinaryGraphics,
+        isFalse,
+      );
+      expect(
         profile.copyWith(tsplBitmapOneIsBlack: false).tsplBitmapOneIsBlack,
         isFalse,
       );
     });
+
+    test(
+      'loads document-backed models and emits their actual code-page slots',
+      () async {
+        final database = KoiPrinterProfileDb();
+        await database.loadFromAsset();
+        const doc = KoiTicketDocument(
+          codePage: KoiCodePage.wpc1252,
+          elements: [KoiTextElement(text: '€é')],
+        );
+        for (final (id, slot) in [
+          ('epson_tm_t88iv', 16),
+          ('citizen_ct_s651', 9),
+        ]) {
+          final profile = database.findById(id)!;
+          final roundTrip = KoiPrinterProfile.fromJson(profile.toJson());
+          final renderer = KoiPrinterFactory.createRenderer(
+            KoiCommandProtocol.escPos,
+            profile: roundTrip,
+          );
+          final result = renderer.render(doc);
+          expect(result.isValid, isTrue);
+          expect(result.chunks.single.take(10), [
+            0x1b,
+            0x40,
+            0x1b,
+            0x74,
+            slot,
+            0x1b,
+            0x61,
+            0,
+            0x80,
+            0xe9,
+          ]);
+          expect(
+            roundTrip.copyWith(escPosCapabilities: null).escPosCapabilities,
+            isNull,
+          );
+        }
+      },
+    );
+
+    test(
+      'uses the configured cut mode and feed, and refuses a profile mismatch',
+      () async {
+        final adapter = MockPrinterAdapter(
+          initialState: KoiConnectionState.ready,
+        );
+        final queue = KoiPrintJobQueue(adapter: adapter);
+        addTearDown(queue.close);
+        addTearDown(adapter.dispose);
+        final profile = KoiPrinterProfile.fromJson({
+          'id': 'known-partial',
+          'name': 'Known partial cutter',
+          'protocols': ['escPos'],
+          'escPosCapabilities': {
+            'cutModes': ['partial'],
+            'cutFeedLines': 3,
+          },
+        });
+        const doc = KoiTicketDocument(elements: [KoiTextElement(text: 'TEST')]);
+        final mismatch = await queue.submit(
+          KoiPrintRequest(documents: [doc], expectedProfileId: 'other'),
+          profile: profile,
+        );
+        expect(mismatch.diagnostics.single.code, 'profileMismatch');
+        expect(adapter.sendCallCount, 0);
+        final result = await queue.submit(
+          KoiPrintRequest(
+            documents: [doc],
+            expectedProfileId: profile.id,
+            options: const KoiPrintOptions(
+              cutBehavior: KoiCutBehavior.cutAtEnd,
+            ),
+          ),
+          profile: profile,
+        );
+        expect(result, isA<KoiPrintSuccess>());
+        expect(
+          adapter.sentChunks.single.single.reversed.take(6).toList().reversed,
+          [0x1b, 0x64, 3, 0x1d, 0x56, 0x31],
+        );
+        final explicit = await queue.submit(
+          KoiPrintRequest(
+            documents: [
+              doc.copyWith(elements: [...doc.elements, const KoiCutElement()]),
+            ],
+          ),
+          profile: profile,
+        );
+        expect(explicit.diagnostics.single.property, 'mode');
+        expect(adapter.sendCallCount, 1);
+      },
+    );
 
     test(
       'fromJson with unknown strategy/delay rejects unsupported enum values',

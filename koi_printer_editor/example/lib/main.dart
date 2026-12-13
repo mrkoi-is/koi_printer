@@ -1,4 +1,3 @@
-import 'package:google_fonts/google_fonts.dart';
 import 'package:koi_printer_editor/editor_screen.dart';
 import 'package:koi_printer_editor/mock_templates.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
@@ -16,8 +15,8 @@ class KoiPrinterEditorApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // google_fonts still exposes the SDK's legacy Material TextTheme.
-    final inter = GoogleFonts.inter().fontFamily;
+    // The SDK bundles this CJK font with the editor, including offline builds.
+    const fallback = ['packages/koi_printer/SarasaMono'];
     return MaterialApp(
       title: 'Koi Printer Studio',
       debugShowCheckedModeBanner: false,
@@ -26,7 +25,7 @@ class KoiPrinterEditorApp extends StatelessWidget {
           seedColor: Colors.blueAccent,
         ),
         useMaterial3: true,
-        fontFamily: inter,
+        fontFamilyFallback: fallback,
       ),
       darkTheme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
@@ -34,7 +33,7 @@ class KoiPrinterEditorApp extends StatelessWidget {
           brightness: Brightness.dark,
         ),
         useMaterial3: true,
-        fontFamily: inter,
+        fontFamilyFallback: fallback,
       ),
       home: const _BootstrapScreen(),
     );

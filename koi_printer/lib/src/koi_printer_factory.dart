@@ -15,14 +15,23 @@ class KoiPrinterFactory {
     return switch (protocol) {
       KoiCommandProtocol.escPos => KoiEscPosRenderer(
         defaultStrategy: qrStrategy,
+        capabilities:
+            profile?.escPosCapabilities ?? const KoiEscPosCapabilities(),
+        supportsNativeQr: profile?.supportsQrCode ?? true,
       ),
       KoiCommandProtocol.tspl => KoiTsplRenderer(
         bitmapOneIsBlack: profile?.tsplBitmapOneIsBlack ?? false,
+        maxWidthDots: profile?.dotsPerLine,
       ),
       KoiCommandProtocol.cpcl => KoiCpclRenderer(
         allowLegacyCut: profile?.cpclLegacyCut ?? false,
+        useBinaryGraphics: profile?.cpclBinaryGraphics ?? false,
+        maxWidthDots: profile?.dotsPerLine,
       ),
-      KoiCommandProtocol.zpl => const KoiZplRenderer(),
+      KoiCommandProtocol.zpl => KoiZplRenderer(
+        labelLengthAppliesToAllMedia:
+            profile?.zplLabelLengthAppliesToAllMedia ?? true,
+      ),
     };
   }
 

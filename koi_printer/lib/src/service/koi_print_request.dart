@@ -11,6 +11,7 @@ class KoiPrintOptions {
     this.qrStrategy,
     this.qrEncoding,
     this.cutBehavior,
+    this.rasterizeLabelChinese,
   });
 
   /// Positive number of job copies; independent of low-level PRINT quantity.
@@ -22,7 +23,8 @@ class KoiPrintOptions {
   /// Explicit protocol override; null resolves from document and device.
   final KoiCommandProtocol? protocol;
 
-  /// Explicit physical paper override; null preserves document settings.
+  /// Explicit receipt paper override. Labels use their leading media setup.
+  /// Supplying this override for a label fails preflight.
   final KoiPaperSize? paperSize;
 
   /// Native QR strategy override; null permits device defaults.
@@ -34,6 +36,9 @@ class KoiPrintOptions {
   /// Explicit cut policy override; null preserves document commands.
   final KoiCutBehavior? cutBehavior;
 
+  /// Overrides host text rendering for Chinese TSPL/CPCL labels when set.
+  final bool? rasterizeLabelChinese;
+
   /// Copies explicit overrides, preserving auto-resolution when omitted.
   KoiPrintOptions copyWith({
     int? copies,
@@ -43,6 +48,7 @@ class KoiPrintOptions {
     Object? qrStrategy = _optionsUnchanged,
     Object? qrEncoding = _optionsUnchanged,
     Object? cutBehavior = _optionsUnchanged,
+    Object? rasterizeLabelChinese = _optionsUnchanged,
   }) => KoiPrintOptions(
     copies: copies ?? this.copies,
     executionTimeout: executionTimeout ?? this.executionTimeout,
@@ -61,6 +67,9 @@ class KoiPrintOptions {
     cutBehavior: identical(cutBehavior, _optionsUnchanged)
         ? this.cutBehavior
         : cutBehavior as KoiCutBehavior?,
+    rasterizeLabelChinese: identical(rasterizeLabelChinese, _optionsUnchanged)
+        ? this.rasterizeLabelChinese
+        : rasterizeLabelChinese as bool?,
   );
 }
 
@@ -71,6 +80,8 @@ class KoiPrintRequest {
     required this.documents,
     this.data = const {},
     this.options = const KoiPrintOptions(),
+    this.onTransferProgress,
+    this.expectedProfileId,
     String? jobId,
   }) : jobId =
            jobId ?? '${DateTime.now().microsecondsSinceEpoch}_${_counter++}';
@@ -87,6 +98,12 @@ class KoiPrintRequest {
 
   /// Controls options.
   final KoiPrintOptions options;
+
+  /// Reports the cumulative transfer bytes accepted by the transport.
+  final void Function(int bytesSent)? onTransferProgress;
+
+  /// Optional device profile selected when preparing the request.
+  final String? expectedProfileId;
 }
 
 const _optionsUnchanged = Object();

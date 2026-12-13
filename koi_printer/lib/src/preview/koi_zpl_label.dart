@@ -13,7 +13,7 @@ const _fontAsset = 'assets/fonts/sarasa-mono-sc-regular.ttf';
 const _positionedGlyphScale = 0.6;
 final Future<_PrintingFont> _printingFont = _PrintingFont.load();
 
-/// A label field that could not be prepared for ZPL output.
+/// A label field that could not be rendered using the host font.
 class KoiZplPreparationException implements Exception {
   /// Builds a preparation error with its field location.
   const KoiZplPreparationException(this.diagnostic);
@@ -29,19 +29,76 @@ class KoiZplPreparationException implements Exception {
 ///
 /// Pass the result to the command renderer or label preview. Fields and label
 /// boundaries retain their original ordering.
-Future<KoiLabelDocument> koiPrepareZplLabel(KoiLabelDocument document) async {
+Future<KoiLabelDocument> koiPrepareZplLabel(KoiLabelDocument document) =>
+    koiPrepareLabel(document, protocol: KoiCommandProtocol.zpl);
+
+/// Whether a field needs the Flutter host text path for the selected protocol.
+bool koiLabelNeedsHostText(
+  KoiLabelElement element, {
+  required KoiCommandProtocol protocol,
+  bool rasterizeChinese = false,
+}) {
+  final field = switch (element) {
+    KoiPositionedTextElement() => (element.text, element.font),
+    KoiLabelBlockTextElement() => (element.text, element.font),
+    _ => null,
+  };
+  if (field == null) return false;
+  final (text, font) = field;
+  if (protocol == KoiCommandProtocol.zpl) return true;
+  if (protocol == KoiCommandProtocol.tspl &&
+      element is KoiLabelBlockTextElement &&
+      element.align == 3) {
+    return true;
+  }
+  return (protocol == KoiCommandProtocol.tspl ||
+          protocol == KoiCommandProtocol.cpcl) &&
+      rasterizeChinese &&
+      _hasHostFont(font) &&
+      text.runes.any(_isChineseScript);
+}
+
+bool _hasHostFont(String font) => switch (font.toUpperCase()) {
+  'TSS24.BF2' || 'SARASAMONO' => true,
+  final name => name == koiPrintingFontFamily.toUpperCase(),
+};
+
+bool _isChineseScript(int rune) =>
+    (rune >= 0x3000 && rune <= 0x303f) ||
+    (rune >= 0x3400 && rune <= 0x9fff) ||
+    (rune >= 0xf900 && rune <= 0xfaff) ||
+    (rune >= 0x20000 && rune <= 0x323af);
+
+/// Converts native label rotation to the host's clockwise convention.
+int koiLabelClockwiseRotation(KoiCommandProtocol protocol, int rotation) =>
+    protocol == KoiCommandProtocol.cpcl ? -rotation % 360 : rotation;
+
+/// Prepares the text fields that use the host font in an expanded label.
+///
+/// For two-sided TSPL text, the bundled font replaces device-resident glyphs.
+/// Numbered TSC fonts preserve their native line heights during substitution.
+///
+/// The returned document is an intermediate format for preview and printing.
+/// Persist the original document to keep text and alignment editable.
+Future<KoiLabelDocument> koiPrepareLabel(
+  KoiLabelDocument document, {
+  required KoiCommandProtocol protocol,
+  bool rasterizeChinese = false,
+  int? dotsPerLine,
+}) async {
   final elements = <KoiLabelElement>[];
   var setup = const KoiLabelSetupElement(widthMm: 80, heightMm: 50);
   for (final (index, element) in document.elements.indexed) {
-    switch (element) {
-      case KoiLabelSetupElement():
-        setup = element;
-        elements.add(element);
-      case KoiPositionedTextElement() || KoiLabelBlockTextElement():
-        final field = _TextField.from(element, index);
-        elements.add(await field.rasterize(setup));
-      default:
-        elements.add(element);
+    if (element is KoiLabelSetupElement) setup = element;
+    if (koiLabelNeedsHostText(
+      element,
+      protocol: protocol,
+      rasterizeChinese: rasterizeChinese,
+    )) {
+      final field = _TextField.from(element, index, protocol);
+      elements.add(await field.rasterize(setup, protocol, dotsPerLine));
+    } else {
+      elements.add(element);
     }
   }
   return document.copyWith(elements: List.unmodifiable(elements));
@@ -66,37 +123,54 @@ class _TextField {
     this.fit = 0,
   });
 
-  factory _TextField.from(KoiLabelElement element, int index) =>
-      switch (element) {
-        KoiPositionedTextElement() => _TextField(
-          index: index,
-          x: element.x,
-          y: element.y,
-          rotation: element.rotation,
-          xScale: element.xScale,
-          yScale: element.yScale,
-          text: element.text,
-          font: element.font,
-          fontSize: element.fontSize,
-          bold: element.bold,
-        ),
-        final KoiLabelBlockTextElement block => _TextField(
-          index: index,
-          x: block.x,
-          y: block.y,
-          rotation: block.rotation,
-          xScale: block.xScale,
-          yScale: block.yScale,
-          text: block.text,
-          font: block.font,
-          width: block.width,
-          height: block.height,
-          space: block.space,
-          align: block.align,
-          fit: block.fit,
-        ),
-        _ => throw ArgumentError.value(element, 'element'),
-      };
+  factory _TextField.from(
+    KoiLabelElement element,
+    int index,
+    KoiCommandProtocol protocol,
+  ) => switch (element) {
+    KoiPositionedTextElement() => _TextField(
+      index: index,
+      x: element.x,
+      y: element.y,
+      rotation: element.rotation,
+      xScale: element.xScale,
+      yScale: element.yScale,
+      text: element.text,
+      font: element.font,
+      fontSize: element.fontSize,
+      bold: element.bold,
+    ),
+    final KoiLabelBlockTextElement block => _TextField(
+      index: index,
+      x: block.x,
+      y: block.y,
+      rotation: block.rotation,
+      xScale: block.xScale,
+      yScale: block.yScale,
+      text: block.text,
+      font: block.font,
+      fontSize: protocol == KoiCommandProtocol.tspl && block.align == 3
+          ? _tsplBlockFontHeight(block.font)
+          : 24,
+      width: block.width,
+      height: block.height,
+      space: block.space,
+      align: block.align,
+      fit: block.fit,
+    ),
+    _ => throw ArgumentError.value(element, 'element'),
+  };
+
+  static int _tsplBlockFontHeight(String font) => switch (font) {
+    '1' => 12,
+    '2' => 20,
+    '4' => 32,
+    '5' => 48,
+    '6' => 14,
+    '7' => 19,
+    '8' => 25,
+    _ => 24,
+  };
 
   final int index;
   final int x;
@@ -124,7 +198,11 @@ class _TextField {
         ),
       );
 
-  Future<KoiLabelImageElement> rasterize(KoiLabelSetupElement setup) async {
+  Future<KoiLabelImageElement> rasterize(
+    KoiLabelSetupElement setup,
+    KoiCommandProtocol protocol,
+    int? dotsPerLine,
+  ) async {
     if (x < 0 || y < 0) _fail('invalidPosition', 'x/y', 'Negative text origin');
     if (rotation != 0 && rotation != 90 && rotation != 180 && rotation != 270) {
       _fail('unsupported', 'rotation', 'Expected a right-angle rotation');
@@ -135,10 +213,8 @@ class _TextField {
     if (fontSize < 1 || fontSize > 999) {
       _fail('invalidSize', 'fontSize', 'Invalid text size in dots');
     }
-    final fontName = font.toUpperCase();
-    if (fontName != 'TSS24.BF2' &&
-        fontName != 'SARASAMONO' &&
-        fontName != koiPrintingFontFamily.toUpperCase()) {
+    final tsplJustify = protocol == KoiCommandProtocol.tspl && align == 3;
+    if (!_hasHostFont(font) && !tsplJustify) {
       _fail('unsupported', 'font', 'No host font mapping for $font');
     }
     if (width != null && (width! < 1 || height! < 1 || space < 0)) {
@@ -161,21 +237,22 @@ class _TextField {
     try {
       final boxWidth = width ?? math.max(1, (painter.width * xScale).ceil());
       final rasterWidth = boxWidth + (bold ? 1 : 0);
-      final textHeight = _lineCount(painter) * cellHeight;
+      final advance = cellHeight + space;
+      final textHeight = _textHeight(painter, cellHeight);
       final boxHeight = height ?? textHeight;
-      final rasterHeight = math.min(
-        textHeight,
-        boxHeight ~/ cellHeight * cellHeight,
-      );
-      if (rasterHeight == 0) {
+      final visibleLines = (boxHeight + space) ~/ advance;
+      if (visibleLines == 0) {
         _fail('invalidSize', 'height', 'The text block cannot fit one line');
       }
+      final rasterHeight = math.min(textHeight, visibleLines * advance - space);
       return await _paint(
         setup,
+        protocol,
+        dotsPerLine,
         painter,
         rasterWidth,
         rasterHeight,
-        textHeight / math.max(1, painter.height),
+        (textHeight + space) / math.max(1, painter.height),
       );
     } finally {
       painter.dispose();
@@ -184,6 +261,9 @@ class _TextField {
 
   static int _lineCount(TextPainter painter) =>
       math.max(1, painter.computeLineMetrics().length);
+
+  int _textHeight(TextPainter painter, int cellHeight) =>
+      _lineCount(painter) * (cellHeight + space) - space;
 
   (TextPainter, int) _layout(String value) {
     TextPainter layout(double size) {
@@ -195,7 +275,6 @@ class _TextField {
             fontFamily: koiPrintingFontFamily,
             fontSize: size,
             height: 1,
-            letterSpacing: space / xScale,
           ),
         ),
         textDirection: ui.TextDirection.ltr,
@@ -203,6 +282,7 @@ class _TextField {
           fontFamily: koiPrintingFontFamily,
           fontSize: size,
           height: 1,
+          leading: space == 0 ? null : space / (size * yScale),
           forceStrutHeight: true,
         ),
         textAlign: switch (align) {
@@ -228,7 +308,7 @@ class _TextField {
     var painter = layout(initialSize.toDouble());
     if (fit == 0 ||
         height == null ||
-        _lineCount(painter) * initialSize * yScale <= height!) {
+        _textHeight(painter, initialSize * yScale) <= height!) {
       return (painter, initialSize * yScale);
     }
     // Keep the largest integral point size that fits the label block.
@@ -238,7 +318,7 @@ class _TextField {
     while (low < high) {
       final size = (low + high + 1) ~/ 2;
       painter = layout(size.toDouble());
-      final fits = _lineCount(painter) * size * yScale <= height!;
+      final fits = _textHeight(painter, size * yScale) <= height!;
       painter.dispose();
       if (fits) {
         low = size;
@@ -251,26 +331,38 @@ class _TextField {
 
   Future<KoiLabelImageElement> _paint(
     KoiLabelSetupElement setup,
+    KoiCommandProtocol protocol,
+    int? dotsPerLine,
     TextPainter painter,
     int width,
     int height,
     double scaleY,
   ) async {
-    final dpi = setup.dpi;
-    final dotsPerMm = koiZplDotsPerMillimeter(dpi);
+    final zpl = protocol == KoiCommandProtocol.zpl;
+    final dotsPerMm = switch (protocol) {
+      KoiCommandProtocol.zpl => koiZplDotsPerMillimeter(setup.dpi),
+      KoiCommandProtocol.tspl => KoiLayoutPlanner.tsplDotsPerMillimeter(
+        setup.dpi,
+      ),
+      _ => setup.dpi / 25.4,
+    };
+    final labelWidth = (setup.widthMm * dotsPerMm).round();
+    final pageWidth =
+        math.min(labelWidth, dotsPerLine ?? labelWidth) - setup.referenceX;
     final page = ui.Rect.fromLTWH(
       0,
       0,
-      (setup.widthMm * dotsPerMm).roundToDouble(),
-      (setup.heightMm * dotsPerMm).roundToDouble(),
+      pageWidth.toDouble(),
+      ((setup.heightMm * dotsPerMm).round() - setup.referenceY).toDouble(),
     );
-    final (left, top, rotatedWidth, rotatedHeight) = switch (rotation) {
+    final clockwise = koiLabelClockwiseRotation(protocol, rotation);
+    final (left, top, rotatedWidth, rotatedHeight) = switch (clockwise) {
       90 => (x - height, y, height, width),
       180 => (x - width, y - height, width, height),
       270 => (x, y - width, height, width),
       _ => (x, y, width, height),
     };
-    final printArea = ui.Rect.fromLTWH(
+    var printArea = ui.Rect.fromLTWH(
       left.toDouble(),
       top.toDouble(),
       rotatedWidth.toDouble(),
@@ -278,6 +370,22 @@ class _TextField {
     ).intersect(page);
     if (printArea.isEmpty) {
       _fail('invalidPosition', 'x/y', 'Text is outside the printable label');
+    }
+    if (!zpl) {
+      final paddedWidth = ((printArea.width.toInt() + 7) ~/ 8) * 8;
+      if (paddedWidth > pageWidth) {
+        _fail('imageSize', 'width', 'Text bitmap row exceeds label capacity');
+      }
+      // Move any extra white padding to the left at the right edge. The
+      // canvas translation keeps the actual glyphs at their original origin.
+      if (printArea.left + paddedWidth > page.right) {
+        printArea = ui.Rect.fromLTRB(
+          page.right - paddedWidth,
+          printArea.top,
+          printArea.right,
+          printArea.bottom,
+        );
+      }
     }
     final imageWidth = printArea.width.toInt();
     final imageHeight = printArea.height.toInt();
@@ -289,10 +397,13 @@ class _TextField {
     final recorder = ui.PictureRecorder();
     final canvas = ui.Canvas(recorder)
       ..translate(x - printArea.left, y - printArea.top)
-      ..rotate(rotation * math.pi / 180)
+      ..rotate(clockwise * math.pi / 180)
       ..scale(xScale.toDouble(), scaleY);
-    painter.paint(canvas, ui.Offset.zero);
-    if (bold) painter.paint(canvas, ui.Offset(1 / xScale, 0));
+    // Leading is shared by adjacent lines. Remove half at the block origin
+    // so spacing never adds a margin above the first printed row.
+    final origin = ui.Offset(0, -space / (2 * scaleY));
+    painter.paint(canvas, origin);
+    if (bold) painter.paint(canvas, origin.translate(1 / xScale, 0));
     final picture = recorder.endRecording();
     try {
       final image = await picture.toImage(imageWidth, imageHeight);
@@ -301,11 +412,16 @@ class _TextField {
         if (data == null) {
           _fail('invalidImage', 'text', 'Could not encode the text bitmap');
         }
-        return KoiLabelImageElement(
-          x: printArea.left.toInt(),
-          y: printArea.top.toInt(),
-          imageBytes: Uint8List.sublistView(data),
-        );
+        final x = printArea.left.toInt();
+        final y = printArea.top.toInt();
+        final imageBytes = Uint8List.sublistView(data);
+        return zpl
+            ? KoiLabelImageElement(x: x, y: y, imageBytes: imageBytes)
+            : KoiPreparedLabelTextImageElement(
+                x: x,
+                y: y,
+                imageBytes: imageBytes,
+              );
       } finally {
         image.dispose();
       }

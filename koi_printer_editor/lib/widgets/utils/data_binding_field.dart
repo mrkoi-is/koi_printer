@@ -9,11 +9,13 @@ class DataBindingField extends StatefulWidget {
     required this.onUpdate,
     super.key,
     this.allowExpression = true,
+    this.staticMaxLines,
   });
 
   final String text;
   final ValueChanged<String> onUpdate;
   final bool allowExpression;
+  final int? staticMaxLines;
 
   @override
   State<DataBindingField> createState() => _DataBindingFieldState();
@@ -102,7 +104,7 @@ class _DataBindingFieldState extends State<DataBindingField> {
               labelText: '静态内容',
               border: OutlineInputBorder(),
             ),
-            maxLines: widget.allowExpression ? 3 : 1,
+            maxLines: widget.staticMaxLines ?? (widget.allowExpression ? 3 : 1),
             onChanged: widget.onUpdate,
           ),
         ] else if (_modeIndex == 1) ...[

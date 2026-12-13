@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
@@ -239,6 +241,7 @@ void main() {
     await mount(
       tester,
       KoiRemoteReceiverScreen(
+        openReceiptStore: () async => KoiRemoteMemoryReceiptStore(),
         createServer: (controller) {
           final server = _PendingServer(controller);
           servers.add(server);
@@ -265,6 +268,144 @@ void main() {
     expect(servers.single.closes, 1);
   });
 
+  testWidgets('closing during store open does not create a listener', (
+    tester,
+  ) async {
+    final opening = Completer<KoiRemoteReceiptStore>();
+    var starts = 0;
+    await mount(
+      tester,
+      KoiRemoteReceiverScreen(
+        openReceiptStore: () => opening.future,
+        createServer: (controller) {
+          starts++;
+          return _PendingServer(controller);
+        },
+      ),
+    );
+    await tester.tap(find.text('启动接收'));
+    await tester.pumpWidget(const SizedBox.shrink());
+    opening.complete(KoiRemoteMemoryReceiptStore());
+    await tester.pumpAndSettle();
+    expect(starts, 0);
+  });
+
+  testWidgets('failed start releases the receiver and permits a retry', (
+    tester,
+  ) async {
+    final servers = <_PendingServer>[];
+    await mount(
+      tester,
+      KoiRemoteReceiverScreen(
+        openReceiptStore: () async => KoiRemoteMemoryReceiptStore(),
+        createServer: (controller) {
+          final server = _PendingServer(controller);
+          servers.add(server);
+          return server;
+        },
+      ),
+    );
+    await tester.tap(find.text('启动接收'));
+    await tester.pump();
+    servers.single.listening.completeError(StateError('Bind failed'));
+    await tester.pumpAndSettle();
+    expect(servers.single.closes, 1);
+    expect(find.textContaining('Bind failed'), findsOneWidget);
+    await tester.tap(find.text('启动接收'));
+    await tester.pump();
+    servers.last.listening.complete(['ws://localhost:4000']);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('停止接收'));
+    await tester.pumpAndSettle();
+    expect(servers.last.closes, 1);
+    expect(find.text('已停止接收'), findsOneWidget);
+  });
+
+  test(
+    'detaching before reading ACK then restarting recovers one print',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('koi-default-');
+      addTearDown(() => directory.delete(recursive: true));
+      final db = await openReceiverReceiptStore(directory: directory.uri);
+      addTearDown(db.close);
+      KoiRemotePrintController controller(KoiRemoteReceiptStore store) =>
+          createReceiverController(
+            manager,
+            label: false,
+            protocol: KoiCommandProtocol.escPos,
+            receiptStore: store,
+          )!;
+      final bound = controller(db);
+      final received = Completer<void>();
+      final release = Completer<void>();
+      final first = KoiRemotePrintServer(
+        KoiRemotePrintController(
+          receiptStore: db,
+          submit: (request) async {
+            received.complete();
+            await release.future;
+            return bound.submit(request);
+          },
+          cancel: (_) async => fail('detaching the client must not cancel'),
+        ),
+      );
+      addTearDown(() async {
+        if (!release.isCompleted) release.complete();
+        await first.close();
+      });
+      final port = Uri.parse((await first.start()).first).port;
+      final client = await WebSocket.connect('ws://127.0.0.1:$port');
+      client.add(
+        jsonEncode({
+          'protocolVersion': 1,
+          'requestId': 'detached',
+          'type': 'print',
+          'manifest': const KoiTemplateManifest(
+            id: 'id',
+            name: 'test',
+            document: _document,
+          ).toJson(),
+        }),
+      );
+      await received.future.timeout(const Duration(seconds: 5));
+      await client.close();
+      release.complete();
+      await first.close();
+      await db.close();
+
+      final reopened = await openReceiverReceiptStore(directory: directory.uri);
+      addTearDown(reopened.close);
+      expect(reopened.receiverId, db.receiverId);
+      final second = KoiRemotePrintServer(controller(reopened));
+      addTearDown(second.close);
+      final next = Uri.parse((await second.start()).first).port;
+      Future<String> status(String id, String receiver) async {
+        final connection = await WebSocket.connect('ws://127.0.0.1:$next');
+        try {
+          connection.add(
+            jsonEncode({
+              'protocolVersion': 1,
+              'type': 'status',
+              'receiverId': receiver,
+              'requestId': id,
+            }),
+          );
+          final response = jsonDecode(
+            await connection.first as String,
+          ) as Map<String, dynamic>;
+          return response['status'] as String;
+        } finally {
+          await connection.close();
+        }
+      }
+
+      expect(await status('detached', db.receiverId), 'transferred');
+      expect(await status('detached', 'old-receiver'), 'unknown');
+      expect(await status('old-test-id', db.receiverId), 'unknown');
+      expect(ticket.writes, hasLength(1));
+    },
+  );
+
   test('remote receiver refuses a changed binding or a new session', () async {
     KoiRemotePrintController? start() => createReceiverController(
       manager,
@@ -272,12 +413,14 @@ void main() {
       protocol: KoiCommandProtocol.escPos,
     );
     final controller = start()!;
-    Future<String> submit(String id) async {
+    Future<String> submit(String id, {String? expectedProfileId}) async {
       final responses = <Map<String, dynamic>>[];
       await controller.handle({
         'protocolVersion': 1,
         'type': 'print',
         'requestId': id,
+        if (expectedProfileId != null)
+          'options': {'expectedProfileId': expectedProfileId},
         'manifest': const KoiTemplateManifest(
           id: 'id',
           name: 'name',
@@ -288,6 +431,7 @@ void main() {
     }
 
     expect(await submit('1'), 'transferred');
+    expect(await submit('profile', expectedProfileId: 'unmatched'), 'failed');
     await storage.saveTicketPrinter(
       const KoiDeviceInfo(name: 'B', config: _other),
     );
@@ -300,4 +444,53 @@ void main() {
     expect(await submit('3'), 'failed');
     expect(ticket.writes, hasLength(1));
   });
+
+  testWidgets(
+    'the receiver can recover receipts while its printer is offline',
+    (
+      tester,
+    ) async {
+      final store = KoiRemoteMemoryReceiptStore();
+      final first = KoiRemotePrintController(
+        receiptStore: store,
+        submit: (_) async => const KoiPrintSuccess(bytesSent: 9),
+        cancel: (_) async {},
+      );
+      await first.handle({
+        'protocolVersion': 1,
+        'type': 'print',
+        'requestId': 'original',
+        'manifest': const KoiTemplateManifest(
+          id: 'id',
+          name: 'name',
+          document: _document,
+        ).toJson(),
+      }, (_) {});
+      ticket.state = KoiConnectionState.disconnected;
+      late _PendingServer server;
+      await mount(
+        tester,
+        KoiRemoteReceiverScreen(
+          openReceiptStore: () async => store,
+          createServer: (controller) {
+            return server = _PendingServer(controller);
+          },
+        ),
+      );
+      await tester.tap(find.text('启动接收'));
+      await tester.pumpAndSettle();
+      server.listening.complete(['ws://localhost:4000']);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('可查询原作业'), findsOneWidget);
+      final replies = <Map<String, dynamic>>[];
+      await server.controller.handle({
+        'protocolVersion': 1,
+        'type': 'status',
+        'requestId': 'original',
+        'receiverId': store.receiverId,
+      }, replies.add);
+      expect(replies.single['status'], 'transferred');
+      expect(ticket.writes, isEmpty);
+    },
+  );
 }

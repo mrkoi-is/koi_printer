@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
@@ -17,6 +18,74 @@ void main() {
     'type': 'print',
     'manifest': manifest.toJson(),
   };
+  test(
+    'submission and retry fingerprint share the pre-reservation payload',
+    () async {
+      final store = _SlowReservation();
+      final received = <KoiPrintRequest>[];
+      final controller = KoiRemotePrintController(
+        receiptStore: store,
+        submit: (job) async {
+          received.add(job);
+          return const KoiPrintSuccess();
+        },
+        cancel: (_) async {},
+      );
+      final options = <String, dynamic>{'copies': 1};
+      final payload = request('snapshot')..['options'] = options;
+      final replies = <Map<String, dynamic>>[];
+      final sending = controller.handle(payload, replies.add);
+      await store.started.future;
+      options['copies'] = 2;
+      payload['manifest'] = null;
+      store.release.complete();
+      await sending;
+      expect(replies.last['status'], 'transferred');
+      expect(received.single.options.copies, 1);
+      await controller.handle({
+        ...request('snapshot'),
+        'options': {'copies': 1},
+      }, replies.add);
+      expect(replies.last['status'], 'transferred');
+      await controller.handle({
+        ...request('snapshot'),
+        'options': options,
+      }, replies.add);
+      expect(replies.last['error'], 'requestId conflict');
+      expect(received, hasLength(1));
+    },
+  );
+  test('v1 round-trips the optional Chinese raster setting', () async {
+    final values = <bool?>[];
+    final controller = KoiRemotePrintController(
+      submit: (job) async {
+        values.add(job.options.rasterizeLabelChinese);
+        expect(job.options.copyWith().rasterizeLabelChinese, values.last);
+        expect(
+          job.options
+              .copyWith(rasterizeLabelChinese: null)
+              .rasterizeLabelChinese,
+          isNull,
+        );
+        return const KoiPrintSuccess();
+      },
+      cancel: (_) async {},
+    );
+    final replies = <Map<String, dynamic>>[];
+    await controller.handle(request('unchanged'), replies.add);
+    for (final value in [true, false]) {
+      await controller.handle({
+        ...request('raster-$value'),
+        'options': {'rasterizeLabelChinese': value},
+      }, replies.add);
+    }
+    expect(values, [null, true, false]);
+    expect(
+      replies.where((receipt) => receipt['status'] == 'transferred'),
+      hasLength(3),
+    );
+  });
+
   test(
     'status after reconnect follows the original job without reprinting',
     () async {
@@ -178,6 +247,237 @@ void main() {
     }, results.add);
     expect(results.last['status'], 'failed');
   });
+
+  test(
+    'a durable reservation prevents reprint and restores receipts',
+    () async {
+      final folder = await Directory.systemTemp.createTemp('koi-receipts');
+      addTearDown(() => folder.delete(recursive: true));
+      final path = '${folder.path}/receipts.sqlite3';
+      final firstStore = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(firstStore.close);
+      final secondStore = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(secondStore.close);
+      expect(secondStore.receiverId, firstStore.receiverId);
+      final sent = Completer<KoiPrintResult>();
+      final reserved = Completer<void>();
+      var writes = 0;
+      final first = KoiRemotePrintController(
+        receiptStore: firstStore,
+        targetId: 'label@old',
+        submit: (job) {
+          writes++;
+          job.onTransferProgress?.call(8);
+          reserved.complete();
+          return sent.future;
+        },
+        cancel: (_) async {},
+      );
+      final reopened = KoiRemotePrintController(
+        receiptStore: secondStore,
+        targetId: 'label@new',
+        submit: (_) async {
+          writes++;
+          return const KoiPrintSuccess();
+        },
+        cancel: (_) async {},
+      );
+      final replies = <Map<String, dynamic>>[];
+      final active = first.handle(request('same-id'), replies.add);
+      final duplicate = <Map<String, dynamic>>[];
+      // This scenario requires the original job to own the reservation.
+      // The separate two-isolate test intentionally leaves the winner open.
+      await reserved.future;
+      await reopened.handle(request('same-id'), duplicate.add);
+      expect(duplicate.single['status'], 'unknown');
+      expect(duplicate.single['mayHavePrinted'], true);
+      expect(writes, 1);
+      sent.complete(
+        const KoiPrintSuccess(bytesSent: 12, deviceConfirmed: true),
+      );
+      await active;
+      expect(replies.last['confirmationLevel'], 'device');
+      expect(replies.last['status'], 'transferred');
+      expect(replies.last['expiresAt'], isA<String>());
+      final lookup = <Map<String, dynamic>>[];
+      await reopened.handle({
+        'protocolVersion': 1,
+        'requestId': 'same-id',
+        'type': 'status',
+        'receiverId': firstStore.receiverId,
+      }, lookup.add);
+      expect(lookup.single['status'], 'transferred');
+      expect(lookup.single['bytesSent'], 12);
+      expect(lookup.single['targetId'], 'label@old');
+      await reopened.handle(request('same-id'), lookup.add);
+      await reopened.handle({
+        ...request('same-id'),
+        'options': {'copies': 3},
+      }, lookup.add);
+      expect(lookup[1]['status'], 'transferred');
+      expect(lookup.last['error'], 'requestId conflict');
+      expect(writes, 1);
+    },
+  );
+
+  test(
+    'a partial transfer recovered without a terminal receipt is unknown',
+    () async {
+      final folder = await Directory.systemTemp.createTemp('koi-interrupted');
+      addTearDown(() => folder.delete(recursive: true));
+      final path = '${folder.path}/receipts.sqlite3';
+      final store = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(store.close);
+      final progressed = Completer<void>();
+      final finish = Completer<KoiPrintResult>();
+      var now = DateTime.utc(2026);
+      final first = KoiRemotePrintController(
+        receiptStore: store,
+        clock: () => now,
+        retention: const Duration(seconds: 1),
+        submit: (job) {
+          job.onTransferProgress?.call(3);
+          return finish.future;
+        },
+        cancel: (_) async {},
+      );
+      final active = first.handle(request('interrupted'), (reply) {
+        if (reply['phase'] == 'transmitting') progressed.complete();
+      });
+      await progressed.future;
+      now = now.add(const Duration(seconds: 2));
+      final newStore = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(newStore.close);
+      final reopened = KoiRemotePrintController(
+        receiptStore: newStore,
+        clock: () => now,
+        retention: const Duration(seconds: 1),
+        submit: (_) async => throw StateError('Must not retry'),
+        cancel: (_) async {},
+      );
+      final replies = <Map<String, dynamic>>[];
+      await reopened.handle(request('interrupted'), replies.add);
+      expect(replies.single['status'], 'unknown');
+      expect(replies.single['bytesSent'], 3);
+      expect(replies.single['mayHavePrinted'], true);
+      finish.complete(
+        const KoiPrintFailure(error: 'Link lost', mayHavePrinted: true),
+      );
+      await active;
+      await reopened.handle({
+        'protocolVersion': 1,
+        'requestId': 'interrupted',
+        'type': 'status',
+      }, replies.add);
+      expect(replies.last['status'], 'failed');
+      expect(replies.last['phase'], 'unknown');
+      expect(replies.last['bytesSent'], 3);
+    },
+  );
+
+  test('only one isolate can reserve the same durable request', () async {
+    final folder = await Directory.systemTemp.createTemp('koi-isolate-lock');
+    addTearDown(() => folder.delete(recursive: true));
+    final path = '${folder.path}/receipts.sqlite3';
+    final store = await KoiRemoteFileReceiptStore.open(path);
+    addTearDown(store.close);
+    final reservations = await Future.wait([
+      _reserveInIsolate(path),
+      _reserveInIsolate(path),
+    ]);
+    expect(reservations, unorderedEquals([true, false]));
+    expect(await store.find('same-id', DateTime.utc(2026)), isNotNull);
+  });
+
+  test(
+    'cancellation during durable reservation prevents queue admission',
+    () async {
+      final store = _SlowReservation();
+      var submissions = 0;
+      final controller = KoiRemotePrintController(
+        receiptStore: store,
+        submit: (_) async {
+          submissions++;
+          return const KoiPrintSuccess();
+        },
+        cancel: (_) async {},
+      );
+      final printReplies = <Map<String, dynamic>>[];
+      final cancelReplies = <Map<String, dynamic>>[];
+      final print = controller.handle(request('held'), printReplies.add);
+      await store.started.future;
+      final cancel = controller.handle({
+        'protocolVersion': 1,
+        'requestId': 'held',
+        'type': 'cancel',
+      }, cancelReplies.add);
+      store.release.complete();
+      await Future.wait([print, cancel]);
+      expect(submissions, 0);
+      expect(printReplies.single['status'], 'cancelled');
+      expect(cancelReplies.single['status'], 'cancelled');
+      expect(cancelReplies.single['mayHavePrinted'], false);
+    },
+  );
+
+  test(
+    'corrupt storage or a different receiver never submits a request',
+    () async {
+      final folder = await Directory.systemTemp.createTemp('koi-unavailable');
+      addTearDown(() => folder.delete(recursive: true));
+      final path = '${folder.path}/receipts.sqlite3';
+      final store = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(store.close);
+      await File(path).writeAsString('corrupt');
+      final controller = KoiRemotePrintController(
+        receiptStore: store,
+        submit: (_) async => throw StateError('Must not schedule any write'),
+        cancel: (_) async {},
+      );
+      final replies = <Map<String, dynamic>>[];
+      await controller.handle(request('reserve-error'), replies.add);
+      expect(replies.single['status'], 'unknown');
+      expect(replies.single['error'], contains('reserve'));
+      await controller.handle({
+        ...request('receiver-changed'),
+        'receiverId': 'a-different-receiver',
+      }, replies.add);
+      expect(replies.last['error'], 'Receiver identity mismatch');
+      await expectLater(
+        KoiRemoteFileReceiptStore.open(path),
+        throwsFormatException,
+      );
+    },
+  );
+
+  test(
+    'transport evidence and expiration keep the v1 status contract',
+    () async {
+      var now = DateTime.utc(2026);
+      final replies = <Map<String, dynamic>>[];
+      final controller = KoiRemotePrintController(
+        retention: const Duration(hours: 1),
+        clock: () => now,
+        submit: (_) async => const KoiPrintSuccess(bytesSent: 44),
+        cancel: (_) async {},
+      );
+      await controller.handle(request('expiry'), replies.add);
+      expect(replies.map((r) => r['status']), ['accepted', 'transferred']);
+      expect(replies.last['confirmationLevel'], 'transport');
+      expect(
+        replies.last['expiresAt'],
+        now.add(const Duration(hours: 1)).toIso8601String(),
+      );
+      now = now.add(const Duration(hours: 1));
+      await controller.handle({
+        'protocolVersion': 1,
+        'requestId': 'expiry',
+        'type': 'status',
+      }, replies.add);
+      expect(replies.last['status'], 'unknown');
+    },
+  );
+
   test(
     'EDT-08 real loopback WebSocket receiver returns job acknowledgements',
     () async {
@@ -205,4 +505,45 @@ void main() {
       expect(messages.map((m) => m['status']), ['accepted', 'failed']);
     },
   );
+}
+
+Future<bool> _reserveInIsolate(String path) => Isolate.run(() async {
+  final store = await KoiRemoteFileReceiptStore.open(path);
+  final now = DateTime.utc(2026);
+  final result = await store.reserve(
+    KoiRemoteReceipt(
+      requestId: 'same-id',
+      fingerprint: 'manifest',
+      reservedAt: now,
+      expiresAt: now.add(const Duration(days: 7)),
+      response: {'status': 'accepted'},
+    ),
+  );
+  await store.close();
+  return result.created;
+});
+
+class _SlowReservation implements KoiRemoteReceiptStore {
+  final started = Completer<void>();
+  final release = Completer<void>();
+  final _store = KoiRemoteMemoryReceiptStore();
+
+  @override
+  String get receiverId => _store.receiverId;
+
+  @override
+  KoiRemoteReceipt? find(String requestId, DateTime now) =>
+      _store.find(requestId, now);
+
+  @override
+  Future<({KoiRemoteReceipt receipt, bool created})> reserve(
+    KoiRemoteReceipt candidate,
+  ) async {
+    if (!started.isCompleted) started.complete();
+    await release.future;
+    return _store.reserve(candidate);
+  }
+
+  @override
+  void save(KoiRemoteReceipt receipt) => _store.save(receipt);
 }

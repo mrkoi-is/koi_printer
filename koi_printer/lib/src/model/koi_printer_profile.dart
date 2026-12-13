@@ -28,11 +28,15 @@ class KoiPrinterProfile {
     this.dpi = 203,
     this.supportsCut = true,
     this.cpclLegacyCut = false,
+    this.cpclBinaryGraphics = false,
     this.tsplBitmapOneIsBlack = false,
     this.supportsQrCode = true,
     this.bestQrStrategy = KoiQrRenderStrategy.normal,
     this.qrEncoding,
     this.supportsChinese = true,
+    this.rasterizeLabelChinese = false,
+    this.zplLabelLengthAppliesToAllMedia = true,
+    this.escPosCapabilities,
     this.characteristicFilter,
     this.aliases = const [],
     this.maxMtu,
@@ -57,6 +61,7 @@ class KoiPrinterProfile {
       dpi: j['dpi'] as int? ?? 203,
       supportsCut: j['supportsCut'] as bool? ?? true,
       cpclLegacyCut: j['cpclLegacyCut'] as bool? ?? false,
+      cpclBinaryGraphics: j['cpclBinaryGraphics'] as bool? ?? false,
       tsplBitmapOneIsBlack: j['tsplBitmapOneIsBlack'] as bool? ?? false,
       supportsQrCode: j['supportsQrCode'] as bool? ?? true,
       bestQrStrategy: _parseStrategy(j['bestQrStrategy']),
@@ -64,6 +69,16 @@ class KoiPrinterProfile {
           ? null
           : KoiQrEncoding.values.byName(j['qrEncoding'] as String),
       supportsChinese: j['supportsChinese'] as bool? ?? true,
+      rasterizeLabelChinese: j['rasterizeLabelChinese'] as bool? ?? false,
+      zplLabelLengthAppliesToAllMedia:
+          j['zplLabelLengthAppliesToAllMedia'] as bool? ?? true,
+      escPosCapabilities: switch (j['escPosCapabilities']) {
+        null => null,
+        final Map<String, dynamic> capabilities => _parseEscPos(capabilities),
+        _ => throw const FormatException(
+          'profile.escPosCapabilities: expected an object',
+        ),
+      },
       characteristicFilter: j['characteristicFilter'] as String?,
       maxMtu: j['maxMtu'] as int?,
       delayProfile: _parseDelay(j['delayProfile']),
@@ -100,6 +115,9 @@ class KoiPrinterProfile {
   /// This firmware accepts the legacy CPCL CUT command.
   final bool cpclLegacyCut;
 
+  /// This firmware accepts the binary CPCL CG command for label images.
+  final bool cpclBinaryGraphics;
+
   /// This firmware uses one bits for black TSPL bitmap dots.
   final bool tsplBitmapOneIsBlack;
 
@@ -114,6 +132,15 @@ class KoiPrinterProfile {
 
   /// 是否原生支持中文字符集。
   final bool supportsChinese;
+
+  /// Prints Chinese label text as host-rendered dots on TSPL and CPCL.
+  final bool rasterizeLabelChinese;
+
+  /// Whether ZPL job length overrides calibrated gap or mark media length.
+  final bool zplLabelLengthAppliesToAllMedia;
+
+  /// Verified ESC/POS overrides for this particular firmware.
+  final KoiEscPosCapabilities? escPosCapabilities;
 
   /// BLE 通信时的特征 UUID 过滤字符串。
   final String? characteristicFilter;
@@ -140,11 +167,17 @@ class KoiPrinterProfile {
     'dpi': dpi,
     'supportsCut': supportsCut,
     if (cpclLegacyCut) 'cpclLegacyCut': true,
+    if (cpclBinaryGraphics) 'cpclBinaryGraphics': true,
     if (tsplBitmapOneIsBlack) 'tsplBitmapOneIsBlack': true,
     'supportsQrCode': supportsQrCode,
     'bestQrStrategy': bestQrStrategy.name,
     if (qrEncoding != null) 'qrEncoding': qrEncoding!.name,
     'supportsChinese': supportsChinese,
+    if (rasterizeLabelChinese) 'rasterizeLabelChinese': true,
+    if (!zplLabelLengthAppliesToAllMedia)
+      'zplLabelLengthAppliesToAllMedia': false,
+    if (escPosCapabilities case final capabilities?)
+      'escPosCapabilities': _encodeEscPos(capabilities),
     if (characteristicFilter != null)
       'characteristicFilter': characteristicFilter,
     if (maxMtu != null) 'maxMtu': maxMtu,
@@ -163,11 +196,15 @@ class KoiPrinterProfile {
     int? dpi,
     bool? supportsCut,
     bool? cpclLegacyCut,
+    bool? cpclBinaryGraphics,
     bool? tsplBitmapOneIsBlack,
     bool? supportsQrCode,
     KoiQrRenderStrategy? bestQrStrategy,
     Object? qrEncoding = _profileUnchanged,
     bool? supportsChinese,
+    bool? rasterizeLabelChinese,
+    bool? zplLabelLengthAppliesToAllMedia,
+    Object? escPosCapabilities = _profileUnchanged,
     Object? characteristicFilter = _profileUnchanged,
     List<String>? aliases,
     Object? maxMtu = _profileUnchanged,
@@ -183,6 +220,7 @@ class KoiPrinterProfile {
     dpi: dpi ?? this.dpi,
     supportsCut: supportsCut ?? this.supportsCut,
     cpclLegacyCut: cpclLegacyCut ?? this.cpclLegacyCut,
+    cpclBinaryGraphics: cpclBinaryGraphics ?? this.cpclBinaryGraphics,
     tsplBitmapOneIsBlack: tsplBitmapOneIsBlack ?? this.tsplBitmapOneIsBlack,
     supportsQrCode: supportsQrCode ?? this.supportsQrCode,
     bestQrStrategy: bestQrStrategy ?? this.bestQrStrategy,
@@ -190,6 +228,12 @@ class KoiPrinterProfile {
         ? this.qrEncoding
         : qrEncoding as KoiQrEncoding?,
     supportsChinese: supportsChinese ?? this.supportsChinese,
+    rasterizeLabelChinese: rasterizeLabelChinese ?? this.rasterizeLabelChinese,
+    zplLabelLengthAppliesToAllMedia:
+        zplLabelLengthAppliesToAllMedia ?? this.zplLabelLengthAppliesToAllMedia,
+    escPosCapabilities: identical(escPosCapabilities, _profileUnchanged)
+        ? this.escPosCapabilities
+        : escPosCapabilities as KoiEscPosCapabilities?,
     characteristicFilter: identical(characteristicFilter, _profileUnchanged)
         ? this.characteristicFilter
         : characteristicFilter as String?,
@@ -197,6 +241,82 @@ class KoiPrinterProfile {
     maxMtu: identical(maxMtu, _profileUnchanged) ? this.maxMtu : maxMtu as int?,
     delayProfile: delayProfile ?? this.delayProfile,
   );
+
+  static KoiEscPosCapabilities _parseEscPos(Map<String, dynamic> data) {
+    final slots = <KoiCodePage, int>{};
+    final slotData = data['codePageSlots'] as Map<String, dynamic>? ?? const {};
+    for (final MapEntry(key: page, value: slot) in slotData.entries) {
+      if (slot is! int || slot < 0 || slot > 255) {
+        throw const FormatException(
+          'profile.codePageSlots: ESC t slot must be in 0..255',
+        );
+      }
+      slots[KoiCodePage.values.byName(page)] = slot;
+    }
+    final widths = <int, KoiEscPosBarWidths>{};
+    final widthData =
+        data['barcodeWidths'] as Map<String, dynamic>? ?? const {};
+    for (final MapEntry(key: argument, :value) in widthData.entries) {
+      final n = int.tryParse(argument);
+      final bars = value as Map<String, dynamic>;
+      final narrow = bars['narrow'] as int;
+      final wide = bars['wide'] as int;
+      if (n == null || n < 0 || n > 255 || narrow <= 0 || wide < narrow) {
+        throw const FormatException(
+          'profile.barcodeWidths: invalid GS w argument or widths',
+        );
+      }
+      widths[n] = (narrow: narrow, wide: wide);
+    }
+    final imageModes = (data['imageModes'] as List?)?.cast<String>();
+    final cutModes = (data['cutModes'] as List?)?.cast<String>();
+    final maxImageWidth = data['maxImageWidthDots'] as int?;
+    final maxRows = data['maxRasterRows'] as int?;
+    final feed = data['cutFeedLines'] as int?;
+    if ((maxImageWidth ?? 1) <= 0 ||
+        (maxRows ?? 1) <= 0 ||
+        feed != null && (feed < 0 || feed > 255)) {
+      throw const FormatException(
+        'profile.escPosCapabilities: invalid image or feed limits',
+      );
+    }
+    return KoiEscPosCapabilities(
+      codePageSlots: Map.unmodifiable(slots),
+      barcodeWidths: Map.unmodifiable(widths),
+      imageModes: imageModes == null
+          ? null
+          : Set.unmodifiable(imageModes.map(KoiImageRenderMode.values.byName)),
+      cutModes: cutModes == null
+          ? null
+          : Set.unmodifiable(cutModes.map(KoiCutMode.values.byName)),
+      maxImageWidthDots: maxImageWidth,
+      maxRasterRows: maxRows,
+      cutFeedLines: feed,
+      selectQrModel2: data['selectQrModel2'] as bool? ?? false,
+    );
+  }
+
+  static Map<String, Object?> _encodeEscPos(
+    KoiEscPosCapabilities capabilities,
+  ) => {
+    if (capabilities.codePageSlots.isNotEmpty)
+      'codePageSlots': {
+        for (final e in capabilities.codePageSlots.entries) e.key.name: e.value,
+      },
+    if (capabilities.barcodeWidths.isNotEmpty)
+      'barcodeWidths': {
+        for (final e in capabilities.barcodeWidths.entries)
+          '${e.key}': {'narrow': e.value.narrow, 'wide': e.value.wide},
+      },
+    if (capabilities.imageModes case final modes?)
+      'imageModes': modes.map((mode) => mode.name).toList(),
+    if (capabilities.cutModes case final modes?)
+      'cutModes': modes.map((mode) => mode.name).toList(),
+    'maxImageWidthDots': ?capabilities.maxImageWidthDots,
+    'maxRasterRows': ?capabilities.maxRasterRows,
+    'cutFeedLines': ?capabilities.cutFeedLines,
+    if (capabilities.selectQrModel2) 'selectQrModel2': true,
+  };
 
   static KoiQrRenderStrategy _parseStrategy(Object? value) {
     if (value == null) return KoiQrRenderStrategy.normal;

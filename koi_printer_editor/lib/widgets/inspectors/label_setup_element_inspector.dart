@@ -1,8 +1,9 @@
-import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
+import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
 import 'package:koi_printer_editor/widgets/utils/synced_text_field.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 class LabelSetupElementInspector
     extends ElementInspectorBuilder<KoiLabelSetupElement> {
@@ -12,88 +13,197 @@ class LabelSetupElementInspector
     String elementId,
     KoiLabelSetupElement element,
   ) {
+    final protocol = context.select<EditorState, KoiCommandProtocol>(
+      (state) => state.targetProtocol,
+    );
+    final tspl = protocol == KoiCommandProtocol.tspl;
+    final cpcl = protocol == KoiCommandProtocol.cpcl;
+    void change(KoiLabelSetupElement next) => update(context, elementId, next);
+    final codePages = <String, String>{
+      '': '默认（GBK）',
+      'ASCII': 'ASCII',
+      'GB18030': 'GB18030',
+      'UTF-8': 'UTF-8',
+      '850': 'CP850',
+      if (tspl) ...const {
+        '437': 'CP437',
+        '852': 'CP852',
+        '860': 'CP860',
+        '863': 'CP863',
+        '865': 'CP865',
+        '866': 'CP866',
+        '1252': 'Windows-1252',
+        '8859-1': 'ISO-8859-1',
+      },
+    };
+    final selectedPage = element.codepage ?? '';
+    codePages.putIfAbsent(selectedPage, () => selectedPage);
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
+        spacing: 12,
         children: [
           const Text(
             '纸张设置 (Setup)',
             style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
           ),
-          const SizedBox(height: 16),
-
           Row(
             children: [
               Expanded(
-                child: SyncedTextField(
-                  initialValue: element.widthMm.toString(),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
-                    labelText: '纸张宽度 (mm)',
-                    border: OutlineInputBorder(),
-                    isDense: true,
-                  ),
-                  onChanged: (val) {
-                    final width = int.tryParse(val);
-                    if (width != null) {
-                      update(
-                        context,
-                        elementId,
-                        element.copyWith(
-                          widthMm: width,
-                          heightMm: element.heightMm,
-                          speed: element.speed,
-                          density: element.density,
-                          gapMm: element.gapMm,
-                          dpi: element.dpi,
-                          referenceX: element.referenceX,
-                          referenceY: element.referenceY,
-                          codepage: element.codepage,
-                        ),
-                      );
-                    }
-                  },
+                child: _integer(
+                  '纸张宽度 (mm)',
+                  element.widthMm,
+                  (value) => change(element.copyWith(widthMm: value)),
                 ),
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: SyncedTextField(
-                  initialValue: element.heightMm.toString(),
-                  keyboardType: TextInputType.number,
-                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                  decoration: const InputDecoration(
-                    labelText: '纸张高度 (mm)',
-                    border: OutlineInputBorder(),
-                    isDense: true,
-                  ),
-                  onChanged: (val) {
-                    final height = int.tryParse(val);
-                    if (height != null) {
-                      update(
-                        context,
-                        elementId,
-                        element.copyWith(
-                          widthMm: element.widthMm,
-                          heightMm: height,
-                          speed: element.speed,
-                          density: element.density,
-                          gapMm: element.gapMm,
-                          dpi: element.dpi,
-                          referenceX: element.referenceX,
-                          referenceY: element.referenceY,
-                          codepage: element.codepage,
-                        ),
-                      );
-                    }
-                  },
+                child: _integer(
+                  '纸张高度 (mm)',
+                  element.heightMm,
+                  (value) => change(element.copyWith(heightMm: value)),
                 ),
               ),
             ],
           ),
+          _integer(
+            '打印分辨率 (DPI)',
+            element.dpi,
+            (value) => change(element.copyWith(dpi: value)),
+          ),
+          if (tspl)
+            _select(
+              '纸张类型',
+              element.paperType,
+              const {
+                KoiLabelPaperType.gap: '间隙纸',
+                KoiLabelPaperType.blackMark: '黑标纸',
+                KoiLabelPaperType.continuous: '连续纸',
+              },
+              (value) => change(element.copyWith(paperType: value)),
+            ),
+          if (tspl && element.paperType == KoiLabelPaperType.gap)
+            _integer(
+              '间隙 (mm)',
+              element.gapMm,
+              (value) => change(element.copyWith(gapMm: value)),
+            ),
+          if (tspl && element.paperType == KoiLabelPaperType.blackMark)
+            _integer(
+              '黑标高度 (mm)',
+              element.blackMarkMm,
+              (value) => change(element.copyWith(blackMarkMm: value)),
+            ),
+          if (!cpcl) ...[
+            _select(
+              '打印方向',
+              element.direction,
+              const {
+                KoiLabelDirection.forward: '正向',
+                KoiLabelDirection.backward: '反向',
+              },
+              (value) => change(element.copyWith(direction: value)),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: _integer(
+                    '原点 X (点)',
+                    element.referenceX,
+                    (value) => change(element.copyWith(referenceX: value)),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: _integer(
+                    '原点 Y (点)',
+                    element.referenceY,
+                    (value) => change(element.copyWith(referenceY: value)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+          if (tspl || cpcl) ...[
+            _select(
+              '字符代码页',
+              selectedPage,
+              codePages,
+              (value) => change(
+                element.copyWith(codepage: value.isEmpty ? null : value),
+              ),
+            ),
+            _number(
+              cpcl ? '速度等级 (0–5)' : '速度 (英寸/秒)',
+              element.speed?.toString().replaceFirst(RegExp(r'\.0$'), ''),
+              (text) {
+                if (text.endsWith('.')) return;
+                final speed = double.tryParse(text);
+                if (text.isEmpty || speed?.isFinite == true) {
+                  change(element.copyWith(speed: speed));
+                }
+              },
+              decimal: tspl,
+            ),
+            _number(
+              cpcl ? '浓度调整 (−100–200)' : '打印浓度 (0–15)',
+              element.density?.toString(),
+              (text) {
+                final density = int.tryParse(text);
+                if (text.isEmpty || density != null) {
+                  change(element.copyWith(density: density));
+                }
+              },
+              signed: cpcl,
+            ),
+          ],
         ],
       ),
     );
   }
+
+  Widget _integer(String label, int value, ValueChanged<int> onChanged) =>
+      _number(label, '$value', (text) {
+        final next = int.tryParse(text);
+        if (next != null) onChanged(next);
+      });
+
+  Widget _number(
+    String label,
+    String? initialValue,
+    ValueChanged<String> onChanged, {
+    bool decimal = false,
+    bool signed = false,
+  }) => SyncedTextField(
+    initialValue: initialValue,
+    keyboardType: TextInputType.numberWithOptions(
+      signed: signed,
+      decimal: decimal,
+    ),
+    decoration: InputDecoration(
+      labelText: label,
+      border: const OutlineInputBorder(),
+      isDense: true,
+    ),
+    onChanged: onChanged,
+  );
+
+  Widget _select<T>(
+    String label,
+    T value,
+    Map<T, String> choices,
+    ValueChanged<T> onChanged,
+  ) => DropdownButtonFormField<T>(
+    key: ValueKey((label, value)),
+    initialValue: value,
+    decoration: InputDecoration(labelText: label),
+    items: [
+      for (final item in choices.entries)
+        DropdownMenuItem(value: item.key, child: Text(item.value)),
+    ],
+    onChanged: (choice) {
+      if (choice != null) onChanged(choice);
+    },
+  );
 }
