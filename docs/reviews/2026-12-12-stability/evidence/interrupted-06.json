@@ -1,0 +1,42 @@
+{
+  "start": "2026-12-13T09:16:17.089655Z",
+  "last": "2026-12-13T09:19:54.861951Z",
+  "pid": 86277,
+  "failure": "Bad state: Missed scheduled dispatch for steady-56",
+  "lastJob": {
+    "utc": "2026-12-13T09:19:54.860765Z",
+    "pid": 86277,
+    "event": "job",
+    "id": "steady-56",
+    "submitted": 1,
+    "outputs": 1,
+    "outputBytes": 102,
+    "receipt": {
+      "protocolVersion": 1,
+      "requestId": "steady-56",
+      "status": "transferred",
+      "phase": "transferred",
+      "confirmationLevel": "transport",
+      "receiverId": "1eca08529c069563c3de93f2dfcb3eca",
+      "bytesSent": 102,
+      "mayHavePrinted": true,
+      "expiresAt": "2026-12-20T09:19:54.859527Z",
+      "diagnostics": []
+    },
+    "latencyUs": 3010
+  },
+  "lateDispatch": {
+    "utc": "2026-12-13T09:19:54.857751Z",
+    "pid": 86277,
+    "event": "dispatch",
+    "id": "steady-56",
+    "elapsedUs": 217756026,
+    "pending": 1
+  },
+  "beats": 12,
+  "saved": {
+    "rowsMatched": 57,
+    "sha256": "5e70d82288ba60dcf36b320b02a51981d0e54045de8745e0af5131d1a0400892"
+  },
+  "eventsSha256": "8a4508b811ef248ee15416db9237f7fa07633df7802ade8f98de5158de5f7e6d"
+}

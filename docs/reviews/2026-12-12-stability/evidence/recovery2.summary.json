@@ -1,0 +1,91 @@
+{
+  "mode": "recovery",
+  "start": "2026-12-12T17:09:54.103840Z",
+  "end": "2026-12-12T17:10:05.754902Z",
+  "pid": 67503,
+  "elapsedMs": 11651,
+  "checkedJobs": 3,
+  "cases": {
+    "terminal": {
+      "utc": "2026-12-12T17:09:58.108914Z",
+      "pid": 67503,
+      "event": "recovered",
+      "id": "crash-terminal",
+      "outputs": 1,
+      "outputBytes": 107,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-terminal",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "f0ffa6995676e48ba0e5bc87b5c91fed",
+        "bytesSent": 107,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T17:09:57.175349Z",
+        "diagnostics": []
+      }
+    },
+    "reserved": {
+      "utc": "2026-12-12T17:10:02.959562Z",
+      "pid": 67503,
+      "event": "recovered",
+      "id": "crash-reserved",
+      "outputs": 0,
+      "outputBytes": 0,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-reserved",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "2aabcc6bdd3cbaa62b4312c9b18b4a9b",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T17:10:02.947723Z",
+        "diagnostics": []
+      }
+    },
+    "progress": {
+      "utc": "2026-12-12T17:10:05.751959Z",
+      "pid": 67503,
+      "event": "recovered",
+      "id": "crash-progress",
+      "outputs": 1,
+      "outputBytes": 107,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-progress",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "89595d4536e22a2bbd5ac73c612aa2be",
+        "bytesSent": 107,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T17:10:05.725114Z",
+        "diagnostics": []
+      }
+    }
+  },
+  "drain": [],
+  "database": [],
+  "released": [],
+  "sqlite": {
+    "crash-terminal": {
+      "rowsMatched": 2,
+      "sha256": "87c209163ca536473fff26f98cafa2212f324290580c08d1039f4f87db439411"
+    },
+    "crash-reserved": {
+      "rowsMatched": 2,
+      "sha256": "1fbae67b9f0c12ebfd8835011bf124e13eb61d0fedfed3fcd1426b7285c121a2"
+    },
+    "crash-progress": {
+      "rowsMatched": 2,
+      "sha256": "6d934d6039ca39502392201142b2f58ac2e94b652b4a08a3a73aded878399a0a"
+    }
+  },
+  "eventsSha256": "8604ac1b9f5731257b254d2d7cc14805922fd37688918117879835bdc76d4f85"
+}

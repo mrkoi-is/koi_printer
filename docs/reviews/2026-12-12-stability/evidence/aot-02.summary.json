@@ -1,0 +1,208 @@
+{
+  "mode": "pilot",
+  "start": "2026-12-12T21:13:50.266382Z",
+  "end": "2026-12-12T21:14:22.128045Z",
+  "pid": 86536,
+  "elapsedMs": 31862,
+  "checkedJobs": 52,
+  "load": {
+    "batch": {
+      "utc": "2026-12-12T21:13:50.688315Z",
+      "pid": 86536,
+      "event": "batch",
+      "jobs": 30,
+      "width": 8,
+      "peak": 1
+    },
+    "retryBarrier": {
+      "utc": "2026-12-12T21:13:50.690371Z",
+      "pid": 86536,
+      "event": "retryBarrier",
+      "retries": 5,
+      "acceptedBeforeRelease": 5,
+      "submissions": 1
+    },
+    "retryResults": {
+      "utc": "2026-12-12T21:13:50.690982Z",
+      "pid": 86536,
+      "event": "retryResults",
+      "identical": 6
+    },
+    "reconnects": {
+      "utc": "2026-12-12T21:13:50.709316Z",
+      "pid": 86536,
+      "event": "reconnects",
+      "noAck": 3,
+      "noTerminal": 3
+    },
+    "cycles": {
+      "utc": "2026-12-12T21:13:50.711622Z",
+      "pid": 86536,
+      "event": "cycles",
+      "startedQueriedClosedAndRefused": 5
+    },
+    "history": {
+      "utc": "2026-12-12T21:13:52.121311Z",
+      "pid": 86536,
+      "event": "history",
+      "historical": 200,
+      "recent": 128,
+      "replayed": [
+        0,
+        100,
+        199
+      ],
+      "newSubmissions": 1,
+      "rejectedAt": 4096,
+      "verifiedPending": 4296,
+      "overflow": "unknown"
+    }
+  },
+  "continuous": {
+    "utc": "2026-12-12T21:14:22.127073Z",
+    "pid": 86536,
+    "event": "continuous",
+    "jobs": 15,
+    "elapsedMs": 30002,
+    "maxGapMs": 10001,
+    "start": "2026-12-12T21:13:52.124236Z",
+    "dispatches": 15,
+    "maxWallGapMs": 10001.217,
+    "maxDispatchDelayUs": 3678,
+    "maxPending": 3,
+    "maxLatencyUs": 4503973,
+    "heartbeats": 4,
+    "sampleJobs": 7,
+    "first": {
+      "medianUs": 2255,
+      "p95Us": 4503973
+    },
+    "last": {
+      "medianUs": 1860,
+      "p95Us": 1965
+    },
+    "all": {
+      "medianUs": 1887,
+      "p95Us": 4503973
+    },
+    "resources": {
+      "rssBytes": {
+        "min": 57622528,
+        "max": 58294272,
+        "start": 57622528,
+        "end": 58294272
+      },
+      "fds": {
+        "min": 37,
+        "max": 37,
+        "start": 37,
+        "end": 37
+      },
+      "tcpClients": {
+        "min": 1,
+        "max": 1,
+        "start": 1,
+        "end": 1
+      },
+      "wsClients": {
+        "min": 12,
+        "max": 12,
+        "start": 12,
+        "end": 12
+      },
+      "outstanding": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "inFlight": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "pending": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      }
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-12T21:13:50.711642Z",
+      "pid": 86536,
+      "event": "drain",
+      "test": "load",
+      "receiver": "b92ea1561c6284d275659b5eb5ef8e01",
+      "submissions": 37,
+      "outputs": 37,
+      "peak": 1,
+      "active": 0,
+      "cancels": 0
+    },
+    {
+      "utc": "2026-12-12T21:14:22.127545Z",
+      "pid": 86536,
+      "event": "drain",
+      "test": "continuous",
+      "receiver": "088523b4d42da4f9d3ae693b14cd14fa",
+      "submissions": 15,
+      "outputs": 15,
+      "peak": 3,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-12T21:13:50.711916Z",
+      "pid": 86536,
+      "event": "database",
+      "test": "load",
+      "rows": 37,
+      "pending": 0
+    },
+    {
+      "utc": "2026-12-12T21:14:22.128022Z",
+      "pid": 86536,
+      "event": "database",
+      "test": "continuous",
+      "rows": 15,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-12T21:13:50.711779Z",
+      "pid": 86536,
+      "event": "released",
+      "test": "load",
+      "tcpClients": 0
+    },
+    {
+      "utc": "2026-12-12T21:14:22.127772Z",
+      "pid": 86536,
+      "event": "released",
+      "test": "continuous",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "history": {
+      "rowsMatched": 4297,
+      "sha256": "c9f1c855d4fcb950d9e6a42cf8009c410f5e71bf8664a49085e4811025545cd6"
+    },
+    "load": {
+      "rowsMatched": 37,
+      "sha256": "d8d523f07bd4bf479c1256cb04b2cf93720a8883dc3996d04e9d6153d5bddc2d"
+    },
+    "continuous": {
+      "rowsMatched": 15,
+      "sha256": "bead0cd5ca53b5538190e5b8ce75a786fdef1b7ccc10605ddf6543b026037ea1"
+    }
+  },
+  "eventsSha256": "348fd35c9ced307a99fc469eb379984cb68d94304801c3fd18fae594c971f926"
+}

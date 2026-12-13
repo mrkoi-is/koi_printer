@@ -1,0 +1,11 @@
+{
+  "start": "2026-12-13T10:04:28.763529Z",
+  "pid": 24624,
+  "failure": "FileSystemException: Directory listing failed, path = '/dev/fd/36' (OS Error: Bad file descriptor, errno = 9)",
+  "last": "2026-12-13T11:00:01.639149Z",
+  "saved": {
+    "rowsMatched": 1665,
+    "sha256": "5f8604d828b8d738a8f26e98bd71ec9311df8443cbac0cba27688458d400906f"
+  },
+  "eventsSha256": "b068c3c6798914b87c6342d8ef51937b4bcfa57b73aeea2fe26305fa6aba7398"
+}

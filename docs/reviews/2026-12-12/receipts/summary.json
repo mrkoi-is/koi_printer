@@ -1,0 +1,397 @@
+[
+  {
+    "historical": 16,
+    "operation": "hit",
+    "failures": 0,
+    "json": {
+      "p50_us": 1507.5,
+      "p95_us": 3643
+    },
+    "sqlite": {
+      "p50_us": 121.0,
+      "p95_us": 429
+    },
+    "reduction_pct": 88.224
+  },
+  {
+    "historical": 16,
+    "operation": "progress",
+    "failures": 0,
+    "json": {
+      "p50_us": 4741.5,
+      "p95_us": 10238
+    },
+    "sqlite": {
+      "p50_us": 825.0,
+      "p95_us": 1665
+    },
+    "reduction_pct": 83.737
+  },
+  {
+    "historical": 16,
+    "operation": "terminal",
+    "failures": 0,
+    "json": {
+      "p50_us": 4703.5,
+      "p95_us": 13436
+    },
+    "sqlite": {
+      "p50_us": 862.0,
+      "p95_us": 1826
+    },
+    "reduction_pct": 86.41
+  },
+  {
+    "historical": 16,
+    "operation": "miss",
+    "failures": 0,
+    "json": {
+      "p50_us": 2554,
+      "p95_us": 9508
+    },
+    "sqlite": {
+      "p50_us": 53,
+      "p95_us": 96
+    },
+    "reduction_pct": 98.99
+  },
+  {
+    "historical": 16,
+    "operation": "reserve",
+    "failures": 0,
+    "json": {
+      "p50_us": 5672,
+      "p95_us": 6050
+    },
+    "sqlite": {
+      "p50_us": 1304,
+      "p95_us": 1670
+    },
+    "reduction_pct": 72.397
+  },
+  {
+    "historical": 16,
+    "operation": "open",
+    "failures": 0,
+    "json": {
+      "p50_us": 1557,
+      "p95_us": 1765
+    },
+    "sqlite": {
+      "p50_us": 791,
+      "p95_us": 1553
+    },
+    "reduction_pct": 12.011
+  },
+  {
+    "historical": 16,
+    "operation": "contended",
+    "failures": 0,
+    "json": {
+      "p50_us": 5793,
+      "p95_us": 7668
+    },
+    "sqlite": {
+      "p50_us": 1750,
+      "p95_us": 2238
+    },
+    "reduction_pct": 70.814
+  },
+  {
+    "historical": 1024,
+    "operation": "hit",
+    "failures": 0,
+    "json": {
+      "p50_us": 12561.0,
+      "p95_us": 33068
+    },
+    "sqlite": {
+      "p50_us": 63.0,
+      "p95_us": 231
+    },
+    "reduction_pct": 99.301
+  },
+  {
+    "historical": 1024,
+    "operation": "progress",
+    "failures": 0,
+    "json": {
+      "p50_us": 29336.5,
+      "p95_us": 83039
+    },
+    "sqlite": {
+      "p50_us": 674.0,
+      "p95_us": 1175
+    },
+    "reduction_pct": 98.585
+  },
+  {
+    "historical": 1024,
+    "operation": "terminal",
+    "failures": 0,
+    "json": {
+      "p50_us": 34228.0,
+      "p95_us": 78565
+    },
+    "sqlite": {
+      "p50_us": 794.5,
+      "p95_us": 1575
+    },
+    "reduction_pct": 97.995
+  },
+  {
+    "historical": 1024,
+    "operation": "miss",
+    "failures": 0,
+    "json": {
+      "p50_us": 11133,
+      "p95_us": 24891
+    },
+    "sqlite": {
+      "p50_us": 33,
+      "p95_us": 56
+    },
+    "reduction_pct": 99.775
+  },
+  {
+    "historical": 1024,
+    "operation": "reserve",
+    "failures": 0,
+    "json": {
+      "p50_us": 56477,
+      "p95_us": 113603
+    },
+    "sqlite": {
+      "p50_us": 1003,
+      "p95_us": 1280
+    },
+    "reduction_pct": 98.873
+  },
+  {
+    "historical": 1024,
+    "operation": "open",
+    "failures": 0,
+    "json": {
+      "p50_us": 16185,
+      "p95_us": 45306
+    },
+    "sqlite": {
+      "p50_us": 739,
+      "p95_us": 784
+    },
+    "reduction_pct": 98.27
+  },
+  {
+    "historical": 1024,
+    "operation": "contended",
+    "failures": 0,
+    "json": {
+      "p50_us": 54063,
+      "p95_us": 95221
+    },
+    "sqlite": {
+      "p50_us": 1611,
+      "p95_us": 3746
+    },
+    "reduction_pct": 96.066
+  },
+  {
+    "historical": 4096,
+    "operation": "hit",
+    "failures": 0,
+    "json": {
+      "p50_us": 90036.0,
+      "p95_us": 223645
+    },
+    "sqlite": {
+      "p50_us": 66.0,
+      "p95_us": 301
+    },
+    "reduction_pct": 99.865
+  },
+  {
+    "historical": 4096,
+    "operation": "progress",
+    "failures": 0,
+    "json": {
+      "p50_us": 130448.0,
+      "p95_us": 308935
+    },
+    "sqlite": {
+      "p50_us": 622.0,
+      "p95_us": 1296
+    },
+    "reduction_pct": 99.58
+  },
+  {
+    "historical": 4096,
+    "operation": "terminal",
+    "failures": 0,
+    "json": {
+      "p50_us": 155932.5,
+      "p95_us": 345701
+    },
+    "sqlite": {
+      "p50_us": 664.0,
+      "p95_us": 1406
+    },
+    "reduction_pct": 99.593
+  },
+  {
+    "historical": 4096,
+    "operation": "miss",
+    "failures": 0,
+    "json": {
+      "p50_us": 80093,
+      "p95_us": 134557
+    },
+    "sqlite": {
+      "p50_us": 35,
+      "p95_us": 136
+    },
+    "reduction_pct": 99.899
+  },
+  {
+    "historical": 4096,
+    "operation": "reserve",
+    "failures": 0,
+    "json": {
+      "p50_us": 126955,
+      "p95_us": 162511
+    },
+    "sqlite": {
+      "p50_us": 1167,
+      "p95_us": 1716
+    },
+    "reduction_pct": 98.944
+  },
+  {
+    "historical": 4096,
+    "operation": "open",
+    "failures": 0,
+    "json": {
+      "p50_us": 55335,
+      "p95_us": 77299
+    },
+    "sqlite": {
+      "p50_us": 524,
+      "p95_us": 721
+    },
+    "reduction_pct": 99.067
+  },
+  {
+    "historical": 4096,
+    "operation": "contended",
+    "failures": 0,
+    "json": {
+      "p50_us": 159407,
+      "p95_us": 200889
+    },
+    "sqlite": {
+      "p50_us": 1512,
+      "p95_us": 2404
+    },
+    "reduction_pct": 98.803
+  },
+  {
+    "historical": 8192,
+    "operation": "hit",
+    "failures": 0,
+    "json": {
+      "p50_us": 92154.0,
+      "p95_us": 152909
+    },
+    "sqlite": {
+      "p50_us": 122.0,
+      "p95_us": 312
+    },
+    "reduction_pct": 99.796,
+    "pass": true
+  },
+  {
+    "historical": 8192,
+    "operation": "progress",
+    "failures": 0,
+    "json": {
+      "p50_us": 162814.0,
+      "p95_us": 223257
+    },
+    "sqlite": {
+      "p50_us": 579.0,
+      "p95_us": 1308
+    },
+    "reduction_pct": 99.414,
+    "pass": true
+  },
+  {
+    "historical": 8192,
+    "operation": "terminal",
+    "failures": 0,
+    "json": {
+      "p50_us": 170319.5,
+      "p95_us": 227809
+    },
+    "sqlite": {
+      "p50_us": 700.0,
+      "p95_us": 1194
+    },
+    "reduction_pct": 99.476,
+    "pass": true
+  },
+  {
+    "historical": 8192,
+    "operation": "miss",
+    "failures": 0,
+    "json": {
+      "p50_us": 99303,
+      "p95_us": 114295
+    },
+    "sqlite": {
+      "p50_us": 29,
+      "p95_us": 51
+    },
+    "reduction_pct": 99.955
+  },
+  {
+    "historical": 8192,
+    "operation": "reserve",
+    "failures": 0,
+    "json": {
+      "p50_us": 162399,
+      "p95_us": 233026
+    },
+    "sqlite": {
+      "p50_us": 833,
+      "p95_us": 1276
+    },
+    "reduction_pct": 99.452
+  },
+  {
+    "historical": 8192,
+    "operation": "open",
+    "failures": 0,
+    "json": {
+      "p50_us": 84955,
+      "p95_us": 99872
+    },
+    "sqlite": {
+      "p50_us": 689,
+      "p95_us": 734
+    },
+    "reduction_pct": 99.265
+  },
+  {
+    "historical": 8192,
+    "operation": "contended",
+    "failures": 0,
+    "json": {
+      "p50_us": 222934,
+      "p95_us": 233143
+    },
+    "sqlite": {
+      "p50_us": 1517,
+      "p95_us": 3125
+    },
+    "reduction_pct": 98.66
+  }
+]

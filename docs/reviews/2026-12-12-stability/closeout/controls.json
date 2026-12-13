@@ -1,0 +1,25 @@
+{
+  "persistent": {
+    "exitCode": 2,
+    "terminal": "incomplete",
+    "error": null,
+    "jobs": 5,
+    "pending": 0,
+    "codes": [
+      2,
+      2
+    ]
+  },
+  "status": {
+    "exitCode": 255,
+    "terminal": "fail",
+    "error": "Bad state: Status mismatch for steady-0",
+    "jobs": 0
+  },
+  "send": {
+    "exitCode": 255,
+    "terminal": "fail",
+    "error": "SocketException: Injected send error",
+    "jobs": 0
+  }
+}

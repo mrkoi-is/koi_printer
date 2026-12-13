@@ -1,0 +1,26 @@
+{
+  "persistent": [
+    2,
+    "incomplete"
+  ],
+  "falsePass": [
+    1,
+    "ValueError: Sampling verdict mismatch"
+  ],
+  "tail": [
+    2,
+    "incomplete"
+  ],
+  "badReceipt": [
+    1,
+    "ValueError: Invalid job print-0"
+  ],
+  "hiddenError": [
+    1,
+    "ValueError: Invalid descriptor count or missing injection at heartbeat 1"
+  ],
+  "failure": [
+    1,
+    "ValueError: Spliced results"
+  ]
+}

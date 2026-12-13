@@ -1,0 +1,348 @@
+{
+  "platform": "android",
+  "receiver": "cb46dac2ab55224d7645b07371e42c66",
+  "results": [
+    {
+      "id": "android-transferred",
+      "before": 2059,
+      "after": 2619,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "android-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 113,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:36.811689Z",
+        "diagnostics": []
+      },
+      "delivered": [
+        {
+          "protocolVersion": 1,
+          "requestId": "android-transferred",
+          "status": "accepted",
+          "phase": "accepted",
+          "confirmationLevel": "none",
+          "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+          "targetId": "zpl:zpl_203_tcp",
+          "bytesSent": 0,
+          "mayHavePrinted": false,
+          "expiresAt": "2026-12-19T21:04:36.606926Z",
+          "diagnostics": []
+        }
+      ],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "android-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 113,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:36.811689Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "android-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 113,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:36.811689Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "android-transferred",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 1,
+      "completeJobs": 1,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "android-fresh0",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 108,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:45.283857Z",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "android-accepted",
+      "before": 2619,
+      "after": 2912,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "android-accepted",
+        "status": "accepted",
+        "phase": "accepted",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": false,
+        "expiresAt": "2026-12-19T21:04:45.308993Z",
+        "diagnostics": []
+      },
+      "delivered": [],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "android-accepted",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:45.308993Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "android-accepted",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:45.308993Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "android-accepted",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 0,
+      "completeJobs": 0,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "android-fresh1",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 108,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:53.426677Z",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "android-transmitting",
+      "before": 2912,
+      "after": 3416,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "android-transmitting",
+        "status": "accepted",
+        "phase": "transmitting",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 114,
+        "mayHavePrinted": false,
+        "expiresAt": "2026-12-19T21:04:53.519656Z",
+        "diagnostics": []
+      },
+      "delivered": [
+        {
+          "protocolVersion": 1,
+          "requestId": "android-transmitting",
+          "status": "accepted",
+          "phase": "accepted",
+          "confirmationLevel": "none",
+          "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+          "targetId": "zpl:zpl_203_tcp",
+          "bytesSent": 0,
+          "mayHavePrinted": false,
+          "expiresAt": "2026-12-19T21:04:53.519656Z",
+          "diagnostics": []
+        }
+      ],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "android-transmitting",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 114,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:53.519656Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "android-transmitting",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 114,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:04:53.519656Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "android-transmitting",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 1,
+      "completeJobs": 1,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "android-fresh2",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "cb46dac2ab55224d7645b07371e42c66",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 108,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:05:02.313568Z",
+        "diagnostics": []
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "android-transferred",
+      "bytes": 113,
+      "sha256": "ceaada61698a0082745e276c5b3ac2846cba96b2812191f13ca5c6b6243d40bd"
+    },
+    {
+      "id": "android-fresh0",
+      "bytes": 108,
+      "sha256": "b40758f2644a37e12852d16c719712d660d2451d422ea878df09eab6aeb386e8"
+    },
+    {
+      "id": "android-fresh1",
+      "bytes": 108,
+      "sha256": "7a34bdb60071ea65c9f23580a5a6956fc197a63b903ec00a1fa57555b958050d"
+    },
+    {
+      "id": "android-transmitting",
+      "bytes": 114,
+      "sha256": "17e7bd8dc5a28104f9327737444df45e7ba45384352621457e68849a54b50379"
+    },
+    {
+      "id": "android-fresh2",
+      "bytes": 108,
+      "sha256": "9600166269b3e66d4d1cf1c8f7ee84e8403f43a40d8d98c89b5640e9f2563f12"
+    }
+  ],
+  "submits": {
+    "android-transferred": 1,
+    "android-fresh0": 1,
+    "android-fresh1": 1,
+    "android-transmitting": 1,
+    "android-fresh2": 1
+  },
+  "pids": [
+    2059,
+    2619,
+    2912,
+    3416
+  ],
+  "os": "sdk_gphone64_arm64-userdebug 15 AE3A.240806.043 12960925 dev-keys",
+  "frames": {
+    "print": 12,
+    "status": 3
+  },
+  "start": "2026-12-12T21:04:22.673Z",
+  "end": "2026-12-12T21:05:03.321Z",
+  "eventsSha256": "396639538d116d47d1878fe7a441adcbfb77fcea27a1e11b46b86a4f06d425a3",
+  "matchingInputs": 293,
+  "binary": {
+    "apk": "8fc396cda1349f3eac80ec7e270bfdae48c4932c4e8f2b363cac0cf210ce99b0",
+    "artifacts": {
+      "version": 3,
+      "artifactType": {
+        "type": "APK",
+        "kind": "Directory"
+      },
+      "applicationId": "com.example.koi_printer_example",
+      "variantName": "debug",
+      "elements": [
+        {
+          "type": "SINGLE",
+          "filters": [],
+          "attributes": [],
+          "versionCode": 1,
+          "versionName": "1.0.0",
+          "outputFile": "app-debug.apk"
+        }
+      ],
+      "elementType": "File",
+      "minSdkVersionForDexing": 24
+    },
+    "nativeAssets": {
+      "format-version": [
+        1,
+        0,
+        0
+      ],
+      "native-assets": {
+        "android_arm64": {
+          "package:sqlite3/src/ffi/libsqlite3.g.dart": [
+            "absolute",
+            "libsqlite3.so"
+          ]
+        }
+      }
+    },
+    "lib/arm64-v8a/libsqlite3.so": "4d586f7b1920f226030b1c93e9bc8cb7986813c3e7bea28f71fa8873299d7b3d"
+  },
+  "databases": {
+    "after-android-accepted.sqlite3": "fc4fdcb00f3290247548e204d7f7cf6c01959369a593847ef219c6cc2842f6ca",
+    "after-android-fresh2.sqlite3": "76e87c8fcbc973f93b60b15f3eb03904f98ec2f882cd72d83ce2ce89d4724efb",
+    "after-android-transferred.sqlite3": "ea3ed8737d3b4f9cbb67be0c115e20f04d4a52d4b9a6607372e7a4bc15f74aaf",
+    "after-android-transmitting.sqlite3": "7a18ffab9183823cc7fdc7430a3e0575209c92e9bbff51c0c67a66d93106eeb1"
+  }
+}

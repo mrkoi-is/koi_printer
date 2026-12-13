@@ -1,0 +1,94 @@
+{
+  "start": "2026-12-12T21:02:44.825Z",
+  "passed": [
+    "close before send and during WebSocket upgrade, zero frames",
+    "close after print without ACK, original ID kept, zero cancel",
+    "two pre-opened tabs, pending ID cannot be overwritten",
+    "unbound job requires original host, missing lookup stays unbound",
+    "incomplete success reply cannot clear the job",
+    "an outstanding lookup cannot clear a job bound to another receiver",
+    "reload, stop lookup, retry status with bound identity and resolve",
+    "without Web Locks, a stale tab reloads the latest pending job",
+    "close after ACK, wrong receiver cannot clear job after reload",
+    "disconnect and unknown result stay pending, manual confirmation sends nothing",
+    "offline editor and proofing dialog requested no external assets"
+  ],
+  "blocked": [],
+  "errors": [],
+  "origin": "http://127.0.0.1:54444",
+  "browser": "149.0.7827.55",
+  "node": "v22.18.0",
+  "packages": {
+    "express": "5.3.0",
+    "playwright": "1.65.1",
+    "ws": "8.23.0"
+  },
+  "editor": {
+    "app_name": "koi_printer_editor",
+    "version": "0.3.0",
+    "package_name": "koi_printer_editor"
+  },
+  "sha256": {
+    "tool/web_stability/run.cjs": "2d2bc52a0b8eb414cfc14138b19de16e86ddd03263a3bd72a4a2a87cae32d5c6",
+    "tool/web_stability/fixture.cjs": "79adbdec88385240e18a5a87244673fdaca393b153bb944d53511d5939342057",
+    "tool/web_stability/package-lock.json": "b1b271a8c43986be2d41dbc2c3683bf13022b980d810c382e3f5c0146e9c9a3d",
+    "pubspec.lock": "f8550e418f955599a20142c122d2fc383bd5429e46dc5ac781935e97065b1c58",
+    "koi_printer_editor/build/web/main.dart.js": "b1ea16f3b78eec60d97bcd66f062549ee37a3c77c5d3c77e89ff404e9383f7c2",
+    "koi_printer_editor/build/web/flutter_bootstrap.js": "e087724ccf9abea9ed35594f0ff39babb74f56d71e7177a3b8810b4aa0050000",
+    "koi_printer_editor/build/web/assets/FontManifest.json": "068a94af3bdbe2c8724f6f5a126fb335851427d2ac6feb35c02ec5e33c563d84"
+  },
+  "result": "passed",
+  "end": "2026-12-12T21:02:56.669Z",
+  "frames": [
+    [
+      "print",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      null
+    ],
+    [
+      "status",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      null
+    ],
+    [
+      "status",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      null
+    ],
+    [
+      "status",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      null
+    ],
+    [
+      "status",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      null
+    ],
+    [
+      "status",
+      "proof_bf81b7a5aaf9fdb4ee1b343f7b5ccb5e",
+      "receiver-A"
+    ],
+    [
+      "print",
+      "proof_bf10430179566325d84db7c836b5ec41",
+      null
+    ],
+    [
+      "status",
+      "proof_bf10430179566325d84db7c836b5ec41",
+      "receiver-A"
+    ],
+    [
+      "status",
+      "proof_bf10430179566325d84db7c836b5ec41",
+      "receiver-A"
+    ],
+    [
+      "status",
+      "proof_bf10430179566325d84db7c836b5ec41",
+      "receiver-A"
+    ]
+  ]
+}

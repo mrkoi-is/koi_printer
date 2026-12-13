@@ -1,0 +1,289 @@
+[
+  {
+    "name": "dependencies",
+    "exitCode": 0,
+    "elapsedSeconds": 1.457,
+    "log": "build/quality/stability-1212/final-02/regression/dependencies.log",
+    "finishedUtc": "2026-12-12T20:49:34.339773+00:00"
+  },
+  {
+    "name": "coverage-inventory",
+    "exitCode": 0,
+    "elapsedSeconds": 0.956,
+    "log": "build/quality/stability-1212/final-02/regression/coverage-inventory.log",
+    "finishedUtc": "2026-12-12T20:49:35.297010+00:00"
+  },
+  {
+    "name": "readme-examples",
+    "exitCode": 0,
+    "elapsedSeconds": 0.358,
+    "log": "build/quality/stability-1212/final-02/regression/readme-examples.log",
+    "finishedUtc": "2026-12-12T20:49:35.655618+00:00"
+  },
+  {
+    "name": "public-command-coverage",
+    "exitCode": 0,
+    "elapsedSeconds": 1.692,
+    "log": "build/quality/stability-1212/final-02/regression/public-command-coverage.log",
+    "finishedUtc": "2026-12-12T20:49:37.348037+00:00"
+  },
+  {
+    "name": "format",
+    "exitCode": 0,
+    "elapsedSeconds": 0.914,
+    "log": "build/quality/stability-1212/final-02/regression/format.log",
+    "finishedUtc": "2026-12-12T20:49:38.262068+00:00"
+  },
+  {
+    "name": "analyze",
+    "exitCode": 0,
+    "elapsedSeconds": 4.282,
+    "log": "build/quality/stability-1212/final-02/regression/analyze.log",
+    "finishedUtc": "2026-12-12T20:49:42.544381+00:00"
+  },
+  {
+    "name": "analyze-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 2.1,
+    "log": "build/quality/stability-1212/final-02/regression/analyze-sdk-example.log",
+    "finishedUtc": "2026-12-12T20:49:44.645811+00:00"
+  },
+  {
+    "name": "analyze-other-examples",
+    "exitCode": 0,
+    "elapsedSeconds": 3.08,
+    "log": "build/quality/stability-1212/final-02/regression/analyze-other-examples.log",
+    "finishedUtc": "2026-12-12T20:49:47.726834+00:00"
+  },
+  {
+    "name": "coverage-gate-contract",
+    "exitCode": 0,
+    "elapsedSeconds": 0.349,
+    "log": "build/quality/stability-1212/final-02/regression/coverage-gate-contract.log",
+    "finishedUtc": "2026-12-12T20:49:48.076666+00:00"
+  },
+  {
+    "name": "stability-verifier-contract",
+    "exitCode": 0,
+    "elapsedSeconds": 0.081,
+    "log": "build/quality/stability-1212/final-02/regression/stability-verifier-contract.log",
+    "finishedUtc": "2026-12-12T20:49:48.157505+00:00"
+  },
+  {
+    "name": "run1-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 39.944,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_command.log",
+    "finishedUtc": "2026-12-12T20:50:28.145546+00:00"
+  },
+  {
+    "name": "run1-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 2.372,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_command-lcov.log",
+    "finishedUtc": "2026-12-12T20:50:30.518087+00:00"
+  },
+  {
+    "name": "run1-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.098,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_command-gate.log",
+    "finishedUtc": "2026-12-12T20:50:30.616371+00:00"
+  },
+  {
+    "name": "run1-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 49.655,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_connection.log",
+    "finishedUtc": "2026-12-12T20:51:20.279011+00:00"
+  },
+  {
+    "name": "run1-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.043,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_connection-gate.log",
+    "finishedUtc": "2026-12-12T20:51:20.322833+00:00"
+  },
+  {
+    "name": "run1-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 54.534,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer.log",
+    "finishedUtc": "2026-12-12T20:52:14.862651+00:00"
+  },
+  {
+    "name": "run1-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.052,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer-gate.log",
+    "finishedUtc": "2026-12-12T20:52:14.915558+00:00"
+  },
+  {
+    "name": "run1-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 80.335,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_editor.log",
+    "finishedUtc": "2026-12-12T20:53:35.257963+00:00"
+  },
+  {
+    "name": "run1-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.05,
+    "log": "build/quality/stability-1212/final-02/regression/run1-koi_printer_editor-gate.log",
+    "finishedUtc": "2026-12-12T20:53:35.308259+00:00"
+  },
+  {
+    "name": "run1-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 5.596,
+    "log": "build/quality/stability-1212/final-02/regression/run1-sdk-example.log",
+    "finishedUtc": "2026-12-12T20:53:40.904715+00:00"
+  },
+  {
+    "name": "run2-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 40.773,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_command.log",
+    "finishedUtc": "2026-12-12T20:54:21.728803+00:00"
+  },
+  {
+    "name": "run2-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 1.326,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_command-lcov.log",
+    "finishedUtc": "2026-12-12T20:54:23.054771+00:00"
+  },
+  {
+    "name": "run2-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.063,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_command-gate.log",
+    "finishedUtc": "2026-12-12T20:54:23.117760+00:00"
+  },
+  {
+    "name": "run2-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 49.653,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_connection.log",
+    "finishedUtc": "2026-12-12T20:55:12.772635+00:00"
+  },
+  {
+    "name": "run2-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.064,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_connection-gate.log",
+    "finishedUtc": "2026-12-12T20:55:12.837341+00:00"
+  },
+  {
+    "name": "run2-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 62.414,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer.log",
+    "finishedUtc": "2026-12-12T20:56:15.261078+00:00"
+  },
+  {
+    "name": "run2-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.08,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer-gate.log",
+    "finishedUtc": "2026-12-12T20:56:15.342598+00:00"
+  },
+  {
+    "name": "run2-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 101.243,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_editor.log",
+    "finishedUtc": "2026-12-12T20:57:56.597208+00:00"
+  },
+  {
+    "name": "run2-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.057,
+    "log": "build/quality/stability-1212/final-02/regression/run2-koi_printer_editor-gate.log",
+    "finishedUtc": "2026-12-12T20:57:56.655455+00:00"
+  },
+  {
+    "name": "run2-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 6.027,
+    "log": "build/quality/stability-1212/final-02/regression/run2-sdk-example.log",
+    "finishedUtc": "2026-12-12T20:58:02.683620+00:00"
+  },
+  {
+    "name": "run3-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 39.471,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_command.log",
+    "finishedUtc": "2026-12-12T20:58:42.216010+00:00"
+  },
+  {
+    "name": "run3-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 2.352,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_command-lcov.log",
+    "finishedUtc": "2026-12-12T20:58:44.568285+00:00"
+  },
+  {
+    "name": "run3-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.056,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_command-gate.log",
+    "finishedUtc": "2026-12-12T20:58:44.624955+00:00"
+  },
+  {
+    "name": "run3-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 49.302,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_connection.log",
+    "finishedUtc": "2026-12-12T20:59:33.929567+00:00"
+  },
+  {
+    "name": "run3-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.038,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_connection-gate.log",
+    "finishedUtc": "2026-12-12T20:59:33.968208+00:00"
+  },
+  {
+    "name": "run3-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 53.061,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer.log",
+    "finishedUtc": "2026-12-12T21:00:27.031026+00:00"
+  },
+  {
+    "name": "run3-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.041,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer-gate.log",
+    "finishedUtc": "2026-12-12T21:00:27.073260+00:00"
+  },
+  {
+    "name": "run3-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 85.579,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_editor.log",
+    "finishedUtc": "2026-12-12T21:01:52.655481+00:00"
+  },
+  {
+    "name": "run3-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.05,
+    "log": "build/quality/stability-1212/final-02/regression/run3-koi_printer_editor-gate.log",
+    "finishedUtc": "2026-12-12T21:01:52.707237+00:00"
+  },
+  {
+    "name": "run3-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 6.006,
+    "log": "build/quality/stability-1212/final-02/regression/run3-sdk-example.log",
+    "finishedUtc": "2026-12-12T21:01:58.714066+00:00"
+  },
+  {
+    "name": "editor-web",
+    "exitCode": 0,
+    "elapsedSeconds": 23.858,
+    "log": "build/quality/stability-1212/final-02/regression/editor-web.log",
+    "finishedUtc": "2026-12-12T21:02:22.623678+00:00"
+  }
+]

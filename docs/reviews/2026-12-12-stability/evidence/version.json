@@ -1,0 +1,172 @@
+{
+  "revision": "35d3926bbac8b9b2ae3c2ea2de21836e6254cf12",
+  "worktree": "modified",
+  "inputs": 570,
+  "sha256": "3b70eee214a6d06db5f3c17fba9669b217b5eab74d0f0921079db047687a36e3",
+  "flutter": "3.50.1",
+  "dart": "3.14.0",
+  "lockSha256": "f8550e418f955599a20142c122d2fc383bd5429e46dc5ac781935e97065b1c58",
+  "matchingRegressionInputs": 364,
+  "regression": {
+    "koi_printer_command": [
+      {
+        "run": 1,
+        "passed": 635,
+        "logSha256": "3e0b3a051637d6e168a02f6e19c9aaa171cbf6b4e86e663c8aae50eb7425101f",
+        "lines": {
+          "hit": 11013,
+          "total": 11015,
+          "percent": 99.98184294144349
+        },
+        "branches": {
+          "hit": 3670,
+          "total": 3675,
+          "percent": 99.8639455782313
+        }
+      },
+      {
+        "run": 2,
+        "passed": 635,
+        "logSha256": "1312233320bccb772e1002ee6f6a406e6d70d50ba24a4c66c2cd1e63e8e2739d",
+        "lines": {
+          "hit": 11013,
+          "total": 11015,
+          "percent": 99.98184294144349
+        },
+        "branches": {
+          "hit": 3670,
+          "total": 3675,
+          "percent": 99.8639455782313
+        }
+      },
+      {
+        "run": 3,
+        "passed": 635,
+        "logSha256": "cfd67065e082119b6f7857246b04a992dfc92b11260059c2665470e843748df4",
+        "lines": {
+          "hit": 11013,
+          "total": 11015,
+          "percent": 99.98184294144349
+        },
+        "branches": {
+          "hit": 3670,
+          "total": 3675,
+          "percent": 99.8639455782313
+        }
+      }
+    ],
+    "koi_printer_connection": [
+      {
+        "run": 1,
+        "passed": 190,
+        "logSha256": "deb29fe7db800b3676eb409f6abd7c3a5bee6a8ae05b76172c71317de98266ad",
+        "lines": {
+          "hit": 1738,
+          "total": 1815,
+          "percent": 95.75757575757575
+        }
+      },
+      {
+        "run": 2,
+        "passed": 190,
+        "logSha256": "a689741baea97471866c6023fcb0de7f0402a8c0463a7cc6c651ee739647c19d",
+        "lines": {
+          "hit": 1738,
+          "total": 1815,
+          "percent": 95.75757575757575
+        }
+      },
+      {
+        "run": 3,
+        "passed": 190,
+        "logSha256": "e64a113ece91b3d85c31d99727a58dfb8d56989ef22d02196275369b4be937f1",
+        "lines": {
+          "hit": 1738,
+          "total": 1815,
+          "percent": 95.75757575757575
+        }
+      }
+    ],
+    "koi_printer": [
+      {
+        "run": 1,
+        "passed": 380,
+        "logSha256": "87e0fa8814645fc35952c2c6b001976c7f89443c1b4b7af26b8345b339a24e89",
+        "lines": {
+          "hit": 3017,
+          "total": 3239,
+          "percent": 93.14603272615004
+        }
+      },
+      {
+        "run": 2,
+        "passed": 380,
+        "logSha256": "504c5bc7a2a22029756d0d4db42872ff0d14788bbc9792c54af312e299fca019",
+        "lines": {
+          "hit": 3017,
+          "total": 3239,
+          "percent": 93.14603272615004
+        }
+      },
+      {
+        "run": 3,
+        "passed": 380,
+        "logSha256": "2aca8a338401346843653d8fb02f25def7295835e0a08b8e9e9adf2e00c8c7ca",
+        "lines": {
+          "hit": 3017,
+          "total": 3239,
+          "percent": 93.14603272615004
+        }
+      }
+    ],
+    "koi_printer_editor": [
+      {
+        "run": 1,
+        "passed": 239,
+        "logSha256": "a4eaf1dbdfc0d35462dc3c1fca63426403688adf88fa5d476860a0f98e521827",
+        "lines": {
+          "hit": 2981,
+          "total": 3176,
+          "percent": 93.86020151133502
+        }
+      },
+      {
+        "run": 2,
+        "passed": 239,
+        "logSha256": "f03063f22fe84c76f6abd38967a4d0d02c8a6f08e47f04395d15680adf289c78",
+        "lines": {
+          "hit": 2981,
+          "total": 3176,
+          "percent": 93.86020151133502
+        }
+      },
+      {
+        "run": 3,
+        "passed": 239,
+        "logSha256": "f12b803680e51d1a74c944f84c44688fea472b9b3da99e014c903674d7354ea4",
+        "lines": {
+          "hit": 2981,
+          "total": 3176,
+          "percent": 93.86020151133502
+        }
+      }
+    ],
+    "sdk-example": [
+      {
+        "run": 1,
+        "passed": 32,
+        "logSha256": "ae17dbbcb7dbf44ce661ffe40df6d8ef3ea4a729c7d8d19318b71ba73d78a12a"
+      },
+      {
+        "run": 2,
+        "passed": 32,
+        "logSha256": "b3793f7c5186c0ed17bcb6945642c4a7153114645c75b33a9a49acb3f563f337"
+      },
+      {
+        "run": 3,
+        "passed": 32,
+        "logSha256": "ae17dbbcb7dbf44ce661ffe40df6d8ef3ea4a729c7d8d19318b71ba73d78a12a"
+      }
+    ]
+  }
+}

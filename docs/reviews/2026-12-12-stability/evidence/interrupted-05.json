@@ -1,0 +1,42 @@
+{
+  "start": "2026-12-13T07:31:56.801266Z",
+  "last": "2026-12-13T09:15:19.988159Z",
+  "pid": 95248,
+  "failure": "Bad state: Missed scheduled dispatch for steady-3100",
+  "lastJob": {
+    "utc": "2026-12-13T09:15:19.955863Z",
+    "pid": 95248,
+    "event": "job",
+    "id": "steady-3100",
+    "submitted": 1,
+    "outputs": 1,
+    "outputBytes": 104,
+    "receipt": {
+      "protocolVersion": 1,
+      "requestId": "steady-3100",
+      "status": "transferred",
+      "phase": "transferred",
+      "confirmationLevel": "transport",
+      "receiverId": "319ec023d26c598c1147dae1168395e3",
+      "bytesSent": 104,
+      "mayHavePrinted": true,
+      "expiresAt": "2026-12-20T09:15:19.951645Z",
+      "diagnostics": []
+    },
+    "latencyUs": 162656
+  },
+  "lateDispatch": {
+    "utc": "2026-12-13T09:15:19.793205Z",
+    "pid": 95248,
+    "event": "dispatch",
+    "id": "steady-3100",
+    "elapsedUs": 6202979780,
+    "pending": 1
+  },
+  "beats": 621,
+  "saved": {
+    "rowsMatched": 3101,
+    "sha256": "df0c5c0c0cb375a2e6e870ad355f3623be5e162a1af52e47b7cf114f89065d53"
+  },
+  "eventsSha256": "72baff3f9fde32806e13ff97be7ddec575f2585185fc19630c492279f4a27475"
+}

@@ -1,0 +1,12 @@
+{"sources": 570, "sha256": "c0a20b88863a7d8f00babb5b716c50ed41f2c56bb6c7cb7ccf624c30e1dfba67"}
+Formatted 4 files (0 changed) in 0.02 seconds.
+Analyzing stability.dart, stability...
+No issues found!
+............
+----------------------------------------------------------------------
+Ran 12 tests in 0.022s
+
+OK
+255 ['steady-0', 'steady-1'] Bad state: Missed scheduled dispatch for steady-1
+{"sources": 570, "sha256": "c0a20b88863a7d8f00babb5b716c50ed41f2c56bb6c7cb7ccf624c30e1dfba67"}
+2026-12-13T06:31:22Z pilot passed

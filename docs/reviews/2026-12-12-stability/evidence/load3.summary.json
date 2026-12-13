@@ -1,0 +1,186 @@
+{
+  "mode": "pilot",
+  "start": "2026-12-12T17:09:12.922567Z",
+  "end": "2026-12-12T17:09:44.880337Z",
+  "pid": 66969,
+  "elapsedMs": 31958,
+  "checkedJobs": 52,
+  "load": {
+    "batch": {
+      "utc": "2026-12-12T17:09:13.374139Z",
+      "pid": 66969,
+      "event": "batch",
+      "jobs": 30,
+      "width": 8,
+      "peak": 8
+    },
+    "retryBarrier": {
+      "utc": "2026-12-12T17:09:13.381252Z",
+      "pid": 66969,
+      "event": "retryBarrier",
+      "retries": 5,
+      "acceptedBeforeRelease": 5,
+      "submissions": 1
+    },
+    "retryResults": {
+      "utc": "2026-12-12T17:09:13.382414Z",
+      "pid": 66969,
+      "event": "retryResults",
+      "identical": 6
+    },
+    "reconnects": {
+      "utc": "2026-12-12T17:09:13.409239Z",
+      "pid": 66969,
+      "event": "reconnects",
+      "noAck": 3,
+      "noTerminal": 3
+    },
+    "cycles": {
+      "utc": "2026-12-12T17:09:13.415786Z",
+      "pid": 66969,
+      "event": "cycles",
+      "startedQueriedClosedAndRefused": 5
+    },
+    "history": {
+      "utc": "2026-12-12T17:09:14.871362Z",
+      "pid": 66969,
+      "event": "history",
+      "historical": 200,
+      "recent": 128,
+      "replayed": [
+        0,
+        100,
+        199
+      ],
+      "newSubmissions": 1,
+      "rejectedAt": 4096,
+      "verifiedPending": 4296,
+      "overflow": "unknown"
+    }
+  },
+  "continuous": {
+    "utc": "2026-12-12T17:09:44.878389Z",
+    "pid": 66969,
+    "event": "continuous",
+    "jobs": 15,
+    "elapsedMs": 30004,
+    "maxGapMs": 10002,
+    "start": "2026-12-12T17:09:14.873864Z",
+    "heartbeats": 4,
+    "sampleJobs": 7,
+    "maxWallGapMs": 10003.089,
+    "first": {
+      "medianUs": 5477,
+      "p95Us": 5768
+    },
+    "last": {
+      "medianUs": 5305,
+      "p95Us": 5688
+    },
+    "all": {
+      "medianUs": 5344,
+      "p95Us": 5768
+    },
+    "resources": {
+      "rssBytes": {
+        "min": 480264192,
+        "max": 480296960,
+        "start": 480264192,
+        "end": 480296960
+      },
+      "fds": {
+        "min": 17,
+        "max": 17,
+        "start": 17,
+        "end": 17
+      },
+      "tcpClients": {
+        "min": 1,
+        "max": 1,
+        "start": 1,
+        "end": 1
+      },
+      "outstanding": {
+        "min": 0,
+        "max": 0,
+        "start": 0,
+        "end": 0
+      }
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-12T17:09:13.415865Z",
+      "pid": 66969,
+      "event": "drain",
+      "test": "load",
+      "receiver": "90891f2f151e4f398daed65ef46780e5",
+      "submissions": 37,
+      "outputs": 37,
+      "peak": 8,
+      "active": 0,
+      "cancels": 0
+    },
+    {
+      "utc": "2026-12-12T17:09:44.879108Z",
+      "pid": 66969,
+      "event": "drain",
+      "test": "continuous",
+      "receiver": "43e80b08a703b718d2424100231be85b",
+      "submissions": 15,
+      "outputs": 15,
+      "peak": 1,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-12T17:09:13.417222Z",
+      "pid": 66969,
+      "event": "database",
+      "test": "load",
+      "rows": 37,
+      "pending": 0
+    },
+    {
+      "utc": "2026-12-12T17:09:44.880243Z",
+      "pid": 66969,
+      "event": "database",
+      "test": "continuous",
+      "rows": 15,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-12T17:09:13.416947Z",
+      "pid": 66969,
+      "event": "released",
+      "test": "load",
+      "tcpClients": 0
+    },
+    {
+      "utc": "2026-12-12T17:09:44.879614Z",
+      "pid": 66969,
+      "event": "released",
+      "test": "continuous",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "history": {
+      "rowsMatched": 4297,
+      "sha256": "19273724c76f8ecf9c6004bfcb4cd036d386fe7aee518c2ca512b9c7971b38ff"
+    },
+    "load": {
+      "rowsMatched": 37,
+      "sha256": "73d886822716b5ddcadd1419f6e8eefeccffb2536002f3e544f853194fd82ae4"
+    },
+    "continuous": {
+      "rowsMatched": 15,
+      "sha256": "57f5507b7c4318f57bc39a5bf872478e2493d35e404d0c9fc494688ea93844bd"
+    }
+  },
+  "eventsSha256": "ab5d91b63cb700eb6d956bc388afaee5b69c12f3f0b286cf76816047427b512d"
+}

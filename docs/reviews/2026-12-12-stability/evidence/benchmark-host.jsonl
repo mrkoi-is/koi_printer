@@ -1,0 +1,20 @@
+{"utc": "2026-12-12T17:47:39.939080+00:00", "idlePct": 68.0, "diskMBps": 134.99, "last": "1024 3 hit P95=6235us"}
+{"utc": "2026-12-12T17:47:49.947461+00:00", "idlePct": 68.0, "diskMBps": 70.66, "last": "4096 1 progress P95=39663us"}
+{"utc": "2026-12-12T17:47:59.956024+00:00", "idlePct": 73.0, "diskMBps": 64.6, "last": "4096 2 progress P95=35771us"}
+{"utc": "2026-12-12T17:48:09.962923+00:00", "idlePct": 52.0, "diskMBps": 76.31, "last": "4096 3 progress P95=46965us"}
+{"utc": "2026-12-12T17:48:19.969977+00:00", "idlePct": 41.0, "diskMBps": 60.63, "last": "4096 3 contended P95=69575us"}
+{"utc": "2026-12-12T17:48:29.977925+00:00", "idlePct": 24.0, "diskMBps": 102.14, "last": "8192 1 hit P95=62781us"}
+{"utc": "2026-12-12T17:48:39.990610+00:00", "idlePct": 24.0, "diskMBps": 38.18, "last": "8192 1 progress P95=134195us"}
+{"utc": "2026-12-12T17:48:50.022049+00:00", "idlePct": 25.0, "diskMBps": 31.1, "last": "8192 1 contended P95=168893us"}
+{"utc": "2026-12-12T17:49:00.038218+00:00", "idlePct": 22.0, "diskMBps": 154.24, "last": "8192 2 hit P95=68316us"}
+{"utc": "2026-12-12T17:49:10.087460+00:00", "idlePct": 3.0, "diskMBps": 359.59, "last": "8192 2 progress P95=210982us"}
+{"utc": "2026-12-12T17:49:20.121859+00:00", "idlePct": 3.0, "diskMBps": 598.87, "last": "8192 2 progress P95=210982us"}
+{"utc": "2026-12-12T17:49:30.169399+00:00", "idlePct": 2.0, "diskMBps": 632.38, "last": "8192 2 open P95=102420us"}
+{"utc": "2026-12-12T17:49:40.214352+00:00", "idlePct": 1.0, "diskMBps": 423.61, "last": "8192 2 contended P95=373712us"}
+{"utc": "2026-12-12T17:49:50.361034+00:00", "idlePct": 0.0, "diskMBps": 304.59, "last": "8192 3 hit P95=145212us"}
+{"utc": "2026-12-12T17:50:00.378781+00:00", "idlePct": 0.0, "diskMBps": 311.69, "last": "8192 3 hit P95=145212us"}
+{"utc": "2026-12-12T17:50:10.404546+00:00", "idlePct": 1.0, "diskMBps": 518.04, "last": "8192 3 progress P95=306726us"}
+{"utc": "2026-12-12T17:50:20.438797+00:00", "idlePct": 0.0, "diskMBps": 667.55, "last": "8192 3 progress P95=306726us"}
+{"utc": "2026-12-12T17:50:30.485647+00:00", "idlePct": 1.0, "diskMBps": 545.39, "last": "8192 3 terminal P95=282859us"}
+{"utc": "2026-12-12T17:50:40.503054+00:00", "idlePct": 20.0, "diskMBps": 394.63, "last": "1024 1 terminal P95=744us"}
+{"utc": "2026-12-12T17:50:50.518793+00:00", "idlePct": 13.0, "diskMBps": 488.06, "last": "terminal: 256690 -> 749 us (99.708% reduction)"}

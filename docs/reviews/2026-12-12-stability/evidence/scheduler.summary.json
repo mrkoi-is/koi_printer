@@ -1,0 +1,208 @@
+{
+  "mode": "pilot",
+  "start": "2026-12-12T20:47:55.151581Z",
+  "end": "2026-12-12T20:48:27.413685Z",
+  "pid": 57400,
+  "elapsedMs": 32262,
+  "checkedJobs": 52,
+  "load": {
+    "batch": {
+      "utc": "2026-12-12T20:47:55.940756Z",
+      "pid": 57400,
+      "event": "batch",
+      "jobs": 30,
+      "width": 8,
+      "peak": 8
+    },
+    "retryBarrier": {
+      "utc": "2026-12-12T20:47:55.947979Z",
+      "pid": 57400,
+      "event": "retryBarrier",
+      "retries": 5,
+      "acceptedBeforeRelease": 5,
+      "submissions": 1
+    },
+    "retryResults": {
+      "utc": "2026-12-12T20:47:55.949053Z",
+      "pid": 57400,
+      "event": "retryResults",
+      "identical": 6
+    },
+    "reconnects": {
+      "utc": "2026-12-12T20:47:55.976662Z",
+      "pid": 57400,
+      "event": "reconnects",
+      "noAck": 3,
+      "noTerminal": 3
+    },
+    "cycles": {
+      "utc": "2026-12-12T20:47:55.982883Z",
+      "pid": 57400,
+      "event": "cycles",
+      "startedQueriedClosedAndRefused": 5
+    },
+    "history": {
+      "utc": "2026-12-12T20:47:57.395128Z",
+      "pid": 57400,
+      "event": "history",
+      "historical": 200,
+      "recent": 128,
+      "replayed": [
+        0,
+        100,
+        199
+      ],
+      "newSubmissions": 1,
+      "rejectedAt": 4096,
+      "verifiedPending": 4296,
+      "overflow": "unknown"
+    }
+  },
+  "continuous": {
+    "utc": "2026-12-12T20:48:27.408846Z",
+    "pid": 57400,
+    "event": "continuous",
+    "jobs": 15,
+    "elapsedMs": 30005,
+    "maxGapMs": 10004,
+    "start": "2026-12-12T20:47:57.403251Z",
+    "dispatches": 15,
+    "maxWallGapMs": 10003.753,
+    "maxDispatchDelayUs": 7718,
+    "maxPending": 3,
+    "maxLatencyUs": 4507829,
+    "heartbeats": 4,
+    "sampleJobs": 7,
+    "first": {
+      "medianUs": 6639,
+      "p95Us": 4507829
+    },
+    "last": {
+      "medianUs": 6055,
+      "p95Us": 6766
+    },
+    "all": {
+      "medianUs": 6248,
+      "p95Us": 4507829
+    },
+    "resources": {
+      "rssBytes": {
+        "min": 480690176,
+        "max": 481804288,
+        "start": 480755712,
+        "end": 481771520
+      },
+      "fds": {
+        "min": 39,
+        "max": 39,
+        "start": 39,
+        "end": 39
+      },
+      "tcpClients": {
+        "min": 1,
+        "max": 1,
+        "start": 1,
+        "end": 1
+      },
+      "wsClients": {
+        "min": 12,
+        "max": 12,
+        "start": 12,
+        "end": 12
+      },
+      "outstanding": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "inFlight": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "pending": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      }
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-12T20:47:55.982947Z",
+      "pid": 57400,
+      "event": "drain",
+      "test": "load",
+      "receiver": "f336af4cca285389ee693487e525c1b3",
+      "submissions": 37,
+      "outputs": 37,
+      "peak": 8,
+      "active": 0,
+      "cancels": 0
+    },
+    {
+      "utc": "2026-12-12T20:48:27.412016Z",
+      "pid": 57400,
+      "event": "drain",
+      "test": "continuous",
+      "receiver": "2f4dce62a77e62fb02d2e16dee48c2f8",
+      "submissions": 15,
+      "outputs": 15,
+      "peak": 3,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-12T20:47:55.984194Z",
+      "pid": 57400,
+      "event": "database",
+      "test": "load",
+      "rows": 37,
+      "pending": 0
+    },
+    {
+      "utc": "2026-12-12T20:48:27.413626Z",
+      "pid": 57400,
+      "event": "database",
+      "test": "continuous",
+      "rows": 15,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-12T20:47:55.983948Z",
+      "pid": 57400,
+      "event": "released",
+      "test": "load",
+      "tcpClients": 0
+    },
+    {
+      "utc": "2026-12-12T20:48:27.412950Z",
+      "pid": 57400,
+      "event": "released",
+      "test": "continuous",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "history": {
+      "rowsMatched": 4297,
+      "sha256": "31e021dc344881e788bd38a4ae1c2cdee43b44f7e88153ba262d5035def94596"
+    },
+    "load": {
+      "rowsMatched": 37,
+      "sha256": "9ca74cde070bd8978506cb70efc8b7c9d0eddbad7f4c51e2e4bcc163b0d0c954"
+    },
+    "continuous": {
+      "rowsMatched": 15,
+      "sha256": "57c5fe851448466bb84374eb66c054a9324ba04db35676ac9f9b50cde629fe2d"
+    }
+  },
+  "eventsSha256": "7a092341737ff0e2708735d4e64c4f1a5416b890dfc468a0902bc8ab2ed9b745"
+}

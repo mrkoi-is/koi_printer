@@ -1,0 +1,58 @@
+{
+  "start": "2026-12-12T21:14:31.699706Z",
+  "pid": 86822,
+  "failure": "Bad state: Missed scheduled dispatch for steady-12486",
+  "last": "2026-12-13T04:14:15.047638Z",
+  "saved": {
+    "rowsMatched": 12486,
+    "sha256": "e0693a705e01f79b1292d94b70a7e3170ff195846253ef2c93d570e1a016d631"
+  },
+  "eventsSha256": "712ad4112130756e13b6cc67e5df2d3d2041c068f98db39a8e6979ef13f841f4",
+  "acceptedWindow": {
+    "seconds": 24960,
+    "firstBeat": {
+      "utc": "2026-12-12T21:14:31.705025Z",
+      "pid": 86822,
+      "event": "heartbeat",
+      "receiver": "10f8240e62e25ca7a87b0577bf0c1d6d",
+      "elapsedMs": 0,
+      "gapMs": 0,
+      "jobs": 0,
+      "completed": 0,
+      "pending": 0,
+      "rssBytes": 22642688,
+      "fds": 37,
+      "tcpClients": 1,
+      "wsClients": 12,
+      "inFlight": 0,
+      "outstanding": 0,
+      "rate": 0.0,
+      "meanLatencyUs": 0,
+      "maxLatencyUs": 0
+    },
+    "lastBeat": {
+      "utc": "2026-12-13T04:10:31.707816Z",
+      "pid": 86822,
+      "event": "heartbeat",
+      "receiver": "10f8240e62e25ca7a87b0577bf0c1d6d",
+      "elapsedMs": 24960001,
+      "gapMs": 9999,
+      "jobs": 12480,
+      "completed": 12480,
+      "pending": 0,
+      "rssBytes": 24412160,
+      "fds": 37,
+      "tcpClients": 1,
+      "wsClients": 12,
+      "inFlight": 0,
+      "outstanding": 0,
+      "rate": 0.499999961338144,
+      "meanLatencyUs": 6644,
+      "maxLatencyUs": 3632870
+    },
+    "verifiedJobs": 12480,
+    "heartbeats": 2497,
+    "maxGapMs": 10009,
+    "maxDispatchDelayUs": 32404
+  }
+}

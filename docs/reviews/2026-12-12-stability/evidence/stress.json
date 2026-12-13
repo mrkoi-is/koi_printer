@@ -1,0 +1,105 @@
+{
+  "mode": "stress",
+  "start": "2026-12-12T21:07:07.410094Z",
+  "end": "2026-12-12T21:08:13.888821Z",
+  "pid": 77260,
+  "elapsedMs": 66480,
+  "checkedJobs": 10501,
+  "load": {
+    "batch": {
+      "utc": "2026-12-12T21:07:21.368693Z",
+      "pid": 77260,
+      "event": "batch",
+      "jobs": 10000,
+      "width": 8,
+      "peak": 8
+    },
+    "retryBarrier": {
+      "utc": "2026-12-12T21:07:21.455936Z",
+      "pid": 77260,
+      "event": "retryBarrier",
+      "retries": 100,
+      "acceptedBeforeRelease": 100,
+      "submissions": 1
+    },
+    "retryResults": {
+      "utc": "2026-12-12T21:07:21.463937Z",
+      "pid": 77260,
+      "event": "retryResults",
+      "identical": 101
+    },
+    "reconnects": {
+      "utc": "2026-12-12T21:07:23.871131Z",
+      "pid": 77260,
+      "event": "reconnects",
+      "noAck": 250,
+      "noTerminal": 250
+    },
+    "cycles": {
+      "utc": "2026-12-12T21:07:24.713936Z",
+      "pid": 77260,
+      "event": "cycles",
+      "startedQueriedClosedAndRefused": 1000
+    },
+    "history": {
+      "utc": "2026-12-12T21:08:13.888350Z",
+      "pid": 77260,
+      "event": "history",
+      "historical": 100000,
+      "recent": 128,
+      "replayed": [
+        0,
+        50000,
+        99999
+      ],
+      "newSubmissions": 1,
+      "rejectedAt": 4096,
+      "verifiedPending": 104096,
+      "overflow": "unknown"
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-12T21:07:24.714107Z",
+      "pid": 77260,
+      "event": "drain",
+      "test": "load",
+      "receiver": "a1cb5208727ce1586bcd0dabf9313d26",
+      "submissions": 10501,
+      "outputs": 10501,
+      "peak": 8,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-12T21:07:24.717204Z",
+      "pid": 77260,
+      "event": "database",
+      "test": "load",
+      "rows": 10501,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-12T21:07:24.716416Z",
+      "pid": 77260,
+      "event": "released",
+      "test": "load",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "history": {
+      "rowsMatched": 104097,
+      "sha256": "c2bc1e519ebe3f9a9cdb33b6239260e9fbf9e90016cbf585a37fec84e21a1a64"
+    },
+    "load": {
+      "rowsMatched": 10501,
+      "sha256": "11cd77e9804c06f5eeb92630192bbe3bb80da97c0022820d5c7618eb7ab3346c"
+    }
+  },
+  "eventsSha256": "8230e818ff6757ba37ab6ab67bf4f80ca02e1865068524e5018f201d3561eba8"
+}

@@ -1,0 +1,91 @@
+{
+  "mode": "recovery",
+  "start": "2026-12-12T21:02:29.975370Z",
+  "end": "2026-12-12T21:02:39.414753Z",
+  "pid": 69418,
+  "elapsedMs": 9440,
+  "checkedJobs": 3,
+  "cases": {
+    "terminal": {
+      "utc": "2026-12-12T21:02:33.487929Z",
+      "pid": 69418,
+      "event": "recovered",
+      "id": "crash-terminal",
+      "outputs": 1,
+      "outputBytes": 107,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-terminal",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "5b0248c767be2df5a3794f0cb7f4fed8",
+        "bytesSent": 107,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:02:33.139384Z",
+        "diagnostics": []
+      }
+    },
+    "reserved": {
+      "utc": "2026-12-12T21:02:36.006946Z",
+      "pid": 69418,
+      "event": "recovered",
+      "id": "crash-reserved",
+      "outputs": 0,
+      "outputBytes": 0,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-reserved",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "cee2b3122f28df576995515e2493bd44",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:02:35.992544Z",
+        "diagnostics": []
+      }
+    },
+    "progress": {
+      "utc": "2026-12-12T21:02:39.411790Z",
+      "pid": 69418,
+      "event": "recovered",
+      "id": "crash-progress",
+      "outputs": 1,
+      "outputBytes": 107,
+      "resubmissions": 0,
+      "lookup": {
+        "protocolVersion": 1,
+        "requestId": "crash-progress",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "8fb9c7448219d0864b02c1ac69a45da8",
+        "bytesSent": 107,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:02:39.383274Z",
+        "diagnostics": []
+      }
+    }
+  },
+  "drain": [],
+  "database": [],
+  "released": [],
+  "sqlite": {
+    "crash-terminal": {
+      "rowsMatched": 2,
+      "sha256": "6fc754442e0a9354163110b4567e3727518e8edeac2e887901d66baf40b5b674"
+    },
+    "crash-reserved": {
+      "rowsMatched": 2,
+      "sha256": "db0c26d5db591852cb1b0a0403b7d8e7e408756fc918efb1025ef05000c63bf0"
+    },
+    "crash-progress": {
+      "rowsMatched": 2,
+      "sha256": "9d9c3e5594a7d0203bdbd4fcdc24a0d38bd91599835a936c83ba6745171b6ef6"
+    }
+  },
+  "eventsSha256": "be8c689ad94e1758605828c3ef18909adae0046b975e99801c8bafd645dcae12"
+}

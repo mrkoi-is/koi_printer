@@ -1,0 +1,242 @@
+[
+  {
+    "name": "dependencies",
+    "exitCode": 0,
+    "elapsedSeconds": 1.624,
+    "log": "build/quality/remediation-complete/dependencies.log"
+  },
+  {
+    "name": "coverage-inventory",
+    "exitCode": 0,
+    "elapsedSeconds": 5.132,
+    "log": "build/quality/remediation-complete/coverage-inventory.log"
+  },
+  {
+    "name": "readme-examples",
+    "exitCode": 0,
+    "elapsedSeconds": 2.024,
+    "log": "build/quality/remediation-complete/readme-examples.log"
+  },
+  {
+    "name": "public-command-coverage",
+    "exitCode": 0,
+    "elapsedSeconds": 1.881,
+    "log": "build/quality/remediation-complete/public-command-coverage.log"
+  },
+  {
+    "name": "format",
+    "exitCode": 0,
+    "elapsedSeconds": 4.634,
+    "log": "build/quality/remediation-complete/format.log"
+  },
+  {
+    "name": "analyze",
+    "exitCode": 0,
+    "elapsedSeconds": 3.828,
+    "log": "build/quality/remediation-complete/analyze.log"
+  },
+  {
+    "name": "analyze-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 3.604,
+    "log": "build/quality/remediation-complete/analyze-sdk-example.log"
+  },
+  {
+    "name": "analyze-other-examples",
+    "exitCode": 0,
+    "elapsedSeconds": 3.535,
+    "log": "build/quality/remediation-complete/analyze-other-examples.log"
+  },
+  {
+    "name": "coverage-gate-contract",
+    "exitCode": 0,
+    "elapsedSeconds": 0.401,
+    "log": "build/quality/remediation-complete/coverage-gate-contract.log"
+  },
+  {
+    "name": "run1-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 45.357,
+    "log": "build/quality/remediation-complete/run1-koi_printer_command.log"
+  },
+  {
+    "name": "run1-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 3.459,
+    "log": "build/quality/remediation-complete/run1-koi_printer_command-lcov.log"
+  },
+  {
+    "name": "run1-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.082,
+    "log": "build/quality/remediation-complete/run1-koi_printer_command-gate.log"
+  },
+  {
+    "name": "run1-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 61.341,
+    "log": "build/quality/remediation-complete/run1-koi_printer_connection.log"
+  },
+  {
+    "name": "run1-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.052,
+    "log": "build/quality/remediation-complete/run1-koi_printer_connection-gate.log"
+  },
+  {
+    "name": "run1-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 102.146,
+    "log": "build/quality/remediation-complete/run1-koi_printer.log"
+  },
+  {
+    "name": "run1-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.093,
+    "log": "build/quality/remediation-complete/run1-koi_printer-gate.log"
+  },
+  {
+    "name": "run1-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 379.829,
+    "log": "build/quality/remediation-complete/run1-koi_printer_editor.log"
+  },
+  {
+    "name": "run1-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.115,
+    "log": "build/quality/remediation-complete/run1-koi_printer_editor-gate.log"
+  },
+  {
+    "name": "run1-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 8.798,
+    "log": "build/quality/remediation-complete/run1-sdk-example.log"
+  },
+  {
+    "name": "run2-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 209.583,
+    "log": "build/quality/remediation-complete/run2-koi_printer_command.log"
+  },
+  {
+    "name": "run2-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 4.061,
+    "log": "build/quality/remediation-complete/run2-koi_printer_command-lcov.log"
+  },
+  {
+    "name": "run2-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.154,
+    "log": "build/quality/remediation-complete/run2-koi_printer_command-gate.log"
+  },
+  {
+    "name": "run2-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 88.087,
+    "log": "build/quality/remediation-complete/run2-koi_printer_connection.log"
+  },
+  {
+    "name": "run2-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.08,
+    "log": "build/quality/remediation-complete/run2-koi_printer_connection-gate.log"
+  },
+  {
+    "name": "run2-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 182.332,
+    "log": "build/quality/remediation-complete/run2-koi_printer.log"
+  },
+  {
+    "name": "run2-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.112,
+    "log": "build/quality/remediation-complete/run2-koi_printer-gate.log"
+  },
+  {
+    "name": "run2-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 134.366,
+    "log": "build/quality/remediation-complete/run2-koi_printer_editor.log"
+  },
+  {
+    "name": "run2-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.219,
+    "log": "build/quality/remediation-complete/run2-koi_printer_editor-gate.log"
+  },
+  {
+    "name": "run2-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 5.576,
+    "log": "build/quality/remediation-complete/run2-sdk-example.log"
+  },
+  {
+    "name": "run3-koi_printer_command",
+    "exitCode": 0,
+    "elapsedSeconds": 50.012,
+    "log": "build/quality/remediation-complete/run3-koi_printer_command.log"
+  },
+  {
+    "name": "run3-koi_printer_command-lcov",
+    "exitCode": 0,
+    "elapsedSeconds": 4.576,
+    "log": "build/quality/remediation-complete/run3-koi_printer_command-lcov.log"
+  },
+  {
+    "name": "run3-koi_printer_command-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.114,
+    "log": "build/quality/remediation-complete/run3-koi_printer_command-gate.log"
+  },
+  {
+    "name": "run3-koi_printer_connection",
+    "exitCode": 0,
+    "elapsedSeconds": 64.303,
+    "log": "build/quality/remediation-complete/run3-koi_printer_connection.log"
+  },
+  {
+    "name": "run3-koi_printer_connection-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.133,
+    "log": "build/quality/remediation-complete/run3-koi_printer_connection-gate.log"
+  },
+  {
+    "name": "run3-koi_printer",
+    "exitCode": 0,
+    "elapsedSeconds": 101.635,
+    "log": "build/quality/remediation-complete/run3-koi_printer.log"
+  },
+  {
+    "name": "run3-koi_printer-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.054,
+    "log": "build/quality/remediation-complete/run3-koi_printer-gate.log"
+  },
+  {
+    "name": "run3-koi_printer_editor",
+    "exitCode": 0,
+    "elapsedSeconds": 277.926,
+    "log": "build/quality/remediation-complete/run3-koi_printer_editor.log"
+  },
+  {
+    "name": "run3-koi_printer_editor-gate",
+    "exitCode": 0,
+    "elapsedSeconds": 0.506,
+    "log": "build/quality/remediation-complete/run3-koi_printer_editor-gate.log"
+  },
+  {
+    "name": "run3-sdk-example",
+    "exitCode": 0,
+    "elapsedSeconds": 10.08,
+    "log": "build/quality/remediation-complete/run3-sdk-example.log"
+  },
+  {
+    "name": "editor-web",
+    "exitCode": 0,
+    "elapsedSeconds": 201.222,
+    "log": "build/quality/remediation-complete/editor-web.log"
+  }
+]

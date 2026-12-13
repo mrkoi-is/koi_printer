@@ -1,0 +1,334 @@
+{
+  "platform": "ios",
+  "receiver": "b3c9bbabc638de8a34fa38c4f9535242",
+  "results": [
+    {
+      "id": "ios-transferred",
+      "before": 75935,
+      "after": 76215,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "ios-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 109,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:46.307505Z",
+        "diagnostics": []
+      },
+      "delivered": [
+        {
+          "protocolVersion": 1,
+          "requestId": "ios-transferred",
+          "status": "accepted",
+          "phase": "accepted",
+          "confirmationLevel": "none",
+          "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+          "targetId": "zpl:zpl_203_tcp",
+          "bytesSent": 0,
+          "mayHavePrinted": false,
+          "expiresAt": "2026-12-19T21:06:46.244099Z",
+          "diagnostics": []
+        }
+      ],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "ios-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 109,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:46.307505Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "ios-transferred",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 109,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:46.307505Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "ios-transferred",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 1,
+      "completeJobs": 1,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "ios-fresh0",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 104,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:50.258026Z",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "ios-accepted",
+      "before": 76215,
+      "after": 76494,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "ios-accepted",
+        "status": "accepted",
+        "phase": "accepted",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": false,
+        "expiresAt": "2026-12-19T21:06:50.292329Z",
+        "diagnostics": []
+      },
+      "delivered": [],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "ios-accepted",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:50.292329Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "ios-accepted",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:50.292329Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "ios-accepted",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 0,
+      "completeJobs": 0,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "ios-fresh1",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 104,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:54.037279Z",
+        "diagnostics": []
+      }
+    },
+    {
+      "id": "ios-transmitting",
+      "before": 76494,
+      "after": 76806,
+      "committed": {
+        "protocolVersion": 1,
+        "requestId": "ios-transmitting",
+        "status": "accepted",
+        "phase": "transmitting",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 110,
+        "mayHavePrinted": false,
+        "expiresAt": "2026-12-19T21:06:54.071539Z",
+        "diagnostics": []
+      },
+      "delivered": [
+        {
+          "protocolVersion": 1,
+          "requestId": "ios-transmitting",
+          "status": "accepted",
+          "phase": "accepted",
+          "confirmationLevel": "none",
+          "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+          "targetId": "zpl:zpl_203_tcp",
+          "bytesSent": 0,
+          "mayHavePrinted": false,
+          "expiresAt": "2026-12-19T21:06:54.071539Z",
+          "diagnostics": []
+        }
+      ],
+      "status": {
+        "protocolVersion": 1,
+        "requestId": "ios-transmitting",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 110,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:54.071539Z",
+        "diagnostics": []
+      },
+      "replay": {
+        "protocolVersion": 1,
+        "requestId": "ios-transmitting",
+        "status": "unknown",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 110,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:54.071539Z",
+        "diagnostics": []
+      },
+      "conflict": {
+        "protocolVersion": 1,
+        "requestId": "ios-transmitting",
+        "status": "failed",
+        "phase": "unknown",
+        "confirmationLevel": "none",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 0,
+        "mayHavePrinted": true,
+        "error": "requestId conflict",
+        "diagnostics": []
+      },
+      "submits": 1,
+      "completeJobs": 1,
+      "fresh": {
+        "protocolVersion": 1,
+        "requestId": "ios-fresh2",
+        "status": "transferred",
+        "phase": "transferred",
+        "confirmationLevel": "transport",
+        "receiverId": "b3c9bbabc638de8a34fa38c4f9535242",
+        "targetId": "zpl:zpl_203_tcp",
+        "bytesSent": 104,
+        "mayHavePrinted": true,
+        "expiresAt": "2026-12-19T21:06:57.523047Z",
+        "diagnostics": []
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": "ios-transferred",
+      "bytes": 109,
+      "sha256": "c3f052b9a6800738dd6177eb78f1d95327ea362d67e32f04fbaf6a69f6c7b9f8"
+    },
+    {
+      "id": "ios-fresh0",
+      "bytes": 104,
+      "sha256": "899541340c7ca241bfaf5eb22e1713aa32991243a9ae20af47f3bb52bc2109a4"
+    },
+    {
+      "id": "ios-fresh1",
+      "bytes": 104,
+      "sha256": "4185621e0b45fde250b1e5be850f864787c5db39adf2a46e7bb2449803b886a0"
+    },
+    {
+      "id": "ios-transmitting",
+      "bytes": 110,
+      "sha256": "053a42e313549d55e99e851f20e70d9a18a4e0134012f0287871849f5eae782b"
+    },
+    {
+      "id": "ios-fresh2",
+      "bytes": 104,
+      "sha256": "b7f2aa304f5dbeae7986a1545b5bed31bf841c98c6cd2830ae6e336e080d69eb"
+    }
+  ],
+  "submits": {
+    "ios-transferred": 1,
+    "ios-fresh0": 1,
+    "ios-fresh1": 1,
+    "ios-transmitting": 1,
+    "ios-fresh2": 1
+  },
+  "pids": [
+    75935,
+    76215,
+    76494,
+    76806
+  ],
+  "os": "Version 26.5 (Build 23F77)",
+  "frames": {
+    "print": 12,
+    "status": 3
+  },
+  "start": "2026-12-12T21:06:41.684Z",
+  "end": "2026-12-12T21:06:58.590Z",
+  "eventsSha256": "89617c743d1cc640f8316833d88e20973f576c47d930b91fa0665d19f55f86a8",
+  "matchingInputs": 293,
+  "binary": {
+    "CFBundleIdentifier": "com.example.koiPrinterExample",
+    "CFBundleShortVersionString": "1.0.0",
+    "CFBundleVersion": "1",
+    "nativeAssets": {
+      "format-version": [
+        1,
+        0,
+        0
+      ],
+      "native-assets": {
+        "ios_arm64": {
+          "package:objective_c/objective_c.dylib": [
+            "absolute",
+            "@rpath/objective_c.framework/objective_c"
+          ],
+          "package:sqlite3/src/ffi/libsqlite3.g.dart": [
+            "absolute",
+            "@rpath/sqlite3.framework/sqlite3"
+          ]
+        }
+      }
+    },
+    "Runner": "8bb8e071d35f31952ec88c7ba255d4fb4ab990f9fa0639f2c0d8fe4767610d30",
+    "Frameworks/sqlite3.framework/sqlite3": "41619c6da0737e036fbfd532466fd3ce3219ff991ba251901e81960ffcaaf267"
+  },
+  "databases": {
+    "after-ios-accepted.sqlite3": "cb3e49741b0f5414046eb68ee2fd1a819621b06bf4ecc6733403e40edcc781c9",
+    "after-ios-fresh2.sqlite3": "25e02f2c2bec7b676897c60435eb45d43714c90e27bd6c4083ba7887befc9122",
+    "after-ios-transferred.sqlite3": "a5f04a3037f540bb26bf273afa728bf54b9383012160fb96f3dd1e2fd51341dc",
+    "after-ios-transmitting.sqlite3": "a7cbf08edc9f1cef83b8f751bdd76785e4a28f7210e59991aeb2f75612d26475"
+  }
+}

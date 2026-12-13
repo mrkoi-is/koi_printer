@@ -1,0 +1,34 @@
+{
+  "start": "2026-12-12T18:16:11.811690Z",
+  "last": "2026-12-12T20:46:16.224079Z",
+  "pid": 59165,
+  "failure": "Bad state: Missed scheduled work for steady-4500",
+  "lastJob": {
+    "utc": "2026-12-12T20:46:16.219378Z",
+    "pid": 59165,
+    "event": "job",
+    "id": "steady-4500",
+    "submitted": 1,
+    "outputs": 1,
+    "outputBytes": 104,
+    "receipt": {
+      "protocolVersion": 1,
+      "requestId": "steady-4500",
+      "status": "transferred",
+      "phase": "transferred",
+      "confirmationLevel": "transport",
+      "receiverId": "33520593680415a5e58fc6576c0c5c45",
+      "bytesSent": 104,
+      "mayHavePrinted": true,
+      "expiresAt": "2026-12-19T20:46:13.117838Z",
+      "diagnostics": []
+    },
+    "latencyUs": 4399663
+  },
+  "beats": 901,
+  "saved": {
+    "rowsMatched": 4501,
+    "sha256": "c932cef5ffc6440540fc8b9f9c8c2eebe717222c09e4cbd5d71bbbb7692b4e32"
+  },
+  "eventsSha256": "c00962431daa8c17cf3a06a43d6bbf2e7245cde37eed771113ad2dba81e4fe82"
+}

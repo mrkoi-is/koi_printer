@@ -1,0 +1,134 @@
+{
+  "mode": "short",
+  "start": "2026-12-13T14:09:07.452005Z",
+  "end": "2026-12-13T14:39:07.770139Z",
+  "pid": 38342,
+  "elapsedMs": 1800318,
+  "checkedJobs": 900,
+  "continuous": {
+    "utc": "2026-12-13T14:39:07.763476Z",
+    "pid": 38342,
+    "event": "continuous",
+    "jobs": 900,
+    "elapsedMs": 1800003,
+    "maxGapMs": 10003,
+    "start": "2026-12-13T14:09:07.760150Z",
+    "dispatches": 900,
+    "maxWallGapMs": 10003.556,
+    "maxDispatchDelayUs": 9909,
+    "maxPending": 1,
+    "maxLatencyUs": 22113,
+    "heartbeats": 181,
+    "sampleJobs": 300,
+    "first": {
+      "medianUs": 2939.5,
+      "p95Us": 4896
+    },
+    "last": {
+      "medianUs": 4249.5,
+      "p95Us": 5350
+    },
+    "all": {
+      "medianUs": 3739.5,
+      "p95Us": 5186
+    },
+    "sampling": {
+      "status": "recovered",
+      "errors": [
+        {
+          "metric": "fds",
+          "code": 9,
+          "message": "FileSystemException: Injected descriptor race, path = '/dev/fd' (OS Error: Bad file descriptor, errno = 9)",
+          "injected": true,
+          "utc": "2026-12-13T14:09:17.762292Z",
+          "jobs": 5
+        }
+      ],
+      "validFds": 180
+    },
+    "resources": {
+      "rssBytes": {
+        "min": 13729792,
+        "max": 26148864,
+        "start": 22609920,
+        "end": 21118976
+      },
+      "fds": {
+        "min": 37,
+        "max": 37,
+        "start": 37,
+        "end": 37
+      },
+      "tcpClients": {
+        "min": 1,
+        "max": 1,
+        "start": 1,
+        "end": 1
+      },
+      "wsClients": {
+        "min": 12,
+        "max": 12,
+        "start": 12,
+        "end": 12
+      },
+      "outstanding": {
+        "min": 0,
+        "max": 0,
+        "start": 0,
+        "end": 0
+      },
+      "inFlight": {
+        "min": 0,
+        "max": 0,
+        "start": 0,
+        "end": 0
+      },
+      "pending": {
+        "min": 0,
+        "max": 0,
+        "start": 0,
+        "end": 0
+      }
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-13T14:39:07.766706Z",
+      "pid": 38342,
+      "event": "drain",
+      "test": "continuous",
+      "receiver": "309342f286487961f0b5c33770881b09",
+      "submissions": 900,
+      "outputs": 900,
+      "peak": 1,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-13T14:39:07.770100Z",
+      "pid": 38342,
+      "event": "database",
+      "test": "continuous",
+      "rows": 900,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-13T14:39:07.768970Z",
+      "pid": 38342,
+      "event": "released",
+      "test": "continuous",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "continuous": {
+      "rowsMatched": 900,
+      "sha256": "16fa42ad943a8045f226990ebea77cbdb0eba85a7a6054624eccd06648d7532a"
+    }
+  },
+  "eventsSha256": "3fccfd7b1acca6a7f59e19e05dc8f8a253b006645d43516cccb97fb4853bec79"
+}

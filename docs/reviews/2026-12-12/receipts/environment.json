@@ -1,0 +1,14 @@
+{
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "arch": "arm64",
+  "dart": "Dart SDK version: 3.14.0 (stable) (Wed Nov 4 16:28:39 2026 -0800) on \"macos_arm64\"",
+  "sha256": {
+    "docs/reviews/2026-12-12/receipts/json_store.dart.txt": "d88c654b340ac4d20ecd89b83c0755eed06b2da3146553839278fee46868bbe1",
+    "koi_printer/lib/src/service/koi_remote_file_receipt_store.dart": "b3f57bb34353bf13cc0966ab80bedffcb79fb2a22ce6a62ca862956c04238167",
+    "koi_printer/tool/receipt_benchmark.dart": "cb35697a90967eedab39a232d4826efa793aed7db1f265a6c5d9b0c3b7057d23",
+    "pubspec.lock": "f8550e418f955599a20142c122d2fc383bd5429e46dc5ac781935e97065b1c58"
+  },
+  "active": 128,
+  "warmup": 8,
+  "unit": "microseconds"
+}

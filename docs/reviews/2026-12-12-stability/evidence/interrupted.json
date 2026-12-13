@@ -1,0 +1,34 @@
+{
+  "start": "2026-12-12T17:59:09.001368Z",
+  "last": "2026-12-12T18:14:49.522825Z",
+  "pid": 39620,
+  "failure": "Bad state: Missed scheduled work for steady-468",
+  "lastJob": {
+    "utc": "2026-12-12T18:14:49.504268Z",
+    "pid": 39620,
+    "event": "job",
+    "id": "steady-468",
+    "submitted": 1,
+    "outputs": 1,
+    "outputBytes": 103,
+    "receipt": {
+      "protocolVersion": 1,
+      "requestId": "steady-468",
+      "status": "transferred",
+      "phase": "transferred",
+      "confirmationLevel": "transport",
+      "receiverId": "418a651c1edd9e82c47dad31b4c773fb",
+      "bytesSent": 103,
+      "mayHavePrinted": true,
+      "expiresAt": "2026-12-19T18:14:49.491791Z",
+      "diagnostics": []
+    },
+    "latencyUs": 4111644
+  },
+  "beats": 94,
+  "saved": {
+    "rowsMatched": 469,
+    "sha256": "c349b0f8e83e6df5bc4c6ea7afa97b5b81247d8a0555e962293eef2fd6098218"
+  },
+  "eventsSha256": "19b4b64ac508ef620596a9986f5ff8a2634acf070581cdff624019d5de379f9a"
+}

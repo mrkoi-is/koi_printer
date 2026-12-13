@@ -1,0 +1,22 @@
+{
+  "before": "e17f626ea2670bd2b20995185148814ac5cc2b0e542b52589b1ab5b74958e942",
+  "after": "3b70eee214a6d06db5f3c17fba9669b217b5eab74d0f0921079db047687a36e3",
+  "files": {
+    "koi_printer/tool/stability.dart": {
+      "before": "23ce8d4562e4915821caa9a8c8a165be6f93adba6d888e8311b1194c9f54dbec",
+      "after": "535d7b5325d65fdfcfaea7cb4bc73f430d5bd85ef2aab2133c3cc36c328e8e36"
+    },
+    "koi_printer/tool/stability/workloads.dart": {
+      "before": "40c836a7de005677f435c746cdd58dbb73c0cb93007f9604935c72c96dbed3fc",
+      "after": "ba7321ec5972c93563960a6e538e538b601df90215d025c546e84ff036980569"
+    },
+    "tool/test_verify_stability.py": {
+      "before": "6c5a84c3f25df1c39593472d27c2922263066c90dbc369c95b7c6bf231ec6407",
+      "after": "a93b2048bdcbb700005c47735987d46a2b007d7393b0fd11b322f188c6a91a78"
+    },
+    "tool/verify_stability.py": {
+      "before": "4ecd30a6d7153999370c5bed8ab6cbfe018fb3c09a2d467f9b0db67f239133ab",
+      "after": "15df093356995e088c2f469c3ac5e95c3fbf0d2db907f619b72679c466a442b9"
+    }
+  }
+}

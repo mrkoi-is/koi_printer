@@ -1,0 +1,33 @@
+{
+  "start": "2026-12-13T04:40:54.865213Z",
+  "last": "2026-12-13T06:27:14.076808Z",
+  "pid": 70725,
+  "failure": "Bad state: Unexpected or late output: {steady-3187: 1}",
+  "checkedBeforeStop": 3187,
+  "lateDispatch": {
+    "utc": "2026-12-13T06:27:10.898949Z",
+    "pid": 70725,
+    "event": "dispatch",
+    "id": "steady-3187",
+    "elapsedUs": 6376028788,
+    "pending": 2
+  },
+  "unqueriedTerminal": {
+    "protocolVersion": 1,
+    "requestId": "steady-3187",
+    "status": "transferred",
+    "phase": "transferred",
+    "confirmationLevel": "transport",
+    "receiverId": "e29dad0ba40a74fbbfd16a1f5f7e8d74",
+    "bytesSent": 104,
+    "mayHavePrinted": true,
+    "expiresAt": "2026-12-20T06:27:12.982885Z",
+    "diagnostics": []
+  },
+  "beats": 638,
+  "saved": {
+    "rowsMatched": 3188,
+    "sha256": "383005962e1362f7b4525518cf46e0639e91a11be05d4b4034a6177138afe135"
+  },
+  "eventsSha256": "bc6f07873b7100cb4f31c49866f7e418a12eea49669ab621ea8e991969e6a248"
+}

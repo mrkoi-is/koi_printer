@@ -1,0 +1,213 @@
+{
+  "mode": "pilot",
+  "start": "2026-12-13T14:08:19.448514Z",
+  "end": "2026-12-13T14:08:52.017910Z",
+  "pid": 37379,
+  "elapsedMs": 32571,
+  "checkedJobs": 52,
+  "load": {
+    "batch": {
+      "utc": "2026-12-13T14:08:20.460411Z",
+      "pid": 37379,
+      "event": "batch",
+      "jobs": 30,
+      "width": 8,
+      "peak": 8
+    },
+    "retryBarrier": {
+      "utc": "2026-12-13T14:08:20.473637Z",
+      "pid": 37379,
+      "event": "retryBarrier",
+      "retries": 5,
+      "acceptedBeforeRelease": 5,
+      "submissions": 1
+    },
+    "retryResults": {
+      "utc": "2026-12-13T14:08:20.475289Z",
+      "pid": 37379,
+      "event": "retryResults",
+      "identical": 6
+    },
+    "reconnects": {
+      "utc": "2026-12-13T14:08:20.516793Z",
+      "pid": 37379,
+      "event": "reconnects",
+      "noAck": 3,
+      "noTerminal": 3
+    },
+    "cycles": {
+      "utc": "2026-12-13T14:08:20.530173Z",
+      "pid": 37379,
+      "event": "cycles",
+      "startedQueriedClosedAndRefused": 5
+    },
+    "history": {
+      "utc": "2026-12-13T14:08:22.005896Z",
+      "pid": 37379,
+      "event": "history",
+      "historical": 200,
+      "recent": 128,
+      "replayed": [
+        0,
+        100,
+        199
+      ],
+      "newSubmissions": 1,
+      "rejectedAt": 4096,
+      "verifiedPending": 4296,
+      "overflow": "unknown"
+    }
+  },
+  "continuous": {
+    "utc": "2026-12-13T14:08:52.015984Z",
+    "pid": 37379,
+    "event": "continuous",
+    "jobs": 15,
+    "elapsedMs": 30001,
+    "maxGapMs": 10001,
+    "start": "2026-12-13T14:08:22.014166Z",
+    "dispatches": 15,
+    "maxWallGapMs": 9999.967,
+    "maxDispatchDelayUs": 5097,
+    "maxPending": 3,
+    "maxLatencyUs": 4507454,
+    "heartbeats": 4,
+    "sampleJobs": 7,
+    "first": {
+      "medianUs": 5776,
+      "p95Us": 4507454
+    },
+    "last": {
+      "medianUs": 4858,
+      "p95Us": 6551
+    },
+    "all": {
+      "medianUs": 5454,
+      "p95Us": 4507454
+    },
+    "sampling": {
+      "status": "complete",
+      "errors": [],
+      "validFds": 4
+    },
+    "resources": {
+      "rssBytes": {
+        "min": 490504192,
+        "max": 491536384,
+        "start": 491044864,
+        "end": 491520000
+      },
+      "fds": {
+        "min": 39,
+        "max": 39,
+        "start": 39,
+        "end": 39
+      },
+      "tcpClients": {
+        "min": 1,
+        "max": 1,
+        "start": 1,
+        "end": 1
+      },
+      "wsClients": {
+        "min": 12,
+        "max": 12,
+        "start": 12,
+        "end": 12
+      },
+      "outstanding": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "inFlight": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      },
+      "pending": {
+        "min": 0,
+        "max": 1,
+        "start": 0,
+        "end": 0
+      }
+    }
+  },
+  "drain": [
+    {
+      "utc": "2026-12-13T14:08:20.530270Z",
+      "pid": 37379,
+      "event": "drain",
+      "test": "load",
+      "receiver": "39dbdb1ace2344dbccd1458f200740a7",
+      "submissions": 37,
+      "outputs": 37,
+      "peak": 8,
+      "active": 0,
+      "cancels": 0
+    },
+    {
+      "utc": "2026-12-13T14:08:52.017174Z",
+      "pid": 37379,
+      "event": "drain",
+      "test": "continuous",
+      "receiver": "5fb2da25574b48b53977a2b919c0b23f",
+      "submissions": 15,
+      "outputs": 15,
+      "peak": 3,
+      "active": 0,
+      "cancels": 0
+    }
+  ],
+  "database": [
+    {
+      "utc": "2026-12-13T14:08:20.531709Z",
+      "pid": 37379,
+      "event": "database",
+      "test": "load",
+      "rows": 37,
+      "pending": 0
+    },
+    {
+      "utc": "2026-12-13T14:08:52.017880Z",
+      "pid": 37379,
+      "event": "database",
+      "test": "continuous",
+      "rows": 15,
+      "pending": 0
+    }
+  ],
+  "released": [
+    {
+      "utc": "2026-12-13T14:08:20.531426Z",
+      "pid": 37379,
+      "event": "released",
+      "test": "load",
+      "tcpClients": 0
+    },
+    {
+      "utc": "2026-12-13T14:08:52.017578Z",
+      "pid": 37379,
+      "event": "released",
+      "test": "continuous",
+      "tcpClients": 0
+    }
+  ],
+  "sqlite": {
+    "history": {
+      "rowsMatched": 4297,
+      "sha256": "37f2c099b1c9de8d134d8daac4117eaec091e51cc7897f2881f914f0251acfcf"
+    },
+    "load": {
+      "rowsMatched": 37,
+      "sha256": "7eae90002e6e2e93e6b5c767b01bb647820f02e1dff1622fea7273a474c69b79"
+    },
+    "continuous": {
+      "rowsMatched": 15,
+      "sha256": "038448997b5f9a33f8284ca1e9e5587dec67d1e3fd15133fc4610035c75791bc"
+    }
+  },
+  "eventsSha256": "120ea4693fe88accb70ce7ad61b851bee5f273c0cf6bc2b5e628d684b2d825a6"
+}

@@ -1,0 +1,27 @@
+{
+  "file": "koi_printer/tool/stability/workloads.dart",
+  "diff": "--- workloads.before.dart\n+++ workloads.dart\n@@ -428,12 +428,8 @@\n         'pending': pending.length + 1,\n         if (slow) 'delayMs': 4500,\n       });\n-      _check(\n-        dispatched >= (interval * count).inMicroseconds &&\n-            dispatched < (interval * (count + 1)).inMicroseconds,\n-        'Missed scheduled dispatch for $id',\n-      );\n-      count++;\n+      // Track even a late request so teardown waits for its reply and\n+      // accounts for its output before reporting the missed slot.\n       late final Future<void> task;\n       task = verify(client, id, dispatched)\n           .timeout(_limit)\n@@ -446,6 +442,12 @@\n             free.add(client);\n           });\n       pending.add(task);\n+      _check(\n+        dispatched >= (interval * count).inMicroseconds &&\n+            dispatched < (interval * (count + 1)).inMicroseconds,\n+        'Missed scheduled dispatch for $id',\n+      );\n+      count++;\n     }\n \n     heartbeat();\n",
+  "counterexample": {
+    "dispatch-before": {
+      "dispatched": [
+        "steady-0",
+        "steady-1"
+      ],
+      "checked": [
+        "steady-0"
+      ],
+      "reason": "Bad state: Missed scheduled dispatch for steady-1"
+    },
+    "dispatch-after-clean": {
+      "dispatched": [
+        "steady-0",
+        "steady-1"
+      ],
+      "checked": [
+        "steady-0",
+        "steady-1"
+      ],
+      "reason": "Bad state: Missed scheduled dispatch for steady-1"
+    }
+  }
+}
