@@ -2,6 +2,7 @@ import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
+import 'package:koi_printer_connection/src/model/koi_reply_framing.dart';
 
 /// 打印机硬件状态。
 enum KoiPrinterHardwareState {
@@ -25,6 +26,9 @@ enum KoiPrinterHardwareState {
 
   /// 未知状态。
   unknown,
+
+  /// The printer has work in progress or is waiting for an operator.
+  busy,
 }
 
 /// 打印机连接适配器接口。
@@ -75,6 +79,8 @@ abstract interface class KoiPrinterAdapter {
   ///
   /// 发送 [bytes] 后等待最多 [timeout] 时间读取响应。
   /// 返回原始响应字节；超时或不支持时抛出 [KoiConnectionException]。
+  ///
+  /// 内置适配器按 ESC/POS 握手要求确认每个响应块，返回包含块边界的原始字节。
   Future<List<int>> sendAndReceive(
     List<int> bytes, {
     Duration timeout = const Duration(seconds: 2),
@@ -88,4 +94,36 @@ abstract interface class KoiPrinterAdapter {
 
   /// 释放资源。
   Future<void> dispose();
+}
+
+/// Optional SDK support for an explicit native response framing rule.
+abstract interface class KoiFramedPrinterAdapter implements KoiPrinterAdapter {
+  /// Exchanges bytes using [framing], or the built-in rule for the request.
+  ///
+  /// A framing rule assembles the response within one serialized operation.
+  /// This always preserves the required ESC/POS block acknowledgements.
+  @override
+  Future<List<int>> sendAndReceive(
+    List<int> bytes, {
+    Duration timeout = const Duration(seconds: 2),
+    KoiReplyFraming? framing,
+  });
+}
+
+/// Optional transport capability that reports accepted bytes during a send.
+abstract interface class KoiProgressPrinterAdapter
+    implements KoiPrinterAdapter {
+  /// Sends [chunks] and reports cumulative bytes accepted in this operation.
+  /// The count is transport evidence, independent of physical output.
+  Future<void> sendChunksWithProgress(
+    List<List<int>> chunks,
+    void Function(int bytesSent) onProgress,
+  );
+}
+
+/// Optional support for job-correlated confirmation from a printer.
+abstract interface class KoiDeviceReceiptPrinterAdapter
+    implements KoiPrinterAdapter {
+  /// Checks whether the printer explicitly confirmed [jobId] within [timeout].
+  Future<bool> confirmPrintJob(String jobId, {required Duration timeout});
 }

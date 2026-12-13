@@ -10,6 +10,10 @@ import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
 import 'package:koi_printer_command/src/renderer/koi_label_pages.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
+import 'package:koi_printer_command/src/renderer/koi_zpl_barcode_runs.dart';
+
+part 'koi_pdf417.dart';
+part 'koi_pdf417_patterns.dart';
 
 const _maxFieldDots = 32000;
 const _maxFieldBytes = 3072;
@@ -20,10 +24,40 @@ const _dotsPerMm = {203: 8, 300: 12};
 int koiZplDotsPerMillimeter(int dpi) =>
     _dotsPerMm[dpi] ?? (throw ArgumentError.value(dpi, 'dpi'));
 
+/// ZPL linear barcode geometry and interpretation text before rotation.
+typedef KoiZplLinearBarcodeLayout = ({
+  String type,
+  int widthDots,
+  int heightDots,
+  int quietZoneDots,
+  double wideToNarrowRatio,
+  String displayData,
+  String? captionText,
+  int captionHeightDots,
+  int captionGapDots,
+  int captionWidthDots,
+  int captionOffsetDots,
+});
+
+/// Geometry of a ZPL PDF417 symbol before rotation, excluding its quiet zone.
+typedef KoiZplPdf417Plan = ({
+  int columns,
+  int rows,
+  int errorLevel,
+  int moduleDots,
+  int rowHeightModules,
+  int quietZoneDots,
+  int widthDots,
+  int heightDots,
+});
+
 /// Compiles positioned label documents to independent Zebra ZPL II formats.
 class KoiZplRenderer implements KoiCommandRenderer {
   /// Creates a renderer for 203 and 300 DPI Zebra ZPL II labels.
-  const KoiZplRenderer();
+  const KoiZplRenderer({this.labelLengthAppliesToAllMedia = true});
+
+  /// Whether each format's length also overrides gap and mark calibration.
+  final bool labelLengthAppliesToAllMedia;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.zpl;
@@ -66,13 +100,11 @@ class KoiZplRenderer implements KoiCommandRenderer {
           diagnostics.add(
             KoiDiagnostic(code, message, path: path, property: property),
           );
-      if (raw) {
-        if (e is! KoiRawCommandElement || !koiIsCompleteRawZpl(e.command)) {
-          fail(
-            'zplRaw',
-            'Use only complete ASCII ZPL formats or only structured elements',
-          );
-        }
+      if (raw && e is! KoiRawCommandElement) {
+        fail(
+          'zplRaw',
+          'Use only complete ASCII ZPL formats or only structured elements',
+        );
         continue;
       }
       final origin = _originOf(e);
@@ -142,17 +174,6 @@ class KoiZplRenderer implements KoiCommandRenderer {
             multiline: true,
           );
         case KoiPositionedBarcodeElement():
-          if (e.narrow < 1 ||
-              e.narrow > 10 ||
-              !_size(e.height) ||
-              !_validRotation(e.rotation) ||
-              ![0, 1].contains(e.readable)) {
-            fail(
-              'invalidBarcode',
-              'Invalid ZPL linear barcode dimensions or rotation',
-            );
-            break;
-          }
           try {
             _linearBarcode(e);
           } on FormatException catch (error) {
@@ -228,26 +249,108 @@ class KoiZplRenderer implements KoiCommandRenderer {
             'This device operation requires a verified ZPL device profile',
           );
         case KoiRawCommandElement():
-          break; // Handled before any structured field validation.
+          if (!koiIsCompleteRawZpl(e.command)) {
+            fail(
+              'zplRaw',
+              'Use only complete ASCII ZPL formats or only structured elements',
+            );
+          }
       }
     }
     return diagnostics;
+  }
+
+  /// Describes a linear barcode before rotation, using the emitted ZPL model.
+  ///
+  /// [element] uses its authored data. The result supplies a normalized
+  /// symbology, the printed pattern width, the larger of the two quiet zones,
+  /// the selected bar ratio, and the separately positioned interpretation text
+  /// when enabled. Invalid inputs throw [FormatException].
+  static KoiZplLinearBarcodeLayout linearBarcodeLayout(
+    KoiPositionedBarcodeElement element,
+  ) => linearBarcodePattern(element).layout;
+
+  /// Returns the layout and alternating ink/gap widths for a linear barcode.
+  ///
+  /// Code39, Code93, ITF and Codabar use the same runs for width validation.
+  /// The pattern excludes quiet zones.
+  static ({KoiZplLinearBarcodeLayout layout, List<int> runs})
+  linearBarcodePattern(KoiPositionedBarcodeElement element) {
+    final field = _linearBarcode(element);
+    final caption = field.caption;
+    return (
+      layout: (
+        type: field.type,
+        widthDots: field.width,
+        heightDots:
+            element.height + (caption?.gap ?? 0) + (caption?.height ?? 0),
+        quietZoneDots: field.quiet,
+        wideToNarrowRatio: field.ratio,
+        displayData: field.displayData,
+        captionText: caption?.text,
+        captionHeightDots: caption?.height ?? 0,
+        captionGapDots: caption?.gap ?? 0,
+        captionWidthDots: caption?.width ?? 0,
+        captionOffsetDots: caption?.offset ?? 0,
+      ),
+      runs: field.runs,
+    );
+  }
+
+  /// Returns the printed PDF417 symbol extent before rotation, in dots.
+  ///
+  /// The layout omits the quiet zone around the symbol.
+  static ({int widthDots, int heightDots}) pdf417Layout(
+    KoiLabelPdf417Element element,
+  ) {
+    final plan = pdf417Plan(element);
+    return (widthDots: plan.widthDots, heightDots: plan.heightDots);
+  }
+
+  /// Returns the geometry used by both the ZPL field and its preview.
+  static KoiZplPdf417Plan pdf417Plan(KoiLabelPdf417Element element) =>
+      _pdf417Sizing(element);
+
+  /// Encodes the symbol with the exact row and column count of the ZPL field.
+  ///
+  /// The returned rows contain one value per horizontal module (1 for dark).
+  /// The caller applies the plan's module scale and row height to draw them.
+  static ({KoiZplPdf417Plan plan, List<Uint8List> rows}) pdf417Pattern(
+    KoiLabelPdf417Element element,
+  ) {
+    final plan = pdf417Plan(element);
+    return (
+      plan: plan,
+      rows: _pdf417Rows(
+        ascii.encode(element.data),
+        columns: plan.columns,
+        rows: plan.rows,
+        errorLevel: plan.errorLevel,
+      ),
+    );
   }
 
   /// Whether [element] uses a UTF-8 bitmap instead of Zebra's native QR field.
   static bool usesQrBitmap(KoiPositionedQrCodeElement element) =>
       element.rotation != 0 || !_isAscii(element.data);
 
-  /// Generates a UTF-8 QR bitmap, including its quiet zone.
+  /// Generates a QR bitmap, including its quiet zone.
   ///
   /// The returned position is the rotated image's top-left corner. The input
   /// [element] locates the symbol's top-left ink corner before rotation.
   static KoiLabelImageElement qrBitmap(KoiPositionedQrCodeElement element) {
-    final raster = KoiLayoutPlanner.qrImage(
-      element.data,
-      correction: _qrCorrection(element.eccLevel),
-      moduleDots: element.cellSize,
-    );
+    final correction = _qrCorrection(element.eccLevel);
+    final raster = usesQrBitmap(element)
+        ? KoiLayoutPlanner.qrImage(
+            element.data,
+            correction: correction,
+            moduleDots: element.cellSize,
+          )
+        : KoiLayoutPlanner.qrPayloadImage(
+            ascii.encode(element.data),
+            correction: correction,
+            moduleDots: element.cellSize,
+          );
     final quiet = KoiLayoutPlanner.qrQuietZoneModules * element.cellSize;
     final far = raster.widthDots - quiet;
     final (dx, dy) = switch (element.rotation) {
@@ -277,35 +380,51 @@ class KoiZplRenderer implements KoiCommandRenderer {
     KoiQrRenderStrategy? qrStrategy,
     int? dotsPerLine,
   }) {
-    if (document is! KoiLabelDocument) {
-      return koiCompile(document, protocol, () => const []);
-    }
-    final setup = document.elements
-        .whereType<KoiLabelSetupElement>()
-        .firstOrNull;
+    final label = document is KoiLabelDocument ? document : null;
+    final setup = label?.elements.whereType<KoiLabelSetupElement>().firstOrNull;
     final dpi = setup?.dpi ?? 203;
     final dpmm = _dotsPerMm[dpi] ?? 8;
+    final widthMm = setup?.widthMm ?? 80;
     return koiCompile(
       document,
       protocol,
-      () => [
+      () {
+        final chunks = <List<int>>[];
+        var fieldOffset = 0;
         for (final page in koiPlanLabelPages(
-          document,
+          label!,
           protocol,
           requirePrint: true,
-        ))
-          if (koiHasRawLabelPrint(page, protocol))
-            ...page.elements.whereType<KoiRawCommandElement>().map(
-              (field) => ascii.encode(field.command),
-            )
-          else
-            _renderPage(page, dpmm),
-      ],
-      layout: KoiLayout(widthDots: (setup?.widthMm ?? 80) * dpmm, dpi: dpi),
-      diagnostics: validate(
-        document,
-        dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
-      ),
+        )) {
+          if (koiHasRawLabelPrint(page, protocol)) {
+            chunks.addAll(
+              page.elements.whereType<KoiRawCommandElement>().map(
+                (field) => ascii.encode(field.command),
+              ),
+            );
+          } else {
+            chunks.add(
+              _renderPage(
+                page,
+                dpmm,
+                labelLengthAppliesToAllMedia,
+                fieldOffset,
+              ),
+            );
+          }
+          fieldOffset += page.elements.length - 1;
+        }
+        return chunks;
+      },
+      layout: label == null
+          ? null
+          : KoiLayout(
+              widthDots: _validMediaLength(widthMm, dpmm) ? widthMm * dpmm : 0,
+              dpi: dpi,
+            ),
+      diagnostics: label == null
+          ? const []
+          : validate(label, dotsPerLine: dotsPerLine ?? context?.dotsPerLine),
     );
   }
 }
@@ -314,6 +433,8 @@ typedef _ReportProblem = void Function(String, String, [String?]);
 
 bool _coordinate(int value) => value >= 0 && value <= _maxFieldDots;
 bool _size(int value) => value >= 1 && value <= _maxFieldDots;
+bool _validMediaLength(int millimeters, int dpmm) =>
+    millimeters >= 1 && millimeters <= _maxFieldDots ~/ dpmm;
 bool _validRotation(int rotation) => [0, 90, 180, 270].contains(rotation);
 bool _hasControl(String value) =>
     value.codeUnits.any((unit) => unit < 32 || unit == 127);
@@ -344,10 +465,10 @@ void _validateSetup(
   if (dpmm == null) {
     fail('unsupported', 'ZPL supports 203 or 300 DPI', 'dpi');
   } else {
-    final width = e.widthMm * dpmm;
-    if (!_size(width) || !_size(e.heightMm * dpmm)) {
+    if (!_validMediaLength(e.widthMm, dpmm) ||
+        !_validMediaLength(e.heightMm, dpmm)) {
       fail('invalidSize', 'ZPL label dimensions must be in 1..32000 dots');
-    } else if (maxWidth != null && width > maxWidth) {
+    } else if (maxWidth != null && e.widthMm * dpmm > maxWidth) {
       fail(
         'invalidSize',
         'Label exceeds the device printable width',
@@ -412,82 +533,162 @@ void _validateText(
 
 const _maxGraphicBytes = 99999;
 
-List<int> _renderPage(KoiLabelDocument page, int dpmm) {
+typedef _LabelArea = ({int width, int height, int homeX, int homeY});
+
+bool _fitsArea(
+  _LabelArea area,
+  int x,
+  int y,
+  int width,
+  int height, {
+  int quietX = 0,
+  int quietY = 0,
+  int? quietRight,
+  int? quietBottom,
+}) {
+  // ^FO coordinates are relative to ^LH. Only the latter moves the field's
+  // physical extent, including any required empty space around it.
+  final physicalX = x + area.homeX;
+  final physicalY = y + area.homeY;
+  return _coordinate(x) &&
+      _coordinate(y) &&
+      physicalX >= quietX &&
+      physicalY >= quietY &&
+      physicalX + width + (quietRight ?? quietX) <= area.width &&
+      physicalY + height + (quietBottom ?? quietY) <= area.height;
+}
+
+bool _intersectsArea(_LabelArea area, int x, int y, int width, int height) {
+  final left = x + area.homeX;
+  final top = y + area.homeY;
+  return left < area.width &&
+      top < area.height &&
+      left + width > 0 &&
+      top + height > 0;
+}
+
+void _checkNativeBounds(_LabelArea area, KoiLabelElement element) {
+  final bounds = switch (element) {
+    KoiPositionedTextElement(:final x, :final y, :final text)
+        when text.isNotEmpty =>
+      (x, y, 1, 1), // ^FO is the upper-left field corner in all orientations.
+    KoiLabelBoxElement(:final x, :final y, :final width, :final height) ||
+    KoiLabelLineElement(:final x, :final y, :final width, :final height) ||
+    KoiLabelReverseElement(:final x, :final y, :final width, :final height) ||
+    KoiLabelEllipseElement(
+      :final x,
+      :final y,
+      :final width,
+      :final height,
+    ) => (x, y, width, height),
+    KoiLabelCircleElement(:final x, :final y, :final diameter) => (
+      x,
+      y,
+      diameter,
+      diameter,
+    ),
+    KoiLabelDiagonalElement() => _diagonalBounds(element),
+    _ => null,
+  };
+  if (bounds case (final x, final y, final width, final height)) {
+    if (!_intersectsArea(area, x, y, width, height)) {
+      throw const FormatException('ZPL field is completely outside the label');
+    }
+  }
+}
+
+List<int> _renderPage(
+  KoiLabelDocument page,
+  int dpmm,
+  bool applyLengthToAll,
+  int fieldOffset,
+) {
   final setup = page.elements.first as KoiLabelSetupElement;
   final width = setup.widthMm * dpmm;
   final height = setup.heightMm * dpmm;
-  final media = switch (setup.paperType) {
-    KoiLabelPaperType.gap => 'W',
-    KoiLabelPaperType.blackMark => 'M,0',
-    KoiLabelPaperType.continuous => 'N',
-  };
+  final area = (
+    width: width,
+    height: height,
+    homeX: setup.referenceX,
+    homeY: setup.referenceY,
+  );
+  // ^MN changes the media tracking state across formats. The document has no
+  // printer calibration data with which to restore that state.
   final out = StringBuffer('^XA\n')
-    ..writeln('^MN$media^PW$width^LL$height,Y')
+    ..writeln('^PW$width^LL$height,${applyLengthToAll ? 'Y' : 'N'}')
     ..writeln('^LH${setup.referenceX},${setup.referenceY}')
     ..writeln('^PO${setup.direction == KoiLabelDirection.forward ? 'N' : 'I'}')
     ..writeln('^CI13^FWN^LRN^PMN');
-  for (final e in page.elements.skip(1)) {
-    switch (e) {
-      case KoiPositionedTextElement():
-        if (e.text.isNotEmpty) {
-          _writeText(
+  for (var i = 1; i < page.elements.length; i++) {
+    final field = page.elements[i];
+    try {
+      _checkNativeBounds(area, field);
+      // The page planner handles setup and raw jobs. Preflight rejects
+      // unexpanded templates and unsupported device operations.
+      final Object e = field;
+      switch (e) {
+        case KoiPositionedTextElement():
+          if (e.text.isNotEmpty) {
+            _writeText(
+              out,
+              e.text,
+              e.x,
+              e.y,
+              e.rotation,
+              e.fontSize * e.yScale,
+              math.max(1, e.fontSize * e.xScale ~/ 2),
+            );
+          }
+        case KoiLabelBlockTextElement():
+          _writeBlockText(out, e, area);
+        case KoiLabelBoxElement():
+          _writeBox(out, e.x, e.y, e.width, e.height, e.thickness);
+        case KoiLabelLineElement():
+          _writeBox(
             out,
-            e.text,
             e.x,
             e.y,
-            e.rotation,
-            e.fontSize * e.yScale,
-            math.max(1, e.fontSize * e.xScale ~/ 2),
+            e.width,
+            e.height,
+            math.min(e.width, e.height),
           );
-        }
-      case KoiLabelBlockTextElement():
-        _writeBlockText(out, e);
-      case KoiLabelBoxElement():
-        _writeBox(out, e.x, e.y, e.width, e.height, e.thickness);
-      case KoiLabelLineElement():
-        _writeBox(
-          out,
-          e.x,
-          e.y,
-          e.width,
-          e.height,
-          math.min(e.width, e.height),
-        );
-      case KoiLabelReverseElement():
-        _writeBox(
-          out,
-          e.x,
-          e.y,
-          e.width,
-          e.height,
-          math.min(e.width, e.height),
-          reverse: true,
-        );
-      case KoiLabelImageElement():
-        _writeImageField(out, e, width, height);
-      case KoiLabelCircleElement():
-        out.writeln('^FO${e.x},${e.y}^GC${e.diameter},${e.thickness},B^FS');
-      case KoiLabelEllipseElement():
-        out.writeln(
-          '^FO${e.x},${e.y}^GE${e.width},${e.height},${e.thickness},B^FS',
-        );
-      case KoiLabelDiagonalElement():
-        _writeDiagonal(out, e);
-      case KoiPositionedBarcodeElement():
-        _writeBarcode(out, e, width, height);
-      case KoiPositionedQrCodeElement():
-        _writeQr(out, e, width, height);
-      case KoiLabelPdf417Element():
-        _writePdf417(out, e, width, height);
-      case KoiLabelPrintElement():
-        out.writeln('^PQ${e.copies * e.sets},0,0,N');
-      case KoiLabelSetupElement() ||
-          KoiLabelForEachElement() ||
-          KoiLabelBeepElement() ||
-          KoiLabelCutElement() ||
-          KoiLabelFeedElement() ||
-          KoiRawCommandElement():
-        throw StateError('Unexpected ZPL field after validation: $e');
+        case KoiLabelReverseElement():
+          _writeBox(
+            out,
+            e.x,
+            e.y,
+            e.width,
+            e.height,
+            math.min(e.width, e.height),
+            reverse: true,
+          );
+        case KoiLabelImageElement():
+          _writeImageField(out, e, area);
+        case KoiLabelCircleElement():
+          out.writeln('^FO${e.x},${e.y}^GC${e.diameter},${e.thickness},B^FS');
+        case KoiLabelEllipseElement():
+          out.writeln(
+            '^FO${e.x},${e.y}^GE${e.width},${e.height},${e.thickness},B^FS',
+          );
+        case KoiLabelDiagonalElement():
+          _writeDiagonal(out, e);
+        case KoiPositionedBarcodeElement():
+          _writeBarcode(out, e, area);
+        case KoiPositionedQrCodeElement():
+          _writeQr(out, e, area);
+        case KoiLabelPdf417Element():
+          _writePdf417(out, e, area);
+        case KoiLabelPrintElement():
+          out.writeln('^PQ${e.copies * e.sets},0,0,N');
+      }
+    } on FormatException catch (error) {
+      throw KoiFieldEncodingException(
+        KoiDiagnostic(
+          'encoding',
+          error.message,
+          path: 'elements[${fieldOffset + i}]',
+        ),
+      );
     }
   }
   out.writeln('^XZ');
@@ -523,12 +724,17 @@ void _writeText(
   int y,
   int rotation,
   int h,
-  int w,
-) {
-  out.writeln('^FO$x,$y^A0${_orientation(rotation)},$h,$w${_field(text)}');
+  int w, {
+  String font = '0',
+}) {
+  out.writeln('^FO$x,$y^A$font${_orientation(rotation)},$h,$w${_field(text)}');
 }
 
-void _writeBlockText(StringBuffer out, KoiLabelBlockTextElement e) {
+void _writeBlockText(
+  StringBuffer out,
+  KoiLabelBlockTextElement e,
+  _LabelArea area,
+) {
   final width = 12 * e.xScale;
   final height = 24 * e.yScale;
   if (width > e.width || height > e.height) {
@@ -540,6 +746,8 @@ void _writeBlockText(StringBuffer out, KoiLabelBlockTextElement e) {
     e.width,
     e.xScale,
   );
+  var wroteText = false;
+  var intersects = false;
   for (var i = 0; i < lines.length; i++) {
     final line = lines[i];
     final offset = i * advance;
@@ -562,7 +770,22 @@ void _writeBlockText(StringBuffer out, KoiLabelBlockTextElement e) {
     if (!_coordinate(x) || !_coordinate(y)) {
       throw const FormatException('ZPL text block origin is outside the label');
     }
+    final vertical = e.rotation == 90 || e.rotation == 270;
+    final lineWidth = line.length * width;
+    wroteText = true;
+    intersects |= _intersectsArea(
+      area,
+      x,
+      y,
+      vertical ? height : lineWidth,
+      vertical ? lineWidth : height,
+    );
     _writeText(out, line, x, y, e.rotation, height, width);
+  }
+  if (wroteText && !intersects) {
+    throw const FormatException(
+      'ZPL text block is completely outside the label',
+    );
   }
 }
 
@@ -578,13 +801,17 @@ void _writeBox(
   out.writeln('^FO$x,$y${reverse ? '^FR' : ''}^GB$w,$h,$t,B,0^FS');
 }
 
+(int, int, int, int) _diagonalBounds(KoiLabelDiagonalElement e) => (
+  math.min(e.x, e.xEnd),
+  math.min(e.y, e.yEnd),
+  math.max((e.xEnd - e.x).abs() + 1, e.thickness),
+  math.max((e.yEnd - e.y).abs() + 1, e.thickness),
+);
+
 void _writeDiagonal(StringBuffer out, KoiLabelDiagonalElement e) {
-  final x = math.min(e.x, e.xEnd);
-  final y = math.min(e.y, e.yEnd);
+  final (x, y, w, h) = _diagonalBounds(e);
   final dx = e.xEnd - e.x;
   final dy = e.yEnd - e.y;
-  final w = math.max(dx.abs() + 1, e.thickness);
-  final h = math.max(dy.abs() + 1, e.thickness);
   if (dx == 0 || dy == 0) {
     _writeBox(out, x, y, w, h, math.min(w, h));
   } else if (w < 3 || h < 3 || w > _maxFieldDots || h > _maxFieldDots) {
@@ -601,8 +828,7 @@ void _writeDiagonal(StringBuffer out, KoiLabelDiagonalElement e) {
 void _writeImageField(
   StringBuffer out,
   KoiLabelImageElement e,
-  int width,
-  int height,
+  _LabelArea area,
 ) {
   final image = koiNormalizeImage(
     e.imageBytes,
@@ -610,10 +836,7 @@ void _writeImageField(
     threshold: e.threshold,
     dither: e.ditherMode,
   );
-  if (e.x < 0 ||
-      e.y < 0 ||
-      e.x + image.width > width ||
-      e.y + image.height > height) {
+  if (!_fitsArea(area, e.x, e.y, image.width, image.height)) {
     throw const FormatException('ZPL image does not fit the label');
   }
   final rowBytes = (image.width + 7) ~/ 8;
@@ -645,11 +868,10 @@ KoiQrCorrection _qrCorrection(String level) => switch (level) {
 void _writeQr(
   StringBuffer out,
   KoiPositionedQrCodeElement e,
-  int width,
-  int height,
+  _LabelArea area,
 ) {
   if (KoiZplRenderer.usesQrBitmap(e)) {
-    _writeImageField(out, KoiZplRenderer.qrBitmap(e), width, height);
+    _writeImageField(out, KoiZplRenderer.qrBitmap(e), area);
     return;
   }
   final level = _qrCorrection(e.eccLevel);
@@ -658,8 +880,16 @@ void _writeQr(
     correction: level,
   );
   final quiet = KoiLayoutPlanner.qrQuietZoneModules * e.cellSize;
-  final span = modules * e.cellSize + quiet;
-  if (e.x < quiet || e.y < quiet || e.x + span > width || e.y + span > height) {
+  final span = modules * e.cellSize;
+  if (!_fitsArea(
+    area,
+    e.x,
+    e.y,
+    span,
+    span,
+    quietX: quiet,
+    quietY: quiet,
+  )) {
     throw const FormatException(
       'ZPL QR symbol and its quiet zone must fit the label',
     );
@@ -670,11 +900,25 @@ void _writeQr(
 }
 
 typedef _BarcodeField = ({
+  String type,
   String command,
   String data,
+  String displayData,
   int width,
   int quiet,
-  String ratio,
+  double ratio,
+  List<int> runs,
+  _BarcodeCaption? caption,
+});
+
+typedef _BarcodeCaption = ({
+  String text,
+  String font,
+  int height,
+  int width,
+  int offset,
+  int gap,
+  int glyphWidth,
 });
 
 const _linearAlphabet = r'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .$/+%-';
@@ -682,29 +926,43 @@ final _digits = RegExp(r'^\d+$');
 final _codabar = RegExp(r'^[A-D][0-9$+\-./:]+[A-D]$');
 
 _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
+  if (e.narrow < 1 ||
+      e.narrow > 10 ||
+      !_size(e.height) ||
+      !_validRotation(e.rotation) ||
+      ![0, 1].contains(e.readable)) {
+    throw const FormatException(
+      'Invalid ZPL linear barcode dimensions or rotation',
+    );
+  }
+  final type = switch (e.type.toUpperCase()) {
+    'CODE128' => '128',
+    'CODE39' => '39',
+    'CODE93' => '93',
+    'JAN13' => 'EAN13',
+    'JAN8' => 'EAN8',
+    'I2OF5' || '25' => 'ITF',
+    'CODA' => 'CODABAR',
+    final canonical => canonical,
+  };
   final data = e.data;
   if (data.isEmpty ||
       data.length > _maxFieldBytes ||
-      _hasControl(data) ||
-      !_isAscii(data)) {
+      (type != '93' && (_hasControl(data) || !_isAscii(data)))) {
     throw const FormatException('Use printable ASCII ZPL barcode data');
   }
   final orientation = _orientation(e.rotation);
-  final readable = e.readable == 0 ? 'N' : 'Y';
-  final style = '$orientation,${e.height},$readable,N';
+  final style = '$orientation,${e.height},N,N';
   final n = e.narrow;
   final w = e.wide;
-  final type = e.type.toUpperCase();
   // Legacy fixed-ratio elements use the same default value in both fields.
-  final isVariable = [
-    '39',
-    'CODE39',
-    'ITF',
-    'I2OF5',
-    '25',
-    'CODABAR',
-    'CODA',
-  ].contains(type);
+  final variableType = switch (type) {
+    '39' => KoiBarcodeType.code39,
+    'ITF' => KoiBarcodeType.itf,
+    'CODABAR' => KoiBarcodeType.codabar,
+    _ => null,
+  };
+  final isVariable = variableType != null;
   final wide = isVariable && w == n ? 2 * n : w;
   final ratioTimesTen = isVariable ? 10 * wide ~/ n : 20;
   if (w <= 0 ||
@@ -714,38 +972,37 @@ _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
       'Wide and narrow bars do not match a ZPL barcode ratio',
     );
   }
-  final ratio = '${ratioTimesTen ~/ 10}.${ratioTimesTen % 10}';
+  final upcE = type == 'UPCE' ? _upcEField(data) : null;
   final (command, payload, dots, quietModules) = switch (type) {
-    '128' || 'CODE128' => (
+    '128' => (
       '^BC$style,N,N',
       _code128Field(data),
       ((data.length + 2) * 11 + 13) * n,
       10,
     ),
-    '39' || 'CODE39' => (
-      '^B3$orientation,N,${e.height},$readable,N',
+    '39' => (
+      '^B3$orientation,N,${e.height},N,N',
       _requireAlphabet(data, _linearAlphabet),
-      (data.length + 2) * (6 * n + 3 * wide) + (data.length + 1) * n,
+      null,
       10,
     ),
-    '93' || 'CODE93' => (
+    '93' => (
       '^BA$style,N',
-      _requireAlphabet(data, _linearAlphabet),
-      ((data.length + 4) * 9 + 1) * n,
+      koiZplCode93Data(data),
+      null,
       10,
     ),
-    'EAN13' || 'JAN13' => ('^BE$style', _retailBody(data, 12), 95 * n, 11),
-    'EAN8' || 'JAN8' => ('^B8$style', _retailBody(data, 7), 67 * n, 7),
+    'EAN13' => ('^BE$style', _retailBody(data, 12), 95 * n, 11),
+    'EAN8' => ('^B8$style', _retailBody(data, 7), 67 * n, 7),
     'UPCA' => ('^BU$style,Y', _retailBody(data, 11), 95 * n, 9),
-    'UPCE' => ('^B9$style,Y', _expandUpcE(data), 51 * n, 9),
-    'ITF' || 'I2OF5' || '25' => (
+    'UPCE' => ('^B9$style,Y', upcE!.payload, 51 * n, 9),
+    'ITF' => (
       '^B2$style,N',
       _itfPayload(data),
-      data.length ~/ 2 * (6 * n + 4 * wide) + 6 * n + wide,
+      null,
       10,
     ),
-    'CODABAR' ||
-    'CODA' => _codabarField(data, orientation, e.height, readable, n, wide),
+    'CODABAR' => _codabarField(data, orientation, e.height),
     _ => throw const FormatException('Unsupported ZPL linear symbology'),
   };
   if (payload.length > _maxFieldBytes) {
@@ -754,12 +1011,57 @@ _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
   if (type == 'UPCA' && e.height > 9999) {
     throw const FormatException('ZPL UPC-A height must be in 1..9999 dots');
   }
+  final displayData =
+      upcE?.displayData ?? (type == 'CODABAR' ? data.toUpperCase() : data);
+  final patternType = type == '93' ? KoiBarcodeType.code93 : variableType;
+  final runs = patternType == null
+      ? const <int>[]
+      : koiBinaryBarcodeRuns(patternType, displayData, narrow: n, wide: wide);
+  final width = dots ?? runs.fold<int>(0, (sum, run) => sum + run);
   return (
+    type: type,
     command: command,
     data: payload,
-    width: dots,
+    displayData: displayData,
+    width: width,
     quiet: quietModules * n,
-    ratio: ratio,
+    ratio: ratioTimesTen / 10,
+    runs: runs,
+    caption: e.readable == 1
+        ? _barcodeCaption(type, displayData, payload, width, n)
+        : null,
+  );
+}
+
+_BarcodeCaption _barcodeCaption(
+  String type,
+  String data,
+  String payload,
+  int patternWidth,
+  int narrow,
+) {
+  final text = switch (type) {
+    '39' => '*$data*',
+    '93' => String.fromCharCodes(
+      data.codeUnits.map((byte) => byte < 32 || byte == 127 ? 32 : byte),
+    ),
+    'EAN13' || 'EAN8' || 'UPCA' => '$payload${_retailCheckDigit(payload)}',
+    'UPCE' =>
+      '0${data.length == 6 ? data : data.substring(1, 7)}'
+          '${_retailCheckDigit('0$payload')}',
+    _ => data,
+  };
+  // Native font A is 5x9 plus a one-dot gap. Font D is 10x18 plus two dots.
+  final scale = narrow == 1 ? 1 : 2;
+  final width = (text.length * 6 - 1) * scale;
+  return (
+    text: text,
+    font: narrow == 1 ? 'A' : 'D',
+    height: 9 * scale,
+    width: width,
+    offset: (patternWidth - width) ~/ 2,
+    gap: 2 * scale,
+    glyphWidth: 5 * scale,
   );
 }
 
@@ -791,13 +1093,10 @@ String _itfPayload(String value) {
   return value;
 }
 
-(String, String, int, int) _codabarField(
+(String, String, int?, int) _codabarField(
   String value,
   String orientation,
   int height,
-  String readable,
-  int narrow,
-  int wide,
 ) {
   final data = value.toUpperCase();
   if (!_codabar.hasMatch(data)) {
@@ -805,17 +1104,10 @@ String _itfPayload(String value) {
       'Codabar requires start and stop characters A..D',
     );
   }
-  final wideElements = data.codeUnits.fold<int>(
-    0,
-    (count, unit) =>
-        count + (r'0123456789-$'.contains(String.fromCharCode(unit)) ? 2 : 3),
-  );
-  final width =
-      (data.length * 8 - wideElements - 1) * narrow + wideElements * wide;
   return (
-    '^BK$orientation,N,$height,$readable,N,${data[0]},${data[data.length - 1]}',
+    '^BK$orientation,N,$height,N,N,${data[0]},${data[data.length - 1]}',
     data.substring(1, data.length - 1),
-    width,
+    null,
     10,
   );
 }
@@ -845,13 +1137,18 @@ String _retailBody(String value, int length) {
   return body;
 }
 
-String _expandUpcE(String input) {
-  if (!_digits.hasMatch(input) ||
-      input.length < 6 ||
+({String payload, String displayData}) _upcEField(String input) {
+  if (!_digits.hasMatch(input)) {
+    throw const FormatException('ZPL UPC-E requires digits');
+  }
+  if (input.length == 10) {
+    return (payload: input, displayData: _compressUpcE(input));
+  }
+  if (input.length < 6 ||
       input.length > 8 ||
       (input.length > 6 && input[0] != '0')) {
     throw const FormatException(
-      'ZPL UPC-E requires system 0 and six compressed digits',
+      'ZPL UPC-E needs a ten-digit body or six compressed digits in system 0',
     );
   }
   final digits = input.length == 6 ? input : input.substring(1, 7);
@@ -876,31 +1173,117 @@ String _expandUpcE(String input) {
       input.codeUnitAt(7) - 48 != _retailCheckDigit('0$expanded')) {
     throw const FormatException('Invalid UPC-E check digit');
   }
-  return expanded;
+  return (payload: expanded, displayData: input);
+}
+
+String _compressUpcE(String body) {
+  final manufacturer = body.substring(0, 5);
+  final product = body.substring(5);
+  final value = int.parse(product);
+  if (manufacturer.endsWith('00')) {
+    final selector = manufacturer[2];
+    if (selector.compareTo('2') <= 0 && value <= 999) {
+      return '${manufacturer.substring(0, 2)}${product.substring(2)}$selector';
+    }
+    if (selector.compareTo('3') >= 0 && value <= 99) {
+      return '${manufacturer.substring(0, 3)}${product.substring(3)}3';
+    }
+  } else if (manufacturer.endsWith('0')) {
+    if (value <= 9) {
+      return '${manufacturer.substring(0, 4)}${product[4]}4';
+    }
+  } else if (value >= 5 && value <= 9) {
+    return '$manufacturer${product[4]}';
+  }
+  throw const FormatException(
+    'ZPL UPC-E manufacturer and product code cannot be shortened',
+  );
 }
 
 void _writeBarcode(
   StringBuffer out,
   KoiPositionedBarcodeElement e,
-  int width,
-  int height,
+  _LabelArea area,
 ) {
   final field = _linearBarcode(e);
   final (x, y) = _rotatedOrigin(e.x, e.y, field.width, e.height, e.rotation);
   final vertical = e.rotation == 90 || e.rotation == 270;
-  final (axis, limit) = vertical ? (y, height) : (x, width);
-  final (across, acrossLimit) = vertical ? (x, width) : (y, height);
-  if (axis < field.quiet || axis + field.width + field.quiet > limit) {
+  final (width, height) = vertical
+      ? (e.height, field.width)
+      : (field.width, e.height);
+  final trailing = switch (field.type) {
+    'EAN13' => KoiLayoutPlanner.barcodeQuietZones(
+      KoiBarcodeType.jan13,
+      e.narrow,
+    ).right,
+    'UPCE' => KoiLayoutPlanner.barcodeQuietZones(
+      KoiBarcodeType.upcE,
+      e.narrow,
+    ).right,
+    _ => field.quiet,
+  };
+  // When the bars run toward decreasing coordinates, the trailing quiet
+  // zone is on the physical left or top of the ink pattern.
+  final (near, far) = switch (e.rotation) {
+    180 || 270 => (trailing, field.quiet),
+    _ => (field.quiet, trailing),
+  };
+  if (!_fitsArea(
+    area,
+    x,
+    y,
+    width,
+    height,
+    quietX: vertical ? 0 : near,
+    quietY: vertical ? near : 0,
+    quietRight: vertical ? 0 : far,
+    quietBottom: vertical ? far : 0,
+  )) {
     throw const FormatException(
       'ZPL barcode pattern and its quiet zone must fit the label',
     );
   }
-  if (across < 0 || across + e.height > acrossLimit) {
-    throw const FormatException('ZPL barcode height does not fit the label');
-  }
   out.writeln(
-    '^FO$x,$y^BY${e.narrow},${field.ratio}'
+    '^FO$x,$y^BY${e.narrow},${field.ratio.toStringAsFixed(1)}'
     '${field.command}${_field(field.data)}',
+  );
+  final caption = field.caption;
+  if (caption == null) return;
+  final below = e.height + caption.gap;
+  final (dx, dy) = switch (e.rotation) {
+    90 => (-below, caption.offset),
+    180 => (-caption.offset, -below),
+    270 => (below, -caption.offset),
+    _ => (caption.offset, below),
+  };
+  final (captionX, captionY) = _rotatedOrigin(
+    e.x + dx,
+    e.y + dy,
+    caption.width,
+    caption.height,
+    e.rotation,
+  );
+  if (!_fitsArea(
+    area,
+    captionX,
+    captionY,
+    vertical ? caption.height : caption.width,
+    vertical ? caption.width : caption.height,
+  )) {
+    throw const FormatException(
+      'ZPL barcode interpretation text does not fit the label',
+    );
+  }
+  // A separate font field gives the caption stable dimensions across printers.
+  _writeText(
+    out,
+    caption.text,
+    captionX,
+    captionY,
+    e.rotation,
+    caption.height,
+    caption.glyphWidth,
+    font: caption.font,
   );
 }
 
@@ -912,7 +1295,7 @@ void _writeBarcode(
       _ => (x, y),
     };
 
-({int module, int rows, int rowHeight}) _pdf417Sizing(KoiLabelPdf417Element e) {
+KoiZplPdf417Plan _pdf417Sizing(KoiLabelPdf417Element e) {
   if (!_size(e.width) ||
       !_size(e.height) ||
       !_validRotation(e.rotation) ||
@@ -932,40 +1315,65 @@ void _writeBarcode(
     throw const FormatException('Invalid ZPL PDF417 size, data or options');
   }
   // The bounded symbol contains start, two row indicators and stop patterns.
-  final module = math.min(10, e.width ~/ (17 * (e.columns + 4) + 1));
+  final symbolModules = 17 * (e.columns + 4) + 1;
   // Each byte can use up to one codeword, plus mode and length codewords.
   // Use a conservative row budget without relying on printer auto-compaction.
   final words = e.data.length + 3 + (1 << (e.errorLevel + 1));
   final rows = math.max(3, (words + e.columns - 1) ~/ e.columns);
   final budget = e.rows == 0 ? rows : e.rows;
-  if (module == 0 ||
+  const rowHeight = 3;
+  final module = math.min(
+    10,
+    math.min(e.width ~/ symbolModules, e.height ~/ (budget * rowHeight)),
+  );
+  final symbolHeight = budget * rowHeight * module;
+  // ^B7 limits the module width to 2–10 dots and the matrix to 928 codewords.
+  if (module < 2 ||
       rows > budget ||
       budget > 90 ||
-      budget * 3 * module > e.height) {
+      budget * e.columns > 928 ||
+      symbolHeight > e.height) {
     throw const FormatException(
-      'ZPL PDF417 data and quiet zones exceed the requested size',
+      'ZPL PDF417 data, dimensions or matrix exceed the native format limits',
     );
   }
-  return (module: module, rows: budget, rowHeight: 3);
+  return (
+    columns: e.columns,
+    rows: budget,
+    errorLevel: e.errorLevel,
+    moduleDots: module,
+    rowHeightModules: rowHeight,
+    quietZoneDots: 2 * module,
+    widthDots: symbolModules * module,
+    heightDots: symbolHeight,
+  );
 }
 
 void _writePdf417(
   StringBuffer out,
   KoiLabelPdf417Element e,
-  int width,
-  int height,
+  _LabelArea area,
 ) {
   final size = _pdf417Sizing(e);
-  final (x, y) = _rotatedOrigin(e.x, e.y, e.width, e.height, e.rotation);
+  final (x, y) = _rotatedOrigin(
+    e.x,
+    e.y,
+    size.widthDots,
+    size.heightDots,
+    e.rotation,
+  );
   final (w, h) = e.rotation == 90 || e.rotation == 270
-      ? (e.height, e.width)
-      : (e.width, e.height);
-  if (x < 0 || y < 0 || x + w > width || y + h > height) {
-    throw const FormatException('ZPL PDF417 does not fit the label');
+      ? (size.heightDots, size.widthDots)
+      : (size.widthDots, size.heightDots);
+  final quiet = size.quietZoneDots;
+  if (!_fitsArea(area, x, y, w, h, quietX: quiet, quietY: quiet)) {
+    throw const FormatException(
+      'ZPL PDF417 and its quiet zone must fit the label',
+    );
   }
   out.writeln(
-    '^FO$x,$y^BY${size.module}^B7${_orientation(e.rotation)},'
-    '${size.rowHeight},${e.errorLevel},${e.columns},${size.rows},N'
+    '^FO$x,$y^BY${size.moduleDots}^B7${_orientation(e.rotation)},'
+    '${size.rowHeightModules},${size.errorLevel},${size.columns},${size.rows},N'
     '${_field(e.data)}',
   );
 }

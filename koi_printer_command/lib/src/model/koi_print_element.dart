@@ -9,10 +9,7 @@ const _koiUnchanged = Object();
 // ═══════════════════════════════════════════════════════════
 
 /// 基础打印元素
-sealed class KoiPrintElement {
-  /// 基础构造器
-  const KoiPrintElement();
-}
+sealed class KoiPrintElement {}
 
 /// 小票打印元素基类 (sealed)。
 sealed class KoiTicketElement implements KoiPrintElement {
@@ -505,10 +502,10 @@ class KoiLabelSetupElement extends KoiLabelElement {
   /// 打印机分辨率 (默认203)。
   final int dpi;
 
-  /// 打印浓度 (0-15)。
+  /// TSPL 打印浓度 (0–15) 或 CPCL 浓度调整 (−100–200)。
   final int? density;
 
-  /// 打印速度 (英寸/秒)。
+  /// TSPL 打印速度（英寸/秒）或 CPCL 速度等级 (0–5)。
   final double? speed;
 
   /// X 轴起始坐标偏移量。
@@ -658,7 +655,7 @@ class KoiPositionedBarcodeElement extends KoiLabelElement {
   /// 条码类型（如 128）。
   final String type;
 
-  /// 设为1显示直观可读文字，0隐藏可读文字。
+  /// 0 隐藏可读文字，1 显示。TSPL 的 2、3 分别为居中和靠右。
   final int readable;
 
   /// 旋转角度 (0, 90, 180, 270)。
@@ -899,6 +896,37 @@ class KoiLabelImageElement extends KoiLabelElement {
   );
 }
 
+/// Transient bitmap produced by host text preparation. It contains transparent
+/// background pixels and may be composited over previously drawn fields.
+final class KoiPreparedLabelTextImageElement extends KoiLabelImageElement {
+  /// Creates a prepared text bitmap. Save the original text in templates.
+  const KoiPreparedLabelTextImageElement({
+    required super.x,
+    required super.y,
+    required super.imageBytes,
+    super.width,
+    super.ditherMode,
+    super.threshold,
+  });
+
+  @override
+  KoiPreparedLabelTextImageElement copyWith({
+    int? x,
+    int? y,
+    Uint8List? imageBytes,
+    Object? width = _koiUnchanged,
+    KoiImageDitherMode? ditherMode,
+    int? threshold,
+  }) => KoiPreparedLabelTextImageElement(
+    x: x ?? this.x,
+    y: y ?? this.y,
+    imageBytes: imageBytes ?? this.imageBytes,
+    width: identical(width, _koiUnchanged) ? this.width : width as int?,
+    ditherMode: ditherMode ?? this.ditherMode,
+    threshold: threshold ?? this.threshold,
+  );
+}
+
 /// 标签打印元素 — 触发打印。
 class KoiLabelPrintElement extends KoiLabelElement {
   /// 创建标签触发打印元素。
@@ -1000,10 +1028,10 @@ class KoiLabelBlockTextElement extends KoiLabelElement {
   /// Y轴缩放
   final int yScale;
 
-  /// 字符间距
+  /// 相邻文本行之间的间距（点）。
   final int space;
 
-  /// 对齐方式 (0:左, 1:中, 2:右, 3:自适应)
+  /// 对齐方式（0 左对齐，1 居中，2 右对齐，3 两端对齐）。
   final int align;
 
   /// 缩放填充 (0:不变, 1:自适应)
@@ -1239,7 +1267,7 @@ class KoiLabelPdf417Element extends KoiLabelElement {
   /// 行数 (0-90)，默认 0 (自动计算)。
   final int rows;
 
-  /// TSPL 可选参数字符串 (如 "E2,W4,H8")。
+  /// 原生可选参数，如 TSPL 的 `E2,W4,H8` 或 CPCL 的 `XD3,YD7,B1`。
   final String option;
 
   /// 条码数据内容。

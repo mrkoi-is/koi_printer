@@ -72,6 +72,121 @@ void main() {
     );
   });
 
+  test('the TCP adapter exposes custom firmware reply framing', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: 'printer.local',
+      ),
+    );
+    final connection = transport.connections.single;
+    connection.onWrite = (_) async {
+      connection.responses
+        ..add([0, 1])
+        ..add([2, 3]);
+    };
+    final KoiFramedPrinterAdapter framed = adapter;
+    expect(
+      await framed.sendAndReceive(
+        [0x5e, 0x48, 0x56],
+        framing: KoiReplyFraming.fixedLength(4),
+      ),
+      [0, 1, 2, 3],
+    );
+    expect(connection.writes, [
+      [0x5e, 0x48, 0x56],
+    ]);
+  });
+
+  test(
+    'holds the TCP session through fragmented Epson blocks and final ACK',
+    () async {
+      await adapter.connect(
+        const KoiNetworkConnectionConfig(
+          deviceName: 'TCP printer',
+          host: 'printer.local',
+        ),
+      );
+      final connection = transport.connections.single;
+      final firstWrite = Completer<void>();
+      final lastAcknowledgement = Completer<void>();
+      final releaseAcknowledgement = Completer<void>();
+      const query = [0x1d, 0x28, 0x4c, 4, 0, 48, 64, 75, 67];
+      const firstBlock = [0x37, 0x72, 0x41, 65, 66, 0];
+      const lastBlock = [0x37, 0x72, 0x40, 67, 68, 0];
+      var acknowledgements = 0;
+      connection.onWrite = (bytes) async {
+        switch (bytes) {
+          case [0x1d, ...]:
+            firstWrite.complete();
+            connection.responses
+              ..add(firstBlock.sublist(0, 2))
+              ..add(firstBlock.sublist(2, 5))
+              ..add([0]);
+          case [0x06]:
+            if (++acknowledgements == 1) {
+              connection.responses
+                ..add(lastBlock.sublist(0, 1))
+                ..add(lastBlock.sublist(1));
+            } else {
+              lastAcknowledgement.complete();
+              await releaseAcknowledgement.future;
+            }
+        }
+      };
+      final reading = adapter.sendAndReceive(query);
+      final verifyReply = expectLater(
+        reading,
+        completion([...firstBlock, ...lastBlock]),
+      );
+      await firstWrite.future;
+      final queued = adapter.sendChunks([
+        [0x0a],
+      ]);
+      await lastAcknowledgement.future;
+      expect(connection.writes, [
+        query,
+        [0x06],
+        [0x06],
+      ]);
+      releaseAcknowledgement.complete();
+      await Future.wait([verifyReply, queued]);
+      expect(connection.writes, [
+        query,
+        [0x06],
+        [0x06],
+        [0x0a],
+      ]);
+      expect(connection.inputListenCount, 1);
+    },
+  );
+
+  test('DLE EOT retains all reads in one response window', () async {
+    await adapter.connect(
+      const KoiNetworkConnectionConfig(
+        deviceName: 'TCP printer',
+        host: 'printer.local',
+      ),
+    );
+    final connection = transport.connections.single;
+    const query = [0x10, 0x04, 2];
+    const window = Duration(milliseconds: 50);
+    connection.onWrite = (_) async {
+      connection.responses.add([0x12]);
+      unawaited(
+        Future<void>.delayed(const Duration(milliseconds: 8), () {
+          connection.responses.add([0x16]);
+        }),
+      );
+    };
+    expect(await adapter.sendAndReceive(query, timeout: window), [0x12, 0x16]);
+    connection.onWrite = (_) async => connection.responses.add([0x12, 0x16]);
+    expect(await adapter.sendAndReceive(query, timeout: window), [0x12, 0x16]);
+    connection.onWrite = (_) async => connection.responses.add([0x16]);
+    expect(await adapter.sendAndReceive(query, timeout: window), [0x16]);
+    expect(connection.inputListenCount, 1);
+  });
+
   test('publishes hardware status from a response', () async {
     await adapter.connect(
       const KoiNetworkConnectionConfig(
@@ -81,7 +196,7 @@ void main() {
     );
     final connection = transport.connections.first;
     connection.onWrite = (_) async {
-      connection.responses.add([0x20]);
+      connection.responses.add([0x32]);
     };
     final states = <KoiPrinterHardwareState>[];
     final subscription = adapter.hardwareStateStream.listen(states.add);
@@ -223,9 +338,9 @@ void main() {
     );
     final connection = transport.connections.first;
 
-    // coverOpen: 0x04
+    // A fixed-bit DLE EOT reply with the cover-open bit set.
     connection.onWrite = (_) async {
-      connection.responses.add([0x04]);
+      connection.responses.add([0x16]);
     };
     expect(
       await adapter.queryHardwareState(),

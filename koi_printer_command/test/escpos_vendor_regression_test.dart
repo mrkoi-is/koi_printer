@@ -1,10 +1,358 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'package:image/image.dart' as img;
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:test/test.dart';
+import 'package:zxing2/qrcode.dart' as qr;
 
 const _renderer = KoiEscPosRenderer();
 const _qrPrefix = [0x1d, 0x28, 0x6b, 3, 0, 0x31];
 
 void main() {
+  test('ESC/POS Code 39 accepts explicitly authored start and stop guards', () {
+    const barcode = KoiBarcodeElement(data: 'ABC', type: KoiBarcodeType.code39);
+    final baseline = KoiLayoutPlanner.barcodePatternDots(barcode);
+    for (final data in ['ABC', '*ABC', 'ABC*', '*ABC*']) {
+      final element = barcode.copyWith(data: data);
+      expect(KoiLayoutPlanner.barcodePatternDots(element), baseline);
+      final result = _renderer.render(
+        KoiTicketDocument(elements: [element]),
+        dotsPerLine: 198,
+      )..throwIfInvalid();
+      expect(
+        _indexOf(result.expand((bytes) => bytes).toList(), [
+          0x1d,
+          0x6b,
+          69,
+          data.length,
+          ...ascii.encode(data),
+        ]),
+        isNonNegative,
+        reason: data,
+      );
+    }
+    for (final invalid in ['*', '**', 'AB*C', '**ABC']) {
+      final result = _renderer.render(
+        KoiTicketDocument(elements: [barcode.copyWith(data: invalid)]),
+      );
+      expect(result.chunks, isEmpty);
+      expect(result.diagnostics.single.code, 'barcodeCharacters');
+    }
+  });
+
+  test('ESC/POS can explicitly select Model 2 for each standard native QR', () {
+    const renderer = KoiEscPosRenderer(
+      capabilities: KoiEscPosCapabilities(selectQrModel2: true),
+    );
+    for (final strategy in [
+      KoiQrRenderStrategy.normal,
+      KoiQrRenderStrategy.legend,
+    ]) {
+      final doc = KoiTicketDocument(
+        elements: [
+          KoiQrCodeElement(data: 'AUDIT', strategy: strategy),
+        ],
+      );
+      List<int> bytes(KoiEscPosRenderer engine) => (engine.render(
+        doc,
+      )..throwIfInvalid()).chunks.expand((chunk) => chunk).toList();
+      const model = [0x1d, 0x28, 0x6b, 4, 0, 49, 65, 50, 0];
+      final original = bytes(_renderer);
+      final moduleFrame = _indexOf(original, [..._qrPrefix, 0x43]);
+      expect(moduleFrame, greaterThanOrEqualTo(0));
+      expect(bytes(renderer), [
+        ...original.take(moduleFrame),
+        ...model,
+        ...original.skip(moduleFrame),
+      ]);
+    }
+  });
+
+  test('ESC-02 legacy QR restores the model code page after reset', () {
+    const renderer = KoiEscPosRenderer(
+      capabilities: KoiEscPosCapabilities(
+        codePageSlots: {KoiCodePage.wpc1252: 9},
+      ),
+    );
+    final result = renderer.render(
+      KoiTicketDocument(
+        codePage: KoiCodePage.wpc1252,
+        elements: [
+          const KoiTextElement(text: 'BEFORE €'),
+          const KoiLeftMarginElement(dots: 60),
+          KoiQrCodeElement(
+            data: 'A' * 42,
+            strategy: KoiQrRenderStrategy.legend,
+          ),
+          const KoiTextElement(text: 'AFTER €'),
+        ],
+      ),
+    )..throwIfInvalid();
+    final wire = result.chunks.expand((chunk) => chunk).toList();
+    final reset = _indexOf(wire, [0x1d, 0x40]);
+    final after = _indexOf(wire, [...'AFTER '.codeUnits, 0x80]);
+    expect(reset, greaterThan(0));
+    expect(after, greaterThan(reset));
+    expect(
+      _indexOf(wire.sublist(reset, after), [0x1b, 0x74, 9]),
+      greaterThan(0),
+    );
+    expect(
+      _indexOf(wire.sublist(reset, after), [0x1d, 0x4c, 60, 0]),
+      greaterThan(0),
+    );
+    expect(
+      result.chunks
+          .where((c) => c.isNotEmpty && c.every((b) => b == 0x41))
+          .map((c) => c.length),
+      [20, 20, 2],
+    );
+  });
+
+  test(
+    'ESC-03 rows and dividers use the remaining width and left alignment',
+    () {
+      const doc = KoiTicketDocument(
+        paperSize: KoiPaperSize(widthMm: 58, widthDots: 320),
+        elements: [
+          KoiTextElement(text: 'RIGHT', align: KoiTextAlign.right),
+          KoiLeftMarginElement(dots: 60),
+          KoiTextRowElement(
+            columns: [
+              KoiTextColumn(text: 'ITEM'),
+              KoiTextColumn(text: 'AMOUNT', align: KoiTextAlign.right),
+            ],
+          ),
+          KoiDividerElement(),
+          KoiLeftMarginElement(),
+          KoiDividerElement(),
+        ],
+      );
+      final result = _renderer.render(doc)..throwIfInvalid();
+      final lines = latin1.decode(result.chunks.single).split('\n');
+      expect(lines[1], contains('\x1ba\x00'));
+      final row = lines[1].substring(lines[1].indexOf('ITEM'));
+      expect(
+        row.replaceAll(RegExp(r'\x1bE.'), ''),
+        'ITEM${' ' * 11}AMOUNT',
+      );
+      expect(lines[2], contains('\x1ba\x00'));
+      expect(lines[2], endsWith('-' * 21));
+      expect(lines[3], endsWith('-' * 26));
+    },
+  );
+
+  test('ESC-03 double-width divider glyphs fit beside the left margin', () {
+    const doc = KoiTicketDocument(
+      paperSize: KoiPaperSize(widthMm: 58, widthDots: 320),
+      elements: [
+        KoiLeftMarginElement(dots: 60),
+        KoiDividerElement(char: '一'),
+      ],
+    );
+    final result = _renderer.render(doc)..throwIfInvalid();
+    // 260 dots allow ten 24-dot glyphs. GBK CJK mode surrounds the run.
+    final glyphs = List<int>.generate(20, (i) => i.isEven ? 0xd2 : 0xbb);
+    expect(
+      _indexOf(result.chunks.single, [0x1c, 0x26, ...glyphs, 0x1c, 0x2e, 0x0a]),
+      greaterThan(0),
+    );
+  });
+
+  test('ESC-04 yen uses the same encoding in normal text and columns', () {
+    for (final (page, encoded) in [
+      (KoiCodePage.wpc1252, [0xa5]),
+      (KoiCodePage.gbk, [0xa3, 0xa4]),
+    ]) {
+      final result = _renderer.render(
+        KoiTicketDocument(
+          codePage: page,
+          elements: const [
+            KoiTextElement(text: 'Total ¥'),
+            KoiTextRowElement(columns: [KoiTextColumn(text: 'Total ¥')]),
+          ],
+        ),
+      )..throwIfInvalid();
+      final lines = latin1.decode(result.chunks.single).split('\n');
+      for (final line in lines.take(2)) {
+        expect(line, contains(latin1.decode(encoded)));
+      }
+    }
+  });
+  test('EAN-13 and UPC-E reserve the separate required quiet zones', () {
+    const renderer = KoiEscPosRenderer();
+    for (final (type, data, width, leading) in [
+      (KoiBarcodeType.jan13, '590123412345', 190, 22),
+      (KoiBarcodeType.upcE, '425261', 102, 18),
+    ]) {
+      const margin = 17;
+      const trailing = 14;
+      final symbol = KoiBarcodeElement(data: data, type: type);
+      expect(KoiLayoutPlanner.barcodeQuietZoneDots(symbol), leading);
+      final ticket = KoiTicketDocument(
+        elements: [
+          const KoiLeftMarginElement(dots: margin),
+          symbol,
+        ],
+      );
+      final exact = renderer.render(
+        ticket,
+        dotsPerLine: margin + leading + width + trailing,
+      )..throwIfInvalid();
+      final commands = KoiEscPosDisassembler.parse(
+        exact.chunks.expand((chunk) => chunk).toList(),
+      );
+      expect(
+        commands.map((command) => command.rawBytes),
+        containsAllInOrder([
+          [0x1d, 0x4c, margin + leading, 0],
+          [0x1d, 0x57, width, 0],
+          [0x1d, 0x4c, margin, 0],
+          [0x1d, 0x57, leading + width + trailing, 0],
+        ]),
+      );
+      final clipped = renderer.render(
+        ticket,
+        dotsPerLine: margin + leading + width + trailing - 1,
+      );
+      expect(clipped.chunks, isEmpty);
+      expect(clipped.diagnostics.single.code, 'barcodeWidth');
+    }
+  });
+
+  test('raster print area accounts for both left margin and row padding', () {
+    final image = img.Image(width: 257, height: 5);
+    final doc = KoiTicketDocument(
+      elements: [
+        const KoiLeftMarginElement(dots: 60),
+        KoiTicketImageElement(imageBytes: img.encodePng(image), width: 257),
+      ],
+    );
+    final output = _renderer.render(doc, dotsPerLine: 320);
+    expect(output.isValid, isTrue, reason: '${output.diagnostics}');
+    expect(
+      _indexOf(output.chunks.single, [0x1d, 0x76, 0x30, 0, 32, 0]),
+      greaterThan(0),
+    );
+    final noRoom = _renderer.render(doc, dotsPerLine: 67);
+    expect(noRoom.chunks, isEmpty);
+    expect(noRoom.diagnostics.single.code, 'imageSize');
+  });
+
+  test(
+    'splits raster rows at the model limit without moving padded pixels',
+    () {
+      final image = img.Image(width: 9, height: 4097);
+      img.fill(image, color: img.ColorRgb8(255, 255, 255));
+      image
+        ..setPixelRgb(8, 0, 0, 0, 0)
+        ..setPixelRgb(0, 4096, 0, 0, 0);
+      final doc = KoiTicketDocument(
+        elements: [
+          KoiTicketImageElement(imageBytes: img.encodePng(image)),
+        ],
+      );
+      final result = const KoiEscPosRenderer(
+        capabilities: KoiEscPosCapabilities(maxRasterRows: 4096),
+      ).render(doc);
+      final bytes = result.chunks.single;
+      final firstBand = _indexOf(bytes, [0x1d, 0x76, 0x30, 0, 2, 0, 0, 16]);
+      expect(firstBand, greaterThan(0));
+      expect(bytes.skip(firstBand + 8).take(2), [0, 128]);
+      expect(bytes.skip(firstBand + 8 + 8192), [
+        0x1d,
+        0x76,
+        0x30,
+        0,
+        2,
+        0,
+        1,
+        0,
+        128,
+        0,
+      ]);
+    },
+  );
+
+  test('Code39 uses the same documented widths in validation and output', () {
+    const renderer = KoiEscPosRenderer(
+      capabilities: KoiEscPosCapabilities(
+        barcodeWidths: {2: (narrow: 2, wide: 5)},
+      ),
+    );
+    const doc = KoiTicketDocument(
+      elements: [
+        KoiBarcodeElement(data: 'ABCDEFG1234567', type: KoiBarcodeType.code39),
+      ],
+    );
+    for (final width in [455, 501]) {
+      final result = renderer.render(doc, dotsPerLine: width);
+      expect(result.chunks, isEmpty);
+      expect(result.diagnostics.single.code, 'barcodeWidth');
+    }
+    final bytes = renderer.render(doc, dotsPerLine: 502).chunks.single;
+    expect(
+      _indexOf(bytes, [0x1d, 0x4c, 20, 0, 0x1d, 0x57, 206, 1]),
+      greaterThan(0),
+    );
+    expect(_indexOf(bytes, [0x1d, 0x77, 2, 0x1d, 0x6b, 69]), greaterThan(0));
+  });
+
+  test(
+    'native-disabled QR decodes to the original bytes with its quiet zone',
+    () {
+      const renderer = KoiEscPosRenderer(supportsNativeQr: false);
+      const payload = [0x41, 0xff, 0x5a];
+      const element = KoiQrCodeElement(
+        data: 'other',
+        rawData: payload,
+        size: KoiQrSize.size1,
+      );
+      const doc = KoiTicketDocument(elements: [element]);
+      final result = renderer.render(doc, dotsPerLine: 32);
+      expect(result.isValid, isTrue, reason: '${result.diagnostics}');
+      final bytes = result.chunks.single;
+      expect(_indexOf(bytes, _qrPrefix), -1);
+      final rasterAt = _indexOf(bytes, [0x1d, 0x76, 0x30, 0, 4, 0, 29, 0]);
+      final data = Uint8List.fromList(bytes.sublist(rasterAt + 8));
+      final pixels = Int32List(32 * 29);
+      for (var y = 0; y < 29; y++) {
+        for (var x = 0; x < 32; x++) {
+          final ink = data[y * 4 + x ~/ 8] & (128 >> (x % 8)) != 0;
+          pixels[y * 32 + x] = ink ? 0xff000000 : 0xffffffff;
+          if (x < 4 || x >= 25 || y < 4 || y >= 25) {
+            expect(ink, isFalse);
+          }
+        }
+      }
+      final resultBitmap = qr.BinaryBitmap(
+        qr.HybridBinarizer(
+          qr.RGBLuminanceSource(32, 29, pixels),
+        ),
+      );
+      final decoded = qr.QRCodeReader().decode(resultBitmap);
+      final segments =
+          decoded.resultMetadata[qr.ResultMetadataType.byteSegments]! as List;
+      final octets = segments
+          .cast<List<int>>()
+          .expand((segment) => segment)
+          .map((byte) => byte & 0xff);
+      expect(octets, orderedEquals(payload));
+      final requestedNative = renderer.render(
+        doc,
+        qrStrategy: KoiQrRenderStrategy.normal,
+      );
+      expect(requestedNative.chunks, isEmpty);
+      final noBitmap = const KoiEscPosRenderer(
+        supportsNativeQr: false,
+        capabilities: KoiEscPosCapabilities(imageModes: {}),
+      ).render(doc);
+      expect(noBitmap.chunks, isEmpty);
+      expect(noBitmap.diagnostics.single.property, 'strategy');
+    },
+  );
+
   test('native and chunked QR issue print without a size response request', () {
     for (final strategy in [
       KoiQrRenderStrategy.normal,
@@ -109,6 +457,46 @@ void main() {
     );
     expect(fallback.chunks, isEmpty);
     expect(fallback.diagnostics.single.code, 'barcodeWidth');
+  });
+
+  test('Code 39 preserves the printable area for wider native bars', () {
+    const document = KoiTicketDocument(
+      paperSize: KoiPaperSize(widthMm: 80, widthDots: 512, dpi: 180),
+      elements: [
+        KoiLeftMarginElement(dots: 8),
+        KoiBarcodeElement(
+          data: 'ABC123456',
+          type: KoiBarcodeType.code39,
+          width: 3,
+          textPosition: KoiBarcodeTextPosition.none,
+        ),
+      ],
+    );
+    const barcode = [0x1d, 0x6b, 69, 9, 65, 66, 67, 49, 50, 51, 52, 53, 54];
+    // An Epson TM-T88VI uses 3-dot narrow and 8-dot wide elements for
+    // GS w 3. This symbol uses 492 dots, so it fits the full 504-dot area.
+    const area = [0x1d, 0x4c, 8, 0, 0x1d, 0x57, 0xf8, 1];
+    final output = _renderer.render(document)..throwIfInvalid();
+    final bytes = output.chunks.single;
+    final printAt = _indexOf(bytes, barcode);
+    expect(printAt, greaterThan(0));
+    expect(_indexOf(bytes, area), inInclusiveRange(0, printAt - 1));
+    expect(_indexOf(bytes.sublist(printAt), area), greaterThan(0));
+    expect(_indexOf(bytes, [0x1d, 0x57, 0xbc, 1]), -1);
+
+    // Wider media still allows the two 30-dot insets around the symbol.
+    final wider = _renderer.render(document, dotsPerLine: 640)
+      ..throwIfInvalid();
+    final wideBytes = wider.chunks.single;
+    final widePrintAt = _indexOf(wideBytes, barcode);
+    expect(
+      _indexOf(wideBytes, [0x1d, 0x4c, 38, 0, 0x1d, 0x57, 0x3c, 2]),
+      inInclusiveRange(0, widePrintAt - 1),
+    );
+    expect(
+      _indexOf(wideBytes, [0x1d, 0x4c, 8, 0, 0x1d, 0x57, 0x78, 2]),
+      greaterThan(widePrintAt),
+    );
   });
 
   test('UPC-E accepts expanded TP805 data and validates the leading NSC', () {

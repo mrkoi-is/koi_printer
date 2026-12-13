@@ -69,7 +69,7 @@ void main() {
     );
     final connection = transport.connections.first;
     connection.onWrite = (_) async {
-      connection.responses.add([0x04]);
+      connection.responses.add([0x16]);
     };
     final states = <KoiPrinterHardwareState>[];
     final subscription = adapter.hardwareStateStream.listen(states.add);
@@ -81,6 +81,22 @@ void main() {
     );
     await Future<void>.delayed(Duration.zero);
     expect(states, [KoiPrinterHardwareState.coverOpen]);
+  });
+
+  test('Classic Bluetooth assembles a standalone ZPL host query', () async {
+    await adapter.connect(
+      const KoiClassicBluetoothConnectionConfig(
+        deviceName: 'SPP printer',
+        address: 'AA:BB:CC:DD:EE:FF',
+      ),
+    );
+    final connection = transport.connections.single;
+    connection.onWrite = (_) async {
+      connection.responses
+        ..add([2, 65])
+        ..add([66, 3]);
+    };
+    expect(await adapter.sendAndReceive('~HQSN'.codeUnits), [2, 65, 66, 3]);
   });
 
   test('reconnects after an unexpected link drop', () async {
@@ -204,9 +220,8 @@ void main() {
     );
     final connection = transport.connections.first;
 
-    // paperEnd: 0x20
     connection.onWrite = (_) async {
-      connection.responses.add([0x20]);
+      connection.responses.add([0x32]);
     };
     expect(
       await adapter.queryHardwareState(),
@@ -216,6 +231,24 @@ void main() {
     // empty response
     connection.onWrite = (_) async {
       connection.responses.add([]);
+    };
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+  });
+
+  test('Classic Bluetooth rejects conflicting status notifications', () async {
+    await adapter.connect(
+      const KoiClassicBluetoothConnectionConfig(
+        deviceName: 'SPP',
+        address: 'AA:BB',
+      ),
+    );
+    final connection = transport.connections.single;
+    connection.onWrite = (_) async {
+      connection.responses.add([0x12]);
+      Timer(
+        const Duration(milliseconds: 10),
+        () => connection.responses.add([0x16]),
+      );
     };
     expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
   });

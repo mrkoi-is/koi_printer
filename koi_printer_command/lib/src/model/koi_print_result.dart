@@ -39,6 +39,7 @@ class KoiPrintSuccess extends KoiPrintResult {
     this.bytesSent = 0,
     this.jobId = '',
     this.diagnostics = const [],
+    this.deviceConfirmed = false,
   });
   @override
   final String jobId;
@@ -55,6 +56,9 @@ class KoiPrintSuccess extends KoiPrintResult {
   /// 已发送的字节数。
   @override
   final int bytesSent;
+
+  /// Whether printer-level evidence explicitly confirms this job.
+  final bool deviceConfirmed;
 }
 
 /// 打印失败。

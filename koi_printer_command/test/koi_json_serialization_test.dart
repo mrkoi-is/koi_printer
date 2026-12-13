@@ -4,6 +4,34 @@ import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('ticket schema rejects unknown versions, paper names, and zero DPI', () {
+    for (final (paper, value, field) in [
+      (<String, dynamic>{}, {'documentVersion': 3}, 'documentVersion'),
+      (<String, dynamic>{}, {'paperSize': 'wide-unknown'}, 'paperSize'),
+      (
+        {'widthDots': 576, 'widthMm': 80, 'dpi': 0},
+        {'documentVersion': 2},
+        'paper',
+      ),
+    ]) {
+      expect(
+        () => koiReadPrintDocument({
+          'documentType': 'ticket',
+          'elements': <Object>[],
+          if (paper.isNotEmpty) 'paperSize': paper,
+          ...value,
+        }),
+        throwsA(
+          isA<FormatException>().having(
+            (e) => e.message,
+            'field',
+            contains(field),
+          ),
+        ),
+      );
+    }
+  });
+
   group('KoiTicketElement JSON 序列化', () {
     test('TextElement round-trip', () {
       const original = KoiTextElement(
@@ -48,6 +76,7 @@ void main() {
             text: '价格',
             align: KoiTextAlign.right,
             bold: true,
+            containsChinese: false,
           ),
         ],
       );
@@ -60,6 +89,7 @@ void main() {
       expect(restored.columns[0].ratio, 3);
       expect(restored.columns[1].align, KoiTextAlign.right);
       expect(restored.columns[1].bold, true);
+      expect(restored.columns[1].containsChinese, isFalse);
     });
 
     test('QrCodeElement round-trip', () {

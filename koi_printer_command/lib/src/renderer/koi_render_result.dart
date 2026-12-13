@@ -1,5 +1,6 @@
 import 'dart:collection';
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:image/image.dart' as img;
@@ -7,7 +8,11 @@ import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
+import 'package:koi_printer_command/src/renderer/koi_barcode_check_digit.dart';
+import 'package:koi_printer_command/src/renderer/koi_esc_pos_capabilities.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
+import 'package:koi_printer_command/src/renderer/koi_tspl_pdf417.dart';
+import 'package:koi_printer_command/src/renderer/koi_tspl_wire.dart';
 
 /// A location-aware compiler diagnostic.
 class KoiDiagnostic {
@@ -37,6 +42,15 @@ class KoiDiagnostic {
   @override
   String toString() =>
       '$code at $path${property == null ? '' : '.$property'}: $message';
+}
+
+/// Carries a field diagnosis discovered while writing structured commands.
+class KoiFieldEncodingException implements Exception {
+  /// Creates a failure with the originating field's location.
+  const KoiFieldEncodingException(this.diagnostic);
+
+  /// The diagnosis reported by the renderer.
+  final KoiDiagnostic diagnostic;
 }
 
 /// Shared physical layout inputs; preview pixels are derived from these dots.
@@ -126,19 +140,14 @@ img.Image koiNormalizeImage(
   int threshold = 128,
   KoiImageDitherMode dither = KoiImageDitherMode.threshold,
 }) {
-  var source = img.decodeImage(bytes);
-  if (source == null) throw const FormatException('Invalid image');
-  if (width != null && width <= 0) {
-    throw const FormatException('Invalid image width');
-  }
-  if (width != null && source.width > width) {
-    source = img.copyResize(source, width: width);
-  }
-  source = source.convert(format: img.Format.uint8, numChannels: 4);
+  final source = _decodePrintImage(
+    bytes,
+    width,
+  ).convert(format: img.Format.uint8, numChannels: 4);
   final w = source.width;
   final h = source.height;
   final gray = List<double>.generate(w * h, (i) {
-    final p = source!.getPixel(i % w, i ~/ w);
+    final p = source.getPixel(i % w, i ~/ w);
     return (p.r * .299 + p.g * .587 + p.b * .114) * p.a / 255 +
         255 * (1 - p.a / 255);
   });
@@ -162,6 +171,17 @@ img.Image koiNormalizeImage(
   return output;
 }
 
+img.Image _decodePrintImage(Uint8List bytes, int? width) {
+  final source = img.decodeImage(bytes);
+  if (source == null) throw const FormatException('Invalid image');
+  if (width != null && width <= 0) {
+    throw const FormatException('Invalid image width');
+  }
+  return width != null && source.width > width
+      ? img.copyResize(source, width: width)
+      : source;
+}
+
 /// Validate before the first protocol byte is emitted.
 KoiRenderResult koiCompile(
   KoiPrintDocument document,
@@ -170,8 +190,11 @@ KoiRenderResult koiCompile(
   int? dotsPerLine,
   KoiQrRenderStrategy? qrStrategy,
   bool forceQrStrategy = false,
+  bool supportsNativeQr = true,
+  KoiEscPosCapabilities escPosCapabilities = const KoiEscPosCapabilities(),
   KoiLayout? layout,
   List<KoiDiagnostic> diagnostics = const [],
+  int? cpclMaxImageWidthDots,
 }) {
   final errors = List<KoiDiagnostic>.of(diagnostics);
   final elements = switch (document) {
@@ -184,7 +207,10 @@ KoiRenderResult koiCompile(
       dotsPerLine ??
       (document is KoiTicketDocument
           ? document.paperSize.widthDots
-          : ((setup?.widthMm ?? 80) * (setup?.dpi ?? 203) / 25.4).round());
+          : KoiLayoutPlanner.mediaDots(
+              setup?.widthMm ?? 80,
+              setup?.dpi ?? 203,
+            ));
   final outputLayout =
       layout ??
       KoiLayout(
@@ -213,6 +239,20 @@ KoiRenderResult koiCompile(
       'document',
       'paperSize',
     );
+  }
+  if (document is KoiTicketDocument) {
+    final slot = escPosCapabilities.codePageSlots[document.codePage];
+    if (slot != null && (slot < 0 || slot > 255)) {
+      fail('invalidCodePage', 'ESC t slot must be in 0..255', 'document');
+    }
+    if ((escPosCapabilities.maxRasterRows ?? 1) <= 0 ||
+        (escPosCapabilities.maxImageWidthDots ?? 1) <= 0) {
+      fail(
+        'invalidSize',
+        'Image capability limits must be positive',
+        'document',
+      );
+    }
   }
   if (document is KoiLabelDocument &&
       (setup == null ||
@@ -246,12 +286,17 @@ KoiRenderResult koiCompile(
         !RegExp(r'^[A-Za-z0-9_.-]+$').hasMatch(parameter)) {
       fail('invalidParameter', 'Invalid protocol parameter', path);
     }
-    if (e is KoiPositionedTextElement || e is KoiLabelBlockTextElement) {
-      final (rotation, xScale, yScale) = switch (e) {
-        KoiPositionedTextElement() => (e.rotation, e.xScale, e.yScale),
-        KoiLabelBlockTextElement() => (e.rotation, e.xScale, e.yScale),
-        _ => throw StateError('Exhaustive text types'),
-      };
+    if (e
+        case KoiPositionedTextElement(
+              :final rotation,
+              :final xScale,
+              :final yScale,
+            ) ||
+            KoiLabelBlockTextElement(
+              :final rotation,
+              :final xScale,
+              :final yScale,
+            )) {
       if (![0, 90, 180, 270].contains(rotation) ||
           xScale < 1 ||
           yScale < 1 ||
@@ -272,12 +317,17 @@ KoiRenderResult koiCompile(
         (KoiCommandProtocol.zpl, 'JAN8') => 'EAN8',
         (_, final value) => value,
       };
+      final code93FullAscii =
+          protocol == KoiCommandProtocol.zpl && type == '93';
       if (e.data.isEmpty ||
-          e.data.codeUnits.any((c) => c < 32 || c > 126) ||
+          e.data.codeUnits.any(
+            (c) => code93FullAscii ? c > 127 : c < 32 || c > 126,
+          ) ||
           e.height <= 0 ||
           e.narrow <= 0 ||
           e.wide <= 0 ||
-          ![0, 1].contains(e.readable) ||
+          e.readable < 0 ||
+          e.readable > (protocol == KoiCommandProtocol.tspl ? 3 : 1) ||
           ![0, 90, 180, 270].contains(e.rotation)) {
         fail(
           'invalidBarcode',
@@ -286,19 +336,45 @@ KoiRenderResult koiCompile(
         );
       }
       final numeric = ['EAN13', 'EAN8', 'UPCA', 'UPCE', 'I2OF5', 'ITF'];
-      if (numeric.contains(type) && !RegExp(r'^\d+$').hasMatch(e.data)) {
+      final hasDigits = RegExp(r'^\d+$').hasMatch(e.data);
+      if (numeric.contains(type) && !hasDigits) {
         fail('barcodeCharacters', 'Digits required', path, 'data');
       }
       final lengths = switch (type) {
         'EAN13' => [12, 13],
+        'EAN8' when protocol == KoiCommandProtocol.cpcl => [6, 7, 8],
         'EAN8' => [7, 8],
         'UPCA' => [11, 12],
+        'UPCE' when protocol == KoiCommandProtocol.zpl => [6, 7, 8, 10],
         'UPCE' => [6, 7, 8],
         _ => null,
       };
       if (lengths != null && !lengths.contains(e.data.length) ||
           ['ITF', 'I2OF5'].contains(type) && e.data.length.isOdd) {
         fail('barcodeLength', 'Invalid symbol length', path, 'data');
+      } else if (hasDigits) {
+        final checkType = switch ((protocol, type)) {
+          (KoiCommandProtocol.tspl || KoiCommandProtocol.cpcl, 'EAN13') =>
+            KoiBarcodeType.jan13,
+          (KoiCommandProtocol.tspl || KoiCommandProtocol.cpcl, 'EAN8') =>
+            KoiBarcodeType.jan8,
+          (KoiCommandProtocol.tspl, 'UPCA') => KoiBarcodeType.upcA,
+          (KoiCommandProtocol.tspl, 'UPCE') => KoiBarcodeType.upcE,
+          _ => null,
+        };
+        if (checkType == KoiBarcodeType.upcE &&
+            e.data.length > 6 &&
+            !e.data.startsWith('0')) {
+          fail(
+            'barcodeCharacters',
+            'TSPL UPC-E expects number system 0',
+            path,
+            'data',
+          );
+        } else if (checkType != null &&
+            !_validBarcodeCheckDigit(checkType, e.data)) {
+          fail('barcodeChecksum', 'Incorrect GS1 check digit', path, 'data');
+        }
       }
       if (type == '39' && !RegExp(r'^[0-9A-Z .$/+%\-]+$').hasMatch(e.data) ||
           type == 'CODABAR' &&
@@ -319,11 +395,25 @@ KoiRenderResult koiCompile(
       ].contains(type)) {
         unsupported('type');
       }
+      if (protocol == KoiCommandProtocol.tspl && e.narrow > 0 && e.wide > 0) {
+        final flavor = koiTsplLabelBarcodeType(type);
+        final wide = koiTsplLabelBarcodeWide(flavor, e.narrow, e.wide);
+        if (e.narrow > 65535 ||
+            wide > 65535 ||
+            !koiTsplBarWidthValid(flavor, e.narrow, wide)) {
+          fail(
+            'invalidBarcode',
+            'TSPL narrow and wide bars must use a ratio supported by $flavor',
+            path,
+            'wide',
+          );
+        }
+      }
     }
     if (e is KoiPositionedQrCodeElement &&
         (e.data.isEmpty ||
             e.cellSize < 1 ||
-            e.cellSize > 10 ||
+            e.cellSize > (protocol == KoiCommandProtocol.cpcl ? 65535 : 10) ||
             !['L', 'M', 'Q', 'H'].contains(e.eccLevel) ||
             ![0, 90, 180, 270].contains(e.rotation))) {
       fail('invalidQr', 'Invalid label QR parameters', path);
@@ -333,36 +423,43 @@ KoiRenderResult koiCompile(
         if (e.bold) unsupported('bold');
         if (e.fontSize != 24) unsupported('fontSize');
       }
-      if (e is KoiPositionedQrCodeElement) {
-        const alphanumeric = r'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ $%*+-./:';
-        // TSC uses QR Model 1 by default. Auto mode may mix numeric,
-        // alphanumeric, Kanji and byte segments. Count only ASCII characters
-        // which necessarily use a full byte and enforce the L-level ceiling.
-        final byteOnlyAscii = e.data.codeUnits.where(
-          (unit) =>
-              unit < 128 && !alphanumeric.contains(String.fromCharCode(unit)),
-        );
-        if (e.data.length > 1167 || byteOnlyAscii.length > 486) {
-          fail(
-            'qrCapacity',
-            'QR data exceeds the TSPL Model 1 capacity',
-            path,
-            'data',
-          );
-        }
-      }
       if (e is KoiLabelSetupElement) {
         final density = e.density;
         if (density != null && (density < 0 || density > 15)) {
           fail('invalidParameter', 'Use DENSITY 0..15', path, 'density');
         }
         final speed = e.speed;
-        if (speed != null && (!speed.isFinite || speed <= 0)) {
+        if (speed != null &&
+            !koiTsplSpeedChoices.any((value) => double.parse(value) == speed)) {
           fail(
             'invalidParameter',
-            'SPEED must be positive and finite',
+            'Use a documented TSPL SPEED value',
             path,
             'speed',
+          );
+        }
+        if (e.referenceX < 0 ||
+            e.referenceX > 65535 ||
+            e.referenceY < 0 ||
+            e.referenceY > 65535) {
+          fail(
+            'invalidParameter',
+            'Use REFERENCE offsets in 0..65535',
+            path,
+            'reference',
+          );
+        }
+        final mark = switch (e.paperType) {
+          KoiLabelPaperType.gap => e.gapMm,
+          KoiLabelPaperType.blackMark => e.blackMarkMm,
+          KoiLabelPaperType.continuous => 0,
+        };
+        if (mark < 0 || mark > koiTsplMaxMediaMarkMm) {
+          fail(
+            'invalidParameter',
+            'Use GAP or BLINE in 0..$koiTsplMaxMediaMarkMm mm',
+            path,
+            'paperType',
           );
         }
       }
@@ -392,12 +489,15 @@ KoiRenderResult koiCompile(
           path,
         );
       }
+      if (e is KoiLabelBlockTextElement && e.align == 3) {
+        fail(
+          'unsupported',
+          'TSPL two-sided alignment requires host text preparation',
+          path,
+          'align',
+        );
+      }
       if (e is KoiLabelPdf417Element) {
-        if (e.errorLevel != 1 || e.columns != 3 || e.rows != 0) {
-          unsupported(
-            'errorLevel/columns/rows; use verified TSPL option syntax',
-          );
-        }
         if (e.width <= 0 ||
             e.height <= 0 ||
             e.data.isEmpty ||
@@ -408,42 +508,16 @@ KoiRenderResult koiCompile(
             path,
           );
         }
-        if (e.option.isNotEmpty) {
-          final options = e.option.split(',');
-          final seen = <String>{};
-          for (final option in options) {
-            if (option.length < 2) {
-              continue; // The general syntax check reports this.
-            }
-            final name = option[0];
-            final value = int.tryParse(option.substring(1));
-            final range = switch (name) {
-              'P' || 'M' || 'T' => (0, 1),
-              'E' => (0, 8),
-              'W' => (2, 9),
-              'H' => (4, 99),
-              'R' => (1, 90),
-              'C' => (1, 30),
-              _ => null,
-            };
-            if (value == null ||
-                range == null ||
-                value < range.$1 ||
-                value > range.$2 ||
-                !seen.add(name)) {
-              fail(
-                'invalidParameter',
-                'Unsupported or invalid PDF417 option',
-                path,
-                'option',
-              );
-              break;
-            }
-          }
+        try {
+          koiTsplPdf417Options(e);
+        } on FormatException catch (error) {
+          fail('invalidParameter', error.message, path, 'option');
         }
       }
     }
     if (e is KoiLabelPdf417Element &&
+        protocol != KoiCommandProtocol.tspl &&
+        protocol != KoiCommandProtocol.cpcl &&
         e.option.isNotEmpty &&
         !RegExp(r'^[A-Z]\d+(,[A-Z]\d+)*$').hasMatch(e.option)) {
       fail('invalidParameter', 'Invalid PDF417 option syntax', path, 'option');
@@ -455,6 +529,15 @@ KoiRenderResult koiCompile(
     };
     if (feed != null && (feed < 0 || feed > 255)) {
       fail('invalidFeed', 'Feed lines must be in 0..255', path, 'lines');
+    }
+    if (e is KoiCutElement &&
+        escPosCapabilities.cutModes?.contains(e.mode) == false) {
+      fail(
+        'unsupported',
+        'Cut mode is unsupported by this printer',
+        path,
+        'mode',
+      );
     }
     if (e is KoiTicketForEachElement || e is KoiLabelForEachElement) {
       fail('unexpandedTemplate', 'Expand template before rendering', path);
@@ -488,11 +571,22 @@ KoiRenderResult koiCompile(
       }
     }
     if (e is KoiQrCodeElement) {
-      final strategy = forceQrStrategy
-          ? (qrStrategy ?? e.strategy)
-          : (e.strategyExplicit || e.strategy != KoiQrRenderStrategy.normal
-                ? e.strategy
-                : qrStrategy ?? KoiQrRenderStrategy.normal);
+      final (:strategy, :payloadRaster, :supported) = koiEscPosQrPlan(
+        e,
+        qrStrategy ?? KoiQrRenderStrategy.normal,
+        forceQrStrategy,
+        supportsNativeQr: supportsNativeQr,
+      );
+      final imageMode = escPosCapabilities.qrImageMode;
+      if (!supported ||
+          strategy == KoiQrRenderStrategy.img && imageMode == null) {
+        fail(
+          'unsupported',
+          'Selected QR mode is unsupported by this printer',
+          path,
+          'strategy',
+        );
+      }
       try {
         final payload =
             e.rawData ??
@@ -513,7 +607,7 @@ KoiRenderResult koiCompile(
         if (payload.isNotEmpty &&
             payload.length <= 7089 &&
             strategy != KoiQrRenderStrategy.barcode) {
-          final modules = strategy == KoiQrRenderStrategy.img
+          final modules = strategy == KoiQrRenderStrategy.img && !payloadRaster
               ? KoiLayoutPlanner.qrModules(e.data, correction: e.correction)
               : KoiLayoutPlanner.qrPayloadModules(
                   payload,
@@ -521,10 +615,11 @@ KoiRenderResult koiCompile(
                 );
           const quietZone = KoiLayoutPlanner.qrQuietZoneModules * 2;
           final symbolDots = (modules + quietZone) * e.size.value;
-          final requiredWidth = strategy == KoiQrRenderStrategy.img
-              ? (symbolDots + 7) ~/ 8 * 8
-              : symbolDots;
-          if (requiredWidth > width - leftMargin) {
+          final availableWidth =
+              strategy == KoiQrRenderStrategy.img && imageMode != null
+              ? escPosCapabilities.imageWidth(imageMode, width - leftMargin)
+              : width - leftMargin;
+          if (symbolDots > availableWidth) {
             fail(
               'qrWidth',
               'QR symbol and quiet zone exceed printable width',
@@ -544,6 +639,7 @@ KoiRenderResult koiCompile(
         if (strategy == KoiQrRenderStrategy.zk &&
                 e.encoding != KoiQrEncoding.gbk ||
             strategy == KoiQrRenderStrategy.img &&
+                !payloadRaster &&
                 e.encoding == KoiQrEncoding.gbk) {
           unsupported('encoding');
         }
@@ -565,7 +661,7 @@ KoiRenderResult koiCompile(
             unsupported('size/correction in 1D fallback');
           }
           final barcode = KoiBarcodeElement(data: e.data);
-          if (!_barcodeFits(barcode, width - leftMargin)) {
+          if (!_barcodeFits(barcode, width - leftMargin, escPosCapabilities)) {
             fail(
               'barcodeWidth',
               '1D fallback and quiet zone exceed printable width',
@@ -575,6 +671,7 @@ KoiRenderResult koiCompile(
           }
         }
         if (e.rawData != null &&
+            !payloadRaster &&
             {
               KoiQrRenderStrategy.img,
               KoiQrRenderStrategy.barcode,
@@ -593,8 +690,9 @@ KoiRenderResult koiCompile(
     }
     if (e is KoiBarcodeElement) {
       final text = e.data;
+      final code93 = e.type == KoiBarcodeType.code93;
       if (text.isEmpty ||
-          text.codeUnits.any((c) => c < 32 || c > 126) ||
+          text.codeUnits.any((c) => code93 ? c > 127 : c < 32 || c > 126) ||
           e.height < 1 ||
           e.height > 255 ||
           e.width < 2 ||
@@ -635,7 +733,8 @@ KoiRenderResult koiCompile(
         KoiBarcodeType.jan8,
         KoiBarcodeType.itf,
       };
-      if (numeric.contains(e.type) && !RegExp(r'^\d+$').hasMatch(text)) {
+      final digitsOnly = RegExp(r'^\d+$').hasMatch(text);
+      if (numeric.contains(e.type) && !digitsOnly) {
         fail('barcodeCharacters', 'Digits required', path, 'data');
       }
       final lengths = switch (e.type) {
@@ -659,12 +758,14 @@ KoiRenderResult koiCompile(
           path,
           'data',
         );
+      } else if (digitsOnly && !_validBarcodeCheckDigit(e.type, text)) {
+        fail('barcodeChecksum', 'Incorrect GS1 check digit', path, 'data');
       }
       if (e.type == KoiBarcodeType.itf && text.length.isOdd) {
         fail('barcodeLength', 'ITF requires even length', path, 'data');
       }
       if (e.type == KoiBarcodeType.code39 &&
-          !RegExp(r'^[0-9A-Z .$/+%\-]+$').hasMatch(text)) {
+          KoiLayoutPlanner.escPosCode39Data(text) == null) {
         fail('barcodeCharacters', 'Invalid CODE39 character', path, 'data');
       }
       if (e.type == KoiBarcodeType.code128 && text == '{B') {
@@ -675,7 +776,7 @@ KoiRenderResult koiCompile(
           'data',
         );
       }
-      if (!_barcodeFits(e, width - leftMargin)) {
+      if (!_barcodeFits(e, width - leftMargin, escPosCapabilities)) {
         fail(
           'barcodeWidth',
           'Barcode and quiet zone exceed printable width',
@@ -705,14 +806,20 @@ KoiRenderResult koiCompile(
         KoiLabelBlockTextElement() => e.text,
         KoiPositionedBarcodeElement() => e.data,
         KoiPositionedQrCodeElement() => e.data,
-        KoiLabelPdf417Element() => e.data,
         _ => null,
       };
-      if (text != null &&
-          (text.contains('"') ||
-              text.contains('\r') ||
-              (e is! KoiLabelBlockTextElement && text.contains('\n')) ||
-              text.codeUnits.any((c) => c < 32 && c != 10))) {
+      final tspl = protocol == KoiCommandProtocol.tspl;
+      final multiline =
+          e is KoiLabelBlockTextElement ||
+          (tspl && e is KoiPositionedQrCodeElement);
+      final fieldText = !tspl && e is KoiLabelBlockTextElement
+          ? e.text.replaceAll('\r\n', '\n')
+          : text;
+      if (fieldText != null &&
+          (fieldText.codeUnits.any(
+                (c) => c < 32 && !(multiline && (c == 10 || tspl && c == 13)),
+              ) ||
+              tspl && koiTsplHasQuotedEscape(fieldText))) {
         fail(
           'invalidText',
           'Unsupported protocol delimiter in ordinary data',
@@ -722,24 +829,36 @@ KoiRenderResult koiCompile(
     }
     if (protocol == KoiCommandProtocol.cpcl) {
       bool validUnit(int value) => value >= 0 && value <= 65535;
+      bool validDotSpan(int start, int size, {bool exclusiveEnd = false}) =>
+          validUnit(start) &&
+          size > 0 &&
+          size <= 65536 &&
+          validUnit(start + size - (exclusiveEnd ? 0 : 1));
 
       if (e is KoiLabelSetupElement) {
+        final tone = e.density;
+        if (tone != null && (tone < -100 || tone > 200)) {
+          fail('invalidParameter', 'Use TONE -100..200', path, 'density');
+        }
+        final speed = e.speed;
+        if (speed != null &&
+            (!speed.isFinite || speed < 0 || speed > 5 || speed % 1 != 0)) {
+          fail('invalidParameter', 'Use integer SPEED 0..5', path, 'speed');
+        }
         if (e.direction != KoiLabelDirection.forward) unsupported('direction');
         if (e.referenceX != 0 || e.referenceY != 0) unsupported('reference');
         if (e.paperType != KoiLabelPaperType.gap) {
           unsupported('paperType');
         }
-        final height = (e.heightMm / 25.4 * e.dpi).round();
+        final height = KoiLayoutPlanner.mediaDots(e.heightMm, e.dpi);
         if (!validUnit(height) || height == 0 || !validUnit(width)) {
           fail('invalidSize', 'Label exceeds CPCL field capacity', path);
         }
       }
-      if (e is KoiPositionedTextElement || e is KoiLabelBlockTextElement) {
-        final font = switch (e) {
-          KoiPositionedTextElement() => e.font,
-          KoiLabelBlockTextElement() => e.font,
-          _ => throw StateError('Exhaustive text types'),
-        }.toUpperCase();
+      if (e
+          case KoiPositionedTextElement(font: final name) ||
+              KoiLabelBlockTextElement(font: final name)) {
+        final font = name.toUpperCase();
         if (font.endsWith('.TTF') ||
             font.endsWith('.FNT') ||
             font.endsWith('.CSF')) {
@@ -758,6 +877,14 @@ KoiRenderResult koiCompile(
       if (e is KoiLabelBlockTextElement) {
         if (e.align != 0) unsupported('align');
         if (e.fit != 0) unsupported('fit');
+        if (e.width <= 0 || e.height < 0) {
+          fail('invalidSize', 'Invalid CPCL text block dimensions', path);
+        }
+        if (e.yScale >= 1 &&
+            e.yScale <= 10 &&
+            (e.space <= -24 * e.yScale || e.space > 65535)) {
+          fail('invalidParameter', 'Invalid CPCL text advance', path, 'space');
+        }
       }
       if (e is KoiLabelPrintElement) {
         if (e.sets != 1) unsupported('sets');
@@ -768,7 +895,6 @@ KoiRenderResult koiCompile(
       if (e is KoiLabelBeepElement && e.level != 0) unsupported('level');
       if (e is KoiLabelPdf417Element) {
         if (e.width != 200 || e.height != 100) unsupported('width/height');
-        if (e.option.isNotEmpty) unsupported('option');
         if (![0, 90].contains(e.rotation)) unsupported('rotation');
         if (!validUnit(e.x) ||
             !validUnit(e.y) ||
@@ -778,8 +904,7 @@ KoiRenderResult koiCompile(
             e.rows > 90 ||
             e.errorLevel < 0 ||
             e.errorLevel > 8 ||
-            e.data.isEmpty ||
-            e.data == 'ENDPDF') {
+            e.data.isEmpty) {
           fail('invalidBarcode', 'Invalid CPCL PDF417 parameters', path);
         }
       }
@@ -812,20 +937,84 @@ KoiRenderResult koiCompile(
           );
         }
       }
-      if (e is KoiLabelReverseElement &&
+      if (e
+          case KoiLabelReverseElement(
+                :final x,
+                :final y,
+                :final width,
+                :final height,
+              ) ||
+              KoiLabelLineElement(
+                :final x,
+                :final y,
+                :final width,
+                :final height,
+              )) {
+        if (!validDotSpan(x, width) || !validDotSpan(y, height)) {
+          fail('invalidSize', 'Invalid CPCL line dimensions', path);
+        }
+      }
+      if (e is KoiLabelBoxElement &&
+          (!validDotSpan(e.x, e.width) ||
+              !validDotSpan(e.y, e.height, exclusiveEnd: true) ||
+              !validUnit(e.thickness - 1))) {
+        fail('invalidSize', 'Invalid CPCL box dimensions', path);
+      }
+      if (e is KoiLabelDiagonalElement &&
           (!validUnit(e.x) ||
               !validUnit(e.y) ||
-              e.width <= 0 ||
-              e.height <= 0 ||
-              !validUnit(e.x + e.width - 1) ||
-              !validUnit(e.height - 1))) {
-        fail('invalidSize', 'Invalid CPCL reverse rectangle', path);
+              !validUnit(e.xEnd) ||
+              !validUnit(e.yEnd) ||
+              !validUnit(e.thickness - 1))) {
+        fail('invalidSize', 'Invalid CPCL diagonal line dimensions', path);
       }
-      if (e is KoiPositionedQrCodeElement && e.rotation != 0) {
-        fail('unsupported', 'CPCL rotated QR is unsupported', path, 'rotation');
+      if (e is KoiPositionedQrCodeElement && ![0, 90].contains(e.rotation)) {
+        fail(
+          'unsupported',
+          'CPCL supports horizontal or vertical QR',
+          path,
+          'rotation',
+        );
       }
     }
-    if (e is KoiTicketImageElement || e is KoiLabelImageElement) {
+    if (e is KoiLabelImageElement && protocol == KoiCommandProtocol.cpcl) {
+      try {
+        final image = _decodePrintImage(e.imageBytes, e.width);
+        final bytesPerRow = (image.width + 7) ~/ 8;
+        final dpi = setup?.dpi ?? 203;
+        final labelWidth = ((setup?.widthMm ?? 80) * dpi / 25.4).round();
+        final labelHeight = ((setup?.heightMm ?? 50) * dpi / 25.4).round();
+        final printableWidth = math.min(
+          math.min(labelWidth, width),
+          cpclMaxImageWidthDots ?? width,
+        );
+        if (bytesPerRow > 999 || image.height > 65535) {
+          fail(
+            'imageSize',
+            'Image exceeds CPCL EG field capacity',
+            path,
+            'width/height',
+          );
+        } else if (e.x < 0 || e.y < 0 || e.x > 65535 || e.y > 65535) {
+          fail(
+            'invalidPosition',
+            'Image origin exceeds CPCL EG field capacity',
+            path,
+            'x/y',
+          );
+        } else if (e.x + bytesPerRow * 8 > printableWidth ||
+            e.y + image.height > labelHeight) {
+          fail(
+            'imageBounds',
+            'Image including row padding exceeds the printable CPCL label',
+            path,
+            'width/height',
+          );
+        }
+      } on Object catch (error) {
+        fail('invalidImage', error.toString(), path);
+      }
+    } else if (e is KoiTicketImageElement || e is KoiLabelImageElement) {
       try {
         final data = e is KoiTicketImageElement
             ? e.imageBytes
@@ -834,22 +1023,34 @@ KoiRenderResult koiCompile(
         if (decoded == null) {
           fail('invalidImage', 'Image cannot be decoded', path);
         } else if (e is KoiTicketImageElement) {
-          final maxWidth = e.width ?? width;
-          final normalized = koiNormalizeImage(
-            data,
-            width: maxWidth,
-            threshold: e.threshold,
-            dither: e.ditherMode,
+          final maxWidth = escPosCapabilities.imageWidth(
+            e.renderMode,
+            width - leftMargin,
+            requestedDots: e.width,
           );
-          final encodedWidth = e.renderMode == KoiImageRenderMode.raster
-              ? (normalized.width + 7) ~/ 8
-              : normalized.width;
-          if (encodedWidth > 65535 ||
-              (e.renderMode == KoiImageRenderMode.raster &&
-                  normalized.height > 65535)) {
+          if (escPosCapabilities.imageModes?.contains(e.renderMode) == false) {
+            fail(
+              'unsupported',
+              'Image mode is unsupported by this printer',
+              path,
+              'renderMode',
+            );
+          }
+          if ((e.width ?? 1) <= 0) {
+            fail('invalidImage', 'Invalid image width', path, 'width');
+          } else if (e.renderMode != KoiImageRenderMode.raster &&
+              decoded.width > 65535 &&
+              (e.width ?? width) > 65535) {
             fail(
               'imageSize',
               'Image exceeds protocol field capacity',
+              path,
+              'width',
+            );
+          } else if (maxWidth <= 0) {
+            fail(
+              'imageSize',
+              'No printable width remains for this image mode',
               path,
               'width/height',
             );
@@ -880,6 +1081,12 @@ KoiRenderResult koiCompile(
       layout: outputLayout,
       diagnostics: errors,
     );
+  } on KoiFieldEncodingException catch (error) {
+    return KoiRenderResult(
+      chunks: [],
+      layout: outputLayout,
+      diagnostics: [error.diagnostic],
+    );
   } on Object catch (error) {
     fail('encoding', error.toString(), 'document');
     return KoiRenderResult(
@@ -890,10 +1097,25 @@ KoiRenderResult koiCompile(
   }
 }
 
-bool _barcodeFits(KoiBarcodeElement barcode, int availableWidth) =>
-    KoiLayoutPlanner.barcodePatternDots(barcode) +
-        2 * KoiLayoutPlanner.barcodeQuietZoneDots(barcode) <=
-    availableWidth;
+bool _barcodeFits(
+  KoiBarcodeElement barcode,
+  int availableWidth,
+  KoiEscPosCapabilities capabilities,
+) {
+  final bars = capabilities.barcodeWidths[barcode.width];
+  final quiet = KoiLayoutPlanner.barcodeQuietZones(
+    barcode.type,
+    bars?.narrow ?? barcode.width,
+  );
+  return KoiLayoutPlanner.barcodePatternDots(
+            barcode,
+            narrowBarDots: bars?.narrow,
+            wideBarDots: bars?.wide,
+          ) +
+          quiet.left +
+          quiet.right <=
+      availableWidth;
+}
 
 // Epson GS k specifies number system 0 for all forms that explicitly include
 // an NSC, and a zero-suppression table for the expanded 11/12-digit form.
@@ -906,6 +1128,30 @@ bool _isValidUpcEData(String data) {
   if (data[4] != '0') return data.substring(6, 10) == '0000';
   final zeroEnd = data.codeUnitAt(3) <= 0x32 ? 8 : 9;
   return data.substring(6, zeroEnd) == '0' * (zeroEnd - 6);
+}
+
+bool _validBarcodeCheckDigit(KoiBarcodeType type, String data) {
+  final length = data.length;
+  if (type == KoiBarcodeType.upcE && length == 8) {
+    final nsc = data[0];
+    final prefix = data.substring(1, 3);
+    final middle = data.substring(3, 6);
+    final last = data[6];
+    final payload = switch (last) {
+      '0' || '1' || '2' => '$nsc$prefix${last}0000$middle',
+      '3' => '$nsc$prefix${middle[0]}00000${middle.substring(1)}',
+      '4' => '$nsc$prefix${middle.substring(0, 2)}00000${middle[2]}',
+      _ => '$nsc$prefix${middle}0000$last',
+    };
+    return koiGs1CheckDigitMatches('$payload${data[7]}');
+  }
+  return switch (type) {
+    KoiBarcodeType.jan13 when length == 13 => koiGs1CheckDigitMatches(data),
+    KoiBarcodeType.jan8 when length == 8 => koiGs1CheckDigitMatches(data),
+    KoiBarcodeType.upcA ||
+    KoiBarcodeType.upcE when length == 12 => koiGs1CheckDigitMatches(data),
+    _ => true,
+  };
 }
 
 /// Frozen physical and protocol overrides for compilation.

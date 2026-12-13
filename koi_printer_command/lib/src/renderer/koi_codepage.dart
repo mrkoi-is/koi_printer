@@ -8,20 +8,107 @@ import 'package:koi_printer_command/src/model/koi_types.dart';
 /// Unicode tables for the printer code pages, not Latin-1 approximations.
 List<int> koiEncodeCodePage(String text, KoiCodePage page) {
   if (page == KoiCodePage.gbk) return koiGbk.encode(text);
-  final table = _tables[page];
-  if (table == null) {
-    throw UnsupportedError('No verified encoder for ${page.name}');
-  }
+  if (page == KoiCodePage.thai42) return _encodeThai42(text);
+  final table = _tables[page]!;
   return text.runes.map((r) {
     final byte = table.indexOf(r);
     if (byte < 0) {
-      throw FormatException(
-        'Character U+${r.toRadixString(16)} is not representable '
-        'in ${page.name}',
-      );
+      throw _unrepresentable(r, page);
     }
     return byte;
   }).toList();
+}
+
+/// Decodes bytes using the same printer code-page tables as the encoder.
+String koiDecodeCodePage(List<int> bytes, KoiCodePage page) => switch (page) {
+  KoiCodePage.gbk => koiGbk.decode(bytes),
+  KoiCodePage.thai42 => _decodeThai42(bytes),
+  _ => _PageDecoder(page).convert(bytes),
+};
+
+FormatException _unrepresentable(int rune, KoiCodePage page) => FormatException(
+  'Character U+${rune.toRadixString(16)} is not representable in ${page.name}',
+);
+
+// Epson Page 20. Each string covers 16 bytes starting at the given offset.
+// Unmapped alternate glyphs and letters encoded by pairs are marked with NUL.
+// https://download4.epson.biz/sec_pubs/pos/reference_en/charcode/page_20.html
+const _thai42Characters =
+    '┌┐└┘│─├┤┴┬┼█←↑→↓' // 80
+    '๐๑๒๓๔๕๖๗๘๙\x00\x00\x00\x00\x00\x00' // 90
+    '\u00a0กขคฆงจฉชซฌญฎฏฐฑ' // A0
+    'ฒณดตถทธนบปผฝพฟภม' // B0
+    'ยรฤลวศษสหฬอฮะฦาำ' // C0
+    'เแโใไๆฯุูิีึืัํ็' // D0
+    '่้๊๋์\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00'; // E0
+
+const _thai42VowelStarts = {
+  0x0e4d: 0xe6,
+  0x0e31: 0xea,
+  0x0e34: 0xee,
+  0x0e35: 0xf3,
+  0x0e36: 0xf7,
+  0x0e37: 0xfb,
+};
+final Map<int, String> _thai42PairsByByte = {
+  0xf2: 'ิ์',
+  for (final entry in _thai42VowelStarts.entries)
+    for (var offset = 0; offset < 4; offset++)
+      entry.value + offset: String.fromCharCodes([entry.key, 0x0e48 + offset]),
+};
+
+String _decodeThai42(List<int> bytes) {
+  final text = StringBuffer();
+  for (final byte in bytes) {
+    if (byte < 0 || byte > 255) {
+      throw const FormatException('Invalid code page byte');
+    }
+    if (byte < 128) {
+      text.writeCharCode(byte);
+    } else if (_thai42PairsByByte[byte] case final pair?) {
+      text.write(pair);
+    } else {
+      final offset = byte - 128;
+      if (offset >= _thai42Characters.length ||
+          _thai42Characters.codeUnitAt(offset) == 0) {
+        throw const FormatException('Undefined Thai42 byte');
+      }
+      text.writeCharCode(_thai42Characters.codeUnitAt(offset));
+    }
+  }
+  return text.toString();
+}
+
+List<int> _encodeThai42(String text) {
+  final runes = text.runes.toList();
+  final bytes = <int>[];
+  for (var i = 0; i < runes.length; i++) {
+    final rune = runes[i];
+    if (rune < 0x80) {
+      bytes.add(rune);
+      continue;
+    }
+    if (i + 1 < runes.length) {
+      final combined = koiThai42PairByte(rune, runes[i + 1]);
+      if (combined != null) {
+        bytes.add(combined);
+        i++;
+        continue;
+      }
+    }
+    final offset = _thai42Characters.indexOf(String.fromCharCode(rune));
+    if (offset < 0) throw _unrepresentable(rune, KoiCodePage.thai42);
+    bytes.add(0x80 + offset);
+  }
+  return bytes;
+}
+
+/// Returns the page-20 glyph for a vowel or nikhahit with a mark above it.
+int? koiThai42PairByte(int first, int second) {
+  if (first == 0x0e34 && second == 0x0e4c) return 0xf2;
+  if (second < 0x0e48 || second > 0x0e4b) return null;
+  final base = _thai42VowelStarts[first];
+  return base == null ? null : base + second - 0x0e48;
 }
 
 const _tables = <KoiCodePage, List<int>>{
@@ -2096,31 +2183,46 @@ Encoding koiLabelEncoding(
   KoiPrintDocument document, {
   Encoding fallback = koiGbk,
 }) {
-  if (document is! KoiLabelDocument) return fallback;
-  final code = document.elements
-      .whereType<KoiLabelSetupElement>()
-      .firstOrNull
-      ?.codepage;
+  final code = koiDeclaredLabelCodePage(document);
+  return koiTryLabelCodePage(code, fallback: fallback) ??
+      (throw UnsupportedError('No verified label encoder for $code'));
+}
+
+/// Returns the code page declared by the label's setup, if present.
+String? koiDeclaredLabelCodePage(KoiPrintDocument document) =>
+    document is KoiLabelDocument
+    ? document.elements.whereType<KoiLabelSetupElement>().firstOrNull?.codepage
+    : null;
+
+/// Returns the encoder for a declaration, or null if it is unrecognized.
+Encoding? koiTryLabelCodePage(String? code, {required Encoding fallback}) {
   if (code == null) return fallback;
-  if ({'UTF-8', 'UTF8'}.contains(code.trim().toUpperCase())) return utf8;
-  final normalized = code.trim().toUpperCase().replaceFirst(
+  final name = code.trim().toUpperCase();
+  if (name == 'UTF-8' || name == 'UTF8') return utf8;
+  if (name == 'ASCII') return ascii;
+  if (name == '8859-1' || name == 'ISO8859-1' || name == 'ISO-8859-1') {
+    return latin1;
+  }
+  final normalized = name.replaceFirst(
     RegExp('^(PC|CP)'),
     '',
   );
-  final page = switch (normalized) {
-    'GBK' || 'GB18030' || '936' => KoiCodePage.gbk,
-    '437' || 'PC437' => KoiCodePage.pc437,
-    '850' || 'PC850' => KoiCodePage.pc850,
-    '860' || 'PC860' => KoiCodePage.pc860,
-    '863' || 'PC863' => KoiCodePage.pc863,
-    '865' || 'PC865' => KoiCodePage.pc865,
-    '1252' || 'WPC1252' => KoiCodePage.wpc1252,
-    '866' || 'PC866' => KoiCodePage.pc866,
-    '852' || 'PC852' => KoiCodePage.pc852,
-    _ => throw UnsupportedError('No verified label encoder for $code'),
-  };
-  return page == KoiCodePage.gbk ? koiGbk : _PageEncoding(page);
+  if (const {'GBK', 'GB18030', '936'}.contains(normalized)) return koiGbk;
+  final selector = normalized == 'WPC1252' ? '1252' : normalized;
+  final page = _labelCodePages[selector];
+  return page == null ? null : _PageEncoding(page, selector);
 }
+
+const Map<String, KoiCodePage> _labelCodePages = {
+  '437': KoiCodePage.pc437,
+  '850': KoiCodePage.pc850,
+  '860': KoiCodePage.pc860,
+  '863': KoiCodePage.pc863,
+  '865': KoiCodePage.pc865,
+  '1252': KoiCodePage.wpc1252,
+  '866': KoiCodePage.pc866,
+  '852': KoiCodePage.pc852,
+};
 
 /// Returns the TSC CODEPAGE argument for an encoder with a known mapping.
 ///
@@ -2130,23 +2232,14 @@ String? koiTsplCodePage(Encoding encoding) => switch (encoding) {
   Utf8Codec() => 'UTF-8',
   AsciiCodec() => '437',
   Latin1Codec() => '8859-1',
-  _PageEncoding(:final page) => switch (page) {
-    KoiCodePage.pc437 => '437',
-    KoiCodePage.pc850 => '850',
-    KoiCodePage.pc860 => '860',
-    KoiCodePage.pc863 => '863',
-    KoiCodePage.pc865 => '865',
-    KoiCodePage.wpc1252 => '1252',
-    KoiCodePage.pc866 => '866',
-    KoiCodePage.pc852 => '852',
-    _ => null,
-  },
+  _PageEncoding(:final tsplCodePage) => tsplCodePage,
   _ => null,
 };
 
 class _PageEncoding extends Encoding {
-  const _PageEncoding(this.page);
+  const _PageEncoding(this.page, this.tsplCodePage);
   final KoiCodePage page;
+  final String tsplCodePage;
   @override
   String get name => page.name;
   @override

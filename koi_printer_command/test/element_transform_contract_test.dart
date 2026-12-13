@@ -4,6 +4,57 @@ import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('operations without coordinates are unchanged by translation', () {
+    for (final element in const <KoiLabelElement>[
+      KoiLabelBeepElement(),
+      KoiLabelCutElement(),
+      KoiLabelFeedElement(dots: 8),
+      KoiLabelForEachElement(listKey: 'rows', templates: []),
+    ]) {
+      expect(element.translated(9, -3), same(element));
+    }
+  });
+
+  test('non-text label elements keep their identity under text mapping', () {
+    for (final element in const <KoiLabelElement>[
+      KoiLabelCircleElement(x: 2, y: 3, diameter: 8),
+      KoiLabelEllipseElement(x: 2, y: 3, width: 8, height: 4),
+      KoiLabelDiagonalElement(x: 2, y: 3, xEnd: 8, yEnd: 9),
+      KoiLabelBeepElement(),
+      KoiLabelCutElement(),
+      KoiLabelFeedElement(),
+      KoiLabelForEachElement(listKey: 'rows', templates: []),
+    ]) {
+      expect(
+        element.mapText((_) => throw StateError('no text')),
+        same(element),
+      );
+    }
+  });
+
+  test('loop binding updates work before any row exists', () {
+    const loop = KoiTicketForEachElement(
+      listKey: 'invoice.items',
+      templates: [KoiTextElement(text: '{{total}}')],
+    );
+    for (final invoice in [
+      1,
+      {'items': 1},
+      {'items': <Object>[]},
+      {
+        'items': [1, 'unexpected'],
+      },
+    ]) {
+      final result = loop.renameBinding(
+        'total',
+        'amount',
+        rootData: {'invoice': invoice, 'total': 4},
+      ) as KoiTicketForEachElement;
+      expect(result.listKey, 'invoice.items');
+      expect((result.templates.single as KoiTextElement).text, '{{amount}}');
+    }
+  });
+
   test(
     'dotted root rename preserves nested local and parent object ownership',
     () {

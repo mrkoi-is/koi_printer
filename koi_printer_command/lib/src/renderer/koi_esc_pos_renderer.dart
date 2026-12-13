@@ -1,12 +1,15 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:image/image.dart' as img;
 import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
+import 'package:koi_printer_command/src/encoding/koi_wire_integer.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
 import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_esc_pos_capabilities.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
 
@@ -69,6 +72,7 @@ const List<int> _cmdCodePage = [_esc, 0x74]; // ESC t n
 
 // QR 码头部
 const List<int> _cmdQrHeader = [_gs, 0x28, 0x6B]; // GS ( k
+const List<int> _cmdQrModel2 = [..._cmdQrHeader, 4, 0, 49, 65, 50, 0];
 
 // 光栅图像
 const List<int> _cmdRasterImg = [_gs, 0x76, 0x30]; // GS v 0
@@ -85,6 +89,8 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   const KoiEscPosRenderer({
     this.defaultStrategy = KoiQrRenderStrategy.normal,
     this.textCodePage = KoiCodePage.gbk,
+    this.capabilities = const KoiEscPosCapabilities(),
+    this.supportsNativeQr = true,
   });
 
   /// Controls text code page.
@@ -92,6 +98,12 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
 
   /// 默认 QR 码渲染策略。
   final KoiQrRenderStrategy defaultStrategy;
+
+  /// Limits and code tables verified for the selected printer.
+  final KoiEscPosCapabilities capabilities;
+
+  /// An unconfigured QR uses the image path when native QR is unavailable.
+  final bool supportsNativeQr;
 
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.escPos;
@@ -105,30 +117,33 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   }) => koiCompile(
     document,
     protocol,
-    () =>
-        KoiEscPosRenderer(
-          defaultStrategy: defaultStrategy,
-          textCodePage: document is KoiTicketDocument
-              ? document.codePage
-              : KoiCodePage.gbk,
-        )._render(
-          document,
-          qrStrategy: qrStrategy ?? context?.qrStrategy,
-          dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
-          forceQrStrategy: qrStrategy != null,
-        ),
+    () {
+      final ticket = document as KoiTicketDocument;
+      return KoiEscPosRenderer(
+        defaultStrategy: defaultStrategy,
+        capabilities: capabilities,
+        supportsNativeQr: supportsNativeQr,
+        textCodePage: ticket.codePage,
+      )._render(
+        ticket,
+        qrStrategy: qrStrategy ?? context?.qrStrategy,
+        dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+        forceQrStrategy: qrStrategy != null,
+      );
+    },
     dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
     qrStrategy: qrStrategy ?? context?.qrStrategy ?? defaultStrategy,
     forceQrStrategy: qrStrategy != null,
+    supportsNativeQr: supportsNativeQr,
+    escPosCapabilities: capabilities,
   );
 
   List<List<int>> _render(
-    KoiPrintDocument document, {
+    KoiTicketDocument document, {
     KoiQrRenderStrategy? qrStrategy,
     int? dotsPerLine,
     bool forceQrStrategy = false,
   }) {
-    if (document is! KoiTicketDocument) return [];
     final ticketDoc = dotsPerLine == null
         ? document
         : document.copyWith(
@@ -142,20 +157,17 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     // qrStrategy 来自 KoiPrinterProfile.bestQrStrategy, 优先级最高
     final effectiveQrStrategy = qrStrategy ?? defaultStrategy;
     final chunks = <List<int>>[];
-    final bytes = <int>[
-      ..._cmdInit,
-      ..._cmdCodePage,
-      ticketDoc.codePage.value,
-    ];
+    final bytes = <int>[..._cmdInit, ..._selectCodePage()];
 
     final printWidth = ticketDoc.paperSize.widthDots;
     var leftMargin = 0;
-    for (final element in ticketDoc.elements) {
+    // koiCompile rejects unexpanded templates before dispatch.
+    for (final Object element in ticketDoc.elements) {
       switch (element) {
         case KoiTextElement():
           bytes.addAll(_renderText(element, ticketDoc.paperSize));
         case KoiTextRowElement():
-          bytes.addAll(_renderTextRow(element, ticketDoc.paperSize));
+          bytes.addAll(_renderTextRow(element, printWidth - leftMargin));
         case KoiQrCodeElement():
           final qrChunks = _renderQrCode(
             element,
@@ -182,9 +194,9 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
             ),
           );
         case KoiTicketImageElement():
-          bytes.addAll(_renderImage(element, ticketDoc.paperSize));
+          bytes.addAll(_renderImage(element, printWidth - leftMargin));
         case KoiDividerElement():
-          bytes.addAll(_renderDivider(element, ticketDoc.paperSize));
+          bytes.addAll(_renderDivider(element, printWidth - leftMargin));
         case KoiSpacerElement():
           bytes.addAll(_renderSpacer(element));
         case KoiCutElement():
@@ -198,9 +210,6 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
           bytes.addAll(_renderLeftMargin(element));
         case KoiRawBytesElement():
           bytes.addAll(element.bytes);
-        case KoiTicketForEachElement():
-          // ForEach 在模板引擎层展开, renderer 不处理
-          break;
       }
     }
 
@@ -239,13 +248,14 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   // 多列文本
   // ══════════════════════════════════════════════════════════
 
-  List<int> _renderTextRow(KoiTextRowElement element, KoiPaperSize paperSize) {
+  List<int> _renderTextRow(KoiTextRowElement element, int widthDots) {
     final segments = KoiLayoutPlanner.columns(
       element,
-      paperSize.widthDots,
+      widthDots,
       codePage: textCodePage,
     );
     return [
+      ..._cmdAlignLeft,
       for (var i = 0; i < segments.length; i++) ...[
         ..._cmdBoldOn.take(element.columns[i].bold ? 3 : 0),
         ..._encodeText(segments[i]),
@@ -266,13 +276,12 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     required int printWidth,
     required int leftMargin,
   }) {
-    // 优先级: 元素级别显式指定 > profile 策略 > 默认
-    final strategy = forceQrStrategy
-        ? profileStrategy
-        : element.strategyExplicit ||
-              element.strategy != KoiQrRenderStrategy.normal
-        ? element.strategy
-        : profileStrategy;
+    final (:strategy, :payloadRaster, supported: _) = koiEscPosQrPlan(
+      element,
+      profileStrategy,
+      forceQrStrategy,
+      supportsNativeQr: supportsNativeQr,
+    );
 
     return switch (strategy) {
       KoiQrRenderStrategy.normal => [
@@ -285,7 +294,9 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       ),
       KoiQrRenderStrategy.original => [_qrOriginal(element)],
       KoiQrRenderStrategy.zk => [_qrZk(element)],
-      KoiQrRenderStrategy.img => [_qrAsImage(element)],
+      KoiQrRenderStrategy.img => [
+        _qrAsImage(element, printWidth - leftMargin, payloadRaster),
+      ],
       KoiQrRenderStrategy.barcode => [
         _renderBarcode(
           KoiBarcodeElement(data: element.data, align: element.align),
@@ -317,6 +328,7 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       ..._feedDots(quiet),
       ..._symbolArea(printWidth, leftMargin, quiet: quiet),
       ..._alignCmd(element.align),
+      if (capabilities.selectQrModel2) ..._cmdQrModel2,
       ..._cmdQrHeader,
       0x03,
       0x00,
@@ -368,7 +380,9 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     chunks
       ..add([_esc, 0x40])
       ..add(_feedDots(quiet))
-      ..add(_symbolArea(printWidth, leftMargin, quiet: quiet))
+      ..add(_symbolArea(printWidth, leftMargin, quiet: quiet));
+    if (capabilities.selectQrModel2) chunks.add(_cmdQrModel2);
+    chunks
       // 设置 QR 大小
       ..add([_gs, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x43, element.size.value])
       // 设置纠错等级
@@ -411,6 +425,7 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       ..add([_gs, 0x28, 0x6B, 0x03, 0x00, 0x31, 0x51, 0x30])
       // 重置
       ..add([_gs, 0x40])
+      ..add(_selectCodePage())
       ..add(_symbolArea(printWidth, leftMargin))
       ..add(_feedDots(quiet));
 
@@ -475,26 +490,31 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
 
   /// 降级为图片 — 使用 zxing2 生成 QR 矩阵, 转 image 库光栅化。
   /// 来源: 旧 addQRAllInOne() → img 分支。
-  List<int> _qrAsImage(KoiQrCodeElement element) {
-    try {
-      final raster = KoiLayoutPlanner.qrImage(
-        element.data,
-        correction: element.correction,
-        moduleDots: element.size.value,
-      );
-      return _renderImage(
-        KoiTicketImageElement(
-          imageBytes: raster.bytes,
-          width: raster.widthDots,
-          align: element.align,
-        ),
-        KoiPaperSize.mm80,
-      );
-      // zxing / image 库均可能因数据过长等原因异常, 统一降级为文本。
-    } on Object catch (e, st) {
-      // QR 生成失败时记录日志，由于 renderer 内部无注入 logger，使用 dart:developer log 降级。
-      Error.throwWithStackTrace(e, st);
-    }
+  List<int> _qrAsImage(
+    KoiQrCodeElement element,
+    int availableDots,
+    bool payloadRaster,
+  ) {
+    final raster = payloadRaster
+        ? KoiLayoutPlanner.qrPayloadImage(
+            _qrPayload(element),
+            correction: element.correction,
+            moduleDots: element.size.value,
+          )
+        : KoiLayoutPlanner.qrImage(
+            element.data,
+            correction: element.correction,
+            moduleDots: element.size.value,
+          );
+    return _renderImage(
+      KoiTicketImageElement(
+        imageBytes: raster.bytes,
+        width: raster.widthDots,
+        align: element.align,
+        renderMode: capabilities.qrImageMode!,
+      ),
+      availableDots,
+    );
   }
 
   // ══════════════════════════════════════════════════════════
@@ -517,11 +537,27 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
       }
     }
 
+    final bars = capabilities.barcodeWidths[element.width];
+    final quiet = KoiLayoutPlanner.barcodeQuietZones(
+      element.type,
+      bars?.narrow ?? element.width,
+    );
+    // GS w can make wide bars materially larger than the validation lower
+    // bound. Keep the full area when a common 3:1 ratio could consume the
+    // proposed inset. Otherwise the printer could omit a barcode that fits.
+    final pattern = KoiLayoutPlanner.barcodePatternDots(
+      element,
+      narrowBarDots: bars?.narrow,
+      wideBarDots: bars?.wide ?? 3 * element.width,
+    );
+    final fitsInset =
+        pattern + quiet.left + quiet.right <= printWidth - leftMargin;
     return <int>[
       ..._symbolArea(
         printWidth,
         leftMargin,
-        quiet: KoiLayoutPlanner.barcodeQuietZoneDots(element),
+        quiet: fitsInset ? quiet.left : 0,
+        quietRight: fitsInset ? quiet.right : 0,
       ),
       ..._alignCmd(element.align),
       _gs,
@@ -577,87 +613,60 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   // 图片渲染 (光栅化)
   // ══════════════════════════════════════════════════════════
 
-  List<int> _renderImage(
-    KoiTicketImageElement element,
-    KoiPaperSize paperSize,
-  ) {
-    final bytes = <int>[];
-
-    try {
-      var image = koiNormalizeImage(
-        element.imageBytes,
-        width: element.width ?? paperSize.widthDots,
-        threshold: element.threshold,
-        dither: element.ditherMode,
-      );
-
-      // 缩放到纸张宽度
-      final maxWidth = element.width ?? paperSize.widthDots;
-      if (image.width > maxWidth) {
-        image = img.copyResize(image, width: maxWidth);
-      }
-
-      // 将位图数据转为字节
-      final rasterData = _toRasterFormat(image);
-      final widthBytes = (image.width + 7) ~/ 8;
-
-      bytes.addAll(_alignCmd(element.align));
-
-      if (element.renderMode == KoiImageRenderMode.bitImage) {
-        // ESC * (传统列格式位图)
-        const lineHeight = 24; // 24-dot mode (high density)
-        final blobs = _toColumnFormat(image, lineHeight);
-        const densityByte = 33; // m=33 (24-dot double density)
-
-        bytes.addAll([0x1B, 0x33, 0x10]); // ESC 3 16 (设置行间距为16)
-
-        for (final blob in blobs) {
-          bytes
-            ..addAll([0x1B, 0x2A]) // ESC *
-            ..add(densityByte)
-            ..addAll(_intLowHigh(image.width, 2))
-            ..addAll(blob)
-            ..addAll(_newLine);
-        }
-
-        bytes.addAll([0x1B, 0x32]); // ESC 2 (恢复默认行间距)
-      } else if (element.renderMode == KoiImageRenderMode.graphics) {
-        // GS ( L — FN_112 (新标准图形模式)
-        final rowsPerBlock = (65535 - 10) ~/ widthBytes;
-        if (rowsPerBlock < 1) {
-          throw const FormatException('Image row exceeds graphics capacity');
-        }
-        for (var y = 0; y < image.height; y += rowsPerBlock) {
-          final rows = (image.height - y).clamp(1, rowsPerBlock);
-          final dataLen = widthBytes * rows + 10;
-          bytes
-            ..addAll([_gs, 0x28, 0x4C])
-            ..addAll(_intLowHigh(dataLen, 2))
-            ..addAll([48, 112, 48, 1, 1, 49])
-            ..addAll(_intLowHigh(image.width, 2))
-            ..addAll(_intLowHigh(rows, 2))
-            ..addAll(
-              rasterData.sublist(y * widthBytes, (y + rows) * widthBytes),
-            )
-            ..addAll([_gs, 0x28, 0x4C, 2, 0, 48, 50]);
-        }
-      } else {
-        // GS v 0 (旧标准光栅模式)
+  List<int> _renderImage(KoiTicketImageElement element, int availableDots) {
+    final mode = element.renderMode;
+    final image = koiNormalizeImage(
+      element.imageBytes,
+      width: capabilities.imageWidth(
+        mode,
+        availableDots,
+        requestedDots: element.width,
+      ),
+      threshold: element.threshold,
+      dither: element.ditherMode,
+    );
+    final bytes = <int>[..._alignCmd(element.align)];
+    if (mode == KoiImageRenderMode.bitImage) {
+      const lineHeight = 24;
+      bytes.addAll([_esc, 0x33, lineHeight]);
+      for (final strip in _toColumnFormat(image, lineHeight)) {
         bytes
-          ..addAll(_cmdRasterImg)
-          ..add(0) // m (normal density)
-          ..addAll(_intLowHigh(widthBytes, 2)) // xL xH
-          ..addAll(_intLowHigh(image.height, 2)) // yL yH
-          ..addAll(rasterData);
+          ..addAll([_esc, 0x2A, 33])
+          ..addAll(koiUnsignedLittleEndian(image.width, 2))
+          ..addAll(strip)
+          ..addAll(_newLine);
       }
-
-      // 图片解码/处理可能抛出多种异常类型, 统一忽略以保证打印流程不中断。
-    } on Object catch (e, st) {
-      // Renderer 内部无 logger 依赖，使用 dart:developer log 记录图片解码错误。
-      Error.throwWithStackTrace(e, st);
-      // 图片解码失败, 跳过
+      return bytes..addAll([_esc, 0x32]);
     }
 
+    final rasterData = _toRasterFormat(image);
+    final widthBytes = (image.width + 7) ~/ 8;
+    final graphics = mode == KoiImageRenderMode.graphics;
+    final rowsPerBlock = math.min(
+      graphics ? (65535 - 10) ~/ widthBytes : 65535,
+      capabilities.maxRasterRows ?? 65535,
+    );
+    for (var y = 0; y < image.height; y += rowsPerBlock) {
+      final rows = math.min(image.height - y, rowsPerBlock);
+      final band = rasterData.sublist(y * widthBytes, (y + rows) * widthBytes);
+      if (graphics) {
+        bytes
+          ..addAll([_gs, 0x28, 0x4C])
+          ..addAll(koiUnsignedLittleEndian(band.length + 10, 2))
+          ..addAll([48, 112, 48, 1, 1, 49])
+          ..addAll(koiUnsignedLittleEndian(image.width, 2))
+          ..addAll(koiUnsignedLittleEndian(rows, 2))
+          ..addAll(band)
+          ..addAll([_gs, 0x28, 0x4C, 2, 0, 48, 50]);
+      } else {
+        bytes
+          ..addAll(_cmdRasterImg)
+          ..add(0)
+          ..addAll(koiUnsignedLittleEndian(widthBytes, 2))
+          ..addAll(koiUnsignedLittleEndian(rows, 2))
+          ..addAll(band);
+      }
+    }
     return bytes;
   }
 
@@ -738,11 +747,13 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   // 分隔线 / 空行 / 切纸
   // ══════════════════════════════════════════════════════════
 
-  List<int> _renderDivider(KoiDividerElement element, KoiPaperSize paperSize) {
-    final charsPerLine = paperSize.widthDots ~/ 12;
-    final char = element.char.isEmpty ? '-' : element.char[0];
-    final line = char * charsPerLine;
-    return [..._encodeText(line), ..._newLine];
+  List<int> _renderDivider(KoiDividerElement element, int widthDots) {
+    final line = KoiLayoutPlanner.divider(
+      element,
+      widthDots,
+      codePage: textCodePage,
+    );
+    return [..._cmdAlignLeft, ..._encodeText(line), ..._newLine];
   }
 
   List<int> _renderSpacer(KoiSpacerElement element) {
@@ -771,6 +782,11 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   // ══════════════════════════════════════════════════════════
   // 工具方法
   // ══════════════════════════════════════════════════════════
+
+  List<int> _selectCodePage() => [
+    ..._cmdCodePage,
+    capabilities.codePageSlots[textCodePage] ?? textCodePage.value,
+  ];
 
   /// 文本编码 (中英文混排自动处理)。
   /// 来源: 旧 _encode + _mixedKanji 逻辑合并。
@@ -877,21 +893,6 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     ];
   }
 
-  /// 数值分高低字节。
-  /// 来源: 旧 _intLowHigh。
-  List<int> _intLowHigh(int value, int bytesNb) {
-    if (value < 0 || value >= (1 << (8 * bytesNb))) {
-      throw const FormatException('Integer exceeds protocol field capacity');
-    }
-    final result = <int>[];
-    var buf = value;
-    for (var i = 0; i < bytesNb; i++) {
-      result.add(buf % 256);
-      buf = buf ~/ 256;
-    }
-    return result;
-  }
-
   // ════════════════════════════════════════════════════════
   // 蜂鸣器 / 钱箱
   // ════════════════════════════════════════════════════════
@@ -914,14 +915,25 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
 
   /// GS L nL nH 左边距。
   List<int> _renderLeftMargin(KoiLeftMarginElement element) {
-    return [..._cmdLeftMargin, ..._intLowHigh(element.dots.clamp(0, 65535), 2)];
+    return [
+      ..._cmdLeftMargin,
+      ...koiUnsignedLittleEndian(element.dots.clamp(0, 65535), 2),
+    ];
   }
 
-  List<int> _symbolArea(int printWidth, int leftMargin, {int quiet = 0}) => [
+  List<int> _symbolArea(
+    int printWidth,
+    int leftMargin, {
+    int quiet = 0,
+    int? quietRight,
+  }) => [
     ..._cmdLeftMargin,
-    ..._intLowHigh(leftMargin + quiet, 2),
+    ...koiUnsignedLittleEndian(leftMargin + quiet, 2),
     ..._cmdPrintWidth,
-    ..._intLowHigh(printWidth - leftMargin - 2 * quiet, 2),
+    ...koiUnsignedLittleEndian(
+      printWidth - leftMargin - quiet - (quietRight ?? quiet),
+      2,
+    ),
   ];
 
   static List<int> _feedDots(int dots) => [_esc, 0x4A, dots]; // ESC J n

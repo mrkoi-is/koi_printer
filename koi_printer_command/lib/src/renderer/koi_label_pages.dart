@@ -55,7 +55,8 @@ bool koiHasRawLabelPrint(
 ///
 /// Drawing elements following PRINT start a new page. Feed, beep and cut after
 /// a boundary belong to the preceding page. CPCL must receive those commands
-/// before terminating that session. A drawing-only page gets an implicit PRINT.
+/// before terminating that session. Consecutive TSPL PRINT commands reuse the
+/// preceding image buffer. A drawing-only page gets an implicit PRINT.
 /// Low-level callers can render setup or utility commands as a fragment.
 List<KoiLabelDocument> koiPlanLabelPages(
   KoiLabelDocument document,
@@ -97,6 +98,12 @@ List<KoiLabelDocument> koiPlanLabelPages(
   var hasDrawing = false;
   for (final element in elements.skip(1)) {
     if (element is KoiLabelPrintElement) {
+      if (protocol == KoiCommandProtocol.tspl &&
+          body.isEmpty &&
+          pages.isNotEmpty) {
+        pages.last.add(element);
+        continue;
+      }
       pages.add([setup, ...body, element]);
       body = [];
       hasDrawing = false;

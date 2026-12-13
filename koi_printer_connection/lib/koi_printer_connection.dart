@@ -28,8 +28,14 @@ export 'src/model/koi_connection_exception.dart';
 export 'src/model/koi_connection_policy.dart';
 export 'src/model/koi_connection_types.dart';
 export 'src/model/koi_discovered_device.dart';
+export 'src/model/koi_reply_framing.dart';
 // 扫描器
 export 'src/scanner/koi_ble_scanner.dart';
 export 'src/scanner/koi_classic_bt_scanner.dart';
 export 'src/scanner/koi_keyboard_scanner.dart';
 export 'src/scanner/koi_network_scanner.dart';
+export 'src/transport/koi_reply_profiles.dart'
+    show
+        KoiNativeQuery,
+        koiReplyFramingForNativeRequest,
+        koiReplyFramingForRequest;

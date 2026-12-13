@@ -1,8 +1,152 @@
+import 'dart:convert';
+
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:test/test.dart';
 
 void main() {
   group('KoiEscPosDisassembler', () {
+    test('decodes stored QR data, online queries and unknown code pages', () {
+      const wire = [
+        0x1d,
+        0x28,
+        0x6b,
+        5,
+        0,
+        0x31,
+        0x50,
+        0x30,
+        0x41,
+        0x42,
+        0x10,
+        0x04,
+        1,
+        0x1b,
+        0x74,
+        0xfe,
+        0xe9,
+      ];
+      final parsed = KoiEscPosDisassembler.parse(wire);
+      expect(parsed.expand((entry) => entry.rawBytes), wire);
+      expect(parsed[0].description, contains('写入'));
+      expect(parsed[1].description, '查询打印机在线状态');
+      expect(parsed.last.textContent, 'é');
+    });
+
+    test('follows code-page and Chinese-mode selections in wire order', () {
+      const wire = [
+        0x1b,
+        0x40,
+        0x1b,
+        0x74,
+        0,
+        0x82,
+        0x1b,
+        0x74,
+        16,
+        0x80,
+        0x1b,
+        0x74,
+        20,
+        0x8e,
+        0xee,
+        0xf2,
+        0x1c,
+        0x26,
+        0xd6,
+        0xd0,
+        0x1c,
+        0x2e,
+        0xd2,
+        0x1b,
+        0x40,
+        0xd6,
+        0xd0,
+      ];
+      final parsed = KoiEscPosDisassembler.parse(wire);
+      expect(parsed.expand((instruction) => instruction.rawBytes), wire);
+      expect(parsed.map((item) => item.textContent).whereType<String>(), [
+        'é',
+        '€',
+        '→ิ่ิ์',
+        '中',
+        'โ',
+        '中',
+      ]);
+    });
+
+    test('UTF-8 selection overrides the code page until disabled or reset', () {
+      final commands = KoiNativeCommandCatalog.forProtocol(
+        KoiCommandProtocol.escPos,
+      );
+      final select = commands.singleWhere((c) => c.id == 'FS ( C <fn=48>');
+      final on = select.encode(['50']);
+      final off = select.encode(['1']);
+      expect(on, [0x1c, 0x28, 0x43, 2, 0, 0x30, 0x32]);
+      expect(off, [0x1c, 0x28, 0x43, 2, 0, 0x30, 1]);
+      final wire = [
+        0x1b,
+        0x74,
+        16,
+        ...on,
+        ...utf8.encode('中文 €'),
+        0x1b,
+        0x74,
+        0,
+        ...utf8.encode('ไทย'),
+        ...off,
+        0x80,
+        ...select.encode(['2']),
+        ...utf8.encode('Ω'),
+        0x1b,
+        0x40,
+        0x82,
+      ];
+      final parsed = KoiEscPosDisassembler.parse(
+        wire,
+        initialCodePage: KoiCodePage.pc437,
+      );
+      expect(parsed.expand((entry) => entry.rawBytes), wire);
+      expect(parsed.map((entry) => entry.textContent).nonNulls, [
+        '中文 €',
+        'ไทย',
+        '€',
+        'Ω',
+        'é',
+      ]);
+    });
+
+    test('uses configured printer slots and reset code page in the output', () {
+      final output = KoiEscPosDisassembler.disassemble(
+        const [0x1b, 0x74, 81, 0x80, 0x1b, 0x40, 0x82],
+        initialCodePage: KoiCodePage.pc437,
+        codePageSlots: const {KoiCodePage.wpc1252: 81},
+        showHex: false,
+      );
+      expect(output, contains('"€"'));
+      expect(output, contains('"é"'));
+    });
+
+    test('reports unrecognized selectors without losing instruction bytes', () {
+      const frames = [
+        [0x1b, 0x61, 99],
+        [0x1d, 0x66, 99],
+        [0x1d, 0x28, 0x6b, 2, 0, 99, 98],
+        [0x10, 0x04, 99],
+        [0x1d, 0x6b, 99, 1, 65],
+        [0x81],
+      ];
+      final parsed = KoiEscPosDisassembler.parse(
+        frames.expand((frame) => frame).toList(),
+      );
+      expect(parsed.map((item) => item.rawBytes), frames);
+      expect(parsed[0].description, contains('未知对齐 (99)'));
+      expect(parsed[1].description, contains('未知字体 (99)'));
+      expect(parsed[2].description, contains('CN 99) 操作 (FN 98)'));
+      expect(parsed[3].description, '状态查询 n=99');
+      expect(parsed[4].description, contains('Type 99'));
+      expect(parsed[5].textContent, '\u0081');
+    });
+
     test('handles empty bytes gracefully', () {
       expect(KoiEscPosDisassembler.disassemble([]), '// (空指令流)');
       expect(KoiEscPosDisassembler.parse([]), isEmpty);
@@ -138,6 +282,136 @@ void main() {
       expect(instructions[0].description, contains('Module Size'));
       expect(instructions[1].description, contains('纠错等级'));
       expect(instructions[2].description, contains('触发打印 QR 码'));
+    });
+
+    test('readable diagnostics preserve the bytes of documented commands', () {
+      for (final (wire, mnemonic, description) in const [
+        ([0x1b, 0x32], '[ESC 2]', '默认行间距'),
+        ([0x1b, 0x33, 24], '[ESC 3 24]', '24 点'),
+        ([0x1b, 0x2a, 0, 1, 0, 0x1b], '[ESC * 0 1]', '1 字节'),
+        (
+          [0x1b, 0x2a, 32, 1, 0, 0x1b, 0x1d, 0x0a],
+          '[ESC * 32 1]',
+          '3 字节',
+        ),
+        ([0x1d, 0x66, 0], '[GS f 0]', 'Font A'),
+        ([0x1d, 0x66, 1], '[GS f 1]', 'Font B'),
+        ([0x1d, 0x28, 0x6b, 3, 0, 49, 82, 48], '[GS ( k FN_82]', '查询 QR'),
+        ([0x10, 0x04, 3], '[DLE EOT 3]', '错误状态'),
+        ([0x10, 0x04, 4], '[DLE EOT 4]', '纸张传感器状态'),
+      ]) {
+        final instruction = KoiEscPosDisassembler.parse(wire).single;
+        expect(instruction.mnemonic, mnemonic);
+        expect(instruction.description, contains(description));
+        expect(instruction.rawBytes, wire);
+        expect(instruction.toString(), contains(instruction.hexString));
+      }
+      expect(
+        KoiEscPosDisassembler.parse([0x41]).single.toString(),
+        endsWith(': "A"'),
+      );
+    });
+
+    test('legacy barcodes end at NUL and leave the next control intact', () {
+      final wire = [0x1d, 0x6b, 4, ...'ABC'.codeUnits, 0];
+      final parts = KoiEscPosDisassembler.parse([...wire, 0x0a]);
+      expect(parts.map((part) => part.mnemonic), ['[GS k 4]', '[LF]']);
+      expect(parts.first.description, '条码 (CODE39): "ABC"');
+      expect(parts.first.rawBytes, wire);
+    });
+
+    test('native linear barcodes keep every mode distinct from line feed', () {
+      final commands = KoiNativeCommandCatalog.forProtocol(
+        KoiCommandProtocol.escPos,
+      );
+      for (final (mode, type) in const [
+        (0, 'UPC-A'),
+        (1, 'UPC-E'),
+        (2, 'JAN13/EAN13'),
+        (3, 'JAN8/EAN8'),
+        (4, 'CODE39'),
+        (5, 'ITF'),
+        (6, 'CODABAR'),
+        (65, 'UPC-A'),
+        (66, 'UPC-E'),
+        (67, 'JAN13/EAN13'),
+        (68, 'JAN8/EAN8'),
+        (69, 'CODE39'),
+        (70, 'ITF'),
+        (71, 'CODABAR'),
+        (72, 'CODE93'),
+        (73, 'CODE128'),
+        (74, 'GS1-128'),
+        (75, 'GS1 DataBar Omnidirectional'),
+        (76, 'GS1 DataBar Truncated'),
+        (77, 'GS1 DataBar Limited'),
+        (78, 'GS1 DataBar Expanded'),
+        (79, 'CODE128'),
+      ]) {
+        final command = commands.singleWhere((c) => c.id == 'GS k <m=$mode>');
+        final wire = command.encode([command.arguments.single.example]);
+        final parts = KoiEscPosDisassembler.parse([...wire, 0x0a]);
+        expect(parts.first.description, startsWith('条码 ($type):'));
+        expect(parts.map((part) => part.rawBytes), [
+          wire,
+          [0x0a],
+        ]);
+      }
+    });
+
+    test('GS ( k size queries identify the requested symbol family', () {
+      const symbols = [
+        'PDF417',
+        'QR 码',
+        'MaxiCode',
+        'GS1 DataBar',
+        'Composite',
+        'Aztec',
+        'DataMatrix',
+      ];
+      for (final (index, symbol) in symbols.indexed) {
+        final wire = [0x1d, 0x28, 0x6b, 3, 0, 48 + index, 82, 48];
+        final parts = KoiEscPosDisassembler.parse([...wire, 0x0a]);
+        expect(parts.first.description, '查询 $symbol 信息');
+        expect(parts.map((part) => part.rawBytes), [
+          wire,
+          [0x0a],
+        ]);
+      }
+    });
+
+    test('GS f reports both aliases for every supported font', () {
+      for (final (selectors, font) in const [
+        ([0, 48], 'Font A'),
+        ([1, 49], 'Font B'),
+        ([2, 50], 'Font C'),
+        ([3, 51], 'Font D'),
+        ([4, 52], 'Font E'),
+        ([97], 'Special font A'),
+        ([98], 'Special font B'),
+      ]) {
+        for (final selector in selectors) {
+          final parts = KoiEscPosDisassembler.parse([0x1d, 0x66, selector]);
+          expect(parts.single.description, endsWith(font));
+        }
+      }
+    });
+
+    test('DLE EOT extended selectors remain inside the command', () {
+      for (final (n, selector, description) in const [
+        (7, 1, '墨盒'),
+        (8, 3, '取纸'),
+        (18, 2, '客显'),
+      ]) {
+        final wire = [0x10, 0x04, n, selector];
+        final parts = KoiEscPosDisassembler.parse([...wire, 0x0a]);
+        expect(parts.map((part) => part.rawBytes), [
+          wire,
+          [0x0a],
+        ]);
+        expect(parts.first.mnemonic, '[DLE EOT $n $selector]');
+        expect(parts.first.description, contains(description));
+      }
     });
 
     test('parses raster image summary GS v 0', () {

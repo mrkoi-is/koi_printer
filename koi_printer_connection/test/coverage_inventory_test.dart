@@ -20,23 +20,27 @@ import 'package:koi_printer_connection/src/model/koi_connection_types.dart'
     as library8;
 import 'package:koi_printer_connection/src/model/koi_discovered_device.dart'
     as library9;
-import 'package:koi_printer_connection/src/scanner/koi_ble_scanner.dart'
+import 'package:koi_printer_connection/src/model/koi_reply_framing.dart'
     as library10;
-import 'package:koi_printer_connection/src/scanner/koi_ble_scanner_provider.dart'
+import 'package:koi_printer_connection/src/scanner/koi_ble_scanner.dart'
     as library11;
-import 'package:koi_printer_connection/src/scanner/koi_classic_bt_scanner.dart'
+import 'package:koi_printer_connection/src/scanner/koi_ble_scanner_provider.dart'
     as library12;
-import 'package:koi_printer_connection/src/scanner/koi_keyboard_scanner.dart'
+import 'package:koi_printer_connection/src/scanner/koi_classic_bt_scanner.dart'
     as library13;
-import 'package:koi_printer_connection/src/scanner/koi_network_scanner.dart'
+import 'package:koi_printer_connection/src/scanner/koi_keyboard_scanner.dart'
     as library14;
-import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart'
+import 'package:koi_printer_connection/src/scanner/koi_network_scanner.dart'
     as library15;
-import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart'
+import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart'
     as library16;
-import 'package:koi_printer_connection/src/transport/koi_io.dart' as library17;
+import 'package:koi_printer_connection/src/transport/koi_classic_transport.dart'
+    as library17;
+import 'package:koi_printer_connection/src/transport/koi_io.dart' as library18;
 import 'package:koi_printer_connection/src/transport/koi_network_transport.dart'
-    as library18;
+    as library19;
+import 'package:koi_printer_connection/src/transport/koi_reply_profiles.dart'
+    as library20;
 
 void main() {
   test('coverage source inventory loads', () {});

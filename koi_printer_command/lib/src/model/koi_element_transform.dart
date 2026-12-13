@@ -137,44 +137,41 @@ KoiPrintElement _renameElement(
     return targets.single ? prefix + replace(path) : key;
   }
 
-  final mapped = element.mapText(
-    (text) => text.replaceAllMapped(
-      RegExp(r'\{\{([^}]+)\}\}'),
-      (match) => '{{${rename(match[1]!.trim())}}}',
-    ),
-  );
-  final (key, templates) = switch (element) {
-    KoiTicketForEachElement() => (element.listKey, element.templates),
-    KoiLabelForEachElement() => (element.listKey, element.templates),
-    _ => (null, null),
-  };
-  if (key == null) return mapped;
-  final children = contexts == null ? null : <List<Map<String, dynamic>>>[];
-  if (contexts != null) {
-    for (final scopes in contexts) {
-      final list = KoiTemplateScope.resolve(key, scopes).value;
-      final items = list is List
-          ? list.whereType<Map<String, dynamic>>().toList()
-          : <Map<String, dynamic>>[];
-      if (items.isEmpty) {
-        children!.add([...scopes, <String, dynamic>{}]);
-      } else {
-        children!.addAll(items.map((item) => [...scopes, item]));
+  List<T> rewrite<T extends KoiPrintElement>(String key, List<T> templates) {
+    List<List<Map<String, dynamic>>>? children;
+    if (contexts != null) {
+      children = [];
+      for (final scopes in contexts) {
+        final source = KoiTemplateScope.resolve(key, scopes).value;
+        final items = source is List
+            ? source.whereType<Map<String, dynamic>>().toList()
+            : <Map<String, dynamic>>[];
+        if (items.isEmpty) {
+          children.add([...scopes, <String, dynamic>{}]);
+        } else {
+          children.addAll(items.map((item) => [...scopes, item]));
+        }
       }
     }
+    return templates
+        .map((item) => _renameElement(item, oldKey, newKey, children) as T)
+        .toList();
   }
-  final rewritten = templates!
-      .map((e) => _renameElement(e, oldKey, newKey, children))
-      .toList();
+
   return switch (element) {
     KoiTicketForEachElement() => element.copyWith(
-      listKey: rename(key),
-      templates: rewritten.cast<KoiTicketElement>(),
+      templates: rewrite(element.listKey, element.templates),
+      listKey: rename(element.listKey),
     ),
     KoiLabelForEachElement() => element.copyWith(
-      listKey: rename(key),
-      templates: rewritten.cast<KoiLabelElement>(),
+      templates: rewrite(element.listKey, element.templates),
+      listKey: rename(element.listKey),
     ),
-    _ => throw StateError('Loop type'),
+    _ => element.mapText(
+      (text) => text.replaceAllMapped(
+        RegExp(r'\{\{([^}]+)\}\}'),
+        (match) => '{{${rename(match[1]!.trim())}}}',
+      ),
+    ),
   };
 }

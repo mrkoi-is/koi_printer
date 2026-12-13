@@ -7,14 +7,17 @@ import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_types.dart';
+import 'package:koi_printer_connection/src/model/koi_reply_framing.dart';
 import 'package:koi_printer_connection/src/transport/koi_io.dart';
 import 'package:koi_printer_connection/src/transport/koi_network_transport.dart';
+import 'package:koi_printer_connection/src/transport/koi_reply_profiles.dart';
 
 /// TCP RAW 网络打印机适配器。
 ///
 /// 主机 IP 与端口从配置到 Socket 连接全程保持独立。
 /// 统一单路输入订阅配合响应路由处理，避免重复的监听监听逻辑。
-class KoiNetworkAdapter implements KoiPrinterAdapter {
+class KoiNetworkAdapter
+    implements KoiProgressPrinterAdapter, KoiFramedPrinterAdapter {
   /// 创建网络打印机适配器。
   KoiNetworkAdapter({
     KoiNetworkTransport? transport,
@@ -39,7 +42,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
   bool _manualDisconnect = true;
   bool _disposed = false;
   Future<void>? _disposeTask;
-  Future<void> _linkCleanup = Future.value();
+  final _linkCleanup = KoiLinkCleanup();
   int _generation = 0;
 
   @override
@@ -88,12 +91,12 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
 
     final generation = ++_generation;
     _manualDisconnect = false;
+    _updateState(KoiConnectionState.connecting);
 
     try {
-      await _cleanupLink(closeRemote: true);
+      await _cleanupLink();
       if (_isStale(generation)) throw _cancelledConnection();
       _config = rawConfig;
-      _updateState(KoiConnectionState.connecting);
 
       final connection = await _transport.connect(
         rawConfig.host,
@@ -106,35 +109,21 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
       }
 
       _connection = connection;
-      final router =
-          KoiByteStreamRouter(
-            writeTimeout: policy.writeTimeout,
-            operationTimeout: policy.operationTimeout,
-            onInvalidated: () {
-              if (generation == _generation &&
-                  !_manualDisconnect &&
-                  !_disposed) {
-                unawaited(_handleUnexpectedDisconnect(generation));
-              }
-            },
-          )..attach(
-            connection.input,
-            onDone: () {
-              if (!_manualDisconnect && generation == _generation) {
-                unawaited(_handleUnexpectedDisconnect(generation));
-              }
-            },
-          );
+      final router = KoiByteStreamRouter(
+        writeTimeout: policy.writeTimeout,
+        operationTimeout: policy.operationTimeout,
+        onInvalidated: () {
+          if (generation == _generation && !_manualDisconnect && !_disposed) {
+            unawaited(_handleUnexpectedDisconnect(generation));
+          }
+        },
+      )..attach(connection.input);
       _router = router;
       _updateState(KoiConnectionState.ready);
     } on Object catch (error, stackTrace) {
       if (generation == _generation) {
-        await _cleanupLink(closeRemote: true);
-        _updateState(
-          _disposed
-              ? KoiConnectionState.disposed
-              : KoiConnectionState.disconnected,
-        );
+        _updateState(KoiConnectionState.disconnected);
+        await _cleanupLink();
       }
       throw KoiConnectionException.from(
         error,
@@ -148,6 +137,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
   Future<List<int>> sendAndReceive(
     List<int> bytes, {
     Duration timeout = const Duration(seconds: 2),
+    KoiReplyFraming? framing,
   }) async {
     _ensureReady('sendAndReceive');
     final connection = _connection!;
@@ -160,10 +150,24 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     }
 
     try {
+      final zplStatus =
+          bytes.length == 5 && String.fromCharCodes(bytes) == '~HQES';
       return await _router!.request(
         bytes,
         writer,
         timeout: timeout,
+        framing: framing,
+        // Status replies can span TCP reads. Keep ambiguous replies for
+        // the protocol parser instead of accepting the first read.
+        collectResponseWindow:
+            zplStatus ||
+            (bytes.length == 3 &&
+                bytes[0] == 0x10 &&
+                bytes[1] == 0x04 &&
+                bytes[2] >= 1 &&
+                bytes[2] <= 4),
+        // Keep an extra byte so the ZPL parser can reject an oversized reply.
+        responseWindowByteLimit: zplStatus ? 2049 : 64,
       );
     } on Object catch (error, stackTrace) {
       throw KoiConnectionException.from(
@@ -182,7 +186,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
       final response = await sendAndReceive(
         KoiEscPosStatusQuery.queryOfflineCause().toList(),
       );
-      final result = _parseHardwareState(response);
+      final result = koiEscPosOfflineCauseState(response);
       _hardwareController.add(result);
       return result;
     } on Object catch (error) {
@@ -192,17 +196,19 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     }
   }
 
-  KoiPrinterHardwareState _parseHardwareState(List<int> response) {
-    if (response.isEmpty) return KoiPrinterHardwareState.unknown;
-    final offline = KoiEscPosStatusQuery.parseOfflineCause(response.first);
-    if (offline.coverOpen) return KoiPrinterHardwareState.coverOpen;
-    if (offline.paperEnd) return KoiPrinterHardwareState.outOfPaper;
-    if (offline.errorOccurred) return KoiPrinterHardwareState.error;
-    return KoiPrinterHardwareState.ready;
-  }
+  @override
+  Future<void> sendChunks(List<List<int>> chunks) => _sendChunks(chunks);
 
   @override
-  Future<void> sendChunks(List<List<int>> chunks) async {
+  Future<void> sendChunksWithProgress(
+    List<List<int>> chunks,
+    void Function(int bytesSent) onProgress,
+  ) => _sendChunks(chunks, onProgress);
+
+  Future<void> _sendChunks(
+    List<List<int>> chunks, [
+    void Function(int bytesSent)? onProgress,
+  ]) async {
     _ensureReady('sendChunks');
     var confirmedBytes = 0;
     var attempted = false;
@@ -215,6 +221,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
       if (_isStale(generation)) throw _cancelledConnection();
       await connection.flush();
       confirmedBytes += bytes.length;
+      onProgress?.call(confirmedBytes);
     }
 
     try {
@@ -246,16 +253,13 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     final invalidatedGeneration = ++_generation;
     _updateState(KoiConnectionState.disconnected);
     try {
-      await _cleanupLink(closeRemote: true);
+      await _cleanupLink();
     } on Object catch (error) {
       // Automatic invalidation runs in the background; the failed transport
       // must not leak an unhandled cleanup error or block reconnection.
       debugPrint('Network invalidation cleanup: $error');
     }
     if (!_isReconnectCurrent(invalidatedGeneration)) return;
-    _updateState(
-      _disposed ? KoiConnectionState.disposed : KoiConnectionState.disconnected,
-    );
     final config = _config;
     if (config != null && config.autoReconnect) {
       unawaited(_scheduleReconnect(config, invalidatedGeneration));
@@ -306,33 +310,16 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     }
   }
 
-  Future<void> _cleanupLink({required bool closeRemote}) {
+  Future<void> _cleanupLink() {
     final router = _router;
     _router = null;
     final connection = _connection;
     _connection = null;
-    // Start physical close before awaiting stream cancellation. Later dispose
-    // calls join this cleanup even after the public connection slot is empty.
-    final close = closeRemote && connection != null
-        ? Future<void>.sync(connection.close)
-              .timeout(policy.writeTimeout)
-              .then<void>(
-                (_) {},
-                onError: (Object error) {
-                  debugPrint('Connection cleanup: $error');
-                },
-              )
-        : Future<void>.value();
-    final cleanup = Future.wait<void>([
-      _linkCleanup,
-      close,
-      if (router != null) router.dispose(),
-    ]).then<void>((_) {});
-    _linkCleanup = cleanup.then<void>(
-      (_) {},
-      onError: (Object _, StackTrace _) {},
+    return _linkCleanup.release(
+      timeout: policy.writeTimeout,
+      close: connection?.close,
+      router: router,
     );
-    return cleanup;
   }
 
   bool _isStale(int generation) =>
@@ -361,7 +348,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
     _manualDisconnect = true;
     _generation++;
     _updateState(KoiConnectionState.disconnected);
-    await _cleanupLink(closeRemote: true);
+    await _cleanupLink();
   }
 
   @override
@@ -376,7 +363,7 @@ class KoiNetworkAdapter implements KoiPrinterAdapter {
 
   Future<void> _disposeResources() async {
     try {
-      await _cleanupLink(closeRemote: true);
+      await _cleanupLink();
     } finally {
       // Stream closure must not wait for externally paused observers.
       if (!_stateController.isClosed) _stateController.close().ignore();

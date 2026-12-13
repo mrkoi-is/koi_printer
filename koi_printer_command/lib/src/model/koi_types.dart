@@ -370,9 +370,7 @@ enum KoiImageDitherMode {
 /// 图像二值化阈值常量。
 /// 用于 KoiLabelImageElement 和 KoiTicketImageElement 的 threshold 属性。
 /// 0-255 范围: 值越低，打印越深 (更多黑色); 值越高，打印越浅。
-class KoiDitherThreshold {
-  const KoiDitherThreshold._();
-
+abstract interface class KoiDitherThreshold {
   /// 行业默认阈值 (128)。
   static const int defaultValue = 128;
 

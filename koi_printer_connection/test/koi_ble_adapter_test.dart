@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
 import 'package:koi_printer_connection/src/transport/koi_ble_transport.dart';
 import 'package:universal_ble/universal_ble.dart';
@@ -237,8 +238,24 @@ void main() {
         const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
       );
 
-      expect(await adapter.sendAndReceive([1]), [0x04]);
+      expect(
+        await adapter.sendAndReceive(
+          [1],
+          framing: KoiReplyFraming.fixedLength(1),
+        ),
+        [0x04],
+      );
       expect(transport.lastReadCharacteristic, contains('ff02'));
+      await expectLater(
+        adapter.sendAndReceive([0x1d, 0x28, 0x43, 3, 0, 0, 5, 0]),
+        throwsA(
+          isA<KoiConnectionException>().having(
+            (error) => error.code,
+            'code',
+            KoiConnectionErrorCode.unsupported,
+          ),
+        ),
+      );
       await adapter.sendChunks([
         [2],
         [3],
@@ -359,13 +376,16 @@ void main() {
     addTearDown(subscription.cancel);
 
     transport.onWrite = (bytes) =>
-        transport.values.add(Uint8List.fromList([0x20]));
+        transport.values.add(Uint8List.fromList([0x32]));
     expect(
       await adapter.queryHardwareState(),
       KoiPrinterHardwareState.outOfPaper,
     );
     await Future<void>.delayed(Duration.zero);
     expect(states, [KoiPrinterHardwareState.outOfPaper]);
+
+    transport.onWrite = (_) => transport.values.add(Uint8List.fromList([0x1a]));
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.error);
 
     transport.onWrite = null;
     await expectLater(
@@ -382,6 +402,43 @@ void main() {
       ),
     );
   });
+
+  test('BLE does not publish ready for an invalid real-time status', () async {
+    await adapter.connect(
+      const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+    );
+    final states = <KoiPrinterHardwareState>[];
+    final subscription = adapter.hardwareStateStream.listen(states.add);
+    addTearDown(subscription.cancel);
+    transport.onWrite = (_) => transport.values.add(Uint8List.fromList([0]));
+    expect(await adapter.queryHardwareState(), KoiPrinterHardwareState.unknown);
+    await Future<void>.delayed(Duration.zero);
+    expect(states, [KoiPrinterHardwareState.unknown]);
+  });
+
+  test(
+    'BLE assembles a fragmented ZPL printer status from notifications',
+    () async {
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'ZPL', deviceId: 'ble-1'),
+      );
+      const reply =
+          '\x02PRINTER STATUS\r\nERRORS: 0 00000000 00000000\r\n'
+          'WARNINGS: 1 00000000 00000002\x03';
+      transport.onWrite = (_) {
+        transport.values
+          ..add(Uint8List.fromList(reply.substring(0, 20).codeUnits))
+          ..add(Uint8List.fromList(reply.substring(20).codeUnits));
+      };
+      expect(
+        await adapter.sendAndReceive(
+          '~HQES'.codeUnits,
+          timeout: const Duration(milliseconds: 100),
+        ),
+        reply.codeUnits,
+      );
+    },
+  );
 
   test('maps read and write failures to typed exceptions', () async {
     transport.services = [
@@ -529,6 +586,121 @@ void main() {
           [1],
         ]),
         completes,
+      );
+    },
+  );
+
+  test(
+    'BLE queries use typed syntax, explicit overrides and mandatory ACK',
+    () async {
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      );
+      final zpl = KoiNativeCommandCatalog.forProtocol(KoiCommandProtocol.zpl)
+          .singleWhere((c) => c.id == '~HQ')
+          .encodeRequest(['SN'], zplSyntax: KoiZplSyntax(controlPrefix: 47));
+      transport.onWrite = (_) {
+        transport.values
+          ..add(Uint8List.fromList([2, 65]))
+          ..add(Uint8List.fromList([66, 3]));
+      };
+      expect(await adapter.queryNative(zpl), [2, 65, 66, 3]);
+      expect(transport.writes.single, '/HQSN'.codeUnits);
+      transport.onWrite = (_) => transport.values.add(Uint8List.fromList([42]));
+      expect(
+        await adapter.queryNative(zpl, framing: KoiReplyFraming.fixedLength(1)),
+        [42],
+      );
+      final epson = KoiNativeCommandCatalog.forProtocol(
+        KoiCommandProtocol.escPos,
+      );
+      final keys = epson
+          .singleWhere((c) => c.id == 'GS ( L <fn=64>')
+          .encodeRequest([]);
+      const block = [0x37, 0x72, 0x40, 65, 66, 0];
+      transport.onWrite = (data) {
+        if (data.first == 0x1d) transport.values.add(Uint8List.fromList(block));
+      };
+      expect(
+        await adapter.queryNative(
+          keys,
+          framing: KoiReplyFraming.fixedLength(1),
+        ),
+        block,
+      );
+      expect(transport.writes.last, [6]);
+      final before = transport.writes.length;
+      final mcr = KoiNativeCommandCatalog.forProtocol(KoiCommandProtocol.cpcl)
+          .singleWhere((c) => c.id == 'MCR');
+      for (final query in [
+        epson.singleWhere((c) => c.id == 'NAK').encodeRequest([]),
+        epson.singleWhere((c) => c.id == 'ESC i').encodeRequest([]),
+        mcr.encodeRequest([for (final field in mcr.arguments) field.example]),
+      ]) {
+        await expectLater(
+          adapter.queryNative(query),
+          throwsA(
+            isA<KoiConnectionException>().having(
+              (e) => e.code,
+              'code',
+              KoiConnectionErrorCode.invalidConfiguration,
+            ),
+          ),
+        );
+      }
+      expect(transport.writes, hasLength(before));
+    },
+  );
+
+  test(
+    'BLE read fallback checks inferred and explicit frames before writing',
+    () async {
+      transport
+        ..services = [
+          BleService('FF00', [
+            BleCharacteristic('FF01', [
+              CharacteristicProperty.write,
+              CharacteristicProperty.read,
+            ], const []),
+          ]),
+        ]
+        ..readResult = Uint8List.fromList([4]);
+      await adapter.connect(
+        const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
+      );
+      final tspl = KoiNativeCommandCatalog.forProtocol(KoiCommandProtocol.tspl);
+      final files = tspl.singleWhere((c) => c.id == 'FILES').encodeRequest([]);
+      final status = tspl
+          .singleWhere((c) => c.id == '<ESC>!?')
+          .encodeRequest([]);
+      for (final read in [
+        () => adapter.queryNative(files),
+        () => adapter.sendAndReceive(files.bytes),
+        () => adapter.queryNative(
+          status,
+          framing: KoiReplyFraming.responseWindow(maxBytes: 8),
+        ),
+      ]) {
+        await expectLater(
+          read(),
+          throwsA(
+            isA<KoiConnectionException>().having(
+              (e) => e.code,
+              'code',
+              KoiConnectionErrorCode.unsupported,
+            ),
+          ),
+        );
+      }
+      expect(transport.writes, isEmpty);
+      expect(await adapter.queryNative(status), [4]);
+      expect(await adapter.sendAndReceive(status.bytes), [4]);
+      expect(
+        await adapter.queryNative(
+          files,
+          framing: KoiReplyFraming.fixedLength(1),
+        ),
+        [4],
       );
     },
   );

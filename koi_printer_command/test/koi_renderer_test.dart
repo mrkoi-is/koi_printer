@@ -449,11 +449,11 @@ void main() {
             readable: 0,
             rotation: 90,
             narrow: 3,
-            wide: 6,
+            wide: 3,
           ),
           KoiPositionedQrCodeElement(
-            x: 20,
-            y: 20,
+            x: 100,
+            y: 100,
             data: 'QR',
             cellSize: 4,
             eccLevel: 'M',
@@ -501,8 +501,8 @@ void main() {
       expect(output.contains('SPEED 2.0'), isTrue);
       expect(output.contains('REFERENCE 10,10'), isTrue);
       expect(output.contains('CODEPAGE 437'), isTrue);
-      expect(output.contains('BARCODE 10,10,"128",50,0,90,3,6,"123"'), isTrue);
-      expect(output.contains('QRCODE 20,20,M,4,A,180,"QR"'), isTrue);
+      expect(output.contains('BARCODE 10,10,"128",50,0,90,3,3,"123"'), isTrue);
+      expect(output.contains('QRCODE 100,100,M,4,A,180,"QR"'), isTrue);
       expect(output.contains('BOX 10,10,30,30,2'), isTrue);
       expect(output.contains('REVERSE 10,10,20,20'), isTrue);
       expect(output.contains('BAR 10,10,20,20'), isTrue);
@@ -510,7 +510,7 @@ void main() {
       expect(output.contains('ELLIPSE 10,10,20,30,2'), isTrue);
       expect(output.contains('DIAGONAL 10,10,30,30,4'), isTrue);
       expect(
-        output.contains('BLOCK 5,5,100,50,"TSS24.BF2",0,1,1,1,1,1,"Block"'),
+        output.contains('BLOCK 5,5,100,50,"TSS24.BF2",0,1,1,1,2,1,"Block"'),
         isTrue,
       );
       expect(output.contains('SOUND 2,200'), isTrue);
@@ -713,9 +713,9 @@ void main() {
       expect(output.contains('BARCODE QR 20 20 M 2 U 4'), isTrue);
       expect(output.contains('LA,QR'), isTrue);
       expect(output.contains('ENDQR'), isTrue);
-      expect(output.contains('BOX 5 5 55 55 2'), isTrue);
+      expect(output.contains('BOX 5 5 54 55 1'), isTrue);
       expect(output.contains('INVERSE-LINE 10 10 39 10 29'), isTrue);
-      expect(output.contains('LINE 0 0 99 0 1'), isTrue);
+      expect(output.contains('LINE 0 0 99 0 0'), isTrue);
       expect(output.contains('FORM'), isTrue);
     });
 
@@ -1164,7 +1164,7 @@ void main() {
         ],
       );
       final output = _cpclOutput(renderer, doc);
-      expect(output, contains('LINE 10 20 110 120 3'));
+      expect(output, contains('LINE 10 20 110 120 2'));
     });
 
     test('BeepElement 转译为 BEEP', () {
@@ -1297,7 +1297,7 @@ void main() {
 
       // 新增元素
       expect(output, contains('TEXT 7 0 10 10 Paragraph'));
-      expect(output, contains('LINE 0 0 100 100 2'));
+      expect(output, contains('LINE 0 0 100 100 1'));
       expect(output, contains('BEEP'));
       expect(output, contains('POSTFEED 80'));
       expect(output, isNot(contains('CUT')));
@@ -1319,6 +1319,51 @@ void main() {
   group('KoiTsplRenderer 渲染 PDF417', () {
     const renderer = KoiTsplRenderer();
 
+    test('PDF417 counted data honors byte length in the active code page', () {
+      const item = KoiLabelPdf417Element(
+        x: 20,
+        y: 120,
+        width: 400,
+        height: 240,
+        rotation: 90,
+        data: '中"\n',
+        option: 'L4',
+      );
+      KoiRenderResult render(KoiLabelPdf417Element pdf) => renderer.render(
+        KoiLabelDocument(
+          elements: [
+            const KoiLabelSetupElement(
+              widthMm: 100,
+              heightMm: 80,
+              codepage: '936',
+            ),
+            pdf,
+          ],
+        ),
+      );
+      expect(
+        render(item).chunks,
+        contains(
+          equals([
+            ...'PDF417 20,120,400,240,90,L4,'.codeUnits,
+            0xd6,
+            0xd0,
+            0x22,
+            0x0a,
+            0x0d,
+            0x0a,
+          ]),
+        ),
+      );
+      final wrongCount = render(item.copyWith(option: 'L3'));
+      expect(wrongCount.chunks, isEmpty);
+      expect(wrongCount.diagnostics.single.code, 'invalidParameter');
+      expect(wrongCount.diagnostics.single.property, 'option');
+      final quoted = render(item.copyWith(option: '', data: 'A"B\r\nC'));
+      const escaped = r'PDF417 20,120,400,240,90,"A\["]B\[R]\[L]C"';
+      expect(quoted.chunks.map(String.fromCharCodes), contains('$escaped\r\n'));
+    });
+
     test('基础 PDF417 输出', () {
       const doc = KoiLabelDocument(
         elements: [
@@ -1334,12 +1379,12 @@ void main() {
     test('带 option 参数', () {
       const doc = KoiLabelDocument(
         elements: [
-          KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+          KoiLabelSetupElement(widthMm: 100, heightMm: 100),
           KoiLabelPdf417Element(
             x: 50,
             y: 60,
-            width: 300,
-            height: 150,
+            width: 600,
+            height: 600,
             rotation: 90,
             option: 'E2,W4,H8',
             data: 'DATA123',
@@ -1348,7 +1393,70 @@ void main() {
       );
       final chunks = renderer.render(doc);
       final output = String.fromCharCodes(chunks.expand((c) => c).toList());
-      expect(output, contains('PDF417 50,60,300,150,90,E2,W4,H8,"DATA123"'));
+      expect(output, contains('PDF417 50,60,600,600,90,E2,W4,H8,"DATA123"'));
+    });
+
+    test('PDF417 maps model settings and human-readable label options', () {
+      const element = KoiLabelPdf417Element(
+        x: 5,
+        y: 5,
+        width: 400,
+        height: 120,
+        data: 'TEST',
+        errorLevel: 4,
+        columns: 5,
+        rows: 10,
+      );
+      KoiRenderResult renderPdf(KoiLabelPdf417Element pdf) => renderer.render(
+        KoiLabelDocument(
+          elements: [
+            const KoiLabelSetupElement(widthMm: 80, heightMm: 50),
+            pdf,
+          ],
+        ),
+      );
+      final result = renderPdf(element.copyWith(option: 'U5,10,16,W2,H4'));
+      expect(result.diagnostics, isEmpty);
+      expect(
+        result.chunks.map(String.fromCharCodes),
+        contains('PDF417 5,5,400,120,0,U5,10,16,W2,H4,E4,C5,R10,"TEST"\r\n'),
+      );
+      for (final invalid in ['U5,10', 'U5,10,16,U1,2,3', 'E3', 'C6']) {
+        final badResult = renderPdf(element.copyWith(option: invalid));
+        expect(badResult.chunks, isEmpty);
+        expect(badResult.diagnostics.single.property, 'option');
+      }
+    });
+
+    test('PDF417 rejects a region too small for the data and correction', () {
+      for (final (width, height, rotation, options, valid) in const [
+        (1, 1, 0, 'W2,H4,E1', false),
+        (110, 12, 0, 'W2,H4,E8', false),
+        (12, 110, 90, 'W2,H4,E1', false),
+        (120, 400, 90, 'W2,H4,E4', true),
+      ]) {
+        final result = renderer.render(
+          KoiLabelDocument(
+            elements: [
+              const KoiLabelSetupElement(widthMm: 80, heightMm: 60),
+              KoiLabelPdf417Element(
+                x: 5,
+                y: 5,
+                width: width,
+                height: height,
+                rotation: rotation,
+                data: 'TEST',
+                option: options,
+              ),
+            ],
+          ),
+        );
+        expect(result.isValid, valid, reason: '$width × $height at $rotation');
+        if (!valid) {
+          expect(result.chunks, isEmpty);
+          expect(result.diagnostics.single.code, 'pdf417Capacity');
+        }
+      }
     });
 
     test('无 option 时不输出多余逗号', () {

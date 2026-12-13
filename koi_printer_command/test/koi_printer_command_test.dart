@@ -340,14 +340,14 @@ void main() {
       const doc = KoiLabelDocument(
         elements: [
           KoiLabelSetupElement(widthMm: 40, heightMm: 30),
-          KoiPositionedQrCodeElement(x: 10, y: 20, data: 'test'),
+          KoiPositionedQrCodeElement(x: 24, y: 24, data: 'test'),
         ],
       );
 
       final chunks = renderer.render(doc);
       expect(
         chunks.map(String.fromCharCodes),
-        containsAllInOrder(['QRCODE 10,20,L,6,A,0,"test"\r\n', 'PRINT 1\r\n']),
+        containsAllInOrder(['QRCODE 24,24,L,6,A,0,"test"\r\n', 'PRINT 1\r\n']),
       );
     });
 

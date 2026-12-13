@@ -1,15 +1,18 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
-import 'package:image/image.dart' as img;
 import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
 import 'package:koi_printer_command/src/model/koi_print_document.dart';
 import 'package:koi_printer_command/src/model/koi_print_element.dart';
 import 'package:koi_printer_command/src/model/koi_types.dart';
 import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart';
+import 'package:koi_printer_command/src/renderer/koi_cpcl_barcode_validation.dart';
 import 'package:koi_printer_command/src/renderer/koi_label_pages.dart';
 import 'package:koi_printer_command/src/renderer/koi_layout.dart';
 import 'package:koi_printer_command/src/renderer/koi_render_result.dart';
+
+typedef _CpclTextLine = ({int x, int y, String text});
 
 /// CPCL 指令渲染器。
 /// Converts [KoiLabelDocument] (positioned layout) into CPCL byte sequences.
@@ -18,6 +21,9 @@ class KoiCpclRenderer implements KoiCommandRenderer {
   const KoiCpclRenderer({
     this.textEncoding = koiGbk,
     this.allowLegacyCut = false,
+    this.useBinaryGraphics = false,
+    this.maxWidthDots,
+    this.maxImageWidthDots,
   });
 
   /// Fallback encoder when the document has no code page declaration.
@@ -31,6 +37,15 @@ class KoiCpclRenderer implements KoiCommandRenderer {
   /// Link-OS removed this command. Keep this disabled for Link-OS devices.
   final bool allowLegacyCut;
 
+  /// Uses CG raw binary payloads instead of EG ASCII hex payloads.
+  final bool useBinaryGraphics;
+
+  /// Caps the effective page width at the physical printhead width.
+  final int? maxWidthDots;
+
+  /// Optional physical image-width limit. This does not override PAGE-WIDTH.
+  final int? maxImageWidthDots;
+
   @override
   KoiCommandProtocol get protocol => KoiCommandProtocol.cpcl;
 
@@ -40,65 +55,109 @@ class KoiCpclRenderer implements KoiCommandRenderer {
     KoiRenderContext? context,
     KoiQrRenderStrategy? qrStrategy,
     int? dotsPerLine,
-  }) => koiCompile(
-    document,
-    protocol,
-    () {
-      final encoder = KoiCpclRenderer(
-        textEncoding: koiLabelEncoding(document, fallback: textEncoding),
-        allowLegacyCut: allowLegacyCut,
-      );
-      return [
+  }) {
+    final requestedWidth = dotsPerLine ?? context?.dotsPerLine;
+    final setup = document is KoiLabelDocument
+        ? document.elements.firstOrNull
+        : null;
+    final mediaWidth = setup is KoiLabelSetupElement
+        ? KoiLayoutPlanner.mediaDots(setup.widthMm, setup.dpi)
+        : null;
+    final configuredWidth = _narrowerWidth(
+      mediaWidth,
+      _narrowerWidth(requestedWidth, maxWidthDots),
+    );
+    // PAGE-WIDTH is rounded to the nearest eight dots by CPCL. Do not let
+    // preflight accept fields beyond a width that the printer rounds down.
+    final remainder = (configuredWidth ?? 0) % 8;
+    final widthLimit = configuredWidth == null || remainder >= 4
+        ? configuredWidth
+        : configuredWidth - remainder;
+    final codePage = koiDeclaredLabelCodePage(document);
+    final encoding = koiTryLabelCodePage(codePage, fallback: textEncoding);
+    final invalidPage =
+        encoding == null ||
+        codePage != null && _encodingCommand(encoding, codePage) == null;
+    final encoder = KoiCpclRenderer(
+      textEncoding: encoding ?? textEncoding,
+      allowLegacyCut: allowLegacyCut,
+      useBinaryGraphics: useBinaryGraphics,
+    );
+    return koiCompile(
+      document,
+      protocol,
+      () => [
         for (final page in koiPlanLabelPages(
           document as KoiLabelDocument,
           protocol,
         ))
-          ...encoder._render(
-            page,
-            qrStrategy: qrStrategy ?? context?.qrStrategy,
-            dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
+          ...encoder._render(page, dotsPerLine: widthLimit!),
+      ],
+      dotsPerLine: widthLimit,
+      cpclMaxImageWidthDots: invalidPage ? null : maxImageWidthDots,
+      diagnostics: [
+        if (invalidPage)
+          KoiDiagnostic(
+            'invalidCodePage',
+            'No verified label encoder for $codePage',
+            property: 'codepage',
+          )
+        else if (document is KoiLabelDocument) ...[
+          ...koiValidateCpclBarcodes(
+            document,
+            encoder.textEncoding,
+            widthLimit,
           ),
-      ];
-    },
-    dotsPerLine: dotsPerLine ?? context?.dotsPerLine,
-  );
+          ...encoder._checkText(document),
+        ],
+      ],
+    );
+  }
+
+  static int? _narrowerWidth(int? first, int? second) {
+    if (first == null) return second;
+    if (second == null) return first;
+    return math.min(first, second);
+  }
 
   List<List<int>> _render(
-    KoiPrintDocument document, {
-    KoiQrRenderStrategy? qrStrategy,
-    int? dotsPerLine,
+    KoiLabelDocument document, {
+    required int dotsPerLine,
   }) {
-    if (document is! KoiLabelDocument) return [];
-    final labelDoc = document;
     final commands = <List<int>>[];
 
     // 提前扫描 copies 以注入到 CPCL 会话头的 quantity 参数
     var copies = 1;
-    for (final e in labelDoc.elements) {
+    for (final e in document.elements) {
       if (e is KoiLabelPrintElement) {
         copies = e.copies;
         break;
       }
     }
 
-    for (final element in labelDoc.elements) {
+    // koiCompile rejects templates and unsupported shapes before dispatch.
+    for (final Object element in document.elements) {
       switch (element) {
         case KoiLabelSetupElement():
-          final heightDots = (element.heightMm * element.dpi / 25.4).round();
-          final widthDots =
-              dotsPerLine ?? (element.widthMm * element.dpi / 25.4).round();
+          final heightDots = KoiLayoutPlanner.mediaDots(
+            element.heightMm,
+            element.dpi,
+          );
           commands
             // The protocol resolution is independent of the physical head.
             ..add(_cmd('! 0 200 200 $heightDots $copies'))
-            ..add(_cmd('PAGE-WIDTH $widthDots'));
-          final encodingCommand = _encodingCommand(element.codepage);
+            ..add(_cmd('PAGE-WIDTH $dotsPerLine'));
+          final encodingCommand = _encodingCommand(
+            textEncoding,
+            element.codepage,
+          );
           if (encodingCommand != null) commands.add(_cmd(encodingCommand));
           commands.add(_cmd('SETMAG 0 0'));
           if (element.speed != null) {
-            commands.add(_cmd('SPEED ${element.speed!.round()}'));
+            commands.add(_cmd('SPEED ${element.speed!.toInt()}'));
           }
           if (element.density != null) {
-            commands.add(_cmd('TONE ${element.density!.clamp(0, 200)}'));
+            commands.add(_cmd('TONE ${element.density}'));
           }
         case KoiPositionedTextElement():
           if (element.xScale != 1 || element.yScale != 1) {
@@ -145,32 +204,49 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             );
           if (element.readable != 0) commands.add(_cmd('BARCODE-TEXT OFF'));
         case KoiPositionedQrCodeElement():
+          final direction = element.rotation == 90 ? 'VBARCODE' : 'BARCODE';
           final size = element.cellSize;
+          final payload = textEncoding.encode(element.data);
+          // Automatic mode can interpret high bytes as Shift-JIS. Declare the
+          // exact byte count so the printer preserves the selected code page.
+          final byteCount = payload.length.toString().padLeft(4, '0');
+          final dataHeader = payload.any((byte) => byte >= 0x80)
+              ? '${element.eccLevel}M,B$byteCount'
+              : '${element.eccLevel}A,';
           commands
-            ..add(_cmd('BARCODE QR ${element.x} ${element.y} M 2 U $size'))
-            ..add(_cmd('${element.eccLevel}A,${element.data}'))
+            ..add(_cmd('$direction QR ${element.x} ${element.y} M 2 U $size'))
+            ..add([...ascii.encode(dataHeader), ...payload, 0x0D, 0x0A])
             ..add(_cmd('ENDQR'));
         case KoiLabelBoxElement():
           commands.add(
             _cmd(
               'BOX ${element.x} ${element.y} '
-              '${element.x + element.width} ${element.y + element.height} '
-              '${element.thickness}',
+              '${element.x + element.width - 1} ${element.y + element.height} '
+              '${element.thickness - 1}',
             ),
           );
         case KoiLabelReverseElement():
           commands.add(
             _cmd(
-              'INVERSE-LINE ${element.x} ${element.y} '
-              '${element.x + element.width - 1} ${element.y} '
-              '${element.height - 1}',
+              _areaLine(
+                'INVERSE-LINE',
+                element.x,
+                element.y,
+                element.width,
+                element.height,
+              ),
             ),
           );
         case KoiLabelLineElement():
           commands.add(
             _cmd(
-              'LINE ${element.x} ${element.y} '
-              '${element.x + element.width - 1} ${element.y} ${element.height}',
+              _areaLine(
+                'LINE',
+                element.x,
+                element.y,
+                element.width,
+                element.height,
+              ),
             ),
           );
         case KoiLabelImageElement():
@@ -188,32 +264,8 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           if (element.xScale != 1 || element.yScale != 1) {
             commands.add(_cmd('SETMAG ${element.xScale} ${element.yScale}'));
           }
-          final lines = KoiLayoutPlanner.blockLines(
-            element.text,
-            element.width,
-            element.xScale,
-          );
-          final glyphHeight = 24 * element.yScale;
-          final lineAdvance = glyphHeight + element.space;
-          for (var i = 0; i < lines.length; i++) {
-            if (element.height > 0 &&
-                i * lineAdvance + glyphHeight > element.height) {
-              break;
-            }
-            // TEXT90/TEXT180/TEXT270 按逆时针旋转，换行也必须沿旋转后的
-            // 垂直方向推进，避免多行文字落在同一坐标。
-            final (xOffset, yOffset) = switch (element.rotation) {
-              90 => (element.x + i * lineAdvance, element.y),
-              180 => (element.x, element.y - i * lineAdvance),
-              270 => (element.x - i * lineAdvance, element.y),
-              _ => (element.x, element.y + i * lineAdvance),
-            };
-            commands.add(
-              _cmd(
-                '$textCmd $font $size '
-                '$xOffset $yOffset ${lines[i]}',
-              ),
-            );
+          for (final (:x, :y, :text) in _positionedBlockLines(element)) {
+            commands.add(_cmd('$textCmd $font $size $x $y $text'));
           }
           if (element.xScale != 1 || element.yScale != 1) {
             commands.add(_cmd('SETMAG 0 0'));
@@ -222,7 +274,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           commands.add(
             _cmd(
               'LINE ${element.x} ${element.y} '
-              '${element.xEnd} ${element.yEnd} ${element.thickness}',
+              '${element.xEnd} ${element.yEnd} ${element.thickness - 1}',
             ),
           );
         case KoiLabelBeepElement():
@@ -239,34 +291,120 @@ class KoiCpclRenderer implements KoiCommandRenderer {
           commands.add(_cmd('CUT'));
         case KoiLabelPdf417Element():
           final command = element.rotation == 90 ? 'VBARCODE' : 'BARCODE';
+          final (:width, :height, :forceBinary) = koiCpclPdf417Options(element);
+          final compaction = switch (forceBinary) {
+            true => ' B1',
+            false => ' B0',
+            null => '',
+          };
           commands
             ..add(
               _cmd(
-                '$command PDF-417 ${element.x} ${element.y} XD 2 YD 6 '
+                '$command PDF-417 ${element.x} ${element.y} '
+                'XD $width YD $height '
                 'C ${element.columns} R ${element.rows} '
-                'S ${element.errorLevel}',
+                'S ${element.errorLevel}$compaction',
               ),
             )
             ..add(_cmd(element.data))
             ..add(_cmd('ENDPDF'));
-        case KoiLabelCircleElement():
-        case KoiLabelEllipseElement():
-        case KoiLabelForEachElement():
-          break;
       }
     }
 
     return commands;
   }
 
-  String? _encodingCommand(String? declaredPage) => switch (textEncoding) {
-    KoiGbkEncoding() => 'ENCODING GB18030',
-    Utf8Codec() => 'ENCODING UTF-8',
-    AsciiCodec() => 'COUNTRY USA',
-    _ when textEncoding.name == 'pc850' => 'COUNTRY CP850',
-    _ when declaredPage == null => null,
-    _ => throw UnsupportedError('No verified CPCL selector for $declaredPage'),
-  };
+  Iterable<KoiDiagnostic> _checkText(KoiLabelDocument document) sync* {
+    bool validCoordinate(int coordinate) =>
+        coordinate >= 0 && coordinate <= 65535;
+    for (final (index, element) in document.elements.indexed) {
+      final fields = switch (element) {
+        KoiPositionedTextElement(:final x, :final y, :final text) =>
+          <_CpclTextLine>[(x: x, y: y, text: text)],
+        KoiLabelBlockTextElement()
+            when element.width > 0 &&
+                element.height >= 0 &&
+                element.xScale >= 1 &&
+                element.xScale <= 10 &&
+                element.yScale >= 1 &&
+                element.yScale <= 10 &&
+                element.space > -24 * element.yScale &&
+                element.space <= 65535 =>
+          _positionedBlockLines(element),
+        _ => const <_CpclTextLine>[],
+      };
+      for (final (:x, :y, :text) in fields) {
+        if (!validCoordinate(x) || !validCoordinate(y)) {
+          yield KoiDiagnostic(
+            'invalidPosition',
+            'CPCL text origin must be in 0..65535 dots',
+            path: 'elements[$index]',
+            property: 'x/y',
+          );
+          break;
+        }
+        try {
+          if (textEncoding.encode(text).length > 8191) {
+            yield KoiDiagnostic(
+              'invalidText',
+              'CPCL TEXT data may contain up to 8191 encoded bytes',
+              path: 'elements[$index]',
+              property: 'text',
+            );
+            break;
+          }
+        } on Object {
+          yield KoiDiagnostic(
+            'encoding',
+            'CPCL TEXT data cannot be encoded as ${textEncoding.name}',
+            path: 'elements[$index]',
+            property: 'text',
+          );
+          break;
+        }
+      }
+    }
+  }
+
+  static Iterable<_CpclTextLine> _positionedBlockLines(
+    KoiLabelBlockTextElement element,
+  ) sync* {
+    final lines = KoiLayoutPlanner.blockLines(
+      element.text.replaceAll('\r\n', '\n'),
+      element.width,
+      element.xScale,
+    );
+    final glyphHeight = 24 * element.yScale;
+    final advance = glyphHeight + element.space;
+    for (final (i, text) in lines.indexed) {
+      final offset = i * advance;
+      if (element.height > 0 && offset + glyphHeight > element.height) break;
+      // CPCL rotates text counterclockwise about its origin.
+      final (x, y) = switch (element.rotation) {
+        90 => (element.x + offset, element.y),
+        180 => (element.x, element.y - offset),
+        270 => (element.x - offset, element.y),
+        _ => (element.x, element.y + offset),
+      };
+      yield (x: x, y: y, text: text);
+    }
+  }
+
+  static String _areaLine(String command, int x, int y, int width, int height) {
+    // CPCL grows a horizontal LINE down and a vertical LINE to the right.
+    // Its thickness argument of zero covers one dot.
+    if (width == 1) return '$command $x $y $x ${y + height - 1} 0';
+    return '$command $x $y ${x + width - 1} $y ${height - 1}';
+  }
+
+  static String? _encodingCommand(Encoding encoding, String? declaredPage) =>
+      switch (encoding) {
+        KoiGbkEncoding() => 'ENCODING GB18030',
+        Utf8Codec() => 'ENCODING UTF-8',
+        AsciiCodec() => declaredPage == null ? 'COUNTRY USA' : 'ENCODING ASCII',
+        _ when encoding.name == 'pc850' => 'COUNTRY CP850',
+        _ => null,
+      };
 
   // The label model's default is the name and dot height of a TSPL font.
   // Map it to documented CPCL fonts. Explicit CPCL font names are preserved.
@@ -290,10 +428,6 @@ class KoiCpclRenderer implements KoiCommandRenderer {
       final type => type,
     };
     final usesRatio = const {'39', 'I2OF5', 'CODABAR'}.contains(type);
-    if (!usesRatio &&
-        !const {'128', '93', 'EAN13', 'EAN8', 'UPCA', 'UPCE'}.contains(type)) {
-      throw FormatException('Unsupported CPCL barcode type: $type');
-    }
     // CPCL adds one dot to the narrow-bar width specified in the command.
     final width = element.narrow - 1;
     var ratio = 2;
@@ -341,72 +475,40 @@ class KoiCpclRenderer implements KoiCommandRenderer {
   }
 
   List<List<int>> _renderBitmap(KoiLabelImageElement element) {
-    try {
-      var image = koiNormalizeImage(
-        element.imageBytes,
-        width: element.width,
-        threshold: element.threshold,
-        dither: element.ditherMode,
-      );
-
-      if (element.width != null && image.width > element.width!) {
-        image = img.copyResize(image, width: element.width);
-      }
-
-      img.grayscale(image);
-
-      // 根据 ditherMode 选择二值化算法
-      final binaryPixels = _thresholdDither(image, element.threshold);
-
-      final widthBytes = (image.width + 7) ~/ 8;
-      final heightPx = image.height;
-
-      final bitmapData = <int>[];
-      for (var y = 0; y < heightPx; y++) {
-        for (var bx = 0; bx < widthBytes; bx++) {
-          var byte = 0;
-          for (var bit = 0; bit < 8; bit++) {
-            final px = bx * 8 + bit;
-            if (px < image.width && binaryPixels[y * image.width + px]) {
-              byte |= 0x80 >> bit;
-            }
-          }
-          bitmapData.add(byte);
-        }
-      }
-
-      final header = koiGbk.encode(
-        'EG $widthBytes $heightPx ${element.x} ${element.y} ',
-      );
-      return [
-        <int>[
-          ...header,
-          ...bitmapData.expand(
-            (b) => b.toRadixString(16).padLeft(2, '0').toUpperCase().codeUnits,
-          ),
-          0x0D,
-          0x0A,
-        ],
-      ];
-      // 位图解码可能抛出多种异常类型 (image, codec 等)，记录日志以保证打印流程不中断。
-    } on Object catch (e, st) {
-      Error.throwWithStackTrace(e, st);
-    }
-  }
-
-  /// 简单阈值二值化。
-  List<bool> _thresholdDither(img.Image image, [int threshold = 128]) {
-    final result = List<bool>.filled(image.width * image.height, false);
+    final image = koiNormalizeImage(
+      element.imageBytes,
+      width: element.width,
+      threshold: element.threshold,
+      dither: element.ditherMode,
+    );
+    final widthBytes = (image.width + 7) ~/ 8;
+    final bitmapData = List<int>.filled(widthBytes * image.height, 0);
     for (var y = 0; y < image.height; y++) {
       for (var x = 0; x < image.width; x++) {
-        final pixel = image.getPixel(x, y);
-        result[y * image.width + x] = pixel.luminance < threshold;
+        if (image.getPixel(x, y).luminance == 0) {
+          bitmapData[y * widthBytes + (x ~/ 8)] |= 0x80 >> (x % 8);
+        }
       }
     }
-    return result;
+    final header = ascii.encode(
+      '${useBinaryGraphics ? 'CG' : 'EG'} '
+      '$widthBytes ${image.height} ${element.x} ${element.y} ',
+    );
+    return [
+      <int>[
+        ...header,
+        if (useBinaryGraphics)
+          ...bitmapData
+        else
+          ...bitmapData.expand(
+            (byte) =>
+                byte.toRadixString(16).padLeft(2, '0').toUpperCase().codeUnits,
+          ),
+        0x0D,
+        0x0A,
+      ],
+    ];
   }
-
-  /// Floyd-Steinberg 误差扩散二值化。
 
   List<int> _cmd(String command) {
     return textEncoding.encode('$command\r\n');

@@ -11,9 +11,7 @@ class KoiTemplateValue {
 }
 
 /// Shared lexical resolution for expansion and binding validation.
-class KoiTemplateScope {
-  KoiTemplateScope._();
-
+abstract interface class KoiTemplateScope {
   /// Reads a dotted path without converting or falling back across objects.
   static Object? lookup(Object? current, Iterable<String> parts) {
     var value = current;

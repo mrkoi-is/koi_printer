@@ -6,40 +6,59 @@ import 'package:koi_printer_command/src/debug/koi_escpos_disassembler.dart'
 import 'package:koi_printer_command/src/encoding/koi_gbk.dart' as library2;
 import 'package:koi_printer_command/src/encoding/koi_gbk_table.dart'
     as library3;
-import 'package:koi_printer_command/src/model/koi_document_snapshot.dart'
+import 'package:koi_printer_command/src/encoding/koi_wire_integer.dart'
     as library4;
-import 'package:koi_printer_command/src/model/koi_element_transform.dart'
+import 'package:koi_printer_command/src/model/koi_document_snapshot.dart'
     as library5;
-import 'package:koi_printer_command/src/model/koi_print_document.dart'
+import 'package:koi_printer_command/src/model/koi_element_transform.dart'
     as library6;
-import 'package:koi_printer_command/src/model/koi_print_element.dart'
+import 'package:koi_printer_command/src/model/koi_print_document.dart'
     as library7;
-import 'package:koi_printer_command/src/model/koi_print_result.dart'
+import 'package:koi_printer_command/src/model/koi_print_element.dart'
     as library8;
-import 'package:koi_printer_command/src/model/koi_template_scope.dart'
+import 'package:koi_printer_command/src/model/koi_print_result.dart'
     as library9;
-import 'package:koi_printer_command/src/model/koi_types.dart' as library10;
-import 'package:koi_printer_command/src/renderer/koi_codepage.dart'
-    as library11;
-import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart'
+import 'package:koi_printer_command/src/model/koi_template_scope.dart'
+    as library10;
+import 'package:koi_printer_command/src/model/koi_types.dart' as library11;
+import 'package:koi_printer_command/src/native/koi_native_commands.dart'
     as library12;
-import 'package:koi_printer_command/src/renderer/koi_cpcl_renderer.dart'
+import 'package:koi_printer_command/src/renderer/koi_barcode_check_digit.dart'
     as library13;
-import 'package:koi_printer_command/src/renderer/koi_esc_pos_renderer.dart'
+import 'package:koi_printer_command/src/renderer/koi_codepage.dart'
     as library14;
-import 'package:koi_printer_command/src/renderer/koi_label_pages.dart'
+import 'package:koi_printer_command/src/renderer/koi_command_renderer.dart'
     as library15;
-import 'package:koi_printer_command/src/renderer/koi_layout.dart' as library16;
-import 'package:koi_printer_command/src/renderer/koi_render_result.dart'
+import 'package:koi_printer_command/src/renderer/koi_cpcl_barcode_validation.dart'
+    as library16;
+import 'package:koi_printer_command/src/renderer/koi_cpcl_renderer.dart'
     as library17;
-import 'package:koi_printer_command/src/renderer/koi_tspl_renderer.dart'
+import 'package:koi_printer_command/src/renderer/koi_esc_pos_capabilities.dart'
     as library18;
-import 'package:koi_printer_command/src/renderer/koi_zpl_renderer.dart'
+import 'package:koi_printer_command/src/renderer/koi_esc_pos_renderer.dart'
     as library19;
-import 'package:koi_printer_command/src/serialization/koi_json_serialization.dart'
+import 'package:koi_printer_command/src/renderer/koi_label_pages.dart'
     as library20;
+import 'package:koi_printer_command/src/renderer/koi_layout.dart' as library21;
+import 'package:koi_printer_command/src/renderer/koi_render_result.dart'
+    as library22;
+import 'package:koi_printer_command/src/renderer/koi_tspl_pdf417.dart'
+    as library23;
+import 'package:koi_printer_command/src/renderer/koi_tspl_qr.dart' as library24;
+import 'package:koi_printer_command/src/renderer/koi_tspl_renderer.dart'
+    as library25;
+import 'package:koi_printer_command/src/renderer/koi_tspl_wire.dart'
+    as library26;
+import 'package:koi_printer_command/src/renderer/koi_zpl_barcode_runs.dart'
+    as library27;
+import 'package:koi_printer_command/src/renderer/koi_zpl_renderer.dart'
+    as library28;
+import 'package:koi_printer_command/src/serialization/koi_json_serialization.dart'
+    as library29;
 import 'package:koi_printer_command/src/status/koi_escpos_status_query.dart'
-    as library21;
+    as library30;
+import 'package:koi_printer_command/src/status/koi_zpl_status_query.dart'
+    as library31;
 import 'package:test/test.dart';
 
 void main() {

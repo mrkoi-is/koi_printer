@@ -1,6 +1,7 @@
 import 'dart:convert';
 
-import 'package:koi_printer_command/src/encoding/koi_gbk.dart';
+import 'package:koi_printer_command/src/model/koi_types.dart';
+import 'package:koi_printer_command/src/renderer/koi_codepage.dart';
 
 /// 反汇编后的单条 ESC/POS 指令结构。
 class KoiDisassembledInstruction {
@@ -43,13 +44,13 @@ class KoiDisassembledInstruction {
 ///
 /// 将低级十六进制/十进制字节序列解析为直观的人类可读 ASCII 助记符流和明文文本。
 /// 适用于日志追踪、硬件排障、联调诊断及测试断言。
-class KoiEscPosDisassembler {
-  const KoiEscPosDisassembler._();
-
+abstract interface class KoiEscPosDisassembler {
   /// 将 ESC/POS 字节流反汇编为多行格式化字符串。
   ///
   /// [bytes] 原始 ESC/POS 字节序列。
   /// [showHex] 是否输出十六进制原始字节列，默认 true。
+  /// [initialCodePage] 是流开头及 ESC @ 后的设备代码页。
+  /// [codePageSlots] 覆盖所用机型的 ESC t 编号。
   ///
   /// 示例输出:
   /// ```text
@@ -59,8 +60,17 @@ class KoiEscPosDisassembler {
   /// [LF]              0A                 // 换行
   /// [GS V 48]         1D 56 30           // 切纸: 全切
   /// ```
-  static String disassemble(List<int> bytes, {bool showHex = true}) {
-    final instructions = parse(bytes);
+  static String disassemble(
+    List<int> bytes, {
+    bool showHex = true,
+    KoiCodePage initialCodePage = KoiCodePage.gbk,
+    Map<KoiCodePage, int> codePageSlots = const {},
+  }) {
+    final instructions = parse(
+      bytes,
+      initialCodePage: initialCodePage,
+      codePageSlots: codePageSlots,
+    );
     if (instructions.isEmpty) return '// (空指令流)';
 
     final buffer = StringBuffer();
@@ -89,8 +99,22 @@ class KoiEscPosDisassembler {
   }
 
   /// 结构化解析 ESC/POS 字节序列，返回指令列表。
-  static List<KoiDisassembledInstruction> parse(List<int> bytes) {
+  ///
+  /// Use [initialCodePage] and [codePageSlots] for the captured printer setup.
+  static List<KoiDisassembledInstruction> parse(
+    List<int> bytes, {
+    KoiCodePage initialCodePage = KoiCodePage.gbk,
+    Map<KoiCodePage, int> codePageSlots = const {},
+  }) {
     final instructions = <KoiDisassembledInstruction>[];
+    final pages = <int, KoiCodePage>{
+      for (final page in KoiCodePage.values)
+        if (!codePageSlots.containsKey(page)) page.value: page,
+      for (final entry in codePageSlots.entries) entry.value: entry.key,
+    };
+    KoiCodePage? page = initialCodePage;
+    var kanji = false;
+    var utf8Mode = false;
     var i = 0;
     final len = bytes.length;
 
@@ -103,6 +127,9 @@ class KoiEscPosDisassembler {
         switch (b2) {
           // ESC @ (初始化)
           case 0x40:
+            page = initialCodePage;
+            kanji = false;
+            utf8Mode = false;
             instructions.add(
               KoiDisassembledInstruction(
                 mnemonic: '[ESC @]',
@@ -204,6 +231,7 @@ class KoiEscPosDisassembler {
           case 0x74:
             if (i + 2 < len) {
               final n = bytes[i + 2];
+              if (!utf8Mode) page = pages[n];
               instructions.add(
                 KoiDisassembledInstruction(
                   mnemonic: '[ESC t $n]',
@@ -362,16 +390,20 @@ class KoiEscPosDisassembler {
               }
             }
 
-          // GS L nL nH (左边距)
+          // GS L / GS W nL nH (左边距 / 打印区域宽度)
           case 0x4C:
+          case 0x57:
             if (i + 3 < len) {
               final nL = bytes[i + 2];
               final nH = bytes[i + 3];
-              final dots = nL + nH * 256;
+              final length = nL + nH * 256;
+              final isMargin = b2 == 0x4C;
               instructions.add(
                 KoiDisassembledInstruction(
-                  mnemonic: '[GS L $dots]',
-                  description: '设置左边距: $dots 点',
+                  mnemonic: '[GS ${isMargin ? 'L' : 'W'} $length]',
+                  description: isMargin
+                      ? '设置左边距: $length 点'
+                      : '设置打印区域宽度: $length 水平单位',
                   rawBytes: bytes.sublist(i, i + 4),
                 ),
               );
@@ -398,10 +430,20 @@ class KoiEscPosDisassembler {
           case 0x66:
             if (i + 2 < len) {
               final n = bytes[i + 2];
+              final font = switch (n) {
+                0 || 48 => 'Font A',
+                1 || 49 => 'Font B',
+                2 || 50 => 'Font C',
+                3 || 51 => 'Font D',
+                4 || 52 => 'Font E',
+                97 => 'Special font A',
+                98 => 'Special font B',
+                _ => '未知字体 ($n)',
+              };
               instructions.add(
                 KoiDisassembledInstruction(
                   mnemonic: '[GS f $n]',
-                  description: '条码文字字体: Font ${n == 0 ? "A" : "B"}',
+                  description: '条码文字字体: $font',
                   rawBytes: bytes.sublist(i, i + 3),
                 ),
               );
@@ -439,53 +481,69 @@ class KoiEscPosDisassembler {
               continue;
             }
 
-          // GS k m n d1..dn (条码)
+          // GS k (NUL-terminated or length-prefixed barcode)
           case 0x6B:
             if (i + 3 < len) {
               final m = bytes[i + 2];
-              final dataLen = bytes[i + 3];
-              final end = (i + 4 + dataLen).clamp(0, len);
-              final barcodeData = bytes.sublist(i + 4, end);
-              final codeStr = ascii.decode(
-                barcodeData.where((b) => b >= 32 && b <= 126).toList(),
-                allowInvalid: true,
-              );
-              final typeStr = _barcodeTypeName(m);
-              instructions.add(
-                KoiDisassembledInstruction(
-                  mnemonic: '[GS k $m $dataLen]',
-                  description: '条码 ($typeStr): "$codeStr"',
-                  rawBytes: bytes.sublist(i, end),
-                ),
-              );
-              i = end;
-              continue;
+              final nulTerminated = m >= 0 && m <= 6;
+              final dataStart = i + (nulTerminated ? 3 : 4);
+              final dataEnd = nulTerminated
+                  ? bytes.indexOf(0, dataStart)
+                  : dataStart + bytes[i + 3];
+              if (dataEnd >= dataStart && dataEnd <= len) {
+                final end = dataEnd + (nulTerminated ? 1 : 0);
+                final code = ascii.decode(
+                  bytes
+                      .sublist(dataStart, dataEnd)
+                      .where((byte) => byte >= 32 && byte <= 126)
+                      .toList(),
+                );
+                final type = _barcodeTypeName(m);
+                final length = dataEnd - dataStart;
+                instructions.add(
+                  KoiDisassembledInstruction(
+                    mnemonic: nulTerminated ? '[GS k $m]' : '[GS k $m $length]',
+                    description: '条码 ($type): "$code"',
+                    rawBytes: bytes.sublist(i, end),
+                  ),
+                );
+                i = end;
+                continue;
+              }
             }
 
-          // GS ( k (二维码相关)
+          // GS ( k (two-dimensional symbols)
           case 0x28:
             if (i + 4 < len && bytes[i + 2] == 0x6B) {
               final pL = bytes[i + 3];
               final pH = bytes[i + 4];
-              final paramLen = pL + pH * 256;
-              final end = (i + 5 + paramLen).clamp(0, len);
-              if (end > i + 6) {
+              final end = i + 5 + pL + pH * 256;
+              if (end > i + 6 && end <= len) {
+                final cn = bytes[i + 5];
                 final fn = bytes[i + 6];
-                final qrParam = bytes.length > i + 7
-                    ? bytes[i + 7].toString()
-                    : '?';
-                final qrDesc = switch (fn) {
-                  0x43 => '设置 QR 码大小 (Module Size: $qrParam)',
-                  0x45 => '设置 QR 纠错等级 ($qrParam)',
-                  0x50 => '写入 QR 码数据',
-                  0x51 => '触发打印 QR 码 (Print QR)',
-                  0x52 => '查询 QR 码信息',
-                  _ => 'QR 码操作 (FN $fn)',
+                final symbol = switch (cn) {
+                  48 => 'PDF417',
+                  49 => 'QR 码',
+                  50 => 'MaxiCode',
+                  51 => 'GS1 DataBar',
+                  52 => 'Composite',
+                  53 => 'Aztec',
+                  54 => 'DataMatrix',
+                  _ => '二维符号 (CN $cn)',
+                };
+                final parameter = end > i + 7 ? bytes[i + 7].toString() : '?';
+                final description = switch (fn) {
+                  0x43 when cn == 49 => '设置 QR 码大小 (Module Size: $parameter)',
+                  0x45 when cn == 49 => '设置 QR 纠错等级 ($parameter)',
+                  0x50 => '写入 $symbol 数据',
+                  0x51 => '触发打印 $symbol',
+                  0x52 => '查询 $symbol 信息',
+                  _ => '$symbol 操作 (FN $fn)',
                 };
                 instructions.add(
                   KoiDisassembledInstruction(
                     mnemonic: '[GS ( k FN_$fn]',
-                    description: qrDesc,
+                    description: description,
                     rawBytes: bytes.sublist(i, end),
                   ),
                 );
@@ -524,7 +582,23 @@ class KoiEscPosDisassembler {
       // 3. FS 汉字指令 (0x1C)
       if (b == 0x1C && i + 1 < len) {
         final b2 = bytes[i + 1];
+        if (b2 == 0x28 && i + 6 < len) {
+          switch (bytes.sublist(i + 2, i + 7)) {
+            case [0x43, 2, 0, 48, final mode && (1 || 2 || 49 || 50)]:
+              utf8Mode = mode == 2 || mode == 50;
+              instructions.add(
+                KoiDisassembledInstruction(
+                  mnemonic: '[FS ( C 48 $mode]',
+                  description: utf8Mode ? '字符编码: UTF-8' : '字符编码: 非 Unicode',
+                  rawBytes: bytes.sublist(i, i + 7),
+                ),
+              );
+              i += 7;
+              continue;
+          }
+        }
         if (b2 == 0x26) {
+          kanji = true;
           instructions.add(
             KoiDisassembledInstruction(
               mnemonic: '[FS &]',
@@ -535,6 +609,7 @@ class KoiEscPosDisassembler {
           i += 2;
           continue;
         } else if (b2 == 0x2E) {
+          kanji = false;
           instructions.add(
             KoiDisassembledInstruction(
               mnemonic: '[FS .]',
@@ -547,25 +622,33 @@ class KoiEscPosDisassembler {
         }
       }
 
-      // 4. DLE 状态查询指令 (0x10 0x04 n)
+      // 4. DLE EOT n [a]
       if (b == 0x10 && i + 2 < len && bytes[i + 1] == 0x04) {
         final n = bytes[i + 2];
-        final queryDesc = switch (n) {
-          1 => '查询打印机在线状态',
-          2 => '查询离线原因',
-          3 => '查询错误状态',
-          4 => '查询纸张传感器状态',
-          _ => '状态查询 n=$n',
-        };
-        instructions.add(
-          KoiDisassembledInstruction(
-            mnemonic: '[DLE EOT $n]',
-            description: queryDesc,
-            rawBytes: bytes.sublist(i, i + 3),
-          ),
-        );
-        i += 3;
-        continue;
+        final extended = n == 7 || n == 8 || n == 18;
+        final end = i + (extended ? 4 : 3);
+        if (end <= len) {
+          final argument = extended ? ' ${bytes[i + 3]}' : '';
+          final queryDesc = switch (n) {
+            1 => '查询打印机在线状态',
+            2 => '查询离线原因',
+            3 => '查询错误状态',
+            4 => '查询纸张传感器状态',
+            7 => '查询墨盒状态',
+            8 => '查询标签剥离或取纸状态',
+            18 => '查询接口或客显状态',
+            _ => '状态查询 n=$n',
+          };
+          instructions.add(
+            KoiDisassembledInstruction(
+              mnemonic: '[DLE EOT $n$argument]',
+              description: queryDesc,
+              rawBytes: bytes.sublist(i, end),
+            ),
+          );
+          i = end;
+          continue;
+        }
       }
 
       // 5. 单字节换行 / 回车
@@ -613,7 +696,12 @@ class KoiEscPosDisassembler {
       if (textBytes.isNotEmpty) {
         String decodedText;
         try {
-          decodedText = koiGbk.decode(textBytes);
+          final active = kanji ? KoiCodePage.gbk : page;
+          decodedText = utf8Mode
+              ? utf8.decode(textBytes)
+              : active == null
+              ? latin1.decode(textBytes)
+              : koiDecodeCodePage(textBytes, active);
         } on Object catch (_) {
           decodedText = latin1.decode(textBytes, allowInvalid: true);
         }
@@ -645,15 +733,20 @@ class KoiEscPosDisassembler {
 
   static String _barcodeTypeName(int typeCode) {
     return switch (typeCode) {
-      65 => 'UPC-A',
-      66 => 'UPC-E',
-      67 => 'JAN13/EAN13',
-      68 => 'JAN8/EAN8',
-      69 => 'CODE39',
-      70 => 'ITF',
-      71 => 'CODABAR',
+      0 || 65 => 'UPC-A',
+      1 || 66 => 'UPC-E',
+      2 || 67 => 'JAN13/EAN13',
+      3 || 68 => 'JAN8/EAN8',
+      4 || 69 => 'CODE39',
+      5 || 70 => 'ITF',
+      6 || 71 => 'CODABAR',
       72 => 'CODE93',
-      73 => 'CODE128',
+      73 || 79 => 'CODE128',
+      74 => 'GS1-128',
+      75 => 'GS1 DataBar Omnidirectional',
+      76 => 'GS1 DataBar Truncated',
+      77 => 'GS1 DataBar Limited',
+      78 => 'GS1 DataBar Expanded',
       _ => 'Type $typeCode',
     };
   }

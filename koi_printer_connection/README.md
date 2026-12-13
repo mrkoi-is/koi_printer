@@ -31,6 +31,16 @@
 
 ---
 
+## 原生命令回复
+
+用命令目录的 `command.encodeRequest(values)` 同时得到编码字节和该组参数对应的回复描述。
+可独立查询的指令交给 `KoiFramedPrinterAdapter` 的 `queryNative(request)`。
+无直接回复的指令使用写入接口。组合作业可用 `koiReplyFramingForNativeRequest(request)`
+取得对应的收包规则。原始字节入口继续支持推断与显式规则，Epson 分块传输沿用专用握手。
+
+BLE 仅支持读取特征值时，可以读取一次就能完整验证的回复。
+需要多段通知或握手的查询会在写入前被拒绝。
+
 ## 快速使用
 
 ### 1. BLE 打印机连接与通信

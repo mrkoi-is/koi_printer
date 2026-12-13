@@ -7,9 +7,7 @@ import 'dart:typed_data';
 /// - n=2: 离线原因 (开盖/按键/缺纸等)
 /// - n=3: 错误状态 (切刀/过热等)
 /// - n=4: 纸张状态 (有纸/将尽/无纸)
-class KoiEscPosStatusQuery {
-  const KoiEscPosStatusQuery._();
-
+abstract interface class KoiEscPosStatusQuery {
   /// DLE EOT 指令前缀: 0x10 0x04
   static const _dleEotPrefix = [0x10, 0x04];
 

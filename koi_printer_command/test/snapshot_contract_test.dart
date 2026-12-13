@@ -1,9 +1,78 @@
+import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:image/image.dart' as img;
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('prepared text stays an overlay when moved and snapshotted', () {
+    final image = img.Image(width: 8, height: 1, numChannels: 4)
+      ..setPixelRgba(0, 0, 0, 0, 0, 255);
+    final png = img.encodePng(image);
+    final original = KoiPreparedLabelTextImageElement(
+      x: 12,
+      y: 20,
+      imageBytes: png,
+    );
+    const setup = KoiLabelSetupElement(widthMm: 40, heightMm: 30);
+    final moved = original.translated(4, 5) as KoiPreparedLabelTextImageElement;
+    expect((moved.x, moved.y), (16, 25));
+    final job = koiSnapshotDocument(
+      KoiLabelDocument(elements: [setup, original, moved]),
+    ) as KoiLabelDocument;
+    expect(job.elements.first, same(setup));
+    final frozen = job.elements.last as KoiPreparedLabelTextImageElement;
+    expect(frozen.imageBytes, png);
+    expect(() => frozen.imageBytes[0] = 0, throwsUnsupportedError);
+    png[0] = 0;
+    expect(frozen.imageBytes[0], 0x89);
+    for (final (oneIsBlack, ink) in [(false, '\x7f'), (true, '\x80')]) {
+      final result = KoiTsplRenderer(bitmapOneIsBlack: oneIsBlack).render(job)
+        ..throwIfInvalid();
+      final wire = latin1.decode(result.expand((chunk) => chunk).toList());
+      expect(wire, contains('BITMAP 12,20,1,1,1,$ink\r\n'));
+      expect(wire, contains('BITMAP 16,25,1,1,1,$ink\r\n'));
+    }
+  });
+
+  test('prepared text copy preserves and replaces image settings', () {
+    final png = Uint8List.fromList([1]);
+    final original = KoiPreparedLabelTextImageElement(
+      x: 10,
+      y: 20,
+      imageBytes: png,
+      width: 8,
+      ditherMode: KoiImageDitherMode.floydSteinberg,
+      threshold: 180,
+    );
+    final copy = original.copyWith();
+    expect(
+      (copy.x, copy.y, copy.width, copy.ditherMode, copy.threshold),
+      (
+        10,
+        20,
+        8,
+        KoiImageDitherMode.floydSteinberg,
+        180,
+      ),
+    );
+    expect(copy.imageBytes, same(png));
+    final updated = original.copyWith(
+      width: null,
+      ditherMode: KoiImageDitherMode.threshold,
+      threshold: 90,
+    );
+    expect(
+      (updated.width, updated.ditherMode, updated.threshold),
+      (
+        null,
+        KoiImageDitherMode.threshold,
+        90,
+      ),
+    );
+  });
+
   test('invalid persisted fields report their document and element path', () {
     for (final value in <Map<String, dynamic>>[
       {
