@@ -1,0 +1,206 @@
+Epson 行号	命令	类型	判据	用例	单指令和 SDK
+79	FS ( L <fn=48>	固定指令	无命令参数		
+109	GS ( E <fn=1>	固定指令	无命令参数		
+110	GS ( E <fn=2>	固定指令	无命令参数		
+125	GS ( E <fn=48>	固定指令	无命令参数		
+141	GS ( L <fn=0>	固定指令	无命令参数		
+143	GS ( L <fn=2>	固定指令	无命令参数		
+144	GS ( L <fn=3>	固定指令	无命令参数		
+141	GS ( L <fn=48>	固定指令	无命令参数		
+145	GS ( L <fn=4>	固定指令	无命令参数		
+143	GS ( L <fn=50>	固定指令	无命令参数		
+144	GS ( L <fn=51>	固定指令	无命令参数		
+145	GS ( L <fn=52>	固定指令	无命令参数		
+146	GS ( L <fn=64>	固定指令	无命令参数		
+147	GS ( L <fn=65>	固定指令	无命令参数		
+152	GS ( L <fn=80>	固定指令	无命令参数		
+153	GS ( L <fn=81>	固定指令	无命令参数		
+185	GS ( k <fn=081>	固定指令	无命令参数		
+186	GS ( k <fn=082>	固定指令	无命令参数		
+191	GS ( k <fn=181>	固定指令	无命令参数		
+192	GS ( k <fn=182>	固定指令	无命令参数		
+195	GS ( k <fn=281>	固定指令	无命令参数		
+196	GS ( k <fn=282>	固定指令	无命令参数		
+200	GS ( k <fn=381>	固定指令	无命令参数		
+201	GS ( k <fn=382>	固定指令	无命令参数		
+206	GS ( k <fn=481>	固定指令	无命令参数		
+207	GS ( k <fn=482>	固定指令	无命令参数		
+212	GS ( k <fn=581>	固定指令	无命令参数		
+213	GS ( k <fn=582>	固定指令	无命令参数		
+217	GS ( k <fn=681>	固定指令	无命令参数		
+218	GS ( k <fn=682>	固定指令	无命令参数		
+8	DLE DC4 <fn=1>	带参	指令选择值不在功能表内	escPos/DLE DC4 <fn=1>/a5846238aed95aa123c1	均拒绝
+10	DLE DC4 <fn=3> <pattern>	带参	单字节参数不能表示 256	escPos/DLE DC4 <fn=3> <pattern>/6df0c48bbd16092a0d6e	均拒绝
+11	DLE DC4 <fn=7>	带参	指令选择值不在功能表内	escPos/DLE DC4 <fn=7>/b5dafd57241d7006e763	均拒绝
+6	DLE EOT	带参	指令选择值不在功能表内	escPos/DLE EOT/58c7e85480f28e2d90e6	均拒绝
+6	DLE EOT <n=18>	带参	指令选择值不在功能表内	escPos/DLE EOT <n=18>/1ced24937e215a4fa5d7	均拒绝
+6	DLE EOT <n=7>	带参	指令选择值不在功能表内	escPos/DLE EOT <n=7>/27cadfb69928dbbccefd	均拒绝
+19	ESC &	带参	字形宽度及指定区间要求完整字模	escPos/ESC &/98108d69c87acfbd582a	均拒绝
+21	ESC ( A <fn=48>	带参	指令选择值不在功能表内	escPos/ESC ( A <fn=48>/2fcb66b71c6516f15090	均拒绝
+22	ESC ( A <fn=97>	带参	单字节参数不能表示 256	escPos/ESC ( A <fn=97>/80f3d56dadb01372de20	均拒绝
+22	ESC ( A <fn=97> <timed>	带参	单字节参数不能表示 256	escPos/ESC ( A <fn=97> <timed>/edc13ab8cf1ab7397c7b	均拒绝
+23	ESC ( A <fn=98>	带参	指令选择值不在功能表内	escPos/ESC ( A <fn=98>/fd9694a6c33cce4cb489	均拒绝
+24	ESC ( A <fn=99>	带参	单字节参数不能表示 256	escPos/ESC ( A <fn=99>/b2e9dac2cea6d955a648	均拒绝
+25	ESC ( Y	带参	指令选择值不在功能表内	escPos/ESC ( Y/8ba42efe173ac7ac253d	均拒绝
+26	ESC *	带参	指令选择值不在功能表内	escPos/ESC */4457c2392176bacf1d0c	均拒绝
+27	ESC -	带参	指令选择值不在功能表内	escPos/ESC -/493177e9a8d2d44a2451	均拒绝
+29	ESC 3	带参	单字节参数不能表示 256	escPos/ESC 3/e6ab4843f5290b01363a	均拒绝
+34	ESC D	带参	制表位未严格递增	escPos/ESC D/baa5deaa4261480bffba	均拒绝
+35	ESC E	带参	单字节参数不能表示 256	escPos/ESC E/f729e3c14b6286ad328b	均拒绝
+36	ESC G	带参	单字节参数不能表示 256	escPos/ESC G/79a62e083a38b381bdca	均拒绝
+37	ESC J	带参	单字节参数不能表示 256	escPos/ESC J/328b0b3a7228b78e93a4	均拒绝
+40	ESC M	带参	指令选择值不在功能表内	escPos/ESC M/8e3f501456314ab77680	均拒绝
+41	ESC R	带参	指令选择值不在功能表内	escPos/ESC R/84292c0a33b4ef49a010	均拒绝
+43	ESC T	带参	指令选择值不在功能表内	escPos/ESC T/ac114662164442388080	均拒绝
+45	ESC V	带参	指令选择值不在功能表内	escPos/ESC V/26435fff279f74113f35	均拒绝
+46	ESC W	带参	双字节参数越界	escPos/ESC W/a493bb6503fdfc7c2309	均拒绝
+48	ESC a	带参	指令选择值不在功能表内	escPos/ESC a/d88006422fafbaf2af93	均拒绝
+52	ESC d	带参	单字节参数不能表示 256	escPos/ESC d/dfad586dda8430bb6cce	均拒绝
+56	ESC p	带参	指令选择值不在功能表内	escPos/ESC p/cddf688d38146619fe54	均拒绝
+58	ESC t	带参	单字节参数不能表示 256	escPos/ESC t/cb5b401b7ec95d718d7e	均拒绝
+65	FS ( A <fn=48>	带参	指令选择值不在功能表内	escPos/FS ( A <fn=48>/11d12cd84de52e0bb253	均拒绝
+67	FS ( C <fn=48>	带参	指令选择值不在功能表内	escPos/FS ( C <fn=48>/9983435f9be0bc11ba25	均拒绝
+68	FS ( C <fn=60>	带参	指令选择值不在功能表内	escPos/FS ( C <fn=60>/81dcd341f1dcaadc32cc	均拒绝
+70	FS ( E <fn=60>	带参	指令选择值不在功能表内	escPos/FS ( E <fn=60>/a9d63f56a62cecabafe3	均拒绝
+71	FS ( E <fn=61>	带参	指令选择值不在功能表内	escPos/FS ( E <fn=61>/4cf75ba5b70db9c7cad6	均拒绝
+72	FS ( E <fn=62>	带参	0 不能表示键码、字码或图形标识	escPos/FS ( E <fn=62>/9460ea8af07c5ea16fd8	均拒绝
+73	FS ( E <fn=63>	带参	0 不能表示键码、字码或图形标识	escPos/FS ( E <fn=63>/a89d8cc8f6b9d11040cb	均拒绝
+74	FS ( E <fn=64>	带参	记录缺少配对字段或固定长度不符	escPos/FS ( E <fn=64>/bda34541977bcb2a7741	均拒绝
+75	FS ( E <fn=65>	带参	指令选择值不在功能表内	escPos/FS ( E <fn=65>/2a933e7936bf05b057a8	均拒绝
+77	FS ( L <fn=33>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=33>/9425b026ec022f4168ab	均拒绝
+78	FS ( L <fn=34>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=34>/8ca31698d6fbfecee7b5	均拒绝
+80	FS ( L <fn=65>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=65>/173b0498b2ac7e941df9	均拒绝
+81	FS ( L <fn=66>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=66>/b4fd8fff6a8e1dcdb5b7	均拒绝
+82	FS ( L <fn=67>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=67>/d748e5c9a54ec8ba9f84	均拒绝
+83	FS ( L <fn=80>	带参	指令选择值不在功能表内	escPos/FS ( L <fn=80>/71b72f2f9e13789486c5	均拒绝
+84	FS ( e	带参	单字节参数不能表示 256	escPos/FS ( e/42286d90ea5ed0fdc5d3	均拒绝
+87	FS 2	带参	0 不能表示键码、字码或图形标识	escPos/FS 2/4043d6b84c55738c6ed6	均拒绝
+88	FS ?	带参	0 不能表示键码、字码或图形标识	escPos/FS ?/a8badf0db634654ee07d	均拒绝
+90	FS S	带参	单字节参数不能表示 256	escPos/FS S/a28cd28f10faa8347247	均拒绝
+92	FS g 1	带参	双字节参数越界	escPos/FS g 1/d8d4335b532592f53b64	均拒绝
+93	FS g 2	带参	双字节参数越界	escPos/FS g 2/df9b3829ae85d13a6aaf	均拒绝
+94	FS p	带参	指令选择值不在功能表内	escPos/FS p/eb8165ce636ac5edb79a	均拒绝
+95	FS q	带参	图形记录必须具有完整的八点列	escPos/FS q/268fe137126ba3b931c4	均拒绝
+95	FS q <image>	带参	单幅 NV 图片的字节数与宽高不符	escPos/FS q <image>/568bea7ef10eabb9cb77	均拒绝
+96	GS !	带参	宽高倍数、位数、纸型或条码尺寸超出范围	escPos/GS !/eae4670f476eabaf5bc8	均拒绝
+98	GS ( A	带参	指令选择值不在功能表内	escPos/GS ( A/0ca630590931cfb0d1d5	均拒绝
+100	GS ( C <fn=0>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=0>/b326ad1dadfb3205e675	均拒绝
+101	GS ( C <fn=1>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=1>/b1fce5b1d811704d288d	均拒绝
+102	GS ( C <fn=2>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=2>/0a342bfe1db5a29a2575	均拒绝
+103	GS ( C <fn=3>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=3>/2046d1cc3330a4b83f21	均拒绝
+104	GS ( C <fn=4>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=4>/080db9c94fd5df26a9e2	均拒绝
+105	GS ( C <fn=5>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=5>/35e77b6bc9503f028c50	均拒绝
+106	GS ( C <fn=6>	带参	指令选择值不在功能表内	escPos/GS ( C <fn=6>/85c6b4ed29aa42d2ceef	均拒绝
+107	GS ( D	带参	记录缺少配对字段或固定长度不符	escPos/GS ( D/de9b598b48c4f052586d	均拒绝
+131	GS ( E <fn=100>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=100>/80826d3c6bdab954d50b	均拒绝
+118	GS ( E <fn=10>	带参	0 不能表示键码、字码或图形标识	escPos/GS ( E <fn=10>/df0f885a5269038c0f93	均拒绝
+119	GS ( E <fn=11>	带参	不支持的串口速度或参数	escPos/GS ( E <fn=11>/c72bada579dcc2b56849	均拒绝
+119	GS ( E <fn=11> <item=2>	带参	不支持的串口速度或参数	escPos/GS ( E <fn=11> <item=2>/9d6a734b7be1cc983201	均拒绝
+119	GS ( E <fn=11> <item=3>	带参	不支持的串口速度或参数	escPos/GS ( E <fn=11> <item=3>/ade8d50b3cfe3ff233c3	均拒绝
+119	GS ( E <fn=11> <item=4>	带参	不支持的串口速度或参数	escPos/GS ( E <fn=11> <item=4>/e13ffbd77780c65a8489	均拒绝
+120	GS ( E <fn=12>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=12>/a1bdd2d68b014a7793a9	均拒绝
+121	GS ( E <fn=13>	带参	参数中包含非法控制符	escPos/GS ( E <fn=13>/6ca2fe4a606944e5a2ae	均拒绝
+121	GS ( E <fn=13> <item=65>	带参	参数中包含非法控制符	escPos/GS ( E <fn=13> <item=65>/c319e2101f9f939c1fd9	均拒绝
+121	GS ( E <fn=13> <item=70 legacy>	带参	参数中包含非法控制符	escPos/GS ( E <fn=13> <item=70 legacy>/f85052b9571e2508dc2e	均拒绝
+121	GS ( E <fn=13> <item=70>	带参	参数中包含非法控制符	escPos/GS ( E <fn=13> <item=70>/0f0051b02eb31507df87	均拒绝
+121	GS ( E <fn=13> <item=73>	带参	参数中包含非法控制符	escPos/GS ( E <fn=13> <item=73>/432214e51cb656c9b35b	均拒绝
+121	GS ( E <fn=13> <legacy bytes>	带参	十六进制必须成对	escPos/GS ( E <fn=13> <legacy bytes>/ab597c5195493072b2ef	均拒绝
+122	GS ( E <fn=14>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=14>/ba37bac27ba014d51603	均拒绝
+123	GS ( E <fn=15>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=15>/fe4622f6e51c6a862c3e	均拒绝
+124	GS ( E <fn=16>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=16>/457fa9060045e44a773e	均拒绝
+111	GS ( E <fn=3>	带参	开关只有置位、复位和不变	escPos/GS ( E <fn=3>/18c8331151930c5ae774	均拒绝
+111	GS ( E <fn=3> <records>	带参	截短的九字节开关记录	escPos/GS ( E <fn=3> <records>/6722c0fd17dae31ceacc	均拒绝
+126	GS ( E <fn=49>	带参	宽高倍数、位数、纸型或条码尺寸超出范围	escPos/GS ( E <fn=49>/2d4f196ee1f968b2767b	均拒绝
+112	GS ( E <fn=4>	带参	单字节参数不能表示 256	escPos/GS ( E <fn=4>/0d7d77dde019e1df1382	均拒绝
+127	GS ( E <fn=50>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=50>/9de3d40bf9892ad96496	均拒绝
+128	GS ( E <fn=51>	带参	指令选择值不在功能表内	escPos/GS ( E <fn=51>/5e146493916dab6513cb	均拒绝
+129	GS ( E <fn=52>	带参	单字节参数不能表示 256	escPos/GS ( E <fn=52>/16a689130f74fa7996da	均拒绝
+113	GS ( E <fn=5>	带参	自定义值超出双字节	escPos/GS ( E <fn=5>/8d366b5d6f1462b3f4f3	均拒绝
+113	GS ( E <fn=5> <records>	带参	截短的三字节自定义记录	escPos/GS ( E <fn=5> <records>/e9ff6454361002711fb8	均拒绝
+114	GS ( E <fn=6>	带参	单字节参数不能表示 256	escPos/GS ( E <fn=6>/b975add020e7a66b7d89	均拒绝
+116	GS ( E <fn=8>	带参	完整字模长度不符	escPos/GS ( E <fn=8>/3c2e3b941e902d49563b	均拒绝
+130	GS ( E <fn=99>	带参	记录缺少配对字段或固定长度不符	escPos/GS ( E <fn=99>/d17b2415d20b1bcc1deb	均拒绝
+117	GS ( E <fn=9>	带参	完整字模长度不符	escPos/GS ( E <fn=9>/e7484a5572b2b8bcaf51	均拒绝
+133	GS ( H <fn=48>	带参	记录缺少配对字段或固定长度不符	escPos/GS ( H <fn=48>/63720e63cec80d427d84	均拒绝
+134	GS ( H <fn=49>	带参	指令选择值不在功能表内	escPos/GS ( H <fn=49>/da0d6b4dbf3e75e6b673	均拒绝
+136	GS ( K <fn=48>	带参	指令选择值不在功能表内	escPos/GS ( K <fn=48>/07d313f3eff7f41039ec	均拒绝
+137	GS ( K <fn=49>	带参	单字节参数不能表示 256	escPos/GS ( K <fn=49>/6f5c2330d060a673dc22	均拒绝
+138	GS ( K <fn=50>	带参	指令选择值不在功能表内	escPos/GS ( K <fn=50>/b43feddc3db796494fad	均拒绝
+139	GS ( K <fn=97>	带参	指令选择值不在功能表内	escPos/GS ( K <fn=97>/a6d1f905f2e603653b23	均拒绝
+142	GS ( L <fn=1>	带参	指令选择值不在功能表内	escPos/GS ( L <fn=1>/c9c819d48760ec0014e3	均拒绝
+142	GS ( L <fn=49>	带参	指令选择值不在功能表内	escPos/GS ( L <fn=49>/b0790138b3d71e43b188	均拒绝
+148	GS ( L <fn=66>	带参	0 不能表示键码、字码或图形标识	escPos/GS ( L <fn=66>/af2d0c182dd383853035	均拒绝
+151	GS ( L <fn=69>	带参	0 不能表示键码、字码或图形标识	escPos/GS ( L <fn=69>/707d60578201ffb00436	均拒绝
+154	GS ( L <fn=82>	带参	0 不能表示键码、字码或图形标识	escPos/GS ( L <fn=82>/29d1b8d43a0020ae7540	均拒绝
+157	GS ( L <fn=85>	带参	0 不能表示键码、字码或图形标识	escPos/GS ( L <fn=85>/0f80c78afb6e9afdab04	均拒绝
+161	GS ( M <fn=1>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=1>/0d6176789fee2dda0a8c	均拒绝
+162	GS ( M <fn=2>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=2>/c33b7a34067a3e168106	均拒绝
+163	GS ( M <fn=3>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=3>/0c971910c13d96ff049e	均拒绝
+161	GS ( M <fn=49>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=49>/4acc6165b55e28221659	均拒绝
+162	GS ( M <fn=50>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=50>/8d51ddd47d84dd7df201	均拒绝
+163	GS ( M <fn=51>	带参	单字节参数不能表示 256	escPos/GS ( M <fn=51>/2921627181b48c4ea8e6	均拒绝
+165	GS ( N <fn=48>	带参	指令选择值不在功能表内	escPos/GS ( N <fn=48>/a3d69afad7d1735194d6	均拒绝
+166	GS ( N <fn=49>	带参	指令选择值不在功能表内	escPos/GS ( N <fn=49>/230fa3bc8567f6968817	均拒绝
+167	GS ( N <fn=50>	带参	指令选择值不在功能表内	escPos/GS ( N <fn=50>/cbdb76e94b3df7ae8de8	均拒绝
+169	GS ( P <fn=48>	带参	双字节参数越界	escPos/GS ( P <fn=48>/dbbf709330721f005cea	均拒绝
+171	GS ( Q <fn=48>	带参	双字节参数越界	escPos/GS ( Q <fn=48>/1ccd8b19f284e85d0b40	均拒绝
+172	GS ( Q <fn=49>	带参	双字节参数越界	escPos/GS ( Q <fn=49>/98ad76f0aa6731ccb9f6	均拒绝
+174	GS ( V <fn=48>	带参	指令选择值不在功能表内	escPos/GS ( V <fn=48>/6ecc98ff3ab04bbf4f27	均拒绝
+175	GS ( V <fn=49>	带参	指令选择值不在功能表内	escPos/GS ( V <fn=49>/8385227bbaeaa541bfb8	均拒绝
+176	GS ( V <fn=51>	带参	指令选择值不在功能表内	escPos/GS ( V <fn=51>/d26e127b0b93090756f6	均拒绝
+184	GS ( k <fn=080>	带参	符号存储缺少符号数据	escPos/GS ( k <fn=080>/56ad4ffdd3a9bf911a8b	均拒绝
+190	GS ( k <fn=180>	带参	符号存储缺少符号数据	escPos/GS ( k <fn=180>/0f56aae403bcb7ddbf74	均拒绝
+194	GS ( k <fn=280>	带参	符号存储缺少符号数据	escPos/GS ( k <fn=280>/5f34997bb4a226704c68	均拒绝
+198	GS ( k <fn=371>	带参	双字节参数越界	escPos/GS ( k <fn=371>/e206ee5f928aa8e7e831	均拒绝
+199	GS ( k <fn=380>	带参	指令选择值不在功能表内	escPos/GS ( k <fn=380>/a54f652e84e57da2eb74	均拒绝
+203	GS ( k <fn=471>	带参	双字节参数越界	escPos/GS ( k <fn=471>/5819d42b07678001a541	均拒绝
+205	GS ( k <fn=480>	带参	指令选择值不在功能表内	escPos/GS ( k <fn=480>/7b638b729735e476ec68	均拒绝
+211	GS ( k <fn=580>	带参	符号存储缺少符号数据	escPos/GS ( k <fn=580>/5b052f1d6249911276d8	均拒绝
+214	GS ( k <fn=666>	带参	指令选择值不在功能表内	escPos/GS ( k <fn=666>/0d4072539e98f7bfc1b8	均拒绝
+216	GS ( k <fn=680>	带参	符号存储缺少符号数据	escPos/GS ( k <fn=680>/6a2e29972b681f0c0bd4	均拒绝
+219	GS *	带参	下载位图必须具有完整的八点列	escPos/GS */242274be7dff5d9d724a	均拒绝
+223	GS C 0	带参	宽高倍数、位数、纸型或条码尺寸超出范围	escPos/GS C 0/f6583619cab2a90f5f2e	均拒绝
+224	GS C 1	带参	双字节参数越界	escPos/GS C 1/b40b6bebf0bcf5bf3898	均拒绝
+226	GS C ;	带参	双字节参数越界	escPos/GS C ;/c313df0a81f3ee09eebc	均拒绝
+230	GS H	带参	指令选择值不在功能表内	escPos/GS H/752b45848b1a41789144	均拒绝
+231	GS I	带参	指令选择值不在功能表内	escPos/GS I/d38afde6ce029ac33574	均拒绝
+233	GS P	带参	单字节参数不能表示 256	escPos/GS P/a61824837b969984c5fa	均拒绝
+236	GS V <B>	带参	指令选择值不在功能表内	escPos/GS V <B>/7f62b6d94433440dd24e	均拒绝
+236	GS V <C>	带参	指令选择值不在功能表内	escPos/GS V <C>/13935a1d9a515dfe1028	均拒绝
+236	GS V <D>	带参	指令选择值不在功能表内	escPos/GS V <D>/91b08a41d4c01c86a719	均拒绝
+239	GS ^	带参	指令选择值不在功能表内	escPos/GS ^/8397c3424f755bbddd27	均拒绝
+243	GS f	带参	指令选择值不在功能表内	escPos/GS f/32a098f2106042007942	均拒绝
+245	GS g 2	带参	指令选择值不在功能表内	escPos/GS g 2/c5327766d48f021b7f70	均拒绝
+246	GS h	带参	宽高倍数、位数、纸型或条码尺寸超出范围	escPos/GS h/cc86bd39860285466454	均拒绝
+251	GS w	带参	宽高倍数、位数、纸型或条码尺寸超出范围	escPos/GS w/fe7d3548bacf5bde1fcd	均拒绝
+252	GS z 0	带参	单字节参数不能表示 256	escPos/GS z 0/5b6a399bcfe204fdbfad	均拒绝
+58	TEXT	带参	纯文本别名不能携带换行控制指令	escPos/TEXT/8f6501900411f15fd4ad	均拒绝
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/0e29cb2d1533f738c801	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/00898f43d34fb5628df5	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/8ad98269a6db7a364f84	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/1551381eb0ff888a4cba	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/6d775447ef9ccc64d74b	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/07101a0ecc62b5421604	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/47be8656aa94f5563601	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/badc77e6ce2b74b18346	字节一致
+136	GS ( K <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=48>/a160bd0ca534d115946b	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/9213eb87166f51194f07	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/fe19819e0e38668e6c91	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/d351a2d618ecb461ec60	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/cf55d2f8c8559acaa9e6	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/bcdb7cea9535898895a0	字节一致
+138	GS ( K <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=50>/0097fde83be1ba2b09fe	字节一致
+139	GS ( K <fn=97>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=97>/91bc01b419f081c72166	字节一致
+139	GS ( K <fn=97>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( K <fn=97>/4c4aab5d1c4edd914475	字节一致
+165	GS ( N <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=48>/5292411d07ff77e30652	字节一致
+165	GS ( N <fn=48>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=48>/ace8ad0611d7fa729159	字节一致
+166	GS ( N <fn=49>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=49>/cbd93eccdfb4f80029c6	字节一致
+166	GS ( N <fn=49>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=49>/7142892ef542e431004e	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/e9f85299d7289c31e77c	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/b672a7c510d368a61a98	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/f7e9cb5d5f44d0e3e367	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/84f37412d6cd53532af0	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/950ea5590d74c0bd377a	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/8146d0c0980824a9c2fb	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/a8fe3828dda77bb182d3	字节一致
+167	GS ( N <fn=50>	补充正例	通用功能表中另列的机型相关选项	escPos/GS ( N <fn=50>/a72696a60af13bb31ae2	字节一致

@@ -1,0 +1,297 @@
+protocol	locator	form	arity	case	args	rule	expected	native	program	result
+cpcl	291	<BEL>	0	cpcl/<BEL>/1ec166df7af0e65b9cf4	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 07			FIXED
+cpcl	292	<BS>	0	cpcl/<BS>/be73421a635a3efe1e2f	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 08			FIXED
+cpcl	184	<CR>	0	cpcl/<CR>/3704ccfe6addb4bbabbc	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 0d			FIXED
+cpcl	294	<ESC>I	0	cpcl/<ESC>I/91df784cf5722d504f94	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b49			FIXED
+cpcl	294	<ESC>JRU	0	cpcl/<ESC>JRU/8439e408b21f90e616c3	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b4a5255			FIXED
+cpcl	295	<ESC>N	0	cpcl/<ESC>N/028e02baf19aa496b619	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b4e			FIXED
+cpcl	296	<ESC>V	0	cpcl/<ESC>V/ca3ec770f7878f97fce6	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b56			FIXED
+cpcl	242	<ESC>h	0	cpcl/<ESC>h/c81e1c065406edec7d36	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b68			FIXED
+cpcl	243	<ESC>i	0	cpcl/<ESC>i/304850c40083c4f9c1d8	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b69			FIXED
+cpcl	295	<ESC>p	0	cpcl/<ESC>p/b23862711699e7aa6a4b	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b70			FIXED
+cpcl	244	<ESC>v	0	cpcl/<ESC>v/2ca113b78919a8b05da1	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b76			FIXED
+cpcl	293	<ESC>}R1	0	cpcl/<ESC>}R1/4ac238d7d51a98a57bd4	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 1b7d5231			FIXED
+cpcl	237	<FF>	0	cpcl/<FF>/b12c8865a7902f9ee9f3	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 0c			FIXED
+cpcl	183	<LF>	0	cpcl/<LF>/3172182c19d427db7b3b	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 0a			FIXED
+cpcl	255	ABORT	0	cpcl/ABORT/a859cd4ddce5aac863bc	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 41424f52540d0a			FIXED
+cpcl	210	AUTO-PACE <default>	0	cpcl/AUTO-PACE <default>/2ce21c38f6c4902d36c5	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4155544f2d504143450d0a			FIXED
+cpcl	209	AUTOCAL	0	cpcl/AUTOCAL/860fab1562570b3f1641	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4155544f43414c0d0a			FIXED
+cpcl	212	BAR-SENSE	0	cpcl/BAR-SENSE/87909f4beb645023ed78	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4241522d53454e53450d0a			FIXED
+cpcl	85	BARCODE-TEXT OFF	0	cpcl/BARCODE-TEXT OFF/41914c40087eca4a9b58	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 424152434f44452d54455854204f46460d0a			FIXED
+cpcl	85	BT OFF	0	cpcl/BT OFF/8141e43cc54b491db10f	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4254204f46460d0a			FIXED
+cpcl	264	DUMP <session>	0	cpcl/DUMP <session>/2f9790a288fb908dc292	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 44554d500d0a			FIXED
+cpcl	104	END	0	cpcl/END/024ceccd80f7d2a3f2ea	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e440d0a			FIXED
+cpcl	321	END (File Session Command)	0	cpcl/END (File Session Command)/54ef54babdc96882ce4b	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e440d0a			FIXED
+cpcl	47	ENDAZTEC	0	cpcl/ENDAZTEC/5a2e9e09bec3adec7939	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e44415a5445430d0a			FIXED
+cpcl	96	ENDCONCAT	0	cpcl/ENDCONCAT/78842c507c937be5d33f	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e44434f4e4341540d0a			FIXED
+cpcl	55	ENDDATAMATRIX	0	cpcl/ENDDATAMATRIX/de7a05721609a1fbf2eb	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e44444154414d41545249580d0a			FIXED
+cpcl	71	ENDMAXICODE	0	cpcl/ENDMAXICODE/79e932188286c8c2ffc5	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e444d415849434f44450d0a			FIXED
+cpcl	124	ENDML	0	cpcl/ENDML/382136a9d11e562f726c	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e444d4c0d0a			FIXED
+cpcl	124	ENDMULTILINE	0	cpcl/ENDMULTILINE/8baec162b3be41fddc1a	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e444d554c54494c494e450d0a			FIXED
+cpcl	75	ENDPDF	0	cpcl/ENDPDF/ca8c80dd9a43fee6abea	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e445044460d0a			FIXED
+cpcl	81	ENDQR	0	cpcl/ENDQR/864341055a50881184db	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 454e4451520d0a			FIXED
+cpcl	215	FORM	0	cpcl/FORM/5094eb6e61d0f9f79629	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 464f524d0d0a			FIXED
+cpcl	216	GAP-SENSE	0	cpcl/GAP-SENSE/dbe780c4a6c51d83e8b8	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4741502d53454e53450d0a			FIXED
+cpcl	112	IN-CENTIMETERS	0	cpcl/IN-CENTIMETERS/145da79e83541b880e77	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 494e2d43454e54494d45544552530d0a			FIXED
+cpcl	112	IN-DOTS	0	cpcl/IN-DOTS/5bbe8a4ec02806f448b8	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 494e2d444f54530d0a			FIXED
+cpcl	112	IN-INCHES	0	cpcl/IN-INCHES/d9691d68dd9629e988f7	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 494e2d494e434845530d0a			FIXED
+cpcl	112	IN-MILLIMETERS	0	cpcl/IN-MILLIMETERS/e890a0ee7b28a8407b89	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 494e2d4d494c4c494d45544552530d0a			FIXED
+cpcl	217	JOURNAL	0	cpcl/JOURNAL/536038689223539da864	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4a4f55524e414c0d0a			FIXED
+cpcl	218	LABEL	0	cpcl/LABEL/8a2262b06589253d2003	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4c4142454c0d0a			FIXED
+cpcl	274	MAX-LABEL-HEIGHT	0	cpcl/MAX-LABEL-HEIGHT/92ce92ad02374f506e33	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4d41582d4c4142454c2d4845494748540d0a			FIXED
+cpcl	303	MCR-CAN	0	cpcl/MCR-CAN/b1d151e64a890a324f18	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4d43522d43414e0d0a			FIXED
+cpcl	304	MCR-QUERY	0	cpcl/MCR-QUERY/f3cb29d0cc39a4047801	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4d43522d51554552590d0a			FIXED
+cpcl	241	NAME	0	cpcl/NAME/8a5f90ad099303da55d6	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4e414d450d0a			FIXED
+cpcl	220	NO-PACE	0	cpcl/NO-PACE/ca0353621d631fde8270	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4e4f2d504143450d0a			FIXED
+cpcl	277	OLB NONE	0	cpcl/OLB NONE/17052f99c9fe4442f6b6	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4f4c42204e4f4e450d0a			FIXED
+cpcl	277	ON-LOW-BATTERY NONE	0	cpcl/ON-LOW-BATTERY NONE/7e7e437e305f077debcc	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 4f4e2d4c4f572d42415454455259204e4f4e450d0a			FIXED
+cpcl	224	PACE	0	cpcl/PACE/3f29b5ff3f2995d9a308	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 504143450d0a			FIXED
+cpcl	104	PRINT	0	cpcl/PRINT/412772235dc7cb0ebfb6	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 5052494e540d0a			FIXED
+cpcl	324	PRINT (File Session Command)	0	cpcl/PRINT (File Session Command)/efa8f911b798968eb1bc	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 5052494e540d0a			FIXED
+cpcl	277	RE-RUN	0	cpcl/RE-RUN/0b1871354962d48e634e	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 52452d52554e0d0a			FIXED
+cpcl	288	VCHECKSUM	0	cpcl/VCHECKSUM/f9a324bb0c0f66915d68	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 56434845434b53554d0d0a			FIXED
+cpcl	241	VERSION	0	cpcl/VERSION/5330e8b78a86b7d2b4ce	[]	固定表单，无参数。沿用原正例 ID，不重复探测额外操作数	bytes 56455253494f4e0d0a			FIXED
+cpcl	144	ST	6	cpcl/ST/5226fbdcc8d4aa9dbf8a	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	ST	6	cpcl/ST/d7b7e3c09bde1e4e4e06	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	144	ST <bytes>	6	cpcl/ST <bytes>/1af789c81738ad59989c	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	ST <bytes>	6	cpcl/ST <bytes>/0c000cb61e972ba34205	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,144	ST <bytes>	6	cpcl/ST <bytes>/456c04caa069f385cb4d	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	144	VST	6	cpcl/VST/33a11d0b6182d43d85a0	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	VST	6	cpcl/VST/111fb84984d036b1f9a2	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	144	VST <bytes>	6	cpcl/VST <bytes>/7dd06464406840036adf	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	VST <bytes>	6	cpcl/VST <bytes>/0b5a723f71315be3e44b	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,144	VST <bytes>	6	cpcl/VST <bytes>/67498d6ded6c457d2439	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	144	SCALE-TEXT	6	cpcl/SCALE-TEXT/d3b3a0652a175e8b0c8d	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	SCALE-TEXT	6	cpcl/SCALE-TEXT/a38d196d0205024ca707	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	144	SCALE-TEXT <bytes>	6	cpcl/SCALE-TEXT <bytes>/67323e6d31eebb09efbe	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	SCALE-TEXT <bytes>	6	cpcl/SCALE-TEXT <bytes>/4d8b34d450ee63934226	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,144	SCALE-TEXT <bytes>	6	cpcl/SCALE-TEXT <bytes>/7ee18464184276048ffb	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	144	VSCALE-TEXT	6	cpcl/VSCALE-TEXT/bba584e4a07670ac5103	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	VSCALE-TEXT	6	cpcl/VSCALE-TEXT/0badd78828d227acf297	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	144	VSCALE-TEXT <bytes>	6	cpcl/VSCALE-TEXT <bytes>/a383d95bcc81924b0a29	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	横向字号超出 65535 磅	argument	argument	argument	PASS
+cpcl	144	VSCALE-TEXT <bytes>	6	cpcl/VSCALE-TEXT <bytes>/8fcfaf2ac45baff9af0f	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,144	VSCALE-TEXT <bytes>	6	cpcl/VSCALE-TEXT <bytes>/20172ab7d68dd2177cf5	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	146	STF	6	cpcl/STF/63b1721dbaa388ff090f	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	STF	6	cpcl/STF/8640506bbcae03a8ed74	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	146	STF <bytes>	6	cpcl/STF <bytes>/58716ca5112ed0ac8d13	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	STF <bytes>	6	cpcl/STF <bytes>/eb6f7a5f7b6a1361e81c	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,146	STF <bytes>	6	cpcl/STF <bytes>/10d05ce6b1ca308e56da	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	146	VSTF	6	cpcl/VSTF/063a9663fee353815b8e	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSTF	6	cpcl/VSTF/671a72d1e17c99e5968f	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSTF <bytes>	6	cpcl/VSTF <bytes>/6e5f04e521ba16633473	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSTF <bytes>	6	cpcl/VSTF <bytes>/b002f1dbd3ddd8350e56	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,146	VSTF <bytes>	6	cpcl/VSTF <bytes>/2b5cf7c1861bd5637195	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	146	SCALE-TO-FIT	6	cpcl/SCALE-TO-FIT/0f4251e875bc0b292363	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	SCALE-TO-FIT	6	cpcl/SCALE-TO-FIT/a73d8e16cc63f19a132b	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	146	SCALE-TO-FIT <bytes>	6	cpcl/SCALE-TO-FIT <bytes>/eed73b3e021a178f56dc	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	SCALE-TO-FIT <bytes>	6	cpcl/SCALE-TO-FIT <bytes>/da864ea764f5abbd61f0	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,146	SCALE-TO-FIT <bytes>	6	cpcl/SCALE-TO-FIT <bytes>/b9438030d9bdf5f441d3	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	146	VSCALE-TO-FIT	6	cpcl/VSCALE-TO-FIT/268f69f89e15380a6106	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""A""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSCALE-TO-FIT	6	cpcl/VSCALE-TO-FIT/c71d59cba3930f65631f	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""A""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSCALE-TO-FIT <bytes>	6	cpcl/VSCALE-TO-FIT <bytes>/5642f7e1f0dc80282495	"[""ITEM.TTF"", ""65536"", ""24"", ""8"", ""3"", ""41""]"	适配框宽度超出 65535 个单位	argument	argument	argument	PASS
+cpcl	146	VSCALE-TO-FIT <bytes>	6	cpcl/VSCALE-TO-FIT <bytes>/81f9ff824dd2b3716e5c	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""65536"", ""41""]"	纵向坐标超过 65535 个单位	argument	argument	argument	PASS
+cpcl	21,146	VSCALE-TO-FIT <bytes>	6	cpcl/VSCALE-TO-FIT <bytes>/ec066b6889b2cb2fb2a1	"[""ITEM.TTF"", ""12"", ""24"", ""8"", ""3"", ""410D0A42""]"	行终止符会提前结束文字并留下另一行数据	argument	argument	argument	PASS
+cpcl	124	ML	8	cpcl/ML/ac726145727b92549905	"[""65536"", ""T"", ""7"", ""1"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	ML	8	cpcl/ML/5fc94402c949c27df944	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	ML	8	cpcl/ML/ef18cba08d4630490b67	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	ML	8	cpcl/ML/7e653fe8980138f367dc	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	ML FG	7	cpcl/ML FG/fefc3111fa919a46d613	"[""65536"", ""TEXT"", ""1"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	ML FG	7	cpcl/ML FG/dad472a4dad23b077441	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	ML FG	7	cpcl/ML FG/1bfea5597a15a9347bd7	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	ML FG	7	cpcl/ML FG/4cbd11bf28bd9f7dc833	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	ML <TrueType>	9	cpcl/ML <TrueType>/3fde2db38f80075deb13	"[""65536"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	ML <TrueType>	9	cpcl/ML <TrueType>/d6c6fbcce39398f45b7f	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	ML <TrueType>	9	cpcl/ML <TrueType>/625a75010e92d251ad47	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	ML <TrueType>	9	cpcl/ML <TrueType>/c280c160bf5167ccf000	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	ML <scaled>	9	cpcl/ML <scaled>/9ae4236f4e3f91ac8141	"[""65536"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	ML <scaled>	9	cpcl/ML <scaled>/9b5333440248a930ad02	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	ML <scaled>	9	cpcl/ML <scaled>/72ba71e91884d73df05f	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	ML <scaled>	9	cpcl/ML <scaled>/bc958679c629024596e8	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	ML <fitted>	9	cpcl/ML <fitted>/15cee20125d9fd237a4b	"[""65536"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	ML <fitted>	9	cpcl/ML <fitted>/c8a9d7798eaa9bccef76	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	ML <fitted>	9	cpcl/ML <fitted>/377ad476bf00720ff336	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	ML <fitted>	9	cpcl/ML <fitted>/9f7464ad62ad71dfe325	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	MULTILINE	8	cpcl/MULTILINE/11792f633a66ca4a3653	"[""65536"", ""T"", ""7"", ""1"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	MULTILINE	8	cpcl/MULTILINE/f55dfe64fd91eb5b0b81	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE	8	cpcl/MULTILINE/d966a68d85a5fde4fdef	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE	8	cpcl/MULTILINE/5f8718dccd1eb37aa54f	"[""18"", ""T"", ""7"", ""1"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	MULTILINE FG	7	cpcl/MULTILINE FG/942c6a70cb3dccc09518	"[""65536"", ""TEXT"", ""1"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	MULTILINE FG	7	cpcl/MULTILINE FG/e6c22128d453d49cb40b	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE FG	7	cpcl/MULTILINE FG/29a2470fb63d5c742cd8	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE FG	7	cpcl/MULTILINE FG/0a8843a0f6f0e9df516f	"[""18"", ""TEXT"", ""1"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	MULTILINE <TrueType>	9	cpcl/MULTILINE <TrueType>/2e329d37c70af8f6c8e8	"[""65536"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	MULTILINE <TrueType>	9	cpcl/MULTILINE <TrueType>/137e7bb8f5a9ae5031bc	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <TrueType>	9	cpcl/MULTILINE <TrueType>/858c13dd9424a7910ab9	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <TrueType>	9	cpcl/MULTILINE <TrueType>/a6a59aa6c7431b089bde	"[""18"", ""T"", ""VERA.TTF"", ""14"", ""20"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	MULTILINE <scaled>	9	cpcl/MULTILINE <scaled>/e4ebff3faef611782c8d	"[""65536"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	MULTILINE <scaled>	9	cpcl/MULTILINE <scaled>/30af12316dbf8ac8f448	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <scaled>	9	cpcl/MULTILINE <scaled>/28a568f8fa19383281d0	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <scaled>	9	cpcl/MULTILINE <scaled>/60b218dc7fa0670de938	"[""18"", ""ST"", ""VERA.TTF"", ""12"", ""14"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124	MULTILINE <fitted>	9	cpcl/MULTILINE <fitted>/554f9391a7eef94364c2	"[""65536"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""AB"", ""ENDML""]"	行距上限 65535	argument	argument	argument	PASS
+cpcl	125	MULTILINE <fitted>	9	cpcl/MULTILINE <fitted>/7ffa3485997c97d979e2	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""AB"", ""ENDCONCAT""]"	串接结束符不终止多行文本	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <fitted>	9	cpcl/MULTILINE <fitted>/cc6b71214d1e46493fca	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""A\nENDML\nB"", ""ENDML""]"	正文中单独一行 ENDML 会提前结束多行块	argument	argument	argument	PASS
+cpcl	124–125	MULTILINE <fitted>	9	cpcl/MULTILINE <fitted>/ff220106251f70a148bb	"[""18"", ""STF"", ""VERA.TTF"", ""120"", ""46"", ""4"", ""2"", ""A\nENDMULTILINE\nB"", ""ENDMULTILINE""]"	正文中单独一行 ENDMULTILINE 会提前结束多行块	argument	argument	argument	PASS
+cpcl	96	CONCAT	3	cpcl/CONCAT/1e7e158ec5048ce98b14	"[""1"", ""2"", ""7 0 1 A\nENDCONCAT\n7 0 1 B""]"	正文混入串接结束命令	argument	argument	argument	PASS
+cpcl	96	CONCAT	3	cpcl/CONCAT/db9be7f0eef20ca2ae96	"[""1"", ""2"", ""见脚本，共 2038 字符""]"	两段正文合计 2025 字节，超过 2024	argument	argument	argument	PASS
+cpcl	96	VCONCAT	3	cpcl/VCONCAT/ae2b74c2e948841d9330	"[""1"", ""2"", ""7 0 1 A\nENDCONCAT\n7 0 1 B""]"	正文混入串接结束命令	argument	argument	argument	PASS
+cpcl	96	VCONCAT	3	cpcl/VCONCAT/69ec1b43f20f938807a0	"[""1"", ""2"", ""见脚本，共 2038 字符""]"	两段正文合计 2025 字节，超过 2024	argument	argument	argument	PASS
+cpcl	85	BT	3	cpcl/BT/9f965f3377175b70045a	"[""7"", ""1000"", ""4""]"	预缩放字号超过三位数 999	argument	argument	argument	PASS
+cpcl	85	BT	3	cpcl/BT/f3f33813be1f8ee07c94	"[""7"", ""0"", ""1000""]"	文字偏移超过 999	argument	argument	argument	PASS
+cpcl	85	BT <scalable font>	4	cpcl/BT <scalable font>/7201cd5713e72f5892b8	"[""A.TTF"", ""14"", ""1000"", ""3""]"	可缩放字体纵向点数超过 999	argument	argument	argument	PASS
+cpcl	85	BARCODE-TEXT	3	cpcl/BARCODE-TEXT/1cc477aad8b13d750df3	"[""7"", ""1000"", ""4""]"	预缩放字号超过三位数 999	argument	argument	argument	PASS
+cpcl	85	BARCODE-TEXT	3	cpcl/BARCODE-TEXT/66c6a8a9ad74c922baa8	"[""7"", ""0"", ""1000""]"	文字偏移超过 999	argument	argument	argument	PASS
+cpcl	85	BARCODE-TEXT <scalable font>	4	cpcl/BARCODE-TEXT <scalable font>/1a4c8875301e124467a1	"[""A.TTF"", ""14"", ""1000"", ""3""]"	可缩放字体纵向点数超过 999	argument	argument	argument	PASS
+cpcl	101	COUNT	1	cpcl/COUNT/3edfb212d690c6ecf23b	"[""-111111111111111111111""]"	去掉符号后仍多于 20 位	argument	argument	argument	PASS
+cpcl	101	COUNT	1	cpcl/COUNT/a8f252f84cb26231c04c	"[""+1.2""]"	增量只允许符号及十进制整数	argument	argument	argument	PASS
+cpcl	107	FONT-GROUP	2	cpcl/FONT-GROUP/b2d6f1a5d48393124046	"[""10"", ""7 0""]"	组编号只能为 0–9	argument	argument	argument	PASS
+cpcl	107	FONT-GROUP	2	cpcl/FONT-GROUP/1836c07b1491f098708e	"[""0"", ""7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0""]"	组内不能超过十对字体和字号	argument	argument	argument	PASS
+cpcl	107	FG	2	cpcl/FG/2120e9d687b4f8bba2b0	"[""10"", ""7 0""]"	组编号只能为 0–9	argument	argument	argument	PASS
+cpcl	107	FG	2	cpcl/FG/9a888d4190c39aba2f3b	"[""0"", ""7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0\n7 0""]"	组内不能超过十对字体和字号	argument	argument	argument	PASS
+cpcl	89	BOX	5	cpcl/BOX/d3a0e457c1f9a7d96dcb	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	89	BOX	5	cpcl/BOX/d5469f2dec69295a7065	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	89	VBOX	5	cpcl/VBOX/500e7b50596238b3f3f1	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	89	VBOX	5	cpcl/VBOX/b9e279f27fb8b23294b6	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	118	LINE	5	cpcl/LINE/d91fe0847a72139c091b	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	118	LINE	5	cpcl/LINE/13f3c728f3c0a771a10a	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	118	L	5	cpcl/L/18c399e4eea90a301610	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	118	L	5	cpcl/L/1796f28f40305ad641ca	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	114	IL	5	cpcl/IL/6745172d44f542e2a0b9	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	114	IL	5	cpcl/IL/f7d37e4486ed345f029f	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	114	INVERSE-LINE	5	cpcl/INVERSE-LINE/2be0e7474c80cdddb873	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	114	INVERSE-LINE	5	cpcl/INVERSE-LINE/d848cd4aea5045189db8	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	114	RL	5	cpcl/RL/c4ae9c475609a3cb87f6	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	114	RL	5	cpcl/RL/a261310407df94d72bb3	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	114	REVERSE-LINE	5	cpcl/REVERSE-LINE/ad90a1cb55e3a6fef40f	"[""1"", ""2"", ""65536"", ""50"", ""3""]"	终点横坐标超过 65535	argument	argument	argument	PASS
+cpcl	114	REVERSE-LINE	5	cpcl/REVERSE-LINE/6ff555cfb93c07c789c1	"[""1"", ""2"", ""62"", ""50"", ""65536""]"	线宽超过 65535	argument	argument	argument	PASS
+cpcl	134,136	PCX	3	cpcl/PCX/67bff85931c7d937bc97	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C2""]"	RLE 重复标记后缺少字节值	argument	argument	argument	PASS
+cpcl	134,136	PCX	3	cpcl/PCX/8e956986d536a85cbb19	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C4AA""]"	文件声明两个位平面，CPCL 只允许单平面	argument	argument	argument	PASS
+cpcl	134,136	PCX90	3	cpcl/PCX90/1336ec08085fbc67b458	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C2""]"	RLE 重复标记后缺少字节值	argument	argument	argument	PASS
+cpcl	134,136	PCX90	3	cpcl/PCX90/a2d284c9b772dfee69af	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C4AA""]"	文件声明两个位平面，CPCL 只允许单平面	argument	argument	argument	PASS
+cpcl	134,136	PCX180	3	cpcl/PCX180/210aec7d18d67f33a05a	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C2""]"	RLE 重复标记后缺少字节值	argument	argument	argument	PASS
+cpcl	134,136	PCX180	3	cpcl/PCX180/2cc087bf7684d88a1e3d	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C4AA""]"	文件声明两个位平面，CPCL 只允许单平面	argument	argument	argument	PASS
+cpcl	134,136	PCX270	3	cpcl/PCX270/1bf0cb47ce56a84751bf	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C2""]"	RLE 重复标记后缺少字节值	argument	argument	argument	PASS
+cpcl	134,136	PCX270	3	cpcl/PCX270/3b7d7a7d4ccad98f0505	"[""1"", ""2"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C4AA""]"	文件声明两个位平面，CPCL 只允许单平面	argument	argument	argument	PASS
+cpcl	134,136	PCXMAG	5	cpcl/PCXMAG/e4398abc6657ba53c5b6	"[""1"", ""2"", ""2"", ""3"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000010200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C2""]"	RLE 重复标记后缺少字节值	argument	argument	argument	PASS
+cpcl	134,136	PCXMAG	5	cpcl/PCXMAG/825ecfbd16785974e39b	"[""1"", ""2"", ""2"", ""3"", ""0a050101000000000f00000000000000000000ffffff00000000000000000000000000000000000000000000000000000000000000000000000000000000000000020200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000C4AA""]"	文件声明两个位平面，CPCL 只允许单平面	argument	argument	argument	PASS
+cpcl	185–186	<ESC>g	1	cpcl/<ESC>g/404c6fe6942aeaf85f46	"[""A × 131072""]"	65536 字节的行长度不能装入两个字节的宽度字段	argument	argument	argument	PASS
+cpcl	87	BI	4	cpcl/BI/f02ad0ae4cd1de1cd985	"[""1"", ""2"", ""XL"", ""P""]"	电池图标大小不含 XL	argument	argument	argument	PASS
+cpcl	87	BI	4	cpcl/BI/f53b67998574d398e9a2	"[""1"", ""2"", ""S"", ""V""]"	标注只支持 P、DBG 或省略	argument	argument	argument	PASS
+cpcl	87	BAT-INDICATOR	4	cpcl/BAT-INDICATOR/95357ccc95a4309b2f40	"[""1"", ""2"", ""XL"", ""P""]"	电池图标大小不含 XL	argument	argument	argument	PASS
+cpcl	87	BAT-INDICATOR	4	cpcl/BAT-INDICATOR/63bea912d369a9cd90ce	"[""1"", ""2"", ""S"", ""V""]"	标注只支持 P、DBG 或省略	argument	argument	argument	PASS
+cpcl	110	IMAGE	1	cpcl/IMAGE/ce3f2f83858a4013d3f3	"[""AND""]"	图层合并方式只有 OR 或 XOR	argument	argument	argument	PASS
+cpcl	120	MOVE	2	cpcl/MOVE/354d8b2cdb1d3502cd48	"[""65536"", ""0""]"	右移距离超出 65535	argument	argument	argument	PASS
+cpcl	156	TEMP-MOVE	2	cpcl/TEMP-MOVE/d9abf679e89c98598ba2	"[""0"", ""65536""]"	临时上移距离超出 65535	argument	argument	argument	PASS
+cpcl	138	PERSIST	1	cpcl/PERSIST/822c3bf996778550f69b	"[""YES""]"	缓冲区保留开关只接受 ON 或 OFF	argument	argument	argument	PASS
+cpcl	154	SETSP	1	cpcl/SETSP/e107a0d535bffe629c4f	"[""1000""]"	间距超出预缩放和缩放字体的范围	argument	argument	argument	PASS
+cpcl	205	COUNTRY	1	cpcl/COUNTRY/3c83efda66fc8f5bff79	"[""LOCAL.DAT""]"	自定义映射名不应带 DAT 扩展名	argument	argument	argument	PASS
+cpcl	205	CHAR-SET	1	cpcl/CHAR-SET/c709be6c5f3d8c9dc2b9	"[""LOCAL.DAT""]"	自定义映射名不应带 DAT 扩展名	argument	argument	argument	PASS
+cpcl	25,164	LINE PRINT TEXT	1	cpcl/LINE PRINT TEXT/fff3ff8671ce074cd16a	"[""A\nB""]"	单行文字内出现独立换行控制	argument	argument	argument	PASS
+cpcl	272	LT	1	cpcl/LT/7ff4ef25105b10b844ca	"[""LF-CR""]"	没有先 LF 后 CR 的终止符模式	argument	argument	argument	PASS
+cpcl	210	AUTO-PACE	1	cpcl/AUTO-PACE/5439a716931a7194e490	"[""65536""]"	延时超过 65535 个单位	argument	argument	argument	PASS
+cpcl	20,289	X	1	cpcl/X/db4db40c189fbaf46a3b	"[""1mm""]"	坐标参数不支持拼接单位名称	argument	argument	argument	PASS
+cpcl	20,289	Y	1	cpcl/Y/ba5b69af692d412c0ce0	"[""up""]"	坐标须为数字	argument	argument	argument	PASS
+cpcl	20,289	XY	2	cpcl/XY/b7e4a24bb7ffab949f35	"[""-1"", ""+""]"	取消省略横坐标时纵坐标仍须给出数字	argument	argument	argument	PASS
+cpcl	265	DUMP-IMAGE	3	cpcl/DUMP-IMAGE/125e8c6ea0df595e3385	"[""BITS"", ""12"", ""65536""]"	起始行超出 65535	argument	argument	argument	PASS
+cpcl	265	DUMP-IMAGE <first row>	2	cpcl/DUMP-IMAGE <first row>/d1722d12dc1817cdb286	"[""HEX"", ""4""]"	只允许 BITS 或 BYTES	argument	argument	argument	PASS
+cpcl	276	ON-LOW-BATTERY	4	cpcl/ON-LOW-BATTERY/844eff2800def81e7a9b	"[""1"", ""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"", ""1"", ""12""]"	低电量告警正文超过 100 字符	argument	argument	argument	PASS
+cpcl	276	ON-LOW-BATTERY ALERT	1	cpcl/ON-LOW-BATTERY ALERT/9cbafcea0e753ef41f77	"[""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA""]"	单独告警正文超过 100 字符	argument	argument	argument	PASS
+cpcl	277	ON-LOW-BATTERY ALARM	1	cpcl/ON-LOW-BATTERY ALARM/9dc3cb15e6bb8976b0fa	"[""65536""]"	单独蜂鸣超出 65535 个时间单位	argument	argument	argument	PASS
+cpcl	276–277	ON-LOW-BATTERY <alert alarm>	3	cpcl/ON-LOW-BATTERY <alert alarm>/c1925a268f062f5ae238	"[""Low"", ""ALARM"", ""65536""]"	告警后蜂鸣持续时间超出 65535	argument	argument	argument	PASS
+cpcl	276	OLB	4	cpcl/OLB/fb850796822e8e457dfd	"[""1"", ""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"", ""1"", ""12""]"	低电量告警正文超过 100 字符	argument	argument	argument	PASS
+cpcl	276	OLB ALERT	1	cpcl/OLB ALERT/327e3b9c8fc6515c9245	"[""AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA""]"	单独告警正文超过 100 字符	argument	argument	argument	PASS
+cpcl	277	OLB ALARM	1	cpcl/OLB ALARM/22a75f6573bab421eac4	"[""65536""]"	单独蜂鸣超出 65535 个时间单位	argument	argument	argument	PASS
+cpcl	276–277	OLB <alert alarm>	3	cpcl/OLB <alert alarm>/3e68d735f31cca5f04d8	"[""Low"", ""ALARM"", ""65536""]"	告警后蜂鸣持续时间超出 65535	argument	argument	argument	PASS
+cpcl	21,269	GETVAR <session>	1	cpcl/GETVAR <session>/98ed93a875040ee69365	"[""comm.\u0000baud""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	21,269	getvar <session>	1	cpcl/getvar <session>/d17778f17b6d22c01747	"[""comm.\u0000baud""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	21,284	SETVAR <session>	2	cpcl/SETVAR <session>/041c6f9058ecd97fb45a	"[""comm.\u0000baud"", ""1""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	21,284	setvar <session>	2	cpcl/setvar <session>/934ca1b5bcc7dc85a6d3	"[""comm.\u0000baud"", ""1""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	21,284	DO <session>	2	cpcl/DO <session>/0bf9a9e915c31e461f59	"[""comm.\u0000baud"", ""1""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	21,284	do <session>	2	cpcl/do <session>/48bd78819afa8a39f2ad	"[""comm.\u0000baud"", ""1""]"	变量名含 NUL，无法作为完整设置名发送	argument	argument	argument	PASS
+cpcl	60	B RSS	9	cpcl/B RSS/7d56c9f21bcbbd99a36c	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""123456789012"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	B RSS	9	cpcl/B RSS/8a231eb1c70196ad285b	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""123456789012"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	B RSS	9	cpcl/B RSS/253cf691341907c43b8c	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""123456789012"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	60	B RSS <bytes>	9	cpcl/B RSS <bytes>/03f287e847bd78b7d61c	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""313233343536373839303132"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	B RSS <bytes>	9	cpcl/B RSS <bytes>/2d04ee2951fe1aff2f18	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""313233343536373839303132"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	B RSS <bytes>	9	cpcl/B RSS <bytes>/f8ce81180880b1562621	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""313233343536373839303132"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	52	B DATAMATRIX <bytes>	9	cpcl/B DATAMATRIX <bytes>/6c9d70972ed548758d06	"[""1"", ""1"", ""4"", ""200"", ""14"", ""16"", """", """", ""41""]"	仅支持方形矩阵，行列均显式给出却不同	argument	argument	argument	PASS
+cpcl	53–54	B DATAMATRIX <bytes>	9	cpcl/B DATAMATRIX <bytes>/2f549a8fb120f3bb3458	"[""1"", ""1"", ""4"", ""80"", """", """", ""6"", """", ""410D0A""]"	旧式 ECC 不支持通过 ECC 200 的十进制转义保留 CR、LF	argument	argument	argument	PASS
+cpcl	52	B DATAMATRIX <bytes>	9	cpcl/B DATAMATRIX <bytes>/9c655dd661dd59d6ac15	"[""1"", ""1"", ""4"", ""200"", ""10"", ""10"", """", """", ""FEFF""]"	ECC 200 的 10×10 矩阵不足以编码两个高位二进制字节	argument	argument	argument	PASS
+cpcl	52	B DATAMATRIX <bytes>	9	cpcl/B DATAMATRIX <bytes>/259a52d0823d4ea2423f	"[""1"", ""1"", ""4"", ""200"", ""28"", ""28"", """", """", ""31""]"	28×28 不在 ECC 200 允许尺寸表内	argument	argument	argument	PASS
+cpcl	70	B MAXICODE	3	cpcl/B MAXICODE/ad53b8fcd28532f444fa	"[""1"", ""2"", ""CC 65536\nMSG A""]"	国家代码超出 65535	argument	argument	argument	PASS
+cpcl	70	B MAXICODE	3	cpcl/B MAXICODE/9bd4357ec74cdc4ea4be	"[""1"", ""2"", ""RS AB\nMSG A""]"	记录分隔符必须是一个 ASCII 字节	argument	argument	argument	PASS
+cpcl	79	B QR BYTES	11	cpcl/B QR BYTES/55f533caca85a3f20ace	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""3"", ""2"", ""33"", ""33"", ""A""]"	追加编号 3 超过总数 2	argument	argument	argument	PASS
+cpcl	79	B QR BYTES	11	cpcl/B QR BYTES/2948e7d0804ea6f26b4d	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""17"", ""33"", ""33"", ""A""]"	结构化追加最多允许 16 张	argument	argument	argument	PASS
+cpcl	81	B QR BYTES	11	cpcl/B QR BYTES/e00909ccdd27a07bc70c	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""1"", ""00"", ""81"", ""A""]"	自动模式将 81 当作 Shift-JIS 首字节，但缺少尾字节	argument	argument	argument	PASS
+cpcl	60	VB RSS	9	cpcl/VB RSS/9cea49769ce11b313313	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""123456789012"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	VB RSS	9	cpcl/VB RSS/39ec9d7a8f1b39b1af83	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""123456789012"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	VB RSS	9	cpcl/VB RSS/f5c3a5abb17fa5c7a055	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""123456789012"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	60	VB RSS <bytes>	9	cpcl/VB RSS <bytes>/9f72201ed5c8bd0ce5dc	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""313233343536373839303132"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	VB RSS <bytes>	9	cpcl/VB RSS <bytes>/a11772bc7018eb8fe929	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""313233343536373839303132"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	VB RSS <bytes>	9	cpcl/VB RSS <bytes>/eeeb8fa01c0ae3681d37	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""313233343536373839303132"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	52	VB DATAMATRIX <bytes>	9	cpcl/VB DATAMATRIX <bytes>/1731615daaeb18644c77	"[""1"", ""1"", ""4"", ""200"", ""14"", ""16"", """", """", ""41""]"	仅支持方形矩阵，行列均显式给出却不同	argument	argument	argument	PASS
+cpcl	53–54	VB DATAMATRIX <bytes>	9	cpcl/VB DATAMATRIX <bytes>/5a529e680ebb81324f23	"[""1"", ""1"", ""4"", ""80"", """", """", ""6"", """", ""410D0A""]"	旧式 ECC 不支持通过 ECC 200 的十进制转义保留 CR、LF	argument	argument	argument	PASS
+cpcl	52	VB DATAMATRIX <bytes>	9	cpcl/VB DATAMATRIX <bytes>/9a1e21d9d483b16a72f9	"[""1"", ""1"", ""4"", ""200"", ""10"", ""10"", """", """", ""FEFF""]"	ECC 200 的 10×10 矩阵不足以编码两个高位二进制字节	argument	argument	argument	PASS
+cpcl	52	VB DATAMATRIX <bytes>	9	cpcl/VB DATAMATRIX <bytes>/3dc10180a8391989a005	"[""1"", ""1"", ""4"", ""200"", ""28"", ""28"", """", """", ""31""]"	28×28 不在 ECC 200 允许尺寸表内	argument	argument	argument	PASS
+cpcl	70	VB MAXICODE	3	cpcl/VB MAXICODE/99d4868d94656fcdf0cb	"[""1"", ""2"", ""CC 65536\nMSG A""]"	国家代码超出 65535	argument	argument	argument	PASS
+cpcl	70	VB MAXICODE	3	cpcl/VB MAXICODE/2e23cc0ca09e7c803ea8	"[""1"", ""2"", ""RS AB\nMSG A""]"	记录分隔符必须是一个 ASCII 字节	argument	argument	argument	PASS
+cpcl	79	VB QR BYTES	11	cpcl/VB QR BYTES/665ea4830e87d8a2177e	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""3"", ""2"", ""33"", ""33"", ""A""]"	追加编号 3 超过总数 2	argument	argument	argument	PASS
+cpcl	79	VB QR BYTES	11	cpcl/VB QR BYTES/5bd81dc16bd5184cfc17	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""17"", ""33"", ""33"", ""A""]"	结构化追加最多允许 16 张	argument	argument	argument	PASS
+cpcl	81	VB QR BYTES	11	cpcl/VB QR BYTES/f18fdaecb3634c3c4b28	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""1"", ""00"", ""81"", ""A""]"	自动模式将 81 当作 Shift-JIS 首字节，但缺少尾字节	argument	argument	argument	PASS
+cpcl	60	BARCODE RSS	9	cpcl/BARCODE RSS/3c50173e69bafbf0576e	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""123456789012"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	BARCODE RSS	9	cpcl/BARCODE RSS/247d4592a68173322535	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""123456789012"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	BARCODE RSS	9	cpcl/BARCODE RSS/3e59d6a2e786f44c8595	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""123456789012"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	60	BARCODE RSS <bytes>	9	cpcl/BARCODE RSS <bytes>/3030ae0d496e126600cd	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""313233343536373839303132"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	BARCODE RSS <bytes>	9	cpcl/BARCODE RSS <bytes>/b08aff0f00d061636ade	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""313233343536373839303132"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	BARCODE RSS <bytes>	9	cpcl/BARCODE RSS <bytes>/8072cda66022a27e2171	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""313233343536373839303132"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	52	BARCODE DATAMATRIX <bytes>	9	cpcl/BARCODE DATAMATRIX <bytes>/7d276beee3c83be0a81d	"[""1"", ""1"", ""4"", ""200"", ""14"", ""16"", """", """", ""41""]"	仅支持方形矩阵，行列均显式给出却不同	argument	argument	argument	PASS
+cpcl	53–54	BARCODE DATAMATRIX <bytes>	9	cpcl/BARCODE DATAMATRIX <bytes>/d118d3986b067138b81a	"[""1"", ""1"", ""4"", ""80"", """", """", ""6"", """", ""410D0A""]"	旧式 ECC 不支持通过 ECC 200 的十进制转义保留 CR、LF	argument	argument	argument	PASS
+cpcl	52	BARCODE DATAMATRIX <bytes>	9	cpcl/BARCODE DATAMATRIX <bytes>/71372a2d5d8034b95436	"[""1"", ""1"", ""4"", ""200"", ""10"", ""10"", """", """", ""FEFF""]"	ECC 200 的 10×10 矩阵不足以编码两个高位二进制字节	argument	argument	argument	PASS
+cpcl	52	BARCODE DATAMATRIX <bytes>	9	cpcl/BARCODE DATAMATRIX <bytes>/ad23d274a098bfd21347	"[""1"", ""1"", ""4"", ""200"", ""28"", ""28"", """", """", ""31""]"	28×28 不在 ECC 200 允许尺寸表内	argument	argument	argument	PASS
+cpcl	70	BARCODE MAXICODE	3	cpcl/BARCODE MAXICODE/d65beba81fb3ef42993c	"[""1"", ""2"", ""CC 65536\nMSG A""]"	国家代码超出 65535	argument	argument	argument	PASS
+cpcl	70	BARCODE MAXICODE	3	cpcl/BARCODE MAXICODE/89ecef2e0ea04ebb27d0	"[""1"", ""2"", ""RS AB\nMSG A""]"	记录分隔符必须是一个 ASCII 字节	argument	argument	argument	PASS
+cpcl	79	BARCODE QR BYTES	11	cpcl/BARCODE QR BYTES/2c23ecfff82da9cc1d3d	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""3"", ""2"", ""33"", ""33"", ""A""]"	追加编号 3 超过总数 2	argument	argument	argument	PASS
+cpcl	79	BARCODE QR BYTES	11	cpcl/BARCODE QR BYTES/13d9feae1c5c10c7704a	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""17"", ""33"", ""33"", ""A""]"	结构化追加最多允许 16 张	argument	argument	argument	PASS
+cpcl	81	BARCODE QR BYTES	11	cpcl/BARCODE QR BYTES/1304c7b79fdbba34a07b	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""1"", ""00"", ""81"", ""A""]"	自动模式将 81 当作 Shift-JIS 首字节，但缺少尾字节	argument	argument	argument	PASS
+cpcl	60	VBARCODE RSS	9	cpcl/VBARCODE RSS/d1d2d75e570e1d69c858	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""123456789012"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	VBARCODE RSS	9	cpcl/VBARCODE RSS/ebf4c047ed99947cc710	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""123456789012"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	VBARCODE RSS	9	cpcl/VBARCODE RSS/9ba58cd7fcb8f09a61cc	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""123456789012"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	60	VBARCODE RSS <bytes>	9	cpcl/VBARCODE RSS <bytes>/8961477de2d30f4ee70b	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""1"", ""313233343536373839303132"", """"]"	GS1 DataBar 类型 1 规定 13 位数字，此处只有 12 位	argument	argument	argument	PASS
+cpcl	59	VBARCODE RSS <bytes>	9	cpcl/VBARCODE RSS <bytes>/286b2c1931bd411787d1	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""13"", ""313233343536373839303132"", """"]"	RSS 类型只允许 1–12	argument	argument	argument	PASS
+cpcl	60	VBARCODE RSS <bytes>	9	cpcl/VBARCODE RSS <bytes>/7e4ce47595d713fff69d	"[""3"", ""4"", ""2"", ""0"", ""0"", ""0"", ""10"", ""313233343536373839303132"", """"]"	类型 10 是 EAN-8，需要 7 位数字，不能用 12 位 UPC-A	argument	argument	argument	PASS
+cpcl	52	VBARCODE DATAMATRIX <bytes>	9	cpcl/VBARCODE DATAMATRIX <bytes>/6d89ff862eddd4f9b511	"[""1"", ""1"", ""4"", ""200"", ""14"", ""16"", """", """", ""41""]"	仅支持方形矩阵，行列均显式给出却不同	argument	argument	argument	PASS
+cpcl	53–54	VBARCODE DATAMATRIX <bytes>	9	cpcl/VBARCODE DATAMATRIX <bytes>/e0af8e0b7c08acadbb46	"[""1"", ""1"", ""4"", ""80"", """", """", ""6"", """", ""410D0A""]"	旧式 ECC 不支持通过 ECC 200 的十进制转义保留 CR、LF	argument	argument	argument	PASS
+cpcl	52	VBARCODE DATAMATRIX <bytes>	9	cpcl/VBARCODE DATAMATRIX <bytes>/ef0cdc2312ae5854b711	"[""1"", ""1"", ""4"", ""200"", ""10"", ""10"", """", """", ""FEFF""]"	ECC 200 的 10×10 矩阵不足以编码两个高位二进制字节	argument	argument	argument	PASS
+cpcl	52	VBARCODE DATAMATRIX <bytes>	9	cpcl/VBARCODE DATAMATRIX <bytes>/0b5f876150be698451f3	"[""1"", ""1"", ""4"", ""200"", ""28"", ""28"", """", """", ""31""]"	28×28 不在 ECC 200 允许尺寸表内	argument	argument	argument	PASS
+cpcl	70	VBARCODE MAXICODE	3	cpcl/VBARCODE MAXICODE/a5f397274b691926191e	"[""1"", ""2"", ""CC 65536\nMSG A""]"	国家代码超出 65535	argument	argument	argument	PASS
+cpcl	70	VBARCODE MAXICODE	3	cpcl/VBARCODE MAXICODE/d0a2c5852aa2a50d23c6	"[""1"", ""2"", ""RS AB\nMSG A""]"	记录分隔符必须是一个 ASCII 字节	argument	argument	argument	PASS
+cpcl	79	VBARCODE QR BYTES	11	cpcl/VBARCODE QR BYTES/f2e5b143adbaf4379da5	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""3"", ""2"", ""33"", ""33"", ""A""]"	追加编号 3 超过总数 2	argument	argument	argument	PASS
+cpcl	79	VBARCODE QR BYTES	11	cpcl/VBARCODE QR BYTES/6ab9588f80ea284f8383	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""17"", ""33"", ""33"", ""A""]"	结构化追加最多允许 16 张	argument	argument	argument	PASS
+cpcl	81	VBARCODE QR BYTES	11	cpcl/VBARCODE QR BYTES/922c510ae550cb67b9ee	"[""1"", ""2"", ""2"", ""4"", ""L"", """", ""1"", ""1"", ""00"", ""81"", ""A""]"	自动模式将 81 当作 Shift-JIS 首字节，但缺少尾字节	argument	argument	argument	PASS
+cpcl	221–222	OOP	2	cpcl/OOP/bb6273099e42743118a3	"[""WAIT"", ""65536""]"	缺纸重试次数超过 65535	argument	argument	argument	PASS
+cpcl	221–222	OOP PURGE-LP	1	cpcl/OOP PURGE-LP/74c276c0449f4bc22ed5	"[""WAIT""]"	清除行打印缓存开关只接受 ON 或 OFF	argument	argument	argument	PASS
+cpcl	221	OOP RUN	2	cpcl/OOP RUN/33768b4b9318071d3c86	"[""ERR.BAT"", ""65536""]"	保留参数仍须在 0–65535 范围内	argument	argument	argument	PASS
+cpcl	222	OOP RUN	2	cpcl/OOP RUN/9093898b6116efc3cbf0	"[""R:ERR.BAT"", ""0""]"	缺纸时执行的文件只能位于 E 盘	argument	argument	argument	PASS
+cpcl	222	OOP RUN	2	cpcl/OOP RUN/5693d9f4a1697821fa7a	"[""Z:ERR.BAT"", ""0""]"	缺纸时执行的文件只能位于 E 盘	argument	argument	argument	PASS
+cpcl	221–222	ON-OUT-OF-PAPER	2	cpcl/ON-OUT-OF-PAPER/49753b1dad6c35a5dd9a	"[""WAIT"", ""65536""]"	缺纸重试次数超过 65535	argument	argument	argument	PASS
+cpcl	221–222	ON-OUT-OF-PAPER PURGE-LP	1	cpcl/ON-OUT-OF-PAPER PURGE-LP/e96fdcd37729527e6486	"[""WAIT""]"	清除行打印缓存开关只接受 ON 或 OFF	argument	argument	argument	PASS
+cpcl	221	ON-OUT-OF-PAPER RUN	2	cpcl/ON-OUT-OF-PAPER RUN/5f94058e97a399894c23	"[""ERR.BAT"", ""65536""]"	保留参数仍须在 0–65535 范围内	argument	argument	argument	PASS
+cpcl	222	ON-OUT-OF-PAPER RUN	2	cpcl/ON-OUT-OF-PAPER RUN/de2df412ea2ea61df9cd	"[""R:ERR.BAT"", ""0""]"	缺纸时执行的文件只能位于 E 盘	argument	argument	argument	PASS
+cpcl	222	ON-OUT-OF-PAPER RUN	2	cpcl/ON-OUT-OF-PAPER RUN/3e32e54d52a948f46b35	"[""Z:ERR.BAT"", ""0""]"	缺纸时执行的文件只能位于 E 盘	argument	argument	argument	PASS
+cpcl	225–226	PJ	1	cpcl/PJ/63af8b151b84ee51b417	"[""BAR""]"	BAR 传感器需要附带保留参数	argument	argument	argument	PASS
+cpcl	225–226	PJ <sensor>	2	cpcl/PJ <sensor>/e6bc56f6461a68199130	"[""INDEX"", ""0""]"	INDEX 不使用传感器专有保留参数	argument	argument	argument	PASS
+cpcl	225–226	PJ <alert>	3	cpcl/PJ <alert>/98428cd730fa78f95fd1	"[""INDEX"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	225–226	PJ <sensor alert>	4	cpcl/PJ <sensor alert>/2e4885b910c3bd99ddc3	"[""BAR"", ""0"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	带传感器的卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	225–226	PAPER-JAM	1	cpcl/PAPER-JAM/6398e15e0787c76db9b8	"[""BAR""]"	BAR 传感器需要附带保留参数	argument	argument	argument	PASS
+cpcl	225–226	PAPER-JAM <sensor>	2	cpcl/PAPER-JAM <sensor>/f8a003d8695cdda5159a	"[""INDEX"", ""0""]"	INDEX 不使用传感器专有保留参数	argument	argument	argument	PASS
+cpcl	225–226	PAPER-JAM <alert>	3	cpcl/PAPER-JAM <alert>/eb6b59f1f8c3fc454fe5	"[""INDEX"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	225–226	PAPER-JAM <sensor alert>	4	cpcl/PAPER-JAM <sensor alert>/50920575590e05b0b34e	"[""BAR"", ""0"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	带传感器的卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	225–226	ON-INDEX-MARK-ERROR	1	cpcl/ON-INDEX-MARK-ERROR/61d195b101fac120bbe1	"[""BAR""]"	BAR 传感器需要附带保留参数	argument	argument	argument	PASS
+cpcl	225–226	ON-INDEX-MARK-ERROR <sensor>	2	cpcl/ON-INDEX-MARK-ERROR <sensor>/4dc013afe629f65e05a1	"[""INDEX"", ""0""]"	INDEX 不使用传感器专有保留参数	argument	argument	argument	PASS
+cpcl	225–226	ON-INDEX-MARK-ERROR <alert>	3	cpcl/ON-INDEX-MARK-ERROR <alert>/1a80433b9f72d323a0b3	"[""INDEX"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	225–226	ON-INDEX-MARK-ERROR <sensor alert>	4	cpcl/ON-INDEX-MARK-ERROR <sensor alert>/6640780ffa60748ea06f	"[""BAR"", ""0"", ""ALERT"", ""XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX""]"	带传感器的卡纸返回消息超过 100 字符	argument	argument	argument	PASS
+cpcl	299–300	MCR	14	cpcl/MCR/b017aadc2210234121fc	"[""12"", ""0"", ""0"", ""0"", """", ""SINGLE"", """", """", ""TN"", ""!?"", """", """", """", """"]"	至少启用一个磁道	argument	argument	argument	PASS
+cpcl	299–300	MCR	14	cpcl/MCR/92889d8ad62e05efae99	"[""12"", ""1"", ""0"", ""0"", """", ""SINGLE"", """", """", ""TN"", ""?"", """", """", """", """"]"	自定义磁道分隔符必须恰好两个字符	argument	argument	argument	PASS
+cpcl	299–300	MCR	14	cpcl/MCR/36da79198fbaaa370713	"[""12"", ""0"", ""1"", ""0"", """", ""SINGLE"", """", """", ""TN"", ""X "", """", """", """", """"]"	双字符分隔符不能包含空格	argument	argument	argument	PASS
+cpcl	279	SET	2	cpcl/SET/c98c7a305b733761717a	"[""A × 4090"", ""BC""]"	查找、替换和五字节开销合计 4097，超过整个宏区	argument	argument	argument	PASS
+cpcl	279	SET <bytes>	2	cpcl/SET <bytes>/c198bcbeec52c1e4de68	"[""4142"", ""见脚本，共 8180 字符""]"	原始数据加五字节开销超过 4096 字节	argument	argument	argument	PASS
+cpcl	21,279	SET <bytes>	2	cpcl/SET <bytes>/b207a29bbd1652981ea1	"[""4142"", ""430044""]"	替换值含 NUL，在设备端可能静默丢失	argument	argument	argument	PASS

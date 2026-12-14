@@ -35,6 +35,8 @@ export 'src/renderer/koi_label_pages.dart';
 export 'src/renderer/koi_layout.dart';
 export 'src/renderer/koi_render_result.dart' hide KoiFieldEncodingException;
 export 'src/renderer/koi_tspl_renderer.dart';
+export 'src/renderer/koi_tspl_wire.dart'
+    show KoiTsplDeviceExpression, koiTsplFontMetrics;
 export 'src/renderer/koi_zpl_barcode_runs.dart' show koiBinaryBarcodeRuns;
 export 'src/renderer/koi_zpl_renderer.dart';
 export 'src/serialization/koi_json_serialization.dart';

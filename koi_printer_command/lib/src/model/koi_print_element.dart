@@ -393,6 +393,12 @@ class KoiBeepElement extends KoiTicketElement {
   /// 每次响铃的持续时间（毫秒）。
   final int durationMs;
 
+  /// Effective ESC B repeat count after applying device limits.
+  int get escPosCount => count.clamp(1, 9);
+
+  /// Effective ESC B duration in units of 50 milliseconds.
+  int get escPosDurationUnits => (durationMs / 50).round().clamp(1, 9);
+
   /// Copies all properties; nullable properties can explicitly be cleared.
   KoiBeepElement copyWith({int? count, int? durationMs}) => KoiBeepElement(
     count: count ?? this.count,
@@ -488,6 +494,12 @@ class KoiLabelSetupElement extends KoiLabelElement {
     this.direction = KoiLabelDirection.forward,
     this.paperType = KoiLabelPaperType.gap,
     this.blackMarkMm = 0,
+    this.zplBarcodeHeight,
+    this.zplPrintSpeed,
+    this.zplSlewSpeed,
+    this.zplBackfeedSpeed,
+    this.cpclSensor,
+    this.cpclSensorThreshold,
   });
 
   /// 标签纸宽度（毫米）。
@@ -526,6 +538,30 @@ class KoiLabelSetupElement extends KoiLabelElement {
   /// 黑标高度（毫米）。仅在 paperType == blackMark 时生效。
   final int blackMarkMm;
 
+  /// ZPL 一维条码的 ^BY 默认高度（点）。仅显式选择继承的条码使用。
+  final int? zplBarcodeHeight;
+
+  /// ZPL ^PR 打印速度代号，取自 [koiZplPrintSpeeds]。留空省略。
+  final String? zplPrintSpeed;
+
+  /// ZPL ^PR 空白走纸速度代号，取自 [koiZplFeedSpeeds]。留空省略。
+  final String? zplSlewSpeed;
+
+  /// ZPL ^PR 回退速度代号，取自 [koiZplFeedSpeeds]。留空省略。
+  final String? zplBackfeedSpeed;
+
+  /// 是否为标签显式指定了至少一个 ZPL 速度参数。
+  bool get hasZplPrintRate =>
+      zplPrintSpeed?.isNotEmpty == true ||
+      zplSlewSpeed?.isNotEmpty == true ||
+      zplBackfeedSpeed?.isNotEmpty == true;
+
+  /// CPCL media detection. Null leaves the current printer setting unchanged.
+  final KoiCpclSensor? cpclSensor;
+
+  /// Optional CPCL threshold in dots mode (0–255). Zero is an explicit value.
+  final int? cpclSensorThreshold;
+
   /// Copies all properties; nullable properties can explicitly be cleared.
   KoiLabelSetupElement copyWith({
     int? widthMm,
@@ -540,6 +576,12 @@ class KoiLabelSetupElement extends KoiLabelElement {
     KoiLabelDirection? direction,
     KoiLabelPaperType? paperType,
     int? blackMarkMm,
+    Object? zplBarcodeHeight = _koiUnchanged,
+    Object? zplPrintSpeed = _koiUnchanged,
+    Object? zplSlewSpeed = _koiUnchanged,
+    Object? zplBackfeedSpeed = _koiUnchanged,
+    Object? cpclSensor = _koiUnchanged,
+    Object? cpclSensorThreshold = _koiUnchanged,
   }) => KoiLabelSetupElement(
     widthMm: widthMm ?? this.widthMm,
     heightMm: heightMm ?? this.heightMm,
@@ -555,6 +597,24 @@ class KoiLabelSetupElement extends KoiLabelElement {
     direction: direction ?? this.direction,
     paperType: paperType ?? this.paperType,
     blackMarkMm: blackMarkMm ?? this.blackMarkMm,
+    cpclSensor: identical(cpclSensor, _koiUnchanged)
+        ? this.cpclSensor
+        : cpclSensor as KoiCpclSensor?,
+    cpclSensorThreshold: identical(cpclSensorThreshold, _koiUnchanged)
+        ? this.cpclSensorThreshold
+        : cpclSensorThreshold as int?,
+    zplPrintSpeed: identical(zplPrintSpeed, _koiUnchanged)
+        ? this.zplPrintSpeed
+        : zplPrintSpeed as String?,
+    zplSlewSpeed: identical(zplSlewSpeed, _koiUnchanged)
+        ? this.zplSlewSpeed
+        : zplSlewSpeed as String?,
+    zplBackfeedSpeed: identical(zplBackfeedSpeed, _koiUnchanged)
+        ? this.zplBackfeedSpeed
+        : zplBackfeedSpeed as String?,
+    zplBarcodeHeight: identical(zplBarcodeHeight, _koiUnchanged)
+        ? this.zplBarcodeHeight
+        : zplBarcodeHeight as int?,
   );
 }
 
@@ -566,6 +626,8 @@ class KoiPositionedTextElement extends KoiLabelElement {
     required this.x,
     required this.y,
     required this.text,
+    this.tsplDeviceExpression = false,
+    this.tsplAlignment,
     this.fontSize = 24,
     this.font = 'TSS24.BF2',
     this.rotation = 0,
@@ -582,6 +644,14 @@ class KoiPositionedTextElement extends KoiLabelElement {
 
   /// 要打印的具体文本内容。
   final String text;
+
+  /// If true, [text] is a TSPL device expression such as `@1` or
+  /// `"Label " + @2 + @YEAR`. Literal text, including `@1`, is the default.
+  final bool tsplDeviceExpression;
+
+  /// Optional native TSPL TEXT alignment. Null omits the operand, 0 and 1
+  /// align left, 2 centers and 3 aligns right at the specified origin.
+  final int? tsplAlignment;
 
   /// 字体大小（TSPL通常为字高，CPCL根据字体变化）。
   final int fontSize;
@@ -606,6 +676,8 @@ class KoiPositionedTextElement extends KoiLabelElement {
     int? x,
     int? y,
     String? text,
+    bool? tsplDeviceExpression,
+    Object? tsplAlignment = _koiUnchanged,
     int? fontSize,
     String? font,
     int? rotation,
@@ -616,6 +688,10 @@ class KoiPositionedTextElement extends KoiLabelElement {
     x: x ?? this.x,
     y: y ?? this.y,
     text: text ?? this.text,
+    tsplDeviceExpression: tsplDeviceExpression ?? this.tsplDeviceExpression,
+    tsplAlignment: identical(tsplAlignment, _koiUnchanged)
+        ? this.tsplAlignment
+        : tsplAlignment as int?,
     fontSize: fontSize ?? this.fontSize,
     font: font ?? this.font,
     rotation: rotation ?? this.rotation,
@@ -633,6 +709,7 @@ class KoiPositionedBarcodeElement extends KoiLabelElement {
     required this.y,
     required this.data,
     this.height = 60,
+    this.inheritZplHeight = false,
     this.type = '128',
     this.readable = 1,
     this.rotation = 0,
@@ -651,6 +728,10 @@ class KoiPositionedBarcodeElement extends KoiLabelElement {
 
   /// 高度 (点数)。
   final int height;
+
+  /// ZPL 中从 [KoiLabelSetupElement.zplBarcodeHeight] 继承条高。
+  /// 关闭时继续使用 [height]，旧模板默认关闭。
+  final bool inheritZplHeight;
 
   /// 条码类型（如 128）。
   final String type;
@@ -673,6 +754,7 @@ class KoiPositionedBarcodeElement extends KoiLabelElement {
     int? y,
     String? data,
     int? height,
+    bool? inheritZplHeight,
     String? type,
     int? readable,
     int? rotation,
@@ -683,6 +765,7 @@ class KoiPositionedBarcodeElement extends KoiLabelElement {
     y: y ?? this.y,
     data: data ?? this.data,
     height: height ?? this.height,
+    inheritZplHeight: inheritZplHeight ?? this.inheritZplHeight,
     type: type ?? this.type,
     readable: readable ?? this.readable,
     rotation: rotation ?? this.rotation,
@@ -1197,6 +1280,9 @@ class KoiLabelBeepElement extends KoiLabelElement {
 
   /// 间隔/持续时间
   final int interval;
+
+  /// Effective CPCL BEEP duration in units of 125 milliseconds.
+  int get cpclDurationUnits => (interval / 125).round().clamp(1, 20);
 
   /// Copies all properties; nullable properties can explicitly be cleared.
   KoiLabelBeepElement copyWith({int? level, int? interval}) =>

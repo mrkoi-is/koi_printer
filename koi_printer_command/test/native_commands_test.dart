@@ -1067,7 +1067,11 @@ void main() {
           49,
         ]);
         expect(
-          () => esc('FS ( E <fn=64>').encode(['41 30']),
+          esc('FS ( E <fn=64>').encode(['41 30']),
+          [0x1c, 0x28, 0x45, 4, 0, 64, 2, 65, 48],
+        );
+        expect(
+          () => esc('FS ( E <fn=64>').encode(['41 32']),
           throwsFormatException,
         );
         expect(esc('FS ( L <fn=34>').encode(['80']), [
@@ -1144,8 +1148,8 @@ void main() {
         final forms = KoiNativeCommandCatalog.forZebraSgd(protocol);
         final setters = forms.where((form) => form.id.startsWith('setvar '));
         final actions = forms.where((form) => form.id.startsWith('do '));
-        expect(setters, hasLength(584));
-        expect(actions, hasLength(46));
+        expect(setters, hasLength(592));
+        expect(actions, hasLength(50));
         for (final form in [...setters, ...actions]) {
           final arguments = [
             for (final argument in form.arguments) argument.example,

@@ -60,8 +60,8 @@ Uint8List _escOldNvImages(List<String> values) {
     }
     final horizontal = fields.getUint16(offset, Endian.little);
     final vertical = fields.getUint16(offset + 2, Endian.little);
-    if (horizontal == 0 || vertical == 0) {
-      throw const FormatException('位图的横向和纵向尺寸须大于零');
+    if (horizontal == 0 || horizontal > 1023 || vertical == 0) {
+      throw const FormatException('位图横向须为 1–1023 字节，纵向须大于零');
     }
     final next = offset + 4 + horizontal * vertical * 8;
     if (next > data.length) {
@@ -182,7 +182,7 @@ final _escPosOptionalCommands = <KoiNativeCommand>[
     const [0x1c, 0x71, 1],
     device: true,
     arguments: [
-      _escWord('横向字节（每字节八点）', 1, 65535, 1),
+      _escWord('横向字节（每字节八点）', 1, 1023, 1),
       _escWord('纵向字节（每字节八点）', 1, 65535, 1),
       const KoiNativeArgument._hex('列位图像素', '80 00 00 00 00 00 00 00', (
         min: 8,

@@ -1,0 +1,1508 @@
+协议	原生表单	目录或正文定位	定位方式	Python 样本	独立 Dart 脚本样本	脚本另查表行或页码	后续核查
+escPos	ACK		补充样本定位	0	1	99	核参数与跨层等价
+escPos	CAN	13	手册绑定	0	1	13	核参数与跨层等价
+escPos	CAN <response>		补充样本定位	0	1	99	核参数与跨层等价
+escPos	CR	5	手册绑定	0	1	5	核参数与跨层等价
+escPos	DLE DC4 (fn=3)	10	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE DC4 <fn=1>	8	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE DC4 <fn=2>	9	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE DC4 <fn=3> <pattern>		补充样本定位	0	1	10	核参数与跨层等价
+escPos	DLE DC4 <fn=7>	11	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE DC4 <fn=8>	12	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE ENQ	7	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE EOT	6	手册绑定	4	0		核参数与跨层等价
+escPos	DLE EOT <n=18>	6	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE EOT <n=7>	6	手册绑定	0	0		另查包内测试，补独立样本
+escPos	DLE EOT <n=8>	6	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC !	16	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC $	17	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC %	18	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC &	19	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ( A <fn=48>	20,21	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ( A <fn=97>	20,22	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ( A <fn=97> <timed>	20,22	名称候选 ESC ( A <fn=97>，待核	0	0		另查包内测试，补独立样本
+escPos	ESC ( A <fn=98>	20,23	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ( A <fn=99>	20,24	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ( Y	25	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC *	26	手册绑定	24	0		核参数与跨层等价
+escPos	ESC -	27	手册绑定	258	0		核参数与跨层等价
+escPos	ESC 2	28	手册绑定	0	1	28	核参数与跨层等价
+escPos	ESC 3	29	手册绑定	258	0		核参数与跨层等价
+escPos	ESC <	30	手册绑定	0	1	30	核参数与跨层等价
+escPos	ESC =	31	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC ?	32	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC @	33	手册绑定	0	1	33	核参数与跨层等价
+escPos	ESC D	34	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC E	35	手册绑定	258	0		核参数与跨层等价
+escPos	ESC FF	14	手册绑定	0	1	14	核参数与跨层等价
+escPos	ESC G	36	手册绑定	258	0		核参数与跨层等价
+escPos	ESC J	37	手册绑定	258	0		核参数与跨层等价
+escPos	ESC K	38	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC L	39	手册绑定	0	1	39	核参数与跨层等价
+escPos	ESC M	40	手册绑定	258	0		核参数与跨层等价
+escPos	ESC R	41	手册绑定	258	0		核参数与跨层等价
+escPos	ESC S	42	手册绑定	0	1	42	核参数与跨层等价
+escPos	ESC SP	15	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC T	43	手册绑定	258	0		核参数与跨层等价
+escPos	ESC U	44	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC V	45	手册绑定	258	0		核参数与跨层等价
+escPos	ESC W	46	手册绑定	36	0		核参数与跨层等价
+escPos	ESC \	47	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC a	48	手册绑定	258	0		核参数与跨层等价
+escPos	ESC c 3	49	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC c 4	50	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC c 5	51	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC d	52	手册绑定	258	0		核参数与跨层等价
+escPos	ESC e	53	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC i	54	手册绑定	0	1	54	核参数与跨层等价
+escPos	ESC m	55	手册绑定	0	1	55	核参数与跨层等价
+escPos	ESC p	56	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC r	57	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC t	58	手册绑定	258	0		核参数与跨层等价
+escPos	ESC u	59	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC v	60	手册绑定	0	0		另查包内测试，补独立样本
+escPos	ESC {	61	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FF		补充样本定位	0	1	3	核参数与跨层等价
+escPos	FF (in Page mode)	3	手册绑定	0	1	3	核参数与跨层等价
+escPos	FF (in Standard mode)	4	手册绑定	0	1	4	核参数与跨层等价
+escPos	FS !	62	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS &	63	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( A <fn=48>	64,65	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( C <fn=48>	66,67	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( C <fn=60>	66,68	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=60>	69,70	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=61>	69,71	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=62>	69,72	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=63>	69,73	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=64>	69,74	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( E <fn=65>	69,75	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=33>	76,77	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=34>	76,78	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=48>	76,79	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=65>	76,80	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=66>	76,81	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=67>	76,82	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( L <fn=80>	76,83	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ( e	84	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS -	85	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS .	86	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS 2	87	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS ?	88	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS C	89	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS S	90	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS W	91	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS g 1	92	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS g 2	93	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS p	94	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS q	95	手册绑定	0	0		另查包内测试，补独立样本
+escPos	FS q <image>	95	名称候选 FS q，待核	0	0		另查包内测试，补独立样本
+escPos	GS !	96	手册绑定	100	0		核参数与跨层等价
+escPos	GS $	97	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( A	98	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=0>	99,100	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=1>	99,101	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=2>	99,102	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=3>	99,103	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=4>	99,104	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=5>	99,105	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( C <fn=6>	99,106	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( D	107	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=100>	108,131	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=10>	108,118	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=11>	108,119	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=11> <item=2>	119	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=11> <item=3>	119	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=11> <item=4>	119	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=12>	108,120	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13>	108,121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13> <item=65>	121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13> <item=70 legacy>	121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13> <item=70>	121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13> <item=73>	121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=13> <legacy bytes>	121	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=14>	108,122	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=15>	108,123	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=16>	108,124	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=1>	108,109	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=2>	108,110	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=3>	108,111	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=3> <records>	108,111	名称候选 GS ( E <fn=3>，待核	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=48>	108,125	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=49>	108,126	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=4>	108,112	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=50>	108,127	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=51>	108,128	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=52>	108,129	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=5>	108,113	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=5> <records>	108,113	名称候选 GS ( E <fn=5>，待核	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=6>	108,114	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=7>	108,115	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=8>	108,116	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=99>	108,130	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( E <fn=9>	108,117	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( H <fn=48>	132,133	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( H <fn=49>	132,134	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( K <fn=48>	135,136	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( K <fn=49>	135,137	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( K <fn=50>	135,138	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( K <fn=97>	135,139	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=0>		补充样本定位	0	1	141	核参数与跨层等价
+escPos	GS ( L <fn=112>	140,158	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=113>	140,159	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=1>		补充样本定位	0	16	142	核参数与跨层等价
+escPos	GS ( L <fn=2>		补充样本定位	0	1	143	核参数与跨层等价
+escPos	GS ( L <fn=3>		补充样本定位	0	1	144	核参数与跨层等价
+escPos	GS ( L <fn=48>	141	手册绑定	0	1	141	核参数与跨层等价
+escPos	GS ( L <fn=49>	142	手册绑定	0	16	142	核参数与跨层等价
+escPos	GS ( L <fn=4>		补充样本定位	0	1	145	核参数与跨层等价
+escPos	GS ( L <fn=50>	143	手册绑定	0	1	143	核参数与跨层等价
+escPos	GS ( L <fn=51>	144	手册绑定	0	1	144	核参数与跨层等价
+escPos	GS ( L <fn=52>	145	手册绑定	0	1	145	核参数与跨层等价
+escPos	GS ( L <fn=64>	146	手册绑定	0	1	146	核参数与跨层等价
+escPos	GS ( L <fn=65>	147	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=66>	148	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=67>	140,149	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=68>	140,150	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=69>	151	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=80>	152	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=81>	153	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=82>	154	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=83>	140,155	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=84>	140,156	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( L <fn=85>	157	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( M <fn=1>	160,161	手册绑定	0	1	161	核参数与跨层等价
+escPos	GS ( M <fn=2>	160,162	手册绑定	0	3	162	核参数与跨层等价
+escPos	GS ( M <fn=3>	160,163	手册绑定	0	3	163	核参数与跨层等价
+escPos	GS ( M <fn=49>		补充样本定位	0	1	161	核参数与跨层等价
+escPos	GS ( M <fn=50>		补充样本定位	0	3	162	核参数与跨层等价
+escPos	GS ( M <fn=51>		补充样本定位	0	3	163	核参数与跨层等价
+escPos	GS ( N <fn=48>	164,165	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( N <fn=49>	164,166	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( N <fn=50>	164,167	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( P <fn=48>	168,169	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( Q <fn=48>	170,171	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( Q <fn=49>	170,172	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( V <fn=48>	173,174	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( V <fn=49>	173,175	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( V <fn=51>	173,176	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=065>	177,178	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=066>	177,179	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=067>	177,180	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=068>	177,181	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=069>	177,182	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=070>	177,183	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=080>	177,184	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=081>	177,185	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=082>	177,186	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=165>	177,187	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=167>	177,188	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=169>	177,189	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=180>	177,190	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=181>	177,191	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=182>	177,192	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=265>	177,193	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=280>	177,194	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=281>	177,195	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=282>	177,196	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=367>	177,197	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=371>	177,198	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=380>	177,199	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=381>	177,200	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=382>	177,201	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=467>	177,202	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=471>	177,203	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=472>	177,204	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=480>	177,205	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=481>	177,206	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=482>	177,207	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=566>	177,208	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=567>	177,209	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=569>	177,210	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=580>	177,211	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=581>	177,212	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=582>	177,213	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=666>	177,214	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=667>	177,215	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=680>	177,216	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=681>	177,217	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ( k <fn=682>	177,218	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS *	219	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS /	220	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=112>	140,158	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=113>	140,159	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=67>	140,149	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=68>	140,150	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=83>	140,155	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS 8 L <fn=84>	140,156	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS :	221	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS B	222	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS C 0	223	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS C 1	224	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS C 2	225	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS C ;	226	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS D <fn=67>	227,228	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS D <fn=83>	227,229	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS H	230	手册绑定	258	0		核参数与跨层等价
+escPos	GS I	231	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS L	232	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS P	233	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS Q 0	234	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS T	235	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS V	236	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS V <B>	236	名称候选 GS V，待核	0	0		另查包内测试，补独立样本
+escPos	GS V <C>	236	名称候选 GS V，待核	0	0		另查包内测试，补独立样本
+escPos	GS V <D>	236	名称候选 GS V，待核	0	0		另查包内测试，补独立样本
+escPos	GS W	237	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS \	238	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS ^	239	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS a	240	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS b	241	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS c	242	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS f	243	手册绑定	258	0		核参数与跨层等价
+escPos	GS g 0	244	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS g 2	245	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS h	246	手册绑定	258	0		核参数与跨层等价
+escPos	GS j	247	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS k	248	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS k <m=0>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=1>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=2>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=3>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=4>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=5>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=65>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=66>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=67>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=68>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=69>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=6>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=70>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=71>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=72>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=73>	248	名称候选 GS k，待核	14	0		核参数与跨层等价
+escPos	GS k <m=74>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=75>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=76>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=77>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=78>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS k <m=79>	248	名称候选 GS k，待核	0	0		另查包内测试，补独立样本
+escPos	GS r	249	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS v 0	250	手册绑定	0	0		另查包内测试，补独立样本
+escPos	GS w	251	手册绑定	258	0		核参数与跨层等价
+escPos	GS z 0	252	手册绑定	0	0		另查包内测试，补独立样本
+escPos	HT	1	手册绑定	0	1	1	核参数与跨层等价
+escPos	LF	2	手册绑定	0	1	2	核参数与跨层等价
+escPos	NAK		补充样本定位	0	1	99	核参数与跨层等价
+escPos	TEXT		SDK 文字别名，按 ASCII 验证	0	1	ASCII	核参数与跨层等价
+tspl	!B	146	手册绑定	0	0		另查包内测试，补独立样本
+tspl	!J	147	手册绑定	0	0		另查包内测试，补独立样本
+tspl	!N	148	手册绑定	0	0		另查包内测试，补独立样本
+tspl	:LABEL		补充样本定位	0	1	201	核参数与跨层等价
+tspl	<ESC> Y	143	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC> Z	144	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!.	134	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!?	122	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!C	123	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!D	124	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!F	133	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!O	125	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!P	126	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!Q	127	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!R	128	手册绑定	1	0		核参数与跨层等价
+tspl	<ESC>!S	129	手册绑定	48	0		核参数与跨层等价
+tspl	<assignment>		补充样本定位	0	1	192	核参数与跨层等价
+tspl	@DATE	351	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@DATE <read>	351	名称候选 @DATE，待核	0	0		另查包内测试，补独立样本
+tspl	@DAY	352	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@HOUR	353	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@HOUR <read>	353	名称候选 @HOUR，待核	0	0		另查包内测试，补独立样本
+tspl	@LABEL	334	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@LABEL <quoted>	334	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@MINUTE	354	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@MINUTE <read>	354	名称候选 @MINUTE，待核	0	0		另查包内测试，补独立样本
+tspl	@MONTH	350	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@MONTH <read>	350	名称候选 @MONTH，待核	0	0		另查包内测试，补独立样本
+tspl	@SECOND	355	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@SECOND <read>	355	名称候选 @SECOND，待核	0	0		另查包内测试，补独立样本
+tspl	@YEAR	349	手册绑定	0	0		另查包内测试，补独立样本
+tspl	@YEAR <read>	349	名称候选 @YEAR，待核	0	0		另查包内测试，补独立样本
+tspl	@n=		补充样本定位	0	1	31	核参数与跨层等价
+tspl	ABS( )	159	手册绑定	0	0		另查包内测试，补独立样本
+tspl	ASC( )	160	手册绑定	0	0		另查包内测试，补独立样本
+tspl	AUTODETECT	8	手册绑定	0	0		另查包内测试，补独立样本
+tspl	AUTODETECT <size>	8	名称候选 AUTODETECT，待核	0	0		另查包内测试，补独立样本
+tspl	AZTEC	88	手册绑定	0	0		另查包内测试，补独立样本
+tspl	AZTEC <bytes>	88	名称候选 AZTEC，待核	0	0		另查包内测试，补独立样本
+tspl	BACKFEED	28	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BACKUP	28	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BAR	52	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BARCODE	54	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BARCODE 11	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 128	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 128M	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 25	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 25C	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 25I	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 25S	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 39	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 39C	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 39S	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE 93	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE <bytes>	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE CODA	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE CODE49	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE CPOST	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE DPI	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE DPL	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN128	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN128M	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN13	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN13+2	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN13+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN14	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN8	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN8+2	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE EAN8+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE ITF14	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE LOGMARS	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE MSI	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE MSIC	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE PLANET	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE PLESSEY	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE POST	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE TELEPEN	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE TELEPENN	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPA+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCA	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCA+2	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCA+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCE	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCE+2	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPCE+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODE UPE+5	54	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+tspl	BARCODEPIXEL( )	241	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BEEP	245	手册绑定	0	1	245	核参数与跨层等价
+tspl	BITMAP	67	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BLINE	9	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BLINEDETECT	7	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BLINEDETECT <size>	7	名称候选 BLINEDETECT，待核	0	0		另查包内测试，补独立样本
+tspl	BLOCK	118	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BLOCK <bytes>	118	名称候选 BLOCK，待核	0	0		另查包内测试，补独立样本
+tspl	BOX	70	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BOX RADIUS	70	名称候选 BOX，待核	0	0		另查包内测试，补独立样本
+tspl	BT MODE	362	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BT MODE <wlan>	362	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BT NAME	359	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BT PAIRMODE	361	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BT PAIRMODE <unquoted>	361	手册绑定	0	0		另查包内测试，补独立样本
+tspl	BT PINCODE	360	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CHR$( )	161	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CIRCLE	72	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CLOSE	169	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CLS	26	手册绑定	0	1	26	核参数与跨层等价
+tspl	CODABLOCK	74	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CODEPAGE	24	手册绑定	0	0		另查包内测试，补独立样本
+tspl	COPY	185	手册绑定	0	0		另查包内测试，补独立样本
+tspl	COUNTRY	22	手册绑定	0	0		另查包内测试，补独立样本
+tspl	CUT	34	手册绑定	0	1	34	核参数与跨层等价
+tspl	DATE	340	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DATE <read>	340	名称候选 DATE，待核	0	0		另查包内测试，补独立样本
+tspl	DATEADD()	254	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DELAY	41	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DENSITY	16	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DIAGONAL	113	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DIRECTION	17	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DIRECTION <mirror>	17	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <align>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <bar>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <bmp>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <colors>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <frame>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <rotate>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <rounded>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <scale-xy>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <scale>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY <text>	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY CLS	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY IMAGE	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DISPLAY OFF	43	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DMATRIX	76	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DMATRIX <bytes>	76	名称候选 DMATRIX，待核	0	0		另查包内测试，补独立样本
+tspl	DO	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DO UNTIL	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DO WHILE	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD	149	手册绑定	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD DATA	149	名称候选 DOWNLOAD，待核	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD DATA E	149	名称候选 DOWNLOAD，待核	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD DATA F	149	名称候选 DOWNLOAD，待核	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD E	149	名称候选 DOWNLOAD，待核	0	0		另查包内测试，补独立样本
+tspl	DOWNLOAD F	149	名称候选 DOWNLOAD，待核	0	0		另查包内测试，补独立样本
+tspl	ELLIPSE	73	手册绑定	0	0		另查包内测试，补独立样本
+tspl	ELSE	195	手册绑定	0	0		另查包内测试，补独立样本
+tspl	ELSEIF	195	手册绑定	0	0		另查包内测试，补独立样本
+tspl	END	163	手册绑定	0	1	163	核参数与跨层等价
+tspl	END IF	163	名称候选 END，待核	0	0		另查包内测试，补独立样本
+tspl	ENDIF	195	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EOF( )	165	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EOJ	39	手册绑定	0	1	39	核参数与跨层等价
+tspl	EOP	152	手册绑定	0	1	152	核参数与跨层等价
+tspl	ERASE	80	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EXITDO		补充样本定位	0	1	191	核参数与跨层等价
+tspl	EXITFOR		补充样本定位	0	1	187	核参数与跨层等价
+tspl	EXPORT CONFIG	50	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EXPORT CONFIG <device>	50	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EXPORT FIRMWARE	50	手册绑定	0	0		另查包内测试，补独立样本
+tspl	EXPORT FIRMWARE <device>	50	手册绑定	0	0		另查包内测试，补独立样本
+tspl	FEED	27	手册绑定	0	0		另查包内测试，补独立样本
+tspl	FILES	153	手册绑定	0	1	153	核参数与跨层等价
+tspl	FOR	187	手册绑定	0	0		另查包内测试，补独立样本
+tspl	FORMAT$( )	248	手册绑定	0	0		另查包内测试，补独立样本
+tspl	FORMFEED	29	手册绑定	0	1	29	核参数与跨层等价
+tspl	FREAD$( )	179	手册绑定	0	0		另查包内测试，补独立样本
+tspl	FSEARCH()	257	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GAP	3	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GAPDETECT	6	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GAPDETECT <size>	6	名称候选 GAPDETECT，待核	0	0		另查包内测试，补独立样本
+tspl	GET	183	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GETKEY( )	219	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GETSENSOR()	301	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GETSETTING$()	305	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GOSUB	199	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GOTO	201	手册绑定	0	0		另查包内测试，补独立样本
+tspl	GPI1		补充样本定位	0	1	412	核参数与跨层等价
+tspl	GPI2		补充样本定位	0	1	412	核参数与跨层等价
+tspl	GPI3		补充样本定位	0	1	412	核参数与跨层等价
+tspl	GPI4		补充样本定位	0	1	412	核参数与跨层等价
+tspl	GPM	412	手册绑定	0	0		另查包内测试，补独立样本
+tspl	HOME	30	手册绑定	0	1	30	核参数与跨层等价
+tspl	HOUR	343	手册绑定	0	0		另查包内测试，补独立样本
+tspl	HOUR <read>	343	名称候选 HOUR，待核	0	0		另查包内测试，补独立样本
+tspl	IF	195	手册绑定	0	0		另查包内测试，补独立样本
+tspl	INITIALPRINTER	45	手册绑定	0	1	45	核参数与跨层等价
+tspl	INP$( )	203	手册绑定	0	0		另查包内测试，补独立样本
+tspl	INP( )	204	手册绑定	0	0		另查包内测试，补独立样本
+tspl	INPUT	208	手册绑定	0	0		另查包内测试，补独立样本
+tspl	INSTR( )	231	手册绑定	0	0		另查包内测试，补独立样本
+tspl	INT( )	221	手册绑定	0	0		另查包内测试，补独立样本
+tspl	KEY1	326	手册绑定	0	0		另查包内测试，补独立样本
+tspl	KEY2	326	手册绑定	0	0		另查包内测试，补独立样本
+tspl	KEY3	326	手册绑定	0	0		另查包内测试，补独立样本
+tspl	KEY4		补充样本定位	0	1	263	核参数与跨层等价
+tspl	KEY5		补充样本定位	0	1	263	核参数与跨层等价
+tspl	KEY6		补充样本定位	0	1	263	核参数与跨层等价
+tspl	KILL	154	手册绑定	0	0		另查包内测试，补独立样本
+tspl	KILL E	154	名称候选 KILL，待核	0	0		另查包内测试，补独立样本
+tspl	KILL F	154	名称候选 KILL，待核	0	0		另查包内测试，补独立样本
+tspl	LABEL <read string>	334	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LABEL <read>	334	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LABELRATIO	267	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LED1	324	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LED2	324	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LED3	324	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LEFT$( )	223	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LEN( )	224	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LIMITFEED	35	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LIMITFEED <paper>	35	名称候选 LIMITFEED，待核	0	0		另查包内测试，补独立样本
+tspl	LOB( )	206	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LOC( )	177	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LOF( )	175	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LOOP	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LOOP UNTIL	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LOOP WHILE	191	手册绑定	0	0		另查包内测试，补独立样本
+tspl	LTRIM$( )	235	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MAXICODE	81	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MAXICODE <bytes>	81	名称候选 MAXICODE，待核	0	0		另查包内测试，补独立样本
+tspl	MAXICODE <postal>	81	名称候选 MAXICODE，待核	0	0		另查包内测试，补独立样本
+tspl	MENU	46	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MENU <items>	46	名称候选 MENU，待核	0	0		另查包内测试，补独立样本
+tspl	MID$( )	225	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MINUTE	345	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MINUTE <read>	345	名称候选 MINUTE，待核	0	0		另查包内测试，补独立样本
+tspl	MONTH	338	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MONTH <read>	338	名称候选 MONTH，待核	0	0		另查包内测试，补独立样本
+tspl	MOVE	156	手册绑定	0	1	156	核参数与跨层等价
+tspl	MPDF417	90	手册绑定	0	0		另查包内测试，补独立样本
+tspl	MULTIKEY()	261	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NET DHCP	370	手册绑定	0	1	370	核参数与跨层等价
+tspl	NET DNS	374	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NET IP	371	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NET NAME	373	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NET PORT	372	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NET SNMP	375	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NEXT	187	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NFC FEATURE	398	手册绑定	0	1	398	核参数与跨层等价
+tspl	NFC MODE	403	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NFC READ	401	手册绑定	0	1	401	核参数与跨层等价
+tspl	NFC STATUS	399	手册绑定	0	1	399	核参数与跨层等价
+tspl	NFC TIMEOUT	400	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NFC WRITE	402	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NOW	247	手册绑定	0	0		另查包内测试，补独立样本
+tspl	NOW$( )	246	手册绑定	0	0		另查包内测试，补独立样本
+tspl	OFFSET	11	手册绑定	0	0		另查包内测试，补独立样本
+tspl	OPEN	167	手册绑定	0	0		另查包内测试，补独立样本
+tspl	OPEN <expression>	167	名称候选 OPEN，待核	0	0		另查包内测试，补独立样本
+tspl	OUT	215	手册绑定	0	0		另查包内测试，补独立样本
+tspl	OUTR	217	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PDF417	83	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PDF417 <bytes>	83	名称候选 PDF417，待核	0	0		另查包内测试，补独立样本
+tspl	PEEL	322	手册绑定	0	0		另查包内测试，补独立样本
+tspl	POSTINPUT	211	手册绑定	0	0		另查包内测试，补独立样本
+tspl	POSTINPUT <character>	211	名称候选 POSTINPUT，待核	0	0		另查包内测试，补独立样本
+tspl	PREINPUT	210	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PREINPUT <character>	210	名称候选 PREINPUT，待核	0	0		另查包内测试，补独立样本
+tspl	PRINT	31	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PRINT <groups>	31	名称候选 PRINT，待核	0	0		另查包内测试，补独立样本
+tspl	PUT	181	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PUTBMP	92	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PUTBMP BPP	92	名称候选 PUTBMP，待核	0	0		另查包内测试，补独立样本
+tspl	PUTBMP BPP CONTRAST	92	名称候选 PUTBMP，待核	0	0		另查包内测试，补独立样本
+tspl	PUTPCX	94	手册绑定	0	0		另查包内测试，补独立样本
+tspl	PUTPNG	95	手册绑定	0	0		另查包内测试，补独立样本
+tspl	QRCODE	96	手册绑定	0	0		另查包内测试，补独立样本
+tspl	QRCODE <bytes>	96	名称候选 QRCODE，待核	0	0		另查包内测试，补独立样本
+tspl	QRCODE <manual quoted>	96	名称候选 QRCODE，待核	0	0		另查包内测试，补独立样本
+tspl	QRCODE <manual>	96	名称候选 QRCODE，待核	0	0		另查包内测试，补独立样本
+tspl	READ	171	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RECORDSET$ ( )	264	手册绑定	0	0		另查包内测试，补独立样本
+tspl	REFERENCE	18	手册绑定	0	0		另查包内测试，补独立样本
+tspl	REM	214	手册绑定	0	0		另查包内测试，补独立样本
+tspl	REPLACE$()	268	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RETURN	199	手册绑定	0	0		另查包内测试，补独立样本
+tspl	REVERSE	112	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID COUNTRESET	382	手册绑定	0	1	382	核参数与跨层等价
+tspl	RFID ERROR	377,394	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID ON/OFF	376,393	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID POSITION	380,395	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID POWER	381	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID READ <HF>	396	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID READ <UHF>	383	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID RETRY	378	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID RETRYERROR ON/OFF	379	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID RFLOCK	389	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID RFLOCK PERMABLOCK	389	名称候选 RFID RFLOCK，待核	0	0		另查包内测试，补独立样本
+tspl	RFID RFLOCK PERMACHIP	389	名称候选 RFID RFLOCK，待核	0	0		另查包内测试，补独立样本
+tspl	RFID WRITE <HF variable>	396	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID WRITE <HF>	396	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID WRITE <UHF variable>	383	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFID WRITE <UHF>	383	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RFIDDETECT	392	手册绑定	0	1	392	核参数与跨层等价
+tspl	RIGHT$( )	226	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RMQR	103	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RSS	106	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RSS EAN13	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS EAN8	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSS14	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSS14S	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSS14SO	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSS14T	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSSEXP	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS RSSLIM	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS UCC128CCA	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS UCC128CCC	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS UPCA	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RSS UPCE	106	名称候选 RSS，待核	0	0		另查包内测试，补独立样本
+tspl	RTRIM$( )	237	手册绑定	0	0		另查包内测试，补独立样本
+tspl	RUN	157	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SECOND	347	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SECOND <read>	347	名称候选 SECOND，待核	0	0		另查包内测试，补独立样本
+tspl	SEEK	173	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SELFTEST	36	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SELFTEST <page>	36	名称候选 SELFTEST，待核	0	0		另查包内测试，补独立样本
+tspl	SET APPLICATOR	320	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET AUTORUN	311	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET BACK	275	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET BLINE	288,289	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET COM1	295	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET COUNTER	269	手册绑定	244	0		核参数与跨层等价
+tspl	SET COVER	333	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET CUTTER	271	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET CUTTER <pieces>	271	名称候选 SET CUTTER，待核	0	0		另查包内测试，补独立样本
+tspl	SET DAYLIGHT_SAVE	316	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET DAYLIGHT_SAVE <schedule>	316	名称候选 SET DAYLIGHT_SAVE，待核	0	0		另查包内测试，补独立样本
+tspl	SET DPLIMCMD	331	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET ENCODER	293	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET FEED_LEN	300	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET FILTER ON/OFF	212	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET GAP	286	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET GAP <power>	286	名称候选 SET GAP，待核	0	0		另查包内测试，补独立样本
+tspl	SET GPI	409	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET GPO	407	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET HEAD	290	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY0	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY0 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY0 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY1	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY1 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY1 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY2	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY2 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY2 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY3	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY3 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY3 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY4	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY4 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY4 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY5	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY5 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY5 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY6	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY6 INPUT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET KEY6 PRINT	276	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET LED1	279	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET LED2	279	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET LED3	279	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET MENULOCK	321	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET MENULOCK <password>	321	名称候选 SET MENULOCK，待核	0	0		另查包内测试，补独立样本
+tspl	SET PARTIAL_CUTTER	273	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET PARTIAL_CUTTER <pieces>	273	名称候选 SET PARTIAL_CUTTER，待核	0	0		另查包内测试，补独立样本
+tspl	SET PEEL	281	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET PRINTKEY	297	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET PRINTKEY <copies>	297	名称候选 SET PRINTKEY，待核	0	0		另查包内测试，补独立样本
+tspl	SET PRINTQUALITY	404	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET REGISTRATION	318	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET REPRINT	299	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET RESPONSE	313	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET RESPONSE <job>	313	名称候选 SET RESPONSE，待核	0	0		另查包内测试，补独立样本
+tspl	SET REWIND	282	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET RIBBON	291	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET RIBBONEND	294	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET RIBBON_SAVER	329	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET SBPLIMCMD	330	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET SENSOR_REF	328	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET SLEEPTIME	406	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET SLEEPTIME OFF	406	名称候选 SET SLEEPTIME，待核	0	0		另查包内测试，补独立样本
+tspl	SET STANDBYTIME	405	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET STANDBYTIME OFF	405	名称候选 SET STANDBYTIME，待核	0	0		另查包内测试，补独立样本
+tspl	SET STRIPER	284	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET TEAR	284	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET USBHOST	310	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SET ZPLIMCMD	332	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SHIFT	20	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SHIFT <xy>	20	名称候选 SHIFT，待核	0	0		另查包内测试，补独立样本
+tspl	SIZE	1	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SIZE <width>	1	名称候选 SIZE，待核	0	0		另查包内测试，补独立样本
+tspl	SOUND	33	手册绑定	0	0		另查包内测试，补独立样本
+tspl	SPEED	13	手册绑定	0	0		另查包内测试，补独立样本
+tspl	STR$( )	227	手册绑定	0	0		另查包内测试，补独立样本
+tspl	STRCOMP( )	229	手册绑定	0	0		另查包内测试，补独立样本
+tspl	TEXT	114	手册绑定	61	0		核参数与跨层等价
+tspl	TEXT <bytes>	114	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+tspl	TEXT <expression>	114	名称候选 TEXT，待核	63	0		核参数与跨层等价
+tspl	TEXTPIXEL( )	239	手册绑定	0	0		另查包内测试，补独立样本
+tspl	TLC39	65	手册绑定	0	0		另查包内测试，补独立样本
+tspl	TOUCHPRESS()	259	手册绑定	0	0		另查包内测试，补独立样本
+tspl	TRIM$( )	233	手册绑定	0	0		另查包内测试，补独立样本
+tspl	VAL( )	243	手册绑定	0	0		另查包内测试，补独立样本
+tspl	VERTICAL	49	手册绑定	0	0		另查包内测试，补独立样本
+tspl	VERTICAL OFF	49	名称候选 VERTICAL，待核	0	0		另查包内测试，补独立样本
+tspl	WEEK	342	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WEND	189	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WHILE	189	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN DHCP	367	手册绑定	0	1	367	核参数与跨层等价
+tspl	WLAN IP	368	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN MODULE SAVECFG	362	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN PORT	369	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN SSID	364	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN WEP	366	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN WEP OFF	366	名称候选 WLAN WEP，待核	0	0		另查包内测试，补独立样本
+tspl	WLAN WPA	365	手册绑定	0	0		另查包内测试，补独立样本
+tspl	WLAN WPA OFF	365	名称候选 WLAN WPA，待核	0	0		另查包内测试，补独立样本
+tspl	WRITE	170	手册绑定	0	0		另查包内测试，补独立样本
+tspl	XOR$( )	162	手册绑定	0	0		另查包内测试，补独立样本
+tspl	YEAR	336	手册绑定	0	0		另查包内测试，补独立样本
+tspl	YEAR <read>	336	名称候选 YEAR，待核	0	0		另查包内测试，补独立样本
+tspl	_MODEL$	356	手册绑定	0	0		另查包内测试，补独立样本
+tspl	_SERIAL$	357	手册绑定	0	0		另查包内测试，补独立样本
+tspl	_VERSION$	358	手册绑定	0	0		另查包内测试，补独立样本
+tspl	~!@	135	手册绑定	1	0		核参数与跨层等价
+tspl	~!A	136	手册绑定	1	0		核参数与跨层等价
+tspl	~!C	137	手册绑定	1	0		核参数与跨层等价
+tspl	~!D	138	手册绑定	1	0		核参数与跨层等价
+tspl	~!E	139	手册绑定	1	0		核参数与跨层等价
+tspl	~!F	140	手册绑定	1	0		核参数与跨层等价
+tspl	~!I	141	手册绑定	1	0		核参数与跨层等价
+tspl	~!T	142	手册绑定	1	0		核参数与跨层等价
+tspl	~#	145	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	!	38	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! CISDF	24	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! CISDFCRC16	24	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! CISDFRCRC16	24	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! DEFINE-FORMAT	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! DF	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! U	22	手册绑定	0	1	22	核参数与跨层等价
+cpcl	! U1	22	手册绑定	0	1	22	核参数与跨层等价
+cpcl	! U1 AUTO-PACE		补充样本定位	0	1	210	核参数与跨层等价
+cpcl	! U1 AUTO-PACE <default>		补充样本定位	0	1	210	核参数与跨层等价
+cpcl	! U1 AUTOCAL		补充样本定位	0	1	209	核参数与跨层等价
+cpcl	! U1 BAR-SENSE		补充样本定位	1	1	212	核参数与跨层等价
+cpcl	! U1 BAR-SENSE <threshold>		补充样本定位	258	1	212	核参数与跨层等价
+cpcl	! U1 BAT-INDICATOR		补充样本定位	0	1	87	核参数与跨层等价
+cpcl	! U1 BEEP		补充样本定位	0	1	257	核参数与跨层等价
+cpcl	! U1 BI		补充样本定位	0	1	87	核参数与跨层等价
+cpcl	! U1 CENTER		补充样本定位	0	1	92	核参数与跨层等价
+cpcl	! U1 CHAR-SET		补充样本定位	0	1	205	核参数与跨层等价
+cpcl	! U1 CONTRAST		补充样本定位	0	1	213	核参数与跨层等价
+cpcl	! U1 COUNTRY		补充样本定位	0	1	205	核参数与跨层等价
+cpcl	! U1 DO		补充样本定位	0	1	285	核参数与跨层等价
+cpcl	! U1 FG		补充样本定位	0	1	107	核参数与跨层等价
+cpcl	! U1 FONT-GROUP		补充样本定位	0	1	107	核参数与跨层等价
+cpcl	! U1 GAP-SENSE		补充样本定位	1	1	216	核参数与跨层等价
+cpcl	! U1 GAP-SENSE <threshold>		补充样本定位	258	1	216	核参数与跨层等价
+cpcl	! U1 GETVAR		补充样本定位	0	1	270	核参数与跨层等价
+cpcl	! U1 IMAGE		补充样本定位	0	1	110	核参数与跨层等价
+cpcl	! U1 JOURNAL		补充样本定位	0	1	217	核参数与跨层等价
+cpcl	! U1 LABEL		补充样本定位	0	1	218	核参数与跨层等价
+cpcl	! U1 LT		补充样本定位	0	1	272	核参数与跨层等价
+cpcl	! U1 MAX-LABEL-HEIGHT		补充样本定位	0	1	274	核参数与跨层等价
+cpcl	! U1 MCR		补充样本定位	0	1	299	核参数与跨层等价
+cpcl	! U1 MCR-CAN		补充样本定位	0	1	303	核参数与跨层等价
+cpcl	! U1 MCR-QUERY		补充样本定位	0	1	304	核参数与跨层等价
+cpcl	! U1 MULTI		补充样本定位	0	1	219	核参数与跨层等价
+cpcl	! U1 NAME		补充样本定位	0	1	241	核参数与跨层等价
+cpcl	! U1 NO-PACE		补充样本定位	0	1	220	核参数与跨层等价
+cpcl	! U1 OLB		补充样本定位	0	1	276	核参数与跨层等价
+cpcl	! U1 OLB NONE		补充样本定位	0	1	277	核参数与跨层等价
+cpcl	! U1 ON-FEED		补充样本定位	0	1	275	核参数与跨层等价
+cpcl	! U1 ON-INDEX-MARK-ERROR		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 ON-INDEX-MARK-ERROR <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 ON-INDEX-MARK-ERROR <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 ON-INDEX-MARK-ERROR <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 ON-LOW-BATTERY		补充样本定位	0	1	276	核参数与跨层等价
+cpcl	! U1 ON-LOW-BATTERY NONE		补充样本定位	0	1	277	核参数与跨层等价
+cpcl	! U1 ON-OUT-OF-PAPER		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 ON-OUT-OF-PAPER PURGE-LP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 ON-OUT-OF-PAPER RUN		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 OOP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 OOP PURGE-LP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 OOP RUN		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	! U1 PA		补充样本定位	0	1	229	核参数与跨层等价
+cpcl	! U1 PACE		补充样本定位	0	1	224	核参数与跨层等价
+cpcl	! U1 PAPER-JAM		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PAPER-JAM <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PAPER-JAM <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PAPER-JAM <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PERSIST		补充样本定位	0	1	138	核参数与跨层等价
+cpcl	! U1 PJ		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PJ <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PJ <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 PJ <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	! U1 POSTFEED		补充样本定位	0	1	227	核参数与跨层等价
+cpcl	! U1 PREFEED		补充样本定位	0	1	228	核参数与跨层等价
+cpcl	! U1 PRESENT-AT		补充样本定位	0	1	229	核参数与跨层等价
+cpcl	! U1 SET		补充样本定位	0	1	280	核参数与跨层等价
+cpcl	! U1 SET <bytes>		补充样本定位	0	1	279	核参数与跨层等价
+cpcl	! U1 SET-TOF		补充样本定位	0	1	233	核参数与跨层等价
+cpcl	! U1 SETFF		补充样本定位	0	1	232	核参数与跨层等价
+cpcl	! U1 SETSP		补充样本定位	0	1	154	核参数与跨层等价
+cpcl	! U1 SETVAR		补充样本定位	0	1	285	核参数与跨层等价
+cpcl	! U1 SPEED		补充样本定位	0	1	234	核参数与跨层等价
+cpcl	! U1 TONE		补充样本定位	0	1	235	核参数与跨层等价
+cpcl	! U1 TURN		补充样本定位	0	1	236	核参数与跨层等价
+cpcl	! U1 VCHECKSUM		补充样本定位	0	1	288	核参数与跨层等价
+cpcl	! U1 VERSION		补充样本定位	0	1	241	核参数与跨层等价
+cpcl	! UF	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! UF <fields>	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! USE-FORMAT	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! USE-FORMAT <fields>	23	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	! UTILITIES	22	手册绑定	0	1	22	核参数与跨层等价
+cpcl	<BEL>	291	手册绑定	1	1	291	核参数与跨层等价
+cpcl	<BS>	292	手册绑定	1	1	292	核参数与跨层等价
+cpcl	<CR>	184	手册绑定	1	1	184	核参数与跨层等价
+cpcl	<ESC>I	33	手册绑定	0	1	294	核参数与跨层等价
+cpcl	<ESC>JRU	33	手册绑定	0	1	294	核参数与跨层等价
+cpcl	<ESC>N	33	手册绑定	0	1	295	核参数与跨层等价
+cpcl	<ESC>V	33	手册绑定	0	1	296	核参数与跨层等价
+cpcl	<ESC>g	33	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	<ESC>h	33	手册绑定	0	1	242	核参数与跨层等价
+cpcl	<ESC>i	33	手册绑定	0	1	243	核参数与跨层等价
+cpcl	<ESC>p	33	手册绑定	0	1	295	核参数与跨层等价
+cpcl	<ESC>v	33	手册绑定	0	1	244	核参数与跨层等价
+cpcl	<ESC>}R1	33	手册绑定	0	1	293	核参数与跨层等价
+cpcl	<ESC>}W1	33	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	<FF>	237	手册绑定	1	1	237	核参数与跨层等价
+cpcl	<LF>	183	手册绑定	1	1	183	核参数与跨层等价
+cpcl	ABORT	29	手册绑定	0	1	255	核参数与跨层等价
+cpcl	AUTO-PACE	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	AUTO-PACE <default>		补充样本定位	0	1	210	核参数与跨层等价
+cpcl	AUTOCAL	29	手册绑定	0	1	209	核参数与跨层等价
+cpcl	B	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	B <bytes>	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B AZTEC	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B AZTEC <bytes>	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B DATAMATRIX	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B DATAMATRIX <bytes>	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B MAXICODE	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B PDF-417	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B QR	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B QR BYTES	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B QR MANUAL	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B RSS	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	B RSS <bytes>	29	名称候选 B，待核	0	0		另查包内测试，补独立样本
+cpcl	BAR-SENSE	29	手册绑定	1	1	212	核参数与跨层等价
+cpcl	BAR-SENSE <threshold>	29	名称候选 BAR-SENSE，待核	258	0		核参数与跨层等价
+cpcl	BARCODE	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE <bytes>	29	名称候选 BARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE AZTEC	44	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE AZTEC <bytes>	44	名称候选 BARCODE AZTEC，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE DATAMATRIX	51	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE DATAMATRIX <bytes>	51	名称候选 BARCODE DATAMATRIX，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE MAXICODE	69	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE PDF-417	73	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE QR	78	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE QR BYTES	78	名称候选 BARCODE QR，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE QR MANUAL	78	名称候选 BARCODE QR，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE RSS	58	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE RSS <bytes>	58	名称候选 BARCODE RSS，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 128	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 128A	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 128B	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 128C	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 128E	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 39	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 39C	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type 93	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type CODABAR	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type CODABAR16	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN13	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN132	40	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN135	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN8	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN82	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type EAN85	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type F39	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type F39C	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type FIM	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type I2OF5	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type I2OF5C	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type I2OF5G	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type INDUST2OF5	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type INDUST2OF5C	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type MSI	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type MSI10	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type MSI1010	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type MSI1110	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type NW7	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type NW7HEX	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type PLESSEY	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type PLUS2	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type PLUS5	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type POSTNET	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UCCEAN128	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UCCEAN128E	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCA	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCA2	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCA5	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCE	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCE2	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE type UPCE5	41	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE-TEXT	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BARCODE-TEXT <scalable font>	29	名称候选 BARCODE-TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	BARCODE-TEXT OFF		补充样本定位	0	1	85	核参数与跨层等价
+cpcl	BAT-INDICATOR	29	手册绑定	0	1	87	核参数与跨层等价
+cpcl	BAUD	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BEEP	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BI	29	手册绑定	0	1	87	核参数与跨层等价
+cpcl	BOX	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BT	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	BT <scalable font>	29	名称候选 BT，待核	0	0		另查包内测试，补独立样本
+cpcl	BT OFF		补充样本定位	0	1	85	核参数与跨层等价
+cpcl	CAPTURE	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CC	29	手册绑定	0	1	260	核参数与跨层等价
+cpcl	CENTER	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CG	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CHAR-COUNT	29	手册绑定	0	1	260	核参数与跨层等价
+cpcl	CHAR-SET	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CHECKSUM	29	手册绑定	0	1	259	核参数与跨层等价
+cpcl	COMPRESSED-GRAPHICS	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CONCAT	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	CONTRAST	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	COUNT	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	COUNTRY	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DEL	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DELAYED-ACTIONS	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DELETE	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DIR	29	手册绑定	0	1	320	核参数与跨层等价
+cpcl	DISPLAY	29	手册绑定	0	1	262	核参数与跨层等价
+cpcl	DISPLAY T	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DISPLAY TEXT	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DO	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DO <session>	29	名称候选 DO，待核	0	0		另查包内测试，补独立样本
+cpcl	DUMP	29	手册绑定	0	1	264	核参数与跨层等价
+cpcl	DUMP <session>	29	手册绑定	0	1	264	核参数与跨层等价
+cpcl	DUMP-IMAGE	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	DUMP-IMAGE <first row>	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	EG	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	END	29	手册绑定	0	1	104	核参数与跨层等价
+cpcl	END (File Session Command)	29	手册绑定	0	1	321	核参数与跨层等价
+cpcl	ENDAZTEC		补充样本定位	0	1	47	核参数与跨层等价
+cpcl	ENDCONCAT		补充样本定位	0	1	96	核参数与跨层等价
+cpcl	ENDDATAMATRIX	51	手册绑定	0	1	51	核参数与跨层等价
+cpcl	ENDMAXICODE	69	手册绑定	0	1	69	核参数与跨层等价
+cpcl	ENDML	125	手册绑定	1	1	125	核参数与跨层等价
+cpcl	ENDMULTILINE	125	手册绑定	1	1	125	核参数与跨层等价
+cpcl	ENDPDF	73	手册绑定	0	1	73	核参数与跨层等价
+cpcl	ENDQR	78,44	手册绑定	0	2	44,78	核参数与跨层等价
+cpcl	EXPANDED-GRAPHICS	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FEED	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FG	30	手册绑定	0	1	107	核参数与跨层等价
+cpcl	FILE <crc16 rename>	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FILE <crc16>	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FILE <rename crc16>	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FILE <rename>	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	FONT-GROUP	30	手册绑定	0	1	107	核参数与跨层等价
+cpcl	FORM	30	手册绑定	0	1	215	核参数与跨层等价
+cpcl	FORM (Utilities Command)	30	手册绑定	0	1	215	核参数与跨层等价
+cpcl	GAP-SENSE	30	手册绑定	1	1	216	核参数与跨层等价
+cpcl	GAP-SENSE <threshold>	30	名称候选 GAP-SENSE，待核	258	0		核参数与跨层等价
+cpcl	GET-DATE	30	手册绑定	0	1	267	核参数与跨层等价
+cpcl	GET-TIME	30	手册绑定	0	1	268	核参数与跨层等价
+cpcl	GETVAR	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	GETVAR <session>	30	名称候选 GETVAR，待核	0	0		另查包内测试，补独立样本
+cpcl	IL	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	IMAGE	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	IN-CENTIMETERS	30	手册绑定	0	1	112	核参数与跨层等价
+cpcl	IN-DOTS	30	手册绑定	0	1	112	核参数与跨层等价
+cpcl	IN-INCHES	30	手册绑定	0	1	112	核参数与跨层等价
+cpcl	IN-MILLIMETERS	30	手册绑定	0	1	112	核参数与跨层等价
+cpcl	INVERSE-LINE	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	JOURNAL	30	手册绑定	0	1	217	核参数与跨层等价
+cpcl	L	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LABEL	30	手册绑定	0	1	218	核参数与跨层等价
+cpcl	LEFT	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LINE	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LINE PRINT TEXT	30	名称候选 LINE，待核	0	0		另查包内测试，补独立样本
+cpcl	LMARGIN	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LP-LF-EQUALS-CRLF	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LP-ORIENT	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	LT	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	MAX-LABEL-HEIGHT	30	手册绑定	0	1	274	核参数与跨层等价
+cpcl	MCR	30	手册绑定	0	1	299	核参数与跨层等价
+cpcl	MCR-CAN	30	手册绑定	0	1	303	核参数与跨层等价
+cpcl	MCR-QUERY	30	手册绑定	0	1	304	核参数与跨层等价
+cpcl	ML	30	手册绑定	4	0		核参数与跨层等价
+cpcl	ML <TrueType>	30	名称候选 ML，待核	0	0		另查包内测试，补独立样本
+cpcl	ML <fitted>	30	名称候选 ML，待核	0	0		另查包内测试，补独立样本
+cpcl	ML <scaled>	30	名称候选 ML，待核	0	0		另查包内测试，补独立样本
+cpcl	ML FG	30	名称候选 ML，待核	0	0		另查包内测试，补独立样本
+cpcl	MOVE	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	MULTI	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	MULTILINE	30	手册绑定	4	0		核参数与跨层等价
+cpcl	MULTILINE <TrueType>	30	名称候选 MULTILINE，待核	0	0		另查包内测试，补独立样本
+cpcl	MULTILINE <fitted>	30	名称候选 MULTILINE，待核	0	0		另查包内测试，补独立样本
+cpcl	MULTILINE <scaled>	30	名称候选 MULTILINE，待核	0	0		另查包内测试，补独立样本
+cpcl	MULTILINE FG	30	名称候选 MULTILINE，待核	0	0		另查包内测试，补独立样本
+cpcl	NAME	30	手册绑定	0	1	241	核参数与跨层等价
+cpcl	NO-PACE	30	手册绑定	0	1	220	核参数与跨层等价
+cpcl	OLB	30	手册绑定	0	1	276	核参数与跨层等价
+cpcl	OLB <alert alarm>	30	名称候选 OLB，待核	0	0		另查包内测试，补独立样本
+cpcl	OLB ALARM	30	名称候选 OLB，待核	0	0		另查包内测试，补独立样本
+cpcl	OLB ALERT	30	名称候选 OLB，待核	0	0		另查包内测试，补独立样本
+cpcl	OLB NONE		补充样本定位	0	1	277	核参数与跨层等价
+cpcl	ON-FEED	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	ON-INDEX-MARK-ERROR	30	手册绑定	0	1	225	核参数与跨层等价
+cpcl	ON-INDEX-MARK-ERROR <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	ON-INDEX-MARK-ERROR <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	ON-INDEX-MARK-ERROR <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	ON-LOW-BATTERY	30	手册绑定	0	1	276	核参数与跨层等价
+cpcl	ON-LOW-BATTERY <alert alarm>	30	名称候选 ON-LOW-BATTERY，待核	0	0		另查包内测试，补独立样本
+cpcl	ON-LOW-BATTERY ALARM	30	名称候选 ON-LOW-BATTERY，待核	0	0		另查包内测试，补独立样本
+cpcl	ON-LOW-BATTERY ALERT	30	名称候选 ON-LOW-BATTERY，待核	0	0		另查包内测试，补独立样本
+cpcl	ON-LOW-BATTERY NONE		补充样本定位	0	1	277	核参数与跨层等价
+cpcl	ON-OUT-OF-PAPER	30	手册绑定	0	1	221	核参数与跨层等价
+cpcl	ON-OUT-OF-PAPER PURGE-LP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	ON-OUT-OF-PAPER RUN		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	OOP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	OOP PURGE-LP		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	OOP RUN		补充样本定位	0	1	221	核参数与跨层等价
+cpcl	PA	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PACE	31	手册绑定	0	1	224	核参数与跨层等价
+cpcl	PAGE-WIDTH	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PAPER-JAM	31	手册绑定	0	1	225	核参数与跨层等价
+cpcl	PAPER-JAM <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	PAPER-JAM <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	PAPER-JAM <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	PATTERN	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PCX	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PCX180	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PCX270	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PCX90	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PCXMAG	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PERSIST	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PJ	31	手册绑定	0	1	225	核参数与跨层等价
+cpcl	PJ <alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	PJ <sensor alert>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	PJ <sensor>		补充样本定位	0	1	225	核参数与跨层等价
+cpcl	POSTFEED	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PREFEED	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PRESENT-AT	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	PRINT	31	手册绑定	0	1	104	核参数与跨层等价
+cpcl	PRINT (File Session Command)	31	手册绑定	0	1	324	核参数与跨层等价
+cpcl	PW	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	R	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RE-RUN	31	手册绑定	0	1	277	核参数与跨层等价
+cpcl	REVERSE	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	REVERSE (Utilities Command)	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	REVERSE-LINE	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RIGHT	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RL	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	ROTATE	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RX	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RXY	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	RY	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SCALE-TEXT	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SCALE-TEXT <bytes>	31	名称候选 SCALE-TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	SCALE-TO-FIT	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SCALE-TO-FIT <bytes>	31	名称候选 SCALE-TO-FIT，待核	0	0		另查包内测试，补独立样本
+cpcl	SET	31	手册绑定	0	1	280	核参数与跨层等价
+cpcl	SET <bytes>		补充样本定位	0	1	279	核参数与跨层等价
+cpcl	SET-DATE	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SET-TIME	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SET-TOF	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SET-VERSION	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETBOLD	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETFF	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETLF	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETLP	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETLP <truetype>	31	名称候选 SETLP，待核	0	0		另查包内测试，补独立样本
+cpcl	SETLP-BUFFER	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETLP-TIMEOUT	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETMAG	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETSP	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETVAR	31	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	SETVAR <session>	31	名称候选 SETVAR，待核	0	0		另查包内测试，补独立样本
+cpcl	SPEED	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	ST	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	ST <bytes>	32	名称候选 ST，待核	0	0		另查包内测试，补独立样本
+cpcl	STF	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	STF <bytes>	32	名称候选 STF，待核	0	0		另查包内测试，补独立样本
+cpcl	T	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	T <TrueType>	32	名称候选 T，待核	0	0		另查包内测试，补独立样本
+cpcl	T <TrueType> <bytes>	32	名称候选 T，待核	0	0		另查包内测试，补独立样本
+cpcl	T <bytes>	32	名称候选 T，待核	0	0		另查包内测试，补独立样本
+cpcl	T FG	32	名称候选 T，待核	0	0		另查包内测试，补独立样本
+cpcl	T FG <bytes>	32	名称候选 T，待核	0	0		另查包内测试，补独立样本
+cpcl	T180	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	T180 <TrueType>	32	名称候选 T180，待核	0	0		另查包内测试，补独立样本
+cpcl	T180 <TrueType> <bytes>	32	名称候选 T180，待核	0	0		另查包内测试，补独立样本
+cpcl	T180 <bytes>	32	名称候选 T180，待核	0	0		另查包内测试，补独立样本
+cpcl	T180 FG	32	名称候选 T180，待核	0	0		另查包内测试，补独立样本
+cpcl	T180 FG <bytes>	32	名称候选 T180，待核	0	0		另查包内测试，补独立样本
+cpcl	T270	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	T270 <TrueType>	32	名称候选 T270，待核	0	0		另查包内测试，补独立样本
+cpcl	T270 <TrueType> <bytes>	32	名称候选 T270，待核	0	0		另查包内测试，补独立样本
+cpcl	T270 <bytes>	32	名称候选 T270，待核	0	0		另查包内测试，补独立样本
+cpcl	T270 FG	32	名称候选 T270，待核	0	0		另查包内测试，补独立样本
+cpcl	T270 FG <bytes>	32	名称候选 T270，待核	0	0		另查包内测试，补独立样本
+cpcl	T90	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	T90 <TrueType>	32	名称候选 T90，待核	0	0		另查包内测试，补独立样本
+cpcl	T90 <TrueType> <bytes>	32	名称候选 T90，待核	0	0		另查包内测试，补独立样本
+cpcl	T90 <bytes>	32	名称候选 T90，待核	0	0		另查包内测试，补独立样本
+cpcl	T90 FG	32	名称候选 T90，待核	0	0		另查包内测试，补独立样本
+cpcl	T90 FG <bytes>	32	名称候选 T90，待核	0	0		另查包内测试，补独立样本
+cpcl	TEMP-MOVE	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TEXT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TEXT <TrueType>	32	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT <TrueType> <bytes>	32	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT <bytes>	32	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT FG	32	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT FG <bytes>	32	名称候选 TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT180	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TEXT180 <TrueType>	32	名称候选 TEXT180，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT180 <TrueType> <bytes>	32	名称候选 TEXT180，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT180 <bytes>	32	名称候选 TEXT180，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT180 FG	32	名称候选 TEXT180，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT180 FG <bytes>	32	名称候选 TEXT180，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT270	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TEXT270 <TrueType>	32	名称候选 TEXT270，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT270 <TrueType> <bytes>	32	名称候选 TEXT270，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT270 <bytes>	32	名称候选 TEXT270，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT270 FG	32	名称候选 TEXT270，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT270 FG <bytes>	32	名称候选 TEXT270，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT90	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TEXT90 <TrueType>	32	名称候选 TEXT90，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT90 <TrueType> <bytes>	32	名称候选 TEXT90，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT90 <bytes>	32	名称候选 TEXT90，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT90 FG	32	名称候选 TEXT90，待核	0	0		另查包内测试，补独立样本
+cpcl	TEXT90 FG <bytes>	32	名称候选 TEXT90，待核	0	0		另查包内测试，补独立样本
+cpcl	TIMEOUT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TONE	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TURN	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	TYPE	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VB	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VB <bytes>	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB AZTEC	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB AZTEC <bytes>	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB DATAMATRIX	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB DATAMATRIX <bytes>	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB MAXICODE	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB PDF-417	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB QR	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB QR BYTES	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB QR MANUAL	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB RSS	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VB RSS <bytes>	32	名称候选 VB，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE <bytes>	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE AZTEC	44	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE AZTEC <bytes>	44	名称候选 VBARCODE AZTEC，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE DATAMATRIX	51	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE DATAMATRIX <bytes>	51	名称候选 VBARCODE DATAMATRIX，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE MAXICODE	69	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE PDF-417	73	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE QR	78	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE QR BYTES	78	名称候选 VBARCODE QR，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE QR MANUAL	78	名称候选 VBARCODE QR，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE RSS	58	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE RSS <bytes>	58	名称候选 VBARCODE RSS，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 128	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 128A	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 128B	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 128C	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 128E	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 39	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 39C	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type 93	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type CODABAR	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type CODABAR16	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN13	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN132	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN135	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN8	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN82	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type EAN85	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type F39	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type F39C	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type FIM	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type I2OF5	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type I2OF5C	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type I2OF5G	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type INDUST2OF5	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type INDUST2OF5C	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type MSI	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type MSI10	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type MSI1010	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type MSI1110	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type NW7	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type NW7HEX	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type PLESSEY	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type PLUS2	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type PLUS5	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type POSTNET	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UCCEAN128	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UCCEAN128E	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCA	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCA2	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCA5	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCE	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCE2	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBARCODE type UPCE5	32	名称候选 VBARCODE，待核	0	0		另查包内测试，补独立样本
+cpcl	VBOX	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VCG	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VCHECKSUM	32	手册绑定	0	1	288	核参数与跨层等价
+cpcl	VCOMPRESSED-GRAPHICS	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VCONCAT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VEG	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VERSION	32	手册绑定	0	1	241	核参数与跨层等价
+cpcl	VEXPANDED-GRAPHICS	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VSCALE-TEXT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VSCALE-TEXT <bytes>	32	名称候选 VSCALE-TEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	VSCALE-TO-FIT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VSCALE-TO-FIT <bytes>	32	名称候选 VSCALE-TO-FIT，待核	0	0		另查包内测试，补独立样本
+cpcl	VST	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VST <bytes>	32	名称候选 VST，待核	0	0		另查包内测试，补独立样本
+cpcl	VSTF	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VSTF <bytes>	32	名称候选 VSTF，待核	0	0		另查包内测试，补独立样本
+cpcl	VT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VT <TrueType>	32	名称候选 VT，待核	0	0		另查包内测试，补独立样本
+cpcl	VT <TrueType> <bytes>	32	名称候选 VT，待核	0	0		另查包内测试，补独立样本
+cpcl	VT <bytes>	32	名称候选 VT，待核	0	0		另查包内测试，补独立样本
+cpcl	VT FG	32	名称候选 VT，待核	0	0		另查包内测试，补独立样本
+cpcl	VT FG <bytes>	32	名称候选 VT，待核	0	0		另查包内测试，补独立样本
+cpcl	VTEXT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	VTEXT <TrueType>	32	名称候选 VTEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	VTEXT <TrueType> <bytes>	32	名称候选 VTEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	VTEXT <bytes>	32	名称候选 VTEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	VTEXT FG	32	名称候选 VTEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	VTEXT FG <bytes>	32	名称候选 VTEXT，待核	0	0		另查包内测试，补独立样本
+cpcl	WAIT	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	X	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	X (Line Print)	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	XY	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	XY (Line Print)	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	Y	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	Y (Line Print)	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	do	29	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	do <session>	29	名称候选 do，待核	0	0		另查包内测试，补独立样本
+cpcl	getvar	30	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	getvar <session>	30	名称候选 getvar，待核	0	0		另查包内测试，补独立样本
+cpcl	setvar	32	手册绑定	0	0		另查包内测试，补独立样本
+cpcl	setvar <session>	32	名称候选 setvar，待核	0	0		另查包内测试，补独立样本
+zpl	! CISDFCRC16		补充样本定位	0	3	652,653	核参数与跨层等价
+zpl	^A	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^A@	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B0	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B1	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B2	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B3	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B4	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B5	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B7	3	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B8	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^B9	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BA	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BB	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BC	4	手册绑定	3380	0		核参数与跨层等价
+zpl	^BD	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BE	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BF	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BI	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BJ	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BK	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BL	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BM	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BO	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BP	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BQ	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BR	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BS	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BT	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BU	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BX	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^BY	4	手册绑定	2	0		核参数与跨层等价
+zpl	^BZ	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CC	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CD	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CF	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CI	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CI <remap>		补充样本定位	0	3	155,158,157	核参数与跨层等价
+zpl	^CM	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CN	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CO	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CP	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CT	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CV	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^CW	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^DF	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FB	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FC	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FD	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FD <Code 93>	4	手册绑定	0	1	87	核参数与跨层等价
+zpl	^FD <hex>		补充样本定位	0	1	193	核参数与跨层等价
+zpl	^FE	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FH	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FL	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FM	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FN	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FN <prompt>		补充样本定位	0	1	200	核参数与跨层等价
+zpl	^FO	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FO <align>		补充样本定位	0	2	201	核参数与跨层等价
+zpl	^FP	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FR	5	手册绑定	0	1	203	核参数与跨层等价
+zpl	^FS	5	手册绑定	0	1	204	核参数与跨层等价
+zpl	^FT	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FT <align>		补充样本定位	0	2	205	核参数与跨层等价
+zpl	^FT <inline>		补充样本定位	0	1	205	核参数与跨层等价
+zpl	^FV	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FW	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^FX	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GB	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GC	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GD	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GE	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GF	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^GF <binary>		补充样本定位	0	1	215	核参数与跨层等价
+zpl	^GF <compressed>		补充样本定位	0	1	215	核参数与跨层等价
+zpl	^GS	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HF	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HG	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HH	6	手册绑定	0	1	222	核参数与跨层等价
+zpl	^HL	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HR	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HR <range>		补充样本定位	0	1	419	核参数与跨层等价
+zpl	^HT	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HV	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HV <binary>		补充样本定位	0	1	239	核参数与跨层等价
+zpl	^HW	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HY	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HZ	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^HZ <object>		补充样本定位	0	2	243	核参数与跨层等价
+zpl	^ID	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^IL	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^IM	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^IS	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JB	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JH	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JI	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JJ	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JM	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JS	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JT	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JT <range>		补充样本定位	0	1	277	核参数与跨层等价
+zpl	^JU	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JW	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^JZ	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KC	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KD	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KL	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KN	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KP	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^KP <level>		补充样本定位	0	1	287	核参数与跨层等价
+zpl	^KV	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LF	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LH	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LL	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LR	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LS	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^LT	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MA	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MC	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MD	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MF	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MI	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^ML	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MM	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MN	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MN <mark>		补充样本定位	0	2	307	核参数与跨层等价
+zpl	^MP	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MT	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MU	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^MU <dpi>		补充样本定位	0	3	312,313	核参数与跨层等价
+zpl	^MW	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NB	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NC	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^ND	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NI	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NN	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NP	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NS	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NT	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^NW	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PA	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PF	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PH	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PM	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PN	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PO	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PP	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PQ	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^PR	8	手册绑定	7227	0		核参数与跨层等价
+zpl	^PW	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^RB	10	手册绑定	0	1	424	核参数与跨层等价
+zpl	^RF	10	手册绑定	0	1	429	核参数与跨层等价
+zpl	^RF <use password>		补充样本定位	0	1	430	核参数与跨层等价
+zpl	^RF <write password>		补充样本定位	0	1	429	核参数与跨层等价
+zpl	^RF <write>		补充样本定位	0	1	429	核参数与跨层等价
+zpl	^RL	10	手册绑定	0	1	431	核参数与跨层等价
+zpl	^RLB		补充样本定位	0	2	432,433	核参数与跨层等价
+zpl	^RLM		补充样本定位	0	4	432,433	核参数与跨层等价
+zpl	^RS	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^RU	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^RW	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SC	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SE	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SF	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SI	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SL	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SN	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SO	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SP	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SQ	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SR	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SS	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^ST	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SX	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^SZ	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^TB	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^TO	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WA	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WD	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WE	9	手册绑定	0	1	394	核参数与跨层等价
+zpl	^WE 128		补充样本定位	0	1	395	核参数与跨层等价
+zpl	^WE 40		补充样本定位	0	1	394	核参数与跨层等价
+zpl	^WL	9	手册绑定	0	1	396	核参数与跨层等价
+zpl	^WL ON		补充样本定位	0	1	396	核参数与跨层等价
+zpl	^WP	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WR	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WS	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^WX	9	手册绑定	0	1	408	核参数与跨层等价
+zpl	^WX 02		补充样本定位	0	1	408	核参数与跨层等价
+zpl	^WX 03		补充样本定位	0	1	408	核参数与跨层等价
+zpl	^WX 04		补充样本定位	0	1	408	核参数与跨层等价
+zpl	^WX 05		补充样本定位	0	1	409	核参数与跨层等价
+zpl	^WX 06		补充样本定位	0	1	409	核参数与跨层等价
+zpl	^WX 07		补充样本定位	0	1	409	核参数与跨层等价
+zpl	^WX 08		补充样本定位	0	1	409	核参数与跨层等价
+zpl	^WX 09		补充样本定位	0	1	409	核参数与跨层等价
+zpl	^WX 10		补充样本定位	0	1	410	核参数与跨层等价
+zpl	^WX 11		补充样本定位	0	1	410	核参数与跨层等价
+zpl	^WX 12		补充样本定位	0	1	410	核参数与跨层等价
+zpl	^WX 13		补充样本定位	0	1	411	核参数与跨层等价
+zpl	^WX 14		补充样本定位	0	1	411	核参数与跨层等价
+zpl	^WX 15		补充样本定位	0	1	411	核参数与跨层等价
+zpl	^XA	9	手册绑定	0	1	370	核参数与跨层等价
+zpl	^XB	9	手册绑定	0	1	371	核参数与跨层等价
+zpl	^XF	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^XG	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^XS	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	^XZ	9	手册绑定	0	1	375	核参数与跨层等价
+zpl	^ZZ	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~CC	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~CD	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~CT	4	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DB	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DE	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DG	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DN	5	手册绑定	0	1	177	核参数与跨层等价
+zpl	~DS	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DT	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DU	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DY	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~DY <ar>		补充样本定位	0	1	182	核参数与跨层等价
+zpl	~DY <binary font>		补充样本定位	0	1	183	核参数与跨层等价
+zpl	~DY <png>	5	名称候选 ~DY，待核	0	0		另查包内测试，补独立样本
+zpl	~DY <raster>		补充样本定位	0	1	182	核参数与跨层等价
+zpl	~EG	5	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~HB	5	手册绑定	23	1	218	核参数与跨层等价
+zpl	~HD	5	手册绑定	0	1	219	核参数与跨层等价
+zpl	~HI	6	手册绑定	0	1	224	核参数与跨层等价
+zpl	~HL	10	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~HM	6	手册绑定	0	1	225	核参数与跨层等价
+zpl	~HQ	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~HS	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~HU	6	手册绑定	0	1	238	核参数与跨层等价
+zpl	~JA	6	手册绑定	0	1	251	核参数与跨层等价
+zpl	~JB	6	手册绑定	0	1	253	核参数与跨层等价
+zpl	~JC	6	手册绑定	0	1	254	核参数与跨层等价
+zpl	~JD	6	手册绑定	0	1	255	核参数与跨层等价
+zpl	~JE	6	手册绑定	0	1	256	核参数与跨层等价
+zpl	~JF	6	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~JG	6	手册绑定	0	1	258	核参数与跨层等价
+zpl	~JI	6	手册绑定	0	1	265	核参数与跨层等价
+zpl	~JK	306	手册绑定	1	1	306	核参数与跨层等价
+zpl	~JL	6	手册绑定	0	1	268	核参数与跨层等价
+zpl	~JN	6	手册绑定	0	1	270	核参数与跨层等价
+zpl	~JO	6	手册绑定	0	1	271	核参数与跨层等价
+zpl	~JP	6	手册绑定	0	1	272	核参数与跨层等价
+zpl	~JQ	7	手册绑定	0	1	273	核参数与跨层等价
+zpl	~JR	7	手册绑定	0	1	274	核参数与跨层等价
+zpl	~JS	7	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~JX	7	手册绑定	0	1	280	核参数与跨层等价
+zpl	~KB	7	手册绑定	0	1	282	核参数与跨层等价
+zpl	~NC	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~NR	9	手册绑定	0	1	387	核参数与跨层等价
+zpl	~NT	9	手册绑定	0	1	391	核参数与跨层等价
+zpl	~PH	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~PL	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~PM	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~PP	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~PR	8	手册绑定	0	1	325	核参数与跨层等价
+zpl	~PS	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~RO	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~SD	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~SD <decimal>		补充样本定位	0	1	333	核参数与跨层等价
+zpl	~TA	8	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~WC	8	手册绑定	0	1	359	核参数与跨层等价
+zpl	~WL	9	手册绑定	0	1	397	核参数与跨层等价
+zpl	~WQ	9	手册绑定	0	0		另查包内测试，补独立样本
+zpl	~WR	9	手册绑定	0	1	401	核参数与跨层等价

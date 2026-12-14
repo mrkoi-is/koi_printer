@@ -1,9 +1,10 @@
 part of 'koi_native_commands.dart';
 
 const _zplYesNo = ['N', 'Y'];
+const List<String> _zplOptionalYesNo = [..._zplYesNo, ''];
 const _zplOrientation = KoiNativeArgument._choice(
   '方向（顺时针 N/R/I/B）',
-  ['N', 'R', 'I', 'B'],
+  ['N', 'R', 'I', 'B', ''],
   'N',
 );
 
@@ -48,6 +49,16 @@ final _zplControlCommands = <KoiNativeCommand>[
       const [],
       true,
     ),
+  // P1134473-11EN p. 306 requires a separate transmission in ^MMD mode.
+  KoiNativeCommand._(
+    KoiCommandProtocol.zpl,
+    '~JK',
+    '延迟切纸（^MMD 模式，须单独发送）',
+    const [],
+    ascii.encode('~JK'),
+    deviceOperation: true,
+    requiresSeparateTransmission: true,
+  ),
   for (final (id, label, argument, device) in const [
     (
       '^CN',
@@ -149,11 +160,11 @@ final _zplControlCommands = <KoiNativeCommand>[
     '^PQ',
     '设置总份数、暂停与复印',
     const [
-      KoiNativeArgument._integer('总标签数', 1, 99999999, '1'),
-      KoiNativeArgument._integer('每组暂停间隔（0 为不停）', 0, 99999999, '0'),
-      KoiNativeArgument._integer('每个序列号复印数', 0, 99999999, '0'),
-      KoiNativeArgument._choice('跳过暂停', _zplYesNo, 'N'),
-      KoiNativeArgument._choice('RFID 作废标签时切纸', _zplYesNo, 'Y'),
+      KoiNativeArgument._optionalInteger('总标签数', 1, 99999999, '1'),
+      KoiNativeArgument._optionalInteger('每组暂停间隔（0 为不停）', 0, 99999999, '0'),
+      KoiNativeArgument._optionalInteger('每个序列号复印数', 0, 99999999, '0'),
+      KoiNativeArgument._choice('跳过暂停', _zplOptionalYesNo, 'N'),
+      KoiNativeArgument._choice('RFID 作废标签时切纸', _zplOptionalYesNo, 'Y'),
     ],
   ),
   const KoiNativeCommand._(

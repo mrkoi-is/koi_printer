@@ -3,8 +3,8 @@ part of 'koi_native_commands.dart';
 const _cpclOnOff = KoiNativeArgument._choice('开关', ['OFF', 'ON'], 'OFF');
 const _cpclLineX = KoiNativeArgument._integer('X', -32767, 32767, '0');
 const _cpclLineY = KoiNativeArgument._integer('Y', -32767, 32767, '0');
-const _cpclLabelX = KoiNativeArgument._integer('X（-1 为不改变）', -1, 65535, '0');
-const _cpclLabelY = KoiNativeArgument._integer('Y（-1 为不改变）', -1, 65535, '0');
+const _cpclLabelX = KoiNativeArgument._integer('X（-1 取消省略）', -1, 65535, '0');
+const _cpclLabelY = KoiNativeArgument._integer('Y（-1 取消省略）', -1, 65535, '0');
 const _cpclFile = KoiNativeArgument._text(
   '文件名',
   'E:LABEL.FMT',
@@ -369,7 +369,7 @@ final _cpclUtilityCommands = <KoiNativeCommand>[
   for (final id in const ['X', 'Y', 'XY']) ...[
     _cpclForm(
       id,
-      '设置标签绘图位置',
+      '指定标签坐标，后续指令可省略对应坐标',
       device: false,
       arguments: [
         if (id.contains('X')) _cpclLabelX,
@@ -448,8 +448,15 @@ final _cpclUtilityCommands = <KoiNativeCommand>[
     '设置找标记与越过间隙的走纸量',
     arguments: const [
       KoiNativeArgument._decimal('找标记最大走纸量', 0, 20000, '2030', 4),
-      KoiNativeArgument._decimal('越过标记后多送的距离', 0, 50, '24', 4),
+      KoiNativeArgument._decimal('越过标记后多送的距离（换算后 5–50 点）', 0, 50, '24', 4),
     ],
+    validate: (values) {
+      // CPCL pp. 232–233. Zero cannot reach five dots in any unit. Small
+      // positive distances can, e.g. 4 mm. Direct SGD writes allow zero.
+      if (double.parse(values.last) == 0) {
+        throw const FormatException('SETFF 越过标记后多送的距离须为 5–50 点');
+      }
+    },
   ),
   _cpclForm(
     'POSTFEED',

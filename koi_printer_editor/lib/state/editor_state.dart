@@ -39,6 +39,22 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
   KoiCommandProtocol _labelProtocol = KoiCommandProtocol.tspl;
   KoiPrinterProfile? _previewProfile;
   bool _rasterizeLabelChinese = false;
+
+  // Ephemeral view state. Kept out of schema bindings, manifests and print jobs.
+  Map<String, String> _tsplPreviewValues = const {};
+  Map<String, String> get tsplPreviewValues => _tsplPreviewValues;
+
+  void setTsplPreviewValue(String register, String value) {
+    final next = {..._tsplPreviewValues};
+    if (value.isEmpty) {
+      next.remove(register);
+    } else {
+      next[register] = value;
+    }
+    _tsplPreviewValues = Map.unmodifiable(next);
+    notifyListeners();
+  }
+
   KoiCommandProtocol get targetProtocol =>
       isTicketMode ? KoiCommandProtocol.escPos : _labelProtocol;
   KoiPrinterProfile? get previewProfile {
@@ -50,6 +66,7 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
 
   void setPreviewProfile(KoiPrinterProfile? profile) {
     if (identical(_previewProfile, profile)) return;
+    if (profile?.id != _previewProfile?.id) _tsplPreviewValues = const {};
     _previewProfile = profile;
     notifyListeners();
   }
@@ -67,6 +84,7 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
 
   void setTargetProtocol(KoiCommandProtocol value) {
     if (value == KoiCommandProtocol.escPos) return;
+    if (value != _labelProtocol) _tsplPreviewValues = const {};
     _labelProtocol = value;
     notifyListeners();
   }
@@ -160,6 +178,9 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
   }
 
   void _restore(KoiTemplateManifest value) {
+    if (isTicketMode != (value.document is KoiTicketDocument)) {
+      _tsplPreviewValues = const {};
+    }
     _manifest = value.copyWith(
       document: koiSnapshotDocument(value.document),
       elementIds: List.unmodifiable(value.resolvedElementIds),
@@ -182,6 +203,7 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
     if (elements.isNotEmpty || isPreviewMode) return;
     _change(() {
       _explicitMode = true;
+      _tsplPreviewValues = const {};
       final items = label
           ? [
               EditorElement(
@@ -256,6 +278,7 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
         groups: [],
       ),
     );
+    _tsplPreviewValues = const {};
     _undoStack.clear();
     _redoStack.clear();
     _selectedElementId = null;
@@ -271,6 +294,7 @@ class EditorState extends ChangeNotifier with EditorSchemaMixin {
       ),
     );
     _explicitMode = true;
+    _tsplPreviewValues = const {};
     _undoStack.clear();
     _redoStack.clear();
     _selectedElementId = null;

@@ -10,10 +10,22 @@ import 'package:koi_printer_command/src/renderer/koi_zpl_barcode_runs.dart';
 
 import 'package:zxing2/qrcode.dart' as zxing;
 
+part 'koi_esc_pos_code128.dart';
+
 final _escPosCode39 = RegExp(r'^\*?([0-9A-Z $%+./-]+)\*?$');
 
 /// Printer Font A uses 12-dot single-byte cells and 24-dot CJK cells.
 abstract interface class KoiLayoutPlanner {
+  /// Splits an optional Epson Code 128 start selector from template data.
+  /// Unprefixed data retains the original Code B encoding.
+  static ({String prefix, String data}) escPosCode128(String text) {
+    final hasPrefix =
+        text.startsWith('{A') || text.startsWith('{B') || text.startsWith('{C');
+    return hasPrefix
+        ? (prefix: text.substring(0, 2), data: text.substring(2))
+        : (prefix: '', data: text);
+  }
+
   /// Extracts valid ESC/POS Code 39 data between optional guard characters.
   static String? escPosCode39Data(String data) =>
       _escPosCode39.firstMatch(data)?.group(1);
@@ -235,7 +247,7 @@ abstract interface class KoiLayoutPlanner {
 
   /// Estimates the requested ESC/POS bar pattern in print dots.
   ///
-  /// Code 128 uses Code Set B without shifts, matching the ESC/POS renderer.
+  /// Code 128 includes set changes, SHIFT, FNC, checksum and stop.
   /// Without [wideBarDots], binary symbologies use a 2:1 lower bound. Actual
   /// wide bar sizes depend on the printer's GS w table.
   static int barcodePatternDots(
@@ -262,8 +274,7 @@ abstract interface class KoiLayoutPlanner {
       KoiBarcodeType.upcE => 51 * narrow,
       KoiBarcodeType.jan8 => 67 * narrow,
       KoiBarcodeType.code128 =>
-        ((text.length - (text.startsWith('{B') ? 2 : 0) + 2) * 11 + 13) *
-            narrow,
+        (KoiEscPosCode128.tryParse(text)?.modules ?? 0) * narrow,
       // Each character has three wide and six narrow elements. Include
       // start/stop and the inter-character gaps.
       KoiBarcodeType.code39 =>

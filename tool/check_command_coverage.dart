@@ -136,28 +136,55 @@ const _sgdVerbs = {'getvar', 'setvar', 'do'};
 
 typedef _Entry = ({String locator, String id, List<String> operations});
 
-void main() {
+void main(List<String> args) {
+  final current = <String, List<String>>{};
+  final bindings = <String, List<Map<String, Object>>>{};
   final index = jsonDecode(
     File.fromUri(Platform.script.resolve(_indexPath)).readAsStringSync(),
   ) as Map<String, Object?>;
+  final manual = jsonDecode(
+    File.fromUri(
+      Platform.script.resolve(
+        '../docs/reviews/protocol-conformance/manuals.json',
+      ),
+    ).readAsStringSync(),
+  ) as Map<String, Object?>;
+  final sources = manual['protocols'] as Map<String, Object?>;
   final protocols = index['protocols'] as Map<String, Object?>;
   final extensions = index['extensions'] as Map<String, Object?>;
   final errors = <String>[];
 
   for (final protocol in KoiCommandProtocol.values) {
     final entries = _entries(protocols[protocol.name]);
+    final source = sources[protocol.name]! as Map<String, Object?>;
+    final extra = source['additionalBodyRows'] as List<Object?>;
     final forms = KoiNativeCommandCatalog.forProtocol(protocol);
     final ids = _checkForms(protocol.name, forms, errors);
+    current[protocol.name] = ids.toList()..sort();
+    final rows = <Map<String, Object>>[];
+    bindings[protocol.name] = rows;
     for (final (:locator, :id, operations: _) in entries) {
+      final names = _coreForms(protocol, locator, id, entries);
+      rows.add({'locator': locator, 'id': id, 'forms': names});
+      _require(ids, names, '${protocol.name} $locator $id', errors);
+    }
+    for (final row in extra.cast<List<Object?>>()) {
+      rows.add({
+        'locator': row[0].toString(),
+        'id': row[1]!,
+        'forms': [row[1]!],
+      });
       _require(
         ids,
-        _coreForms(protocol, locator, id, entries),
-        '${protocol.name} $locator $id',
+        [row[1]! as String],
+        '${protocol.name} ${row[0]} ${row[1]}',
         errors,
       );
     }
+    final device = forms.where((form) => form.deviceOperation).length;
     stdout.writeln(
-      '${protocol.name}: ${entries.length} rows, ${forms.length} forms',
+      '${protocol.name}: ${entries.length} rows + ${extra.length} body entries, '
+      '${forms.length} forms ($device device)',
     );
   }
 
@@ -165,6 +192,7 @@ void main() {
   for (final protocol in [KoiCommandProtocol.cpcl, KoiCommandProtocol.zpl]) {
     final forms = KoiNativeCommandCatalog.forZebraSgd(protocol);
     final ids = _checkForms('${protocol.name} SGD', forms, errors);
+    current['${protocol.name}.sgd'] = ids.toList()..sort();
     final required = <String>{};
     for (final (:locator, id: heading, :operations) in entries) {
       final location = '${protocol.name} SGD $locator $heading';
@@ -191,6 +219,13 @@ void main() {
       stderr.writeln(error);
     }
     exitCode = 1;
+    return;
+  }
+  if (args.isNotEmpty) {
+    final file = File(args.single)..parent.createSync(recursive: true);
+    file.writeAsStringSync(
+      jsonEncode({'catalogs': current, 'bindings': bindings}),
+    );
   }
 }
 

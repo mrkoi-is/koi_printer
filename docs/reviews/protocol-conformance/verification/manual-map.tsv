@@ -1,0 +1,971 @@
+协议	索引行或页	命令	定位类型	对应原生表单	直接匹配的独立样本数	全分支验收
+escPos	1	HT	命令表行号	HT	0	待核完适用分支
+escPos	2	LF	命令表行号	LF	0	待核完适用分支
+escPos	3	FF (in Page mode)	命令表行号	FF (in Page mode)	0	待核完适用分支
+escPos	4	FF (in Standard mode)	命令表行号	FF (in Standard mode)	0	待核完适用分支
+escPos	5	CR	命令表行号	CR	0	待核完适用分支
+escPos	6	DLE EOT	命令表行号	DLE EOT / DLE EOT <n=7> / DLE EOT <n=8> / DLE EOT <n=18>	4	待核完适用分支
+escPos	7	DLE ENQ	命令表行号	DLE ENQ	0	待核完适用分支
+escPos	8	DLE DC4 (fn=1)	命令表行号	DLE DC4 <fn=1>	0	待核完适用分支
+escPos	9	DLE DC4 (fn=2)	命令表行号	DLE DC4 <fn=2>	0	待核完适用分支
+escPos	10	DLE DC4 (fn=3)	命令表行号	DLE DC4 (fn=3)	0	待核完适用分支
+escPos	11	DLE DC4 (fn=7)	命令表行号	DLE DC4 <fn=7>	0	待核完适用分支
+escPos	12	DLE DC4 (fn=8)	命令表行号	DLE DC4 <fn=8>	0	待核完适用分支
+escPos	13	CAN	命令表行号	CAN	0	待核完适用分支
+escPos	14	ESC FF	命令表行号	ESC FF	0	待核完适用分支
+escPos	15	ESC SP	命令表行号	ESC SP	0	待核完适用分支
+escPos	16	ESC !	命令表行号	ESC !	0	待核完适用分支
+escPos	17	ESC $	命令表行号	ESC $	0	待核完适用分支
+escPos	18	ESC %	命令表行号	ESC %	0	待核完适用分支
+escPos	19	ESC &	命令表行号	ESC &	0	待核完适用分支
+escPos	20	ESC ( A	命令表行号	ESC ( A <fn=48> / ESC ( A <fn=97> / ESC ( A <fn=98> / ESC ( A <fn=99>	0	待核完适用分支
+escPos	21	ESC ( A <fn=48>	命令表行号	ESC ( A <fn=48>	0	待核完适用分支
+escPos	22	ESC ( A <fn=97>	命令表行号	ESC ( A <fn=97>	0	待核完适用分支
+escPos	23	ESC ( A <fn=98>	命令表行号	ESC ( A <fn=98>	0	待核完适用分支
+escPos	24	ESC ( A <fn=99>	命令表行号	ESC ( A <fn=99>	0	待核完适用分支
+escPos	25	ESC ( Y	命令表行号	ESC ( Y	0	待核完适用分支
+escPos	26	ESC *	命令表行号	ESC *	24	待核完适用分支
+escPos	27	ESC -	命令表行号	ESC -	258	待核完适用分支
+escPos	28	ESC 2	命令表行号	ESC 2	0	待核完适用分支
+escPos	29	ESC 3	命令表行号	ESC 3	258	待核完适用分支
+escPos	30	ESC <	命令表行号	ESC <	0	待核完适用分支
+escPos	31	ESC =	命令表行号	ESC =	0	待核完适用分支
+escPos	32	ESC ?	命令表行号	ESC ?	0	待核完适用分支
+escPos	33	ESC @	命令表行号	ESC @	0	待核完适用分支
+escPos	34	ESC D	命令表行号	ESC D	0	待核完适用分支
+escPos	35	ESC E	命令表行号	ESC E	258	待核完适用分支
+escPos	36	ESC G	命令表行号	ESC G	258	待核完适用分支
+escPos	37	ESC J	命令表行号	ESC J	258	待核完适用分支
+escPos	38	ESC K	命令表行号	ESC K	0	待核完适用分支
+escPos	39	ESC L	命令表行号	ESC L	0	待核完适用分支
+escPos	40	ESC M	命令表行号	ESC M	258	待核完适用分支
+escPos	41	ESC R	命令表行号	ESC R	258	待核完适用分支
+escPos	42	ESC S	命令表行号	ESC S	0	待核完适用分支
+escPos	43	ESC T	命令表行号	ESC T	258	待核完适用分支
+escPos	44	ESC U	命令表行号	ESC U	0	待核完适用分支
+escPos	45	ESC V	命令表行号	ESC V	258	待核完适用分支
+escPos	46	ESC W	命令表行号	ESC W	36	待核完适用分支
+escPos	47	ESC \	命令表行号	ESC \	0	待核完适用分支
+escPos	48	ESC a	命令表行号	ESC a	258	待核完适用分支
+escPos	49	ESC c 3	命令表行号	ESC c 3	0	待核完适用分支
+escPos	50	ESC c 4	命令表行号	ESC c 4	0	待核完适用分支
+escPos	51	ESC c 5	命令表行号	ESC c 5	0	待核完适用分支
+escPos	52	ESC d	命令表行号	ESC d	258	待核完适用分支
+escPos	53	ESC e	命令表行号	ESC e	0	待核完适用分支
+escPos	54	ESC i	命令表行号	ESC i	0	待核完适用分支
+escPos	55	ESC m	命令表行号	ESC m	0	待核完适用分支
+escPos	56	ESC p	命令表行号	ESC p	0	待核完适用分支
+escPos	57	ESC r	命令表行号	ESC r	0	待核完适用分支
+escPos	58	ESC t	命令表行号	ESC t	258	待核完适用分支
+escPos	59	ESC u	命令表行号	ESC u	0	待核完适用分支
+escPos	60	ESC v	命令表行号	ESC v	0	待核完适用分支
+escPos	61	ESC {	命令表行号	ESC {	0	待核完适用分支
+escPos	62	FS !	命令表行号	FS !	0	待核完适用分支
+escPos	63	FS &	命令表行号	FS &	0	待核完适用分支
+escPos	64	FS ( A	命令表行号	FS ( A <fn=48>	0	待核完适用分支
+escPos	65	FS ( A <fn=48>	命令表行号	FS ( A <fn=48>	0	待核完适用分支
+escPos	66	FS ( C	命令表行号	FS ( C <fn=48> / FS ( C <fn=60>	0	待核完适用分支
+escPos	67	FS ( C <fn=48>	命令表行号	FS ( C <fn=48>	0	待核完适用分支
+escPos	68	FS ( C <fn=60>	命令表行号	FS ( C <fn=60>	0	待核完适用分支
+escPos	69	FS ( E	命令表行号	FS ( E <fn=60> / FS ( E <fn=61> / FS ( E <fn=62> / FS ( E <fn=63> / FS ( E <fn=64> / FS ( E <fn=65>	0	待核完适用分支
+escPos	70	FS ( E <fn=60>	命令表行号	FS ( E <fn=60>	0	待核完适用分支
+escPos	71	FS ( E <fn=61>	命令表行号	FS ( E <fn=61>	0	待核完适用分支
+escPos	72	FS ( E <fn=62>	命令表行号	FS ( E <fn=62>	0	待核完适用分支
+escPos	73	FS ( E <fn=63>	命令表行号	FS ( E <fn=63>	0	待核完适用分支
+escPos	74	FS ( E <fn=64>	命令表行号	FS ( E <fn=64>	0	待核完适用分支
+escPos	75	FS ( E <fn=65>	命令表行号	FS ( E <fn=65>	0	待核完适用分支
+escPos	76	FS ( L	命令表行号	FS ( L <fn=33> / FS ( L <fn=34> / FS ( L <fn=48> / FS ( L <fn=65> / FS ( L <fn=66> / FS ( L <fn=67> / FS ( L <fn=80>	0	待核完适用分支
+escPos	77	FS ( L <fn=33>	命令表行号	FS ( L <fn=33>	0	待核完适用分支
+escPos	78	FS ( L <fn=34>	命令表行号	FS ( L <fn=34>	0	待核完适用分支
+escPos	79	FS ( L <fn=48>	命令表行号	FS ( L <fn=48>	0	待核完适用分支
+escPos	80	FS ( L <fn=65>	命令表行号	FS ( L <fn=65>	0	待核完适用分支
+escPos	81	FS ( L <fn=66>	命令表行号	FS ( L <fn=66>	0	待核完适用分支
+escPos	82	FS ( L <fn=67>	命令表行号	FS ( L <fn=67>	0	待核完适用分支
+escPos	83	FS ( L <fn=80>	命令表行号	FS ( L <fn=80>	0	待核完适用分支
+escPos	84	FS ( e	命令表行号	FS ( e	0	待核完适用分支
+escPos	85	FS -	命令表行号	FS -	0	待核完适用分支
+escPos	86	FS .	命令表行号	FS .	0	待核完适用分支
+escPos	87	FS 2	命令表行号	FS 2	0	待核完适用分支
+escPos	88	FS ?	命令表行号	FS ?	0	待核完适用分支
+escPos	89	FS C	命令表行号	FS C	0	待核完适用分支
+escPos	90	FS S	命令表行号	FS S	0	待核完适用分支
+escPos	91	FS W	命令表行号	FS W	0	待核完适用分支
+escPos	92	FS g 1	命令表行号	FS g 1	0	待核完适用分支
+escPos	93	FS g 2	命令表行号	FS g 2	0	待核完适用分支
+escPos	94	FS p	命令表行号	FS p	0	待核完适用分支
+escPos	95	FS q	命令表行号	FS q	0	待核完适用分支
+escPos	96	GS !	命令表行号	GS !	100	待核完适用分支
+escPos	97	GS $	命令表行号	GS $	0	待核完适用分支
+escPos	98	GS ( A	命令表行号	GS ( A	0	待核完适用分支
+escPos	99	GS ( C	命令表行号	GS ( C <fn=0> / GS ( C <fn=1> / GS ( C <fn=2> / GS ( C <fn=3> / GS ( C <fn=4> / GS ( C <fn=5> / GS ( C <fn=6>	0	待核完适用分支
+escPos	100	GS ( C <fn=0>	命令表行号	GS ( C <fn=0>	0	待核完适用分支
+escPos	101	GS ( C <fn=1>	命令表行号	GS ( C <fn=1>	0	待核完适用分支
+escPos	102	GS ( C <fn=2>	命令表行号	GS ( C <fn=2>	0	待核完适用分支
+escPos	103	GS ( C <fn=3>	命令表行号	GS ( C <fn=3>	0	待核完适用分支
+escPos	104	GS ( C <fn=4>	命令表行号	GS ( C <fn=4>	0	待核完适用分支
+escPos	105	GS ( C <fn=5>	命令表行号	GS ( C <fn=5>	0	待核完适用分支
+escPos	106	GS ( C <fn=6>	命令表行号	GS ( C <fn=6>	0	待核完适用分支
+escPos	107	GS ( D	命令表行号	GS ( D	0	待核完适用分支
+escPos	108	GS ( E	命令表行号	GS ( E <fn=1> / GS ( E <fn=2> / GS ( E <fn=3> / GS ( E <fn=4> / GS ( E <fn=5> / GS ( E <fn=6> / GS ( E <fn=7> / GS ( E <fn=8> / GS ( E <fn=9> / GS ( E <fn=10> / GS ( E <fn=11> / GS ( E <fn=12> / GS ( E <fn=13> / GS ( E <fn=14> / GS ( E <fn=15> / GS ( E <fn=16> / GS ( E <fn=48> / GS ( E <fn=49> / GS ( E <fn=50> / GS ( E <fn=51> / GS ( E <fn=52> / GS ( E <fn=99> / GS ( E <fn=100>	0	待核完适用分支
+escPos	109	GS ( E <fn=1>	命令表行号	GS ( E <fn=1>	0	待核完适用分支
+escPos	110	GS ( E <fn=2>	命令表行号	GS ( E <fn=2>	0	待核完适用分支
+escPos	111	GS ( E <fn=3>	命令表行号	GS ( E <fn=3>	0	待核完适用分支
+escPos	112	GS ( E <fn=4>	命令表行号	GS ( E <fn=4>	0	待核完适用分支
+escPos	113	GS ( E <fn=5>	命令表行号	GS ( E <fn=5>	0	待核完适用分支
+escPos	114	GS ( E <fn=6>	命令表行号	GS ( E <fn=6>	0	待核完适用分支
+escPos	115	GS ( E <fn=7>	命令表行号	GS ( E <fn=7>	0	待核完适用分支
+escPos	116	GS ( E <fn=8>	命令表行号	GS ( E <fn=8>	0	待核完适用分支
+escPos	117	GS ( E <fn=9>	命令表行号	GS ( E <fn=9>	0	待核完适用分支
+escPos	118	GS ( E <fn=10>	命令表行号	GS ( E <fn=10>	0	待核完适用分支
+escPos	119	GS ( E <fn=11>	命令表行号	GS ( E <fn=11> / GS ( E <fn=11> <item=2> / GS ( E <fn=11> <item=3> / GS ( E <fn=11> <item=4>	0	待核完适用分支
+escPos	120	GS ( E <fn=12>	命令表行号	GS ( E <fn=12>	0	待核完适用分支
+escPos	121	GS ( E <fn=13>	命令表行号	GS ( E <fn=13> / GS ( E <fn=13> <item=65> / GS ( E <fn=13> <item=70> / GS ( E <fn=13> <item=73> / GS ( E <fn=13> <legacy bytes> / GS ( E <fn=13> <item=70 legacy>	0	待核完适用分支
+escPos	122	GS ( E <fn=14>	命令表行号	GS ( E <fn=14>	0	待核完适用分支
+escPos	123	GS ( E <fn=15>	命令表行号	GS ( E <fn=15>	0	待核完适用分支
+escPos	124	GS ( E <fn=16>	命令表行号	GS ( E <fn=16>	0	待核完适用分支
+escPos	125	GS ( E <fn=48>	命令表行号	GS ( E <fn=48>	0	待核完适用分支
+escPos	126	GS ( E <fn=49>	命令表行号	GS ( E <fn=49>	0	待核完适用分支
+escPos	127	GS ( E <fn=50>	命令表行号	GS ( E <fn=50>	0	待核完适用分支
+escPos	128	GS ( E <fn=51>	命令表行号	GS ( E <fn=51>	0	待核完适用分支
+escPos	129	GS ( E <fn=52>	命令表行号	GS ( E <fn=52>	0	待核完适用分支
+escPos	130	GS ( E <fn=99>	命令表行号	GS ( E <fn=99>	0	待核完适用分支
+escPos	131	GS ( E <fn=100>	命令表行号	GS ( E <fn=100>	0	待核完适用分支
+escPos	132	GS ( H	命令表行号	GS ( H <fn=48> / GS ( H <fn=49>	0	待核完适用分支
+escPos	133	GS ( H <fn=48>	命令表行号	GS ( H <fn=48>	0	待核完适用分支
+escPos	134	GS ( H <fn=49>	命令表行号	GS ( H <fn=49>	0	待核完适用分支
+escPos	135	GS ( K	命令表行号	GS ( K <fn=48> / GS ( K <fn=49> / GS ( K <fn=50> / GS ( K <fn=97>	0	待核完适用分支
+escPos	136	GS ( K <fn=48>	命令表行号	GS ( K <fn=48>	0	待核完适用分支
+escPos	137	GS ( K <fn=49>	命令表行号	GS ( K <fn=49>	0	待核完适用分支
+escPos	138	GS ( K <fn=50>	命令表行号	GS ( K <fn=50>	0	待核完适用分支
+escPos	139	GS ( K <fn=97>	命令表行号	GS ( K <fn=97>	0	待核完适用分支
+escPos	140	GS ( L / GS 8 L	命令表行号	GS ( L <fn=67> / GS 8 L <fn=67> / GS ( L <fn=68> / GS 8 L <fn=68> / GS ( L <fn=83> / GS 8 L <fn=83> / GS ( L <fn=84> / GS 8 L <fn=84> / GS ( L <fn=112> / GS 8 L <fn=112> / GS ( L <fn=113> / GS 8 L <fn=113>	0	待核完适用分支
+escPos	141	GS ( L <fn=48>	命令表行号	GS ( L <fn=48>	0	待核完适用分支
+escPos	142	GS ( L <fn=49>	命令表行号	GS ( L <fn=49>	0	待核完适用分支
+escPos	143	GS ( L <fn=50>	命令表行号	GS ( L <fn=50>	0	待核完适用分支
+escPos	144	GS ( L <fn=51>	命令表行号	GS ( L <fn=51>	0	待核完适用分支
+escPos	145	GS ( L <fn=52>	命令表行号	GS ( L <fn=52>	0	待核完适用分支
+escPos	146	GS ( L <fn=64>	命令表行号	GS ( L <fn=64>	0	待核完适用分支
+escPos	147	GS ( L <fn=65>	命令表行号	GS ( L <fn=65>	0	待核完适用分支
+escPos	148	GS ( L <fn=66>	命令表行号	GS ( L <fn=66>	0	待核完适用分支
+escPos	149	GS ( L / GS 8 L <fn=67>	命令表行号	GS ( L <fn=67> / GS 8 L <fn=67>	0	待核完适用分支
+escPos	150	GS ( L / GS 8 L <fn=68>	命令表行号	GS ( L <fn=68> / GS 8 L <fn=68>	0	待核完适用分支
+escPos	151	GS ( L <fn=69>	命令表行号	GS ( L <fn=69>	0	待核完适用分支
+escPos	152	GS ( L <fn=80>	命令表行号	GS ( L <fn=80>	0	待核完适用分支
+escPos	153	GS ( L <fn=81>	命令表行号	GS ( L <fn=81>	0	待核完适用分支
+escPos	154	GS ( L <fn=82>	命令表行号	GS ( L <fn=82>	0	待核完适用分支
+escPos	155	GS ( L / GS 8 L <fn=83>	命令表行号	GS ( L <fn=83> / GS 8 L <fn=83>	0	待核完适用分支
+escPos	156	GS ( L / GS 8 L <fn=84>	命令表行号	GS ( L <fn=84> / GS 8 L <fn=84>	0	待核完适用分支
+escPos	157	GS ( L <fn=85>	命令表行号	GS ( L <fn=85>	0	待核完适用分支
+escPos	158	GS ( L / GS 8 L <fn=112>	命令表行号	GS ( L <fn=112> / GS 8 L <fn=112>	0	待核完适用分支
+escPos	159	GS ( L / GS 8 L <fn=113>	命令表行号	GS ( L <fn=113> / GS 8 L <fn=113>	0	待核完适用分支
+escPos	160	GS ( M	命令表行号	GS ( M <fn=1> / GS ( M <fn=2> / GS ( M <fn=3>	0	待核完适用分支
+escPos	161	GS ( M <fn=1>	命令表行号	GS ( M <fn=1>	0	待核完适用分支
+escPos	162	GS ( M <fn=2>	命令表行号	GS ( M <fn=2>	0	待核完适用分支
+escPos	163	GS ( M <fn=3>	命令表行号	GS ( M <fn=3>	0	待核完适用分支
+escPos	164	GS ( N	命令表行号	GS ( N <fn=48> / GS ( N <fn=49> / GS ( N <fn=50>	0	待核完适用分支
+escPos	165	GS ( N <fn=48>	命令表行号	GS ( N <fn=48>	0	待核完适用分支
+escPos	166	GS ( N <fn=49>	命令表行号	GS ( N <fn=49>	0	待核完适用分支
+escPos	167	GS ( N <fn=50>	命令表行号	GS ( N <fn=50>	0	待核完适用分支
+escPos	168	GS ( P	命令表行号	GS ( P <fn=48>	0	待核完适用分支
+escPos	169	GS ( P <fn=48>	命令表行号	GS ( P <fn=48>	0	待核完适用分支
+escPos	170	GS ( Q	命令表行号	GS ( Q <fn=48> / GS ( Q <fn=49>	0	待核完适用分支
+escPos	171	GS ( Q <fn=48>	命令表行号	GS ( Q <fn=48>	0	待核完适用分支
+escPos	172	GS ( Q <fn=49>	命令表行号	GS ( Q <fn=49>	0	待核完适用分支
+escPos	173	GS ( V	命令表行号	GS ( V <fn=48> / GS ( V <fn=49> / GS ( V <fn=51>	0	待核完适用分支
+escPos	174	GS ( V <fn=48>	命令表行号	GS ( V <fn=48>	0	待核完适用分支
+escPos	175	GS ( V <fn=49>	命令表行号	GS ( V <fn=49>	0	待核完适用分支
+escPos	176	GS ( V <fn=51>	命令表行号	GS ( V <fn=51>	0	待核完适用分支
+escPos	177	GS ( k	命令表行号	GS ( k <fn=065> / GS ( k <fn=066> / GS ( k <fn=067> / GS ( k <fn=068> / GS ( k <fn=069> / GS ( k <fn=070> / GS ( k <fn=080> / GS ( k <fn=081> / GS ( k <fn=082> / GS ( k <fn=165> / GS ( k <fn=167> / GS ( k <fn=169> / GS ( k <fn=180> / GS ( k <fn=181> / GS ( k <fn=182> / GS ( k <fn=265> / GS ( k <fn=280> / GS ( k <fn=281> / GS ( k <fn=282> / GS ( k <fn=367> / GS ( k <fn=371> / GS ( k <fn=380> / GS ( k <fn=381> / GS ( k <fn=382> / GS ( k <fn=467> / GS ( k <fn=471> / GS ( k <fn=472> / GS ( k <fn=480> / GS ( k <fn=481> / GS ( k <fn=482> / GS ( k <fn=566> / GS ( k <fn=567> / GS ( k <fn=569> / GS ( k <fn=580> / GS ( k <fn=581> / GS ( k <fn=582> / GS ( k <fn=666> / GS ( k <fn=667> / GS ( k <fn=680> / GS ( k <fn=681> / GS ( k <fn=682>	0	待核完适用分支
+escPos	178	GS ( k <fn=065>	命令表行号	GS ( k <fn=065>	0	待核完适用分支
+escPos	179	GS ( k <fn=066>	命令表行号	GS ( k <fn=066>	0	待核完适用分支
+escPos	180	GS ( k <fn=067>	命令表行号	GS ( k <fn=067>	0	待核完适用分支
+escPos	181	GS ( k <fn=068>	命令表行号	GS ( k <fn=068>	0	待核完适用分支
+escPos	182	GS ( k <fn=069>	命令表行号	GS ( k <fn=069>	0	待核完适用分支
+escPos	183	GS ( k <fn=070>	命令表行号	GS ( k <fn=070>	0	待核完适用分支
+escPos	184	GS ( k <fn=080>	命令表行号	GS ( k <fn=080>	0	待核完适用分支
+escPos	185	GS ( k <fn=081>	命令表行号	GS ( k <fn=081>	0	待核完适用分支
+escPos	186	GS ( k <fn=082>	命令表行号	GS ( k <fn=082>	0	待核完适用分支
+escPos	187	GS ( k <fn=165>	命令表行号	GS ( k <fn=165>	0	待核完适用分支
+escPos	188	GS ( k <fn=167>	命令表行号	GS ( k <fn=167>	0	待核完适用分支
+escPos	189	GS ( k <fn=169>	命令表行号	GS ( k <fn=169>	0	待核完适用分支
+escPos	190	GS ( k <fn=180>	命令表行号	GS ( k <fn=180>	0	待核完适用分支
+escPos	191	GS ( k <fn=181>	命令表行号	GS ( k <fn=181>	0	待核完适用分支
+escPos	192	GS ( k <fn=182>	命令表行号	GS ( k <fn=182>	0	待核完适用分支
+escPos	193	GS ( k <fn=265>	命令表行号	GS ( k <fn=265>	0	待核完适用分支
+escPos	194	GS ( k <fn=280>	命令表行号	GS ( k <fn=280>	0	待核完适用分支
+escPos	195	GS ( k <fn=281>	命令表行号	GS ( k <fn=281>	0	待核完适用分支
+escPos	196	GS ( k <fn=282>	命令表行号	GS ( k <fn=282>	0	待核完适用分支
+escPos	197	GS ( k <fn=367>	命令表行号	GS ( k <fn=367>	0	待核完适用分支
+escPos	198	GS ( k <fn=371>	命令表行号	GS ( k <fn=371>	0	待核完适用分支
+escPos	199	GS ( k <fn=380>	命令表行号	GS ( k <fn=380>	0	待核完适用分支
+escPos	200	GS ( k <fn=381>	命令表行号	GS ( k <fn=381>	0	待核完适用分支
+escPos	201	GS ( k <fn=382>	命令表行号	GS ( k <fn=382>	0	待核完适用分支
+escPos	202	GS ( k <fn=467>	命令表行号	GS ( k <fn=467>	0	待核完适用分支
+escPos	203	GS ( k <fn=471>	命令表行号	GS ( k <fn=471>	0	待核完适用分支
+escPos	204	GS ( k <fn=472>	命令表行号	GS ( k <fn=472>	0	待核完适用分支
+escPos	205	GS ( k <fn=480>	命令表行号	GS ( k <fn=480>	0	待核完适用分支
+escPos	206	GS ( k <fn=481>	命令表行号	GS ( k <fn=481>	0	待核完适用分支
+escPos	207	GS ( k <fn=482>	命令表行号	GS ( k <fn=482>	0	待核完适用分支
+escPos	208	GS ( k <fn=566>	命令表行号	GS ( k <fn=566>	0	待核完适用分支
+escPos	209	GS ( k <fn=567>	命令表行号	GS ( k <fn=567>	0	待核完适用分支
+escPos	210	GS ( k <fn=569>	命令表行号	GS ( k <fn=569>	0	待核完适用分支
+escPos	211	GS ( k <fn=580>	命令表行号	GS ( k <fn=580>	0	待核完适用分支
+escPos	212	GS ( k <fn=581>	命令表行号	GS ( k <fn=581>	0	待核完适用分支
+escPos	213	GS ( k <fn=582>	命令表行号	GS ( k <fn=582>	0	待核完适用分支
+escPos	214	GS ( k <fn=666>	命令表行号	GS ( k <fn=666>	0	待核完适用分支
+escPos	215	GS ( k <fn=667>	命令表行号	GS ( k <fn=667>	0	待核完适用分支
+escPos	216	GS ( k <fn=680>	命令表行号	GS ( k <fn=680>	0	待核完适用分支
+escPos	217	GS ( k <fn=681>	命令表行号	GS ( k <fn=681>	0	待核完适用分支
+escPos	218	GS ( k <fn=682>	命令表行号	GS ( k <fn=682>	0	待核完适用分支
+escPos	219	GS *	命令表行号	GS *	0	待核完适用分支
+escPos	220	GS /	命令表行号	GS /	0	待核完适用分支
+escPos	221	GS :	命令表行号	GS :	0	待核完适用分支
+escPos	222	GS B	命令表行号	GS B	0	待核完适用分支
+escPos	223	GS C 0	命令表行号	GS C 0	0	待核完适用分支
+escPos	224	GS C 1	命令表行号	GS C 1	0	待核完适用分支
+escPos	225	GS C 2	命令表行号	GS C 2	0	待核完适用分支
+escPos	226	GS C ;	命令表行号	GS C ;	0	待核完适用分支
+escPos	227	GS D	命令表行号	GS D <fn=67> / GS D <fn=83>	0	待核完适用分支
+escPos	228	GS D <fn=67>	命令表行号	GS D <fn=67>	0	待核完适用分支
+escPos	229	GS D <fn=83>	命令表行号	GS D <fn=83>	0	待核完适用分支
+escPos	230	GS H	命令表行号	GS H	258	待核完适用分支
+escPos	231	GS I	命令表行号	GS I	0	待核完适用分支
+escPos	232	GS L	命令表行号	GS L	0	待核完适用分支
+escPos	233	GS P	命令表行号	GS P	0	待核完适用分支
+escPos	234	GS Q 0	命令表行号	GS Q 0	0	待核完适用分支
+escPos	235	GS T	命令表行号	GS T	0	待核完适用分支
+escPos	236	GS V	命令表行号	GS V	0	待核完适用分支
+escPos	237	GS W	命令表行号	GS W	0	待核完适用分支
+escPos	238	GS \	命令表行号	GS \	0	待核完适用分支
+escPos	239	GS ^	命令表行号	GS ^	0	待核完适用分支
+escPos	240	GS a	命令表行号	GS a	0	待核完适用分支
+escPos	241	GS b	命令表行号	GS b	0	待核完适用分支
+escPos	242	GS c	命令表行号	GS c	0	待核完适用分支
+escPos	243	GS f	命令表行号	GS f	258	待核完适用分支
+escPos	244	GS g 0	命令表行号	GS g 0	0	待核完适用分支
+escPos	245	GS g 2	命令表行号	GS g 2	0	待核完适用分支
+escPos	246	GS h	命令表行号	GS h	258	待核完适用分支
+escPos	247	GS j	命令表行号	GS j	0	待核完适用分支
+escPos	248	GS k	命令表行号	GS k	0	待核完适用分支
+escPos	249	GS r	命令表行号	GS r	0	待核完适用分支
+escPos	250	GS v 0	命令表行号	GS v 0	0	待核完适用分支
+escPos	251	GS w	命令表行号	GS w	258	待核完适用分支
+escPos	252	GS z 0	命令表行号	GS z 0	0	待核完适用分支
+tspl	1	SIZE	手册页码	SIZE	0	待核完适用分支
+tspl	3	GAP	手册页码	GAP	0	待核完适用分支
+tspl	6	GAPDETECT	手册页码	GAPDETECT	0	待核完适用分支
+tspl	7	BLINEDETECT	手册页码	BLINEDETECT	0	待核完适用分支
+tspl	8	AUTODETECT	手册页码	AUTODETECT	0	待核完适用分支
+tspl	9	BLINE	手册页码	BLINE	0	待核完适用分支
+tspl	11	OFFSET	手册页码	OFFSET	0	待核完适用分支
+tspl	13	SPEED	手册页码	SPEED	0	待核完适用分支
+tspl	16	DENSITY	手册页码	DENSITY	0	待核完适用分支
+tspl	17	DIRECTION AND MIRROR IMAGE	手册页码	DIRECTION / DIRECTION <mirror>	0	待核完适用分支
+tspl	18	REFERENCE	手册页码	REFERENCE	0	待核完适用分支
+tspl	20	SHIFT	手册页码	SHIFT	0	待核完适用分支
+tspl	22	COUNTRY	手册页码	COUNTRY	0	待核完适用分支
+tspl	24	CODEPAGE	手册页码	CODEPAGE	0	待核完适用分支
+tspl	26	CLS	手册页码	CLS	0	待核完适用分支
+tspl	27	FEED	手册页码	FEED	0	待核完适用分支
+tspl	28	BACKFEED & BACKUP	手册页码	BACKFEED / BACKUP	0	待核完适用分支
+tspl	29	FORMFEED	手册页码	FORMFEED	0	待核完适用分支
+tspl	30	HOME	手册页码	HOME	0	待核完适用分支
+tspl	31	PRINT	手册页码	PRINT	0	待核完适用分支
+tspl	33	SOUND	手册页码	SOUND	0	待核完适用分支
+tspl	34	CUT	手册页码	CUT	0	待核完适用分支
+tspl	35	LIMITFEED	手册页码	LIMITFEED	0	待核完适用分支
+tspl	36	SELFTEST	手册页码	SELFTEST	0	待核完适用分支
+tspl	39	EOJ	手册页码	EOJ	0	待核完适用分支
+tspl	41	DELAY	手册页码	DELAY	0	待核完适用分支
+tspl	43	DISPLAY	手册页码	DISPLAY IMAGE / DISPLAY OFF / DISPLAY CLS / DISPLAY <colors> / DISPLAY <bar> / DISPLAY <frame> / DISPLAY <rounded> / DISPLAY <bmp> / DISPLAY <text> / DISPLAY <rotate> / DISPLAY <scale> / DISPLAY <scale-xy> / DISPLAY <align>	0	待核完适用分支
+tspl	45	INITIALPRINTER	手册页码	INITIALPRINTER	0	待核完适用分支
+tspl	46	MENU	手册页码	MENU	0	待核完适用分支
+tspl	49	VERTICAL	手册页码	VERTICAL	0	待核完适用分支
+tspl	50	EXPORT	手册页码	EXPORT FIRMWARE / EXPORT FIRMWARE <device> / EXPORT CONFIG / EXPORT CONFIG <device>	0	待核完适用分支
+tspl	52	BAR	手册页码	BAR	0	待核完适用分支
+tspl	54	BARCODE	手册页码	BARCODE	0	待核完适用分支
+tspl	65	TLC39	手册页码	TLC39	0	待核完适用分支
+tspl	67	BITMAP	手册页码	BITMAP	0	待核完适用分支
+tspl	70	BOX	手册页码	BOX	0	待核完适用分支
+tspl	72	CIRCLE	手册页码	CIRCLE	0	待核完适用分支
+tspl	73	ELLIPSE	手册页码	ELLIPSE	0	待核完适用分支
+tspl	74	CODABLOCK F MODE	手册页码	CODABLOCK	0	待核完适用分支
+tspl	76	DMATRIX	手册页码	DMATRIX	0	待核完适用分支
+tspl	80	ERASE	手册页码	ERASE	0	待核完适用分支
+tspl	81	MAXICODE	手册页码	MAXICODE	0	待核完适用分支
+tspl	83	PDF417	手册页码	PDF417	0	待核完适用分支
+tspl	88	AZTEC	手册页码	AZTEC	0	待核完适用分支
+tspl	90	MPDF417	手册页码	MPDF417	0	待核完适用分支
+tspl	92	PUTBMP	手册页码	PUTBMP	0	待核完适用分支
+tspl	94	PUTPCX	手册页码	PUTPCX	0	待核完适用分支
+tspl	95	PUTPNG	手册页码	PUTPNG	0	待核完适用分支
+tspl	96	QRCODE	手册页码	QRCODE	0	待核完适用分支
+tspl	103	RMQR	手册页码	RMQR	0	待核完适用分支
+tspl	106	RSS	手册页码	RSS	0	待核完适用分支
+tspl	112	REVERSE	手册页码	REVERSE	0	待核完适用分支
+tspl	113	DIAGONAL	手册页码	DIAGONAL	0	待核完适用分支
+tspl	114	TEXT	手册页码	TEXT	61	待核完适用分支
+tspl	118	BLOCK	手册页码	BLOCK	0	待核完适用分支
+tspl	122	<ESC>!?	手册页码	<ESC>!?	1	待核完适用分支
+tspl	123	<ESC>!C	手册页码	<ESC>!C	1	待核完适用分支
+tspl	124	<ESC>!D	手册页码	<ESC>!D	1	待核完适用分支
+tspl	125	<ESC>!O	手册页码	<ESC>!O	1	待核完适用分支
+tspl	126	<ESC>!P	手册页码	<ESC>!P	1	待核完适用分支
+tspl	127	<ESC>!Q	手册页码	<ESC>!Q	1	待核完适用分支
+tspl	128	<ESC>!R	手册页码	<ESC>!R	1	待核完适用分支
+tspl	129	<ESC>!S	手册页码	<ESC>!S	48	待核完适用分支
+tspl	133	<ESC>!F	手册页码	<ESC>!F	1	待核完适用分支
+tspl	134	<ESC>!.	手册页码	<ESC>!.	1	待核完适用分支
+tspl	135	~!@	手册页码	~!@	1	待核完适用分支
+tspl	136	~!A	手册页码	~!A	1	待核完适用分支
+tspl	137	~!C	手册页码	~!C	1	待核完适用分支
+tspl	138	~!D	手册页码	~!D	1	待核完适用分支
+tspl	139	~!E	手册页码	~!E	1	待核完适用分支
+tspl	140	~!F	手册页码	~!F	1	待核完适用分支
+tspl	141	~!I	手册页码	~!I	1	待核完适用分支
+tspl	142	~!T	手册页码	~!T	1	待核完适用分支
+tspl	143	<ESC> Y	手册页码	<ESC> Y	1	待核完适用分支
+tspl	144	<ESC> Z	手册页码	<ESC> Z	1	待核完适用分支
+tspl	145	~#	手册页码	~#	0	待核完适用分支
+tspl	146	!B	手册页码	!B	0	待核完适用分支
+tspl	147	!J	手册页码	!J	0	待核完适用分支
+tspl	148	!N	手册页码	!N	0	待核完适用分支
+tspl	149	DOWNLOAD	手册页码	DOWNLOAD	0	待核完适用分支
+tspl	152	EOP	手册页码	EOP	0	待核完适用分支
+tspl	153	FILES	手册页码	FILES	0	待核完适用分支
+tspl	154	KILL	手册页码	KILL	0	待核完适用分支
+tspl	156	MOVE	手册页码	MOVE	0	待核完适用分支
+tspl	157	RUN	手册页码	RUN	0	待核完适用分支
+tspl	159	ABS( )	手册页码	ABS( )	0	待核完适用分支
+tspl	160	ASC( )	手册页码	ASC( )	0	待核完适用分支
+tspl	161	CHR$( )	手册页码	CHR$( )	0	待核完适用分支
+tspl	162	XOR$( )	手册页码	XOR$( )	0	待核完适用分支
+tspl	163	END	手册页码	END	0	待核完适用分支
+tspl	165	EOF( )	手册页码	EOF( )	0	待核完适用分支
+tspl	167	OPEN	手册页码	OPEN	0	待核完适用分支
+tspl	169	CLOSE	手册页码	CLOSE	0	待核完适用分支
+tspl	170	WRITE	手册页码	WRITE	0	待核完适用分支
+tspl	171	READ	手册页码	READ	0	待核完适用分支
+tspl	173	SEEK	手册页码	SEEK	0	待核完适用分支
+tspl	175	LOF( )	手册页码	LOF( )	0	待核完适用分支
+tspl	177	LOC( )	手册页码	LOC( )	0	待核完适用分支
+tspl	179	FREAD$( )	手册页码	FREAD$( )	0	待核完适用分支
+tspl	181	PUT	手册页码	PUT	0	待核完适用分支
+tspl	183	GET	手册页码	GET	0	待核完适用分支
+tspl	185	COPY	手册页码	COPY	0	待核完适用分支
+tspl	187	FOR…NEXT LOOP	手册页码	FOR / NEXT	0	待核完适用分支
+tspl	189	WHILE…WEND	手册页码	WHILE / WEND	0	待核完适用分支
+tspl	191	DO…LOOP	手册页码	DO / DO WHILE / DO UNTIL / LOOP / LOOP WHILE / LOOP UNTIL	0	待核完适用分支
+tspl	195	IF…THEN…ELSE…ENDIF LOOP	手册页码	IF / ELSEIF / ELSE / ENDIF	0	待核完适用分支
+tspl	199	GOSUB…RETURN	手册页码	GOSUB / RETURN	0	待核完适用分支
+tspl	201	GOTO	手册页码	GOTO	0	待核完适用分支
+tspl	203	INP$( )	手册页码	INP$( )	0	待核完适用分支
+tspl	204	INP( )	手册页码	INP( )	0	待核完适用分支
+tspl	206	LOB( )	手册页码	LOB( )	0	待核完适用分支
+tspl	208	INPUT	手册页码	INPUT	0	待核完适用分支
+tspl	210	PREINPUT	手册页码	PREINPUT	0	待核完适用分支
+tspl	211	POSTINPUT	手册页码	POSTINPUT	0	待核完适用分支
+tspl	212	SET FILTER ON/OFF	手册页码	SET FILTER ON/OFF	0	待核完适用分支
+tspl	214	REM	手册页码	REM	0	待核完适用分支
+tspl	215	OUT	手册页码	OUT	0	待核完适用分支
+tspl	217	OUTR	手册页码	OUTR	0	待核完适用分支
+tspl	219	GETKEY( )	手册页码	GETKEY( )	0	待核完适用分支
+tspl	221	INT( )	手册页码	INT( )	0	待核完适用分支
+tspl	223	LEFT$( )	手册页码	LEFT$( )	0	待核完适用分支
+tspl	224	LEN( )	手册页码	LEN( )	0	待核完适用分支
+tspl	225	MID$( )	手册页码	MID$( )	0	待核完适用分支
+tspl	226	RIGHT$( )	手册页码	RIGHT$( )	0	待核完适用分支
+tspl	227	STR$( )	手册页码	STR$( )	0	待核完适用分支
+tspl	229	STRCOMP( )	手册页码	STRCOMP( )	0	待核完适用分支
+tspl	231	INSTR( )	手册页码	INSTR( )	0	待核完适用分支
+tspl	233	TRIM$( )	手册页码	TRIM$( )	0	待核完适用分支
+tspl	235	LTRIM$( )	手册页码	LTRIM$( )	0	待核完适用分支
+tspl	237	RTRIM$( )	手册页码	RTRIM$( )	0	待核完适用分支
+tspl	239	TEXTPIXEL( )	手册页码	TEXTPIXEL( )	0	待核完适用分支
+tspl	241	BARCODEPIXEL( )	手册页码	BARCODEPIXEL( )	0	待核完适用分支
+tspl	243	VAL( )	手册页码	VAL( )	0	待核完适用分支
+tspl	245	BEEP	手册页码	BEEP	0	待核完适用分支
+tspl	246	NOW$( )	手册页码	NOW$( )	0	待核完适用分支
+tspl	247	NOW	手册页码	NOW	0	待核完适用分支
+tspl	248	FORMAT$( )	手册页码	FORMAT$( )	0	待核完适用分支
+tspl	254	DATEADD()	手册页码	DATEADD()	0	待核完适用分支
+tspl	257	FSEARCH()	手册页码	FSEARCH()	0	待核完适用分支
+tspl	259	TOUCHPRESS()	手册页码	TOUCHPRESS()	0	待核完适用分支
+tspl	261	MULTIKEY()	手册页码	MULTIKEY()	0	待核完适用分支
+tspl	264	RECORDSET$ ( )	手册页码	RECORDSET$ ( )	0	待核完适用分支
+tspl	267	LABELRATIO	手册页码	LABELRATIO	0	待核完适用分支
+tspl	268	REPLACE$()	手册页码	REPLACE$()	0	待核完适用分支
+tspl	269	SET COUNTER	手册页码	SET COUNTER	244	待核完适用分支
+tspl	271	SET CUTTER	手册页码	SET CUTTER	0	待核完适用分支
+tspl	273	SET PARTIAL_CUTTER	手册页码	SET PARTIAL_CUTTER	0	待核完适用分支
+tspl	275	SET BACK	手册页码	SET BACK	0	待核完适用分支
+tspl	276	SET KEYN	手册页码	SET KEY0 / SET KEY0 PRINT / SET KEY0 INPUT / SET KEY1 / SET KEY1 PRINT / SET KEY1 INPUT / SET KEY2 / SET KEY2 PRINT / SET KEY2 INPUT / SET KEY3 / SET KEY3 PRINT / SET KEY3 INPUT / SET KEY4 / SET KEY4 PRINT / SET KEY4 INPUT / SET KEY5 / SET KEY5 PRINT / SET KEY5 INPUT / SET KEY6 / SET KEY6 PRINT / SET KEY6 INPUT	0	待核完适用分支
+tspl	279	SET LEDN	手册页码	SET LED1 / SET LED2 / SET LED3	0	待核完适用分支
+tspl	281	SET PEEL	手册页码	SET PEEL	0	待核完适用分支
+tspl	282	SET REWIND	手册页码	SET REWIND	0	待核完适用分支
+tspl	284	SET TEAR & SET STRIPER	手册页码	SET TEAR / SET STRIPER	0	待核完适用分支
+tspl	286	SET GAP	手册页码	SET GAP	0	待核完适用分支
+tspl	288	SET BLINE	手册页码	SET BLINE	0	待核完适用分支
+tspl	289	SET BLINE PRINTSIDE & SET BLINE BACKSIDE	手册页码	SET BLINE	0	待核完适用分支
+tspl	290	SET HEAD	手册页码	SET HEAD	0	待核完适用分支
+tspl	291	SET RIBBON	手册页码	SET RIBBON	0	待核完适用分支
+tspl	293	SET ENCODER	手册页码	SET ENCODER	0	待核完适用分支
+tspl	294	SET RIBBONEND	手册页码	SET RIBBONEND	0	待核完适用分支
+tspl	295	SET COM1	手册页码	SET COM1	0	待核完适用分支
+tspl	297	SET PRINTKEY	手册页码	SET PRINTKEY	0	待核完适用分支
+tspl	299	SET REPRINT	手册页码	SET REPRINT	0	待核完适用分支
+tspl	300	SET FEED_LEN	手册页码	SET FEED_LEN	0	待核完适用分支
+tspl	301	GETSENSOR()	手册页码	GETSENSOR()	0	待核完适用分支
+tspl	305	GETSETTING$()	手册页码	GETSETTING$()	0	待核完适用分支
+tspl	310	SET USBHOST	手册页码	SET USBHOST	0	待核完适用分支
+tspl	311	SET AUTORUN	手册页码	SET AUTORUN	0	待核完适用分支
+tspl	313	SET RESPONSE	手册页码	SET RESPONSE	0	待核完适用分支
+tspl	316	SET DAYLIGHT_SAVE	手册页码	SET DAYLIGHT_SAVE	0	待核完适用分支
+tspl	318	SET REGISTRATION	手册页码	SET REGISTRATION	0	待核完适用分支
+tspl	320	SET APPLICATOR	手册页码	SET APPLICATOR	0	待核完适用分支
+tspl	321	SET MENULOCK	手册页码	SET MENULOCK	0	待核完适用分支
+tspl	322	PEEL	手册页码	PEEL	0	待核完适用分支
+tspl	324	LED1, LED2, LED3	手册页码	LED1 / LED2 / LED3	0	待核完适用分支
+tspl	326	KEY1, KEY2, KEY3	手册页码	KEY1 / KEY2 / KEY3	0	待核完适用分支
+tspl	328	SET SENSOR_REF	手册页码	SET SENSOR_REF	0	待核完适用分支
+tspl	329	SET RIBBON_SAVER	手册页码	SET RIBBON_SAVER	0	待核完适用分支
+tspl	330	SET SBPLIMCMD	手册页码	SET SBPLIMCMD	0	待核完适用分支
+tspl	331	SET DPLIMCMD	手册页码	SET DPLIMCMD	0	待核完适用分支
+tspl	332	SET ZPLIMCMD	手册页码	SET ZPLIMCMD	0	待核完适用分支
+tspl	333	SET COVER	手册页码	SET COVER	0	待核完适用分支
+tspl	334	@LABEL	手册页码	@LABEL / @LABEL <quoted> / LABEL <read> / LABEL <read string>	0	待核完适用分支
+tspl	336	YEAR	手册页码	YEAR	0	待核完适用分支
+tspl	338	MONTH	手册页码	MONTH	0	待核完适用分支
+tspl	340	DATE	手册页码	DATE	0	待核完适用分支
+tspl	342	WEEK	手册页码	WEEK	0	待核完适用分支
+tspl	343	HOUR	手册页码	HOUR	0	待核完适用分支
+tspl	345	MINUTE	手册页码	MINUTE	0	待核完适用分支
+tspl	347	SECOND	手册页码	SECOND	0	待核完适用分支
+tspl	349	@YEAR	手册页码	@YEAR	0	待核完适用分支
+tspl	350	@MONTH	手册页码	@MONTH	0	待核完适用分支
+tspl	351	@DATE	手册页码	@DATE	0	待核完适用分支
+tspl	352	@DAY	手册页码	@DAY	0	待核完适用分支
+tspl	353	@HOUR	手册页码	@HOUR	0	待核完适用分支
+tspl	354	@MINUTE	手册页码	@MINUTE	0	待核完适用分支
+tspl	355	@SECOND	手册页码	@SECOND	0	待核完适用分支
+tspl	356	_MODEL$	手册页码	_MODEL$	0	待核完适用分支
+tspl	357	_SERIAL$	手册页码	_SERIAL$	0	待核完适用分支
+tspl	358	_VERSION$	手册页码	_VERSION$	0	待核完适用分支
+tspl	359	BT NAME	手册页码	BT NAME	0	待核完适用分支
+tspl	360	BT PINCODE	手册页码	BT PINCODE	0	待核完适用分支
+tspl	361	BT PAIRMODE	手册页码	BT PAIRMODE / BT PAIRMODE <unquoted>	0	待核完适用分支
+tspl	362	BT MODE	手册页码	BT MODE / BT MODE <wlan> / WLAN MODULE SAVECFG	0	待核完适用分支
+tspl	364	WLAN SSID	手册页码	WLAN SSID	0	待核完适用分支
+tspl	365	WLAN WPA	手册页码	WLAN WPA	0	待核完适用分支
+tspl	366	WLAN WEP	手册页码	WLAN WEP	0	待核完适用分支
+tspl	367	WLAN DHCP	手册页码	WLAN DHCP	0	待核完适用分支
+tspl	368	WLAN IP	手册页码	WLAN IP	0	待核完适用分支
+tspl	369	WLAN PORT	手册页码	WLAN PORT	0	待核完适用分支
+tspl	370	NET DHCP	手册页码	NET DHCP	0	待核完适用分支
+tspl	371	NET IP	手册页码	NET IP	0	待核完适用分支
+tspl	372	NET PORT	手册页码	NET PORT	0	待核完适用分支
+tspl	373	NET NAME	手册页码	NET NAME	0	待核完适用分支
+tspl	374	NET DNS	手册页码	NET DNS	0	待核完适用分支
+tspl	375	NET SNMP	手册页码	NET SNMP	0	待核完适用分支
+tspl	376	RFID ON/OFF	手册页码	RFID ON/OFF	0	待核完适用分支
+tspl	377	RFID ERROR	手册页码	RFID ERROR	0	待核完适用分支
+tspl	378	RFID RETRY	手册页码	RFID RETRY	0	待核完适用分支
+tspl	379	RFID RETRYERROR ON/OFF	手册页码	RFID RETRYERROR ON/OFF	0	待核完适用分支
+tspl	380	RFID POSITION	手册页码	RFID POSITION	0	待核完适用分支
+tspl	381	RFID POWER	手册页码	RFID POWER	0	待核完适用分支
+tspl	382	RFID COUNTRESET	手册页码	RFID COUNTRESET	0	待核完适用分支
+tspl	383	RFID READ/WRITE	手册页码	RFID READ <UHF> / RFID WRITE <UHF> / RFID WRITE <UHF variable>	0	待核完适用分支
+tspl	389	RFID RFLOCK	手册页码	RFID RFLOCK	0	待核完适用分支
+tspl	392	RFIDDETECT	手册页码	RFIDDETECT	0	待核完适用分支
+tspl	393	RFID ON/OFF	手册页码	RFID ON/OFF	0	待核完适用分支
+tspl	394	RFID ERROR	手册页码	RFID ERROR	0	待核完适用分支
+tspl	395	RFID POSITION	手册页码	RFID POSITION	0	待核完适用分支
+tspl	396	RFID READ/WRITE	手册页码	RFID READ <HF> / RFID WRITE <HF> / RFID WRITE <HF variable>	0	待核完适用分支
+tspl	398	NFC FEATURE	手册页码	NFC FEATURE	0	待核完适用分支
+tspl	399	NFC STATUS	手册页码	NFC STATUS	0	待核完适用分支
+tspl	400	NFC TIMEOUT	手册页码	NFC TIMEOUT	0	待核完适用分支
+tspl	401	NFC READ	手册页码	NFC READ	0	待核完适用分支
+tspl	402	NFC WRITE	手册页码	NFC WRITE	0	待核完适用分支
+tspl	403	NFC MODE	手册页码	NFC MODE	0	待核完适用分支
+tspl	404	SET PRINTQUALITY	手册页码	SET PRINTQUALITY	0	待核完适用分支
+tspl	405	SET STANDBYTIME	手册页码	SET STANDBYTIME	0	待核完适用分支
+tspl	406	SET SLEEPTIME	手册页码	SET SLEEPTIME	0	待核完适用分支
+tspl	407	SET GPO	手册页码	SET GPO	0	待核完适用分支
+tspl	409	SET GPI	手册页码	SET GPI	0	待核完适用分支
+tspl	412	GPM	手册页码	GPM	0	待核完适用分支
+cpcl	29	ABORT	PDF 页码	ABORT	0	待核完适用分支
+cpcl	29	AUTOCAL	PDF 页码	AUTOCAL	0	待核完适用分支
+cpcl	29	AUTO-PACE	PDF 页码	AUTO-PACE	0	待核完适用分支
+cpcl	29	BARCODE-TEXT	PDF 页码	BARCODE-TEXT	0	待核完适用分支
+cpcl	29	B	PDF 页码	B	0	待核完适用分支
+cpcl	29	BARCODE	PDF 页码	BARCODE	0	待核完适用分支
+cpcl	29	BAR-SENSE	PDF 页码	BAR-SENSE	1	待核完适用分支
+cpcl	29	BAT-INDICATOR	PDF 页码	BAT-INDICATOR	0	待核完适用分支
+cpcl	29	BAUD	PDF 页码	BAUD	0	待核完适用分支
+cpcl	29	BEEP	PDF 页码	BEEP	0	待核完适用分支
+cpcl	29	BI	PDF 页码	BI	0	待核完适用分支
+cpcl	29	BOX	PDF 页码	BOX	0	待核完适用分支
+cpcl	29	BT	PDF 页码	BT	0	待核完适用分支
+cpcl	29	CAPTURE	PDF 页码	CAPTURE	0	待核完适用分支
+cpcl	29	CC	PDF 页码	CC	0	待核完适用分支
+cpcl	29	CENTER	PDF 页码	CENTER	0	待核完适用分支
+cpcl	29	CG	PDF 页码	CG	0	待核完适用分支
+cpcl	29	CHAR-COUNT	PDF 页码	CHAR-COUNT	0	待核完适用分支
+cpcl	29	CHAR-SET	PDF 页码	CHAR-SET	0	待核完适用分支
+cpcl	29	CHECKSUM	PDF 页码	CHECKSUM	0	待核完适用分支
+cpcl	29	COMPRESSED-GRAPHICS	PDF 页码	COMPRESSED-GRAPHICS	0	待核完适用分支
+cpcl	29	CONCAT	PDF 页码	CONCAT	0	待核完适用分支
+cpcl	29	CONTRAST	PDF 页码	CONTRAST	0	待核完适用分支
+cpcl	29	COUNT	PDF 页码	COUNT	0	待核完适用分支
+cpcl	29	COUNTRY	PDF 页码	COUNTRY	0	待核完适用分支
+cpcl	29	DEL	PDF 页码	DEL	0	待核完适用分支
+cpcl	29	DELAYED-ACTIONS	PDF 页码	DELAYED-ACTIONS	0	待核完适用分支
+cpcl	29	DELETE	PDF 页码	DELETE	0	待核完适用分支
+cpcl	29	DIR	PDF 页码	DIR	0	待核完适用分支
+cpcl	29	DISPLAY	PDF 页码	DISPLAY / DISPLAY TEXT / DISPLAY T	0	待核完适用分支
+cpcl	29	DO	PDF 页码	DO	0	待核完适用分支
+cpcl	29	do	PDF 页码	do	0	待核完适用分支
+cpcl	29	DUMP	PDF 页码	DUMP / DUMP <session>	0	待核完适用分支
+cpcl	29	DUMP-IMAGE	PDF 页码	DUMP-IMAGE / DUMP-IMAGE <first row>	0	待核完适用分支
+cpcl	29	EG	PDF 页码	EG	0	待核完适用分支
+cpcl	29	END	PDF 页码	END	0	待核完适用分支
+cpcl	29	END (File Session Command)	PDF 页码	END (File Session Command)	0	待核完适用分支
+cpcl	30	EXPANDED-GRAPHICS	PDF 页码	EXPANDED-GRAPHICS	0	待核完适用分支
+cpcl	30	FEED	PDF 页码	FEED	0	待核完适用分支
+cpcl	30	FG	PDF 页码	FG	0	待核完适用分支
+cpcl	30	FILE	PDF 页码	FILE <crc16> / FILE <rename> / FILE <crc16 rename> / FILE <rename crc16>	0	待核完适用分支
+cpcl	30	FONT-GROUP	PDF 页码	FONT-GROUP	0	待核完适用分支
+cpcl	30	GAP-SENSE	PDF 页码	GAP-SENSE	1	待核完适用分支
+cpcl	30	GET-DATE	PDF 页码	GET-DATE	0	待核完适用分支
+cpcl	30	GET-TIME	PDF 页码	GET-TIME	0	待核完适用分支
+cpcl	30	FORM	PDF 页码	FORM	0	待核完适用分支
+cpcl	30	FORM (Utilities Command)	PDF 页码	FORM (Utilities Command)	0	待核完适用分支
+cpcl	30	GETVAR	PDF 页码	GETVAR	0	待核完适用分支
+cpcl	30	getvar	PDF 页码	getvar	0	待核完适用分支
+cpcl	30	IN-CENTIMETERS	PDF 页码	IN-CENTIMETERS	0	待核完适用分支
+cpcl	30	IL	PDF 页码	IL	0	待核完适用分支
+cpcl	30	IMAGE	PDF 页码	IMAGE	0	待核完适用分支
+cpcl	30	IN-DOTS	PDF 页码	IN-DOTS	0	待核完适用分支
+cpcl	30	IN-INCHES	PDF 页码	IN-INCHES	0	待核完适用分支
+cpcl	30	IN-MILLIMETERS	PDF 页码	IN-MILLIMETERS	0	待核完适用分支
+cpcl	30	INVERSE-LINE	PDF 页码	INVERSE-LINE	0	待核完适用分支
+cpcl	30	JOURNAL	PDF 页码	JOURNAL	0	待核完适用分支
+cpcl	30	L	PDF 页码	L	0	待核完适用分支
+cpcl	30	LABEL	PDF 页码	LABEL	0	待核完适用分支
+cpcl	30	LEFT	PDF 页码	LEFT	0	待核完适用分支
+cpcl	30	LINE	PDF 页码	LINE	0	待核完适用分支
+cpcl	30	LMARGIN	PDF 页码	LMARGIN	0	待核完适用分支
+cpcl	30	LP-LF-EQUALS-CRLF	PDF 页码	LP-LF-EQUALS-CRLF	0	待核完适用分支
+cpcl	30	LP-ORIENT	PDF 页码	LP-ORIENT	0	待核完适用分支
+cpcl	30	LT	PDF 页码	LT	0	待核完适用分支
+cpcl	30	MAX-LABEL-HEIGHT	PDF 页码	MAX-LABEL-HEIGHT	0	待核完适用分支
+cpcl	30	MCR	PDF 页码	MCR	0	待核完适用分支
+cpcl	30	MCR-CAN	PDF 页码	MCR-CAN	0	待核完适用分支
+cpcl	30	MCR-QUERY	PDF 页码	MCR-QUERY	0	待核完适用分支
+cpcl	30	ML	PDF 页码	ML	4	待核完适用分支
+cpcl	30	MOVE	PDF 页码	MOVE	0	待核完适用分支
+cpcl	30	MULTI	PDF 页码	MULTI	0	待核完适用分支
+cpcl	30	MULTILINE	PDF 页码	MULTILINE	4	待核完适用分支
+cpcl	30	NAME	PDF 页码	NAME	0	待核完适用分支
+cpcl	30	NO-PACE	PDF 页码	NO-PACE	0	待核完适用分支
+cpcl	30	OLB	PDF 页码	OLB	0	待核完适用分支
+cpcl	30	ON-FEED	PDF 页码	ON-FEED	0	待核完适用分支
+cpcl	30	ON-OUT-OF-PAPER	PDF 页码	ON-OUT-OF-PAPER	0	待核完适用分支
+cpcl	30	ON-INDEX-MARK-ERROR	PDF 页码	ON-INDEX-MARK-ERROR	0	待核完适用分支
+cpcl	30	ON-LOW-BATTERY	PDF 页码	ON-LOW-BATTERY	0	待核完适用分支
+cpcl	30	PA	PDF 页码	PA	0	待核完适用分支
+cpcl	31	PACE	PDF 页码	PACE	0	待核完适用分支
+cpcl	31	PAGE-WIDTH	PDF 页码	PAGE-WIDTH	0	待核完适用分支
+cpcl	31	PAPER-JAM	PDF 页码	PAPER-JAM	0	待核完适用分支
+cpcl	31	PATTERN	PDF 页码	PATTERN	0	待核完适用分支
+cpcl	31	PCX	PDF 页码	PCX	0	待核完适用分支
+cpcl	31	PCX180	PDF 页码	PCX180	0	待核完适用分支
+cpcl	31	PCX270	PDF 页码	PCX270	0	待核完适用分支
+cpcl	31	PCX90	PDF 页码	PCX90	0	待核完适用分支
+cpcl	31	PCXMAG	PDF 页码	PCXMAG	0	待核完适用分支
+cpcl	31	PERSIST	PDF 页码	PERSIST	0	待核完适用分支
+cpcl	31	PJ	PDF 页码	PJ	0	待核完适用分支
+cpcl	31	POSTFEED	PDF 页码	POSTFEED	0	待核完适用分支
+cpcl	31	PRINT (File Session Command)	PDF 页码	PRINT (File Session Command)	0	待核完适用分支
+cpcl	31	PW	PDF 页码	PW	0	待核完适用分支
+cpcl	31	RE-RUN	PDF 页码	RE-RUN	0	待核完适用分支
+cpcl	31	PREFEED	PDF 页码	PREFEED	0	待核完适用分支
+cpcl	31	PRESENT-AT	PDF 页码	PRESENT-AT	0	待核完适用分支
+cpcl	31	PRINT	PDF 页码	PRINT	0	待核完适用分支
+cpcl	31	R	PDF 页码	R	0	待核完适用分支
+cpcl	31	REVERSE-LINE	PDF 页码	REVERSE-LINE	0	待核完适用分支
+cpcl	31	REVERSE	PDF 页码	REVERSE	0	待核完适用分支
+cpcl	31	REVERSE (Utilities Command)	PDF 页码	REVERSE (Utilities Command)	0	待核完适用分支
+cpcl	31	RIGHT	PDF 页码	RIGHT	0	待核完适用分支
+cpcl	31	RL	PDF 页码	RL	0	待核完适用分支
+cpcl	31	ROTATE	PDF 页码	ROTATE	0	待核完适用分支
+cpcl	31	RX	PDF 页码	RX	0	待核完适用分支
+cpcl	31	RXY	PDF 页码	RXY	0	待核完适用分支
+cpcl	31	RY	PDF 页码	RY	0	待核完适用分支
+cpcl	31	SCALE-TEXT	PDF 页码	SCALE-TEXT	0	待核完适用分支
+cpcl	31	SCALE-TO-FIT	PDF 页码	SCALE-TO-FIT	0	待核完适用分支
+cpcl	31	SET	PDF 页码	SET	0	待核完适用分支
+cpcl	31	SETBOLD	PDF 页码	SETBOLD	0	待核完适用分支
+cpcl	31	SET-DATE	PDF 页码	SET-DATE	0	待核完适用分支
+cpcl	31	SET-VERSION	PDF 页码	SET-VERSION	0	待核完适用分支
+cpcl	31	SETFF	PDF 页码	SETFF	0	待核完适用分支
+cpcl	31	SETLF	PDF 页码	SETLF	0	待核完适用分支
+cpcl	31	SETLP	PDF 页码	SETLP	0	待核完适用分支
+cpcl	31	SETLP-BUFFER	PDF 页码	SETLP-BUFFER	0	待核完适用分支
+cpcl	31	SETLP-TIMEOUT	PDF 页码	SETLP-TIMEOUT	0	待核完适用分支
+cpcl	31	SETMAG	PDF 页码	SETMAG	0	待核完适用分支
+cpcl	31	SETSP	PDF 页码	SETSP	0	待核完适用分支
+cpcl	31	SET-TIME	PDF 页码	SET-TIME	0	待核完适用分支
+cpcl	31	SET-TOF	PDF 页码	SET-TOF	0	待核完适用分支
+cpcl	31	SETVAR	PDF 页码	SETVAR	0	待核完适用分支
+cpcl	32	setvar	PDF 页码	setvar	0	待核完适用分支
+cpcl	32	SPEED	PDF 页码	SPEED	0	待核完适用分支
+cpcl	32	ST	PDF 页码	ST	0	待核完适用分支
+cpcl	32	STF	PDF 页码	STF	0	待核完适用分支
+cpcl	32	T	PDF 页码	T	0	待核完适用分支
+cpcl	32	T180	PDF 页码	T180	0	待核完适用分支
+cpcl	32	T270	PDF 页码	T270	0	待核完适用分支
+cpcl	32	T90	PDF 页码	T90	0	待核完适用分支
+cpcl	32	TEMP-MOVE	PDF 页码	TEMP-MOVE	0	待核完适用分支
+cpcl	32	TEXT	PDF 页码	TEXT	0	待核完适用分支
+cpcl	32	TEXT180	PDF 页码	TEXT180	0	待核完适用分支
+cpcl	32	TEXT270	PDF 页码	TEXT270	0	待核完适用分支
+cpcl	32	TEXT90	PDF 页码	TEXT90	0	待核完适用分支
+cpcl	32	TIMEOUT	PDF 页码	TIMEOUT	0	待核完适用分支
+cpcl	32	TONE	PDF 页码	TONE	0	待核完适用分支
+cpcl	32	TURN	PDF 页码	TURN	0	待核完适用分支
+cpcl	32	TYPE	PDF 页码	TYPE	0	待核完适用分支
+cpcl	32	VB	PDF 页码	VB	0	待核完适用分支
+cpcl	32	VBARCODE	PDF 页码	VBARCODE	0	待核完适用分支
+cpcl	32	VBOX	PDF 页码	VBOX	0	待核完适用分支
+cpcl	32	VCG	PDF 页码	VCG	0	待核完适用分支
+cpcl	32	VCHECKSUM	PDF 页码	VCHECKSUM	0	待核完适用分支
+cpcl	32	VCOMPRESSED-GRAPHICS	PDF 页码	VCOMPRESSED-GRAPHICS	0	待核完适用分支
+cpcl	32	VCONCAT	PDF 页码	VCONCAT	0	待核完适用分支
+cpcl	32	VEG	PDF 页码	VEG	0	待核完适用分支
+cpcl	32	VERSION	PDF 页码	VERSION	0	待核完适用分支
+cpcl	32	VEXPANDED-GRAPHICS	PDF 页码	VEXPANDED-GRAPHICS	0	待核完适用分支
+cpcl	32	VSCALE-TEXT	PDF 页码	VSCALE-TEXT	0	待核完适用分支
+cpcl	32	VSCALE-TO-FIT	PDF 页码	VSCALE-TO-FIT	0	待核完适用分支
+cpcl	32	VST	PDF 页码	VST	0	待核完适用分支
+cpcl	32	VSTF	PDF 页码	VSTF	0	待核完适用分支
+cpcl	32	VT	PDF 页码	VT	0	待核完适用分支
+cpcl	32	VTEXT	PDF 页码	VTEXT	0	待核完适用分支
+cpcl	32	WAIT	PDF 页码	WAIT	0	待核完适用分支
+cpcl	32	X (Line Print)	PDF 页码	X (Line Print)	0	待核完适用分支
+cpcl	32	X	PDF 页码	X	0	待核完适用分支
+cpcl	32	XY	PDF 页码	XY	0	待核完适用分支
+cpcl	32	XY (Line Print)	PDF 页码	XY (Line Print)	0	待核完适用分支
+cpcl	32	Y	PDF 页码	Y	0	待核完适用分支
+cpcl	32	Y (Line Print)	PDF 页码	Y (Line Print)	0	待核完适用分支
+cpcl	33	<ESC>}	PDF 页码	<ESC>}R1 / <ESC>}W1	0	待核完适用分支
+cpcl	33	<ESC>g	PDF 页码	<ESC>g	0	待核完适用分支
+cpcl	33	<ESC>h	PDF 页码	<ESC>h	0	待核完适用分支
+cpcl	33	<ESC>I	PDF 页码	<ESC>I	0	待核完适用分支
+cpcl	33	<ESC>i	PDF 页码	<ESC>i	0	待核完适用分支
+cpcl	33	<ESC>JRU	PDF 页码	<ESC>JRU	0	待核完适用分支
+cpcl	33	<ESC>N	PDF 页码	<ESC>N	0	待核完适用分支
+cpcl	33	<ESC>p	PDF 页码	<ESC>p	0	待核完适用分支
+cpcl	33	<ESC>V	PDF 页码	<ESC>V	0	待核完适用分支
+cpcl	33	<ESC>v	PDF 页码	<ESC>v	0	待核完适用分支
+cpcl	38	!	PDF 页码	!	0	待核完适用分支
+cpcl	22	! U	PDF 页码	! U	0	待核完适用分支
+cpcl	22	! UTILITIES	PDF 页码	! UTILITIES	0	待核完适用分支
+cpcl	22	! U1	PDF 页码	! U1	0	待核完适用分支
+cpcl	23	! DEFINE-FORMAT	PDF 页码	! DEFINE-FORMAT	0	待核完适用分支
+cpcl	23	! DF	PDF 页码	! DF	0	待核完适用分支
+cpcl	23	! USE-FORMAT	PDF 页码	! USE-FORMAT / ! USE-FORMAT <fields>	0	待核完适用分支
+cpcl	23	! UF	PDF 页码	! UF / ! UF <fields>	0	待核完适用分支
+cpcl	24	! CISDF	PDF 页码	! CISDF	0	待核完适用分支
+cpcl	24	! CISDFCRC16	PDF 页码	! CISDFCRC16	0	待核完适用分支
+cpcl	24	! CISDFRCRC16	PDF 页码	! CISDFRCRC16	0	待核完适用分支
+cpcl	44	BARCODE AZTEC	PDF 页码	BARCODE AZTEC	0	待核完适用分支
+cpcl	51	BARCODE DATAMATRIX	PDF 页码	BARCODE DATAMATRIX	0	待核完适用分支
+cpcl	58	BARCODE RSS	PDF 页码	BARCODE RSS	0	待核完适用分支
+cpcl	69	BARCODE MAXICODE	PDF 页码	BARCODE MAXICODE	0	待核完适用分支
+cpcl	73	BARCODE PDF-417	PDF 页码	BARCODE PDF-417	0	待核完适用分支
+cpcl	73	VBARCODE PDF-417	PDF 页码	VBARCODE PDF-417	0	待核完适用分支
+cpcl	78	BARCODE QR	PDF 页码	BARCODE QR	0	待核完适用分支
+cpcl	78	VBARCODE QR	PDF 页码	VBARCODE QR	0	待核完适用分支
+cpcl	78	ENDQR	PDF 页码	ENDQR	0	待核完适用分支
+cpcl	44	VBARCODE AZTEC	PDF 页码	VBARCODE AZTEC	0	待核完适用分支
+cpcl	44	ENDQR	PDF 页码	ENDQR	0	待核完适用分支
+cpcl	51	VBARCODE DATAMATRIX	PDF 页码	VBARCODE DATAMATRIX	0	待核完适用分支
+cpcl	51	ENDDATAMATRIX	PDF 页码	ENDDATAMATRIX	0	待核完适用分支
+cpcl	58	VBARCODE RSS	PDF 页码	VBARCODE RSS	0	待核完适用分支
+cpcl	69	VBARCODE MAXICODE	PDF 页码	VBARCODE MAXICODE	0	待核完适用分支
+cpcl	69	ENDMAXICODE	PDF 页码	ENDMAXICODE	0	待核完适用分支
+cpcl	73	ENDPDF	PDF 页码	ENDPDF	0	待核完适用分支
+cpcl	40	BARCODE type 128	PDF 页码	BARCODE type 128	0	待核完适用分支
+cpcl	40	BARCODE type 128A	PDF 页码	BARCODE type 128A	0	待核完适用分支
+cpcl	40	BARCODE type 128B	PDF 页码	BARCODE type 128B	0	待核完适用分支
+cpcl	40	BARCODE type 128C	PDF 页码	BARCODE type 128C	0	待核完适用分支
+cpcl	40	BARCODE type 128E	PDF 页码	BARCODE type 128E	0	待核完适用分支
+cpcl	40	BARCODE type 39	PDF 页码	BARCODE type 39	0	待核完适用分支
+cpcl	40	BARCODE type 39C	PDF 页码	BARCODE type 39C	0	待核完适用分支
+cpcl	40	BARCODE type 93	PDF 页码	BARCODE type 93	0	待核完适用分支
+cpcl	40	BARCODE type CODABAR	PDF 页码	BARCODE type CODABAR	0	待核完适用分支
+cpcl	40	BARCODE type CODABAR16	PDF 页码	BARCODE type CODABAR16	0	待核完适用分支
+cpcl	40	BARCODE type EAN13	PDF 页码	BARCODE type EAN13	0	待核完适用分支
+cpcl	40	BARCODE type EAN132	PDF 页码	BARCODE type EAN132	0	待核完适用分支
+cpcl	41	BARCODE type EAN135	PDF 页码	BARCODE type EAN135	0	待核完适用分支
+cpcl	41	BARCODE type EAN8	PDF 页码	BARCODE type EAN8	0	待核完适用分支
+cpcl	41	BARCODE type EAN82	PDF 页码	BARCODE type EAN82	0	待核完适用分支
+cpcl	41	BARCODE type EAN85	PDF 页码	BARCODE type EAN85	0	待核完适用分支
+cpcl	41	BARCODE type F39	PDF 页码	BARCODE type F39	0	待核完适用分支
+cpcl	41	BARCODE type F39C	PDF 页码	BARCODE type F39C	0	待核完适用分支
+cpcl	41	BARCODE type FIM	PDF 页码	BARCODE type FIM	0	待核完适用分支
+cpcl	41	BARCODE type I2OF5	PDF 页码	BARCODE type I2OF5	0	待核完适用分支
+cpcl	41	BARCODE type I2OF5C	PDF 页码	BARCODE type I2OF5C	0	待核完适用分支
+cpcl	41	BARCODE type I2OF5G	PDF 页码	BARCODE type I2OF5G	0	待核完适用分支
+cpcl	41	BARCODE type INDUST2OF5	PDF 页码	BARCODE type INDUST2OF5	0	待核完适用分支
+cpcl	41	BARCODE type INDUST2OF5C	PDF 页码	BARCODE type INDUST2OF5C	0	待核完适用分支
+cpcl	41	BARCODE type MSI	PDF 页码	BARCODE type MSI	0	待核完适用分支
+cpcl	41	BARCODE type MSI10	PDF 页码	BARCODE type MSI10	0	待核完适用分支
+cpcl	41	BARCODE type MSI1010	PDF 页码	BARCODE type MSI1010	0	待核完适用分支
+cpcl	41	BARCODE type MSI1110	PDF 页码	BARCODE type MSI1110	0	待核完适用分支
+cpcl	41	BARCODE type NW7	PDF 页码	BARCODE type NW7	0	待核完适用分支
+cpcl	41	BARCODE type NW7HEX	PDF 页码	BARCODE type NW7HEX	0	待核完适用分支
+cpcl	41	BARCODE type PLESSEY	PDF 页码	BARCODE type PLESSEY	0	待核完适用分支
+cpcl	41	BARCODE type PLUS2	PDF 页码	BARCODE type PLUS2	0	待核完适用分支
+cpcl	41	BARCODE type PLUS5	PDF 页码	BARCODE type PLUS5	0	待核完适用分支
+cpcl	41	BARCODE type POSTNET	PDF 页码	BARCODE type POSTNET	0	待核完适用分支
+cpcl	41	BARCODE type UCCEAN128	PDF 页码	BARCODE type UCCEAN128	0	待核完适用分支
+cpcl	41	BARCODE type UCCEAN128E	PDF 页码	BARCODE type UCCEAN128E	0	待核完适用分支
+cpcl	41	BARCODE type UPCA	PDF 页码	BARCODE type UPCA	0	待核完适用分支
+cpcl	41	BARCODE type UPCA2	PDF 页码	BARCODE type UPCA2	0	待核完适用分支
+cpcl	41	BARCODE type UPCA5	PDF 页码	BARCODE type UPCA5	0	待核完适用分支
+cpcl	41	BARCODE type UPCE	PDF 页码	BARCODE type UPCE	0	待核完适用分支
+cpcl	41	BARCODE type UPCE2	PDF 页码	BARCODE type UPCE2	0	待核完适用分支
+cpcl	41	BARCODE type UPCE5	PDF 页码	BARCODE type UPCE5	0	待核完适用分支
+cpcl	125	ENDML	补充正文页码	ENDML	1	待核完适用分支
+cpcl	125	ENDMULTILINE	补充正文页码	ENDMULTILINE	1	待核完适用分支
+cpcl	183	<LF>	补充正文页码	<LF>	1	待核完适用分支
+cpcl	184	<CR>	补充正文页码	<CR>	1	待核完适用分支
+cpcl	237	<FF>	补充正文页码	<FF>	1	待核完适用分支
+cpcl	291	<BEL>	补充正文页码	<BEL>	1	待核完适用分支
+cpcl	292	<BS>	补充正文页码	<BS>	1	待核完适用分支
+zpl	3	^A	目录页码，正文第 60 页	^A	0	待核完适用分支
+zpl	3	^A@	目录页码，正文第 62 页	^A@	0	待核完适用分支
+zpl	3	^B0	目录页码，正文第 64 页	^B0	0	待核完适用分支
+zpl	3	^B1	目录页码，正文第 66 页	^B1	0	待核完适用分支
+zpl	3	^B2	目录页码，正文第 68 页	^B2	0	待核完适用分支
+zpl	3	^B3	目录页码，正文第 70 页	^B3	0	待核完适用分支
+zpl	3	^B4	目录页码，正文第 74 页	^B4	0	待核完适用分支
+zpl	3	^B5	目录页码，正文第 78 页	^B5	0	待核完适用分支
+zpl	3	^B7	目录页码，正文第 79 页	^B7	0	待核完适用分支
+zpl	4	^B8	目录页码，正文第 83 页	^B8	0	待核完适用分支
+zpl	4	^B9	目录页码，正文第 85 页	^B9	0	待核完适用分支
+zpl	4	^BA	目录页码，正文第 87 页	^BA / ^FD <Code 93>	0	待核完适用分支
+zpl	4	^BB	目录页码，正文第 90 页	^BB	0	待核完适用分支
+zpl	4	^BC	目录页码，正文第 94 页	^BC	3380	待核完适用分支
+zpl	4	^BD	目录页码，正文第 106 页	^BD	0	待核完适用分支
+zpl	4	^BE	目录页码，正文第 109 页	^BE	0	待核完适用分支
+zpl	4	^BF	目录页码，正文第 111 页	^BF	0	待核完适用分支
+zpl	4	^BI	目录页码，正文第 114 页	^BI	0	待核完适用分支
+zpl	4	^BJ	目录页码，正文第 116 页	^BJ	0	待核完适用分支
+zpl	4	^BK	目录页码，正文第 118 页	^BK	0	待核完适用分支
+zpl	4	^BL	目录页码，正文第 120 页	^BL	0	待核完适用分支
+zpl	4	^BM	目录页码，正文第 122 页	^BM	0	待核完适用分支
+zpl	4	^BO	目录页码，正文第 124 页	^BO	0	待核完适用分支
+zpl	4	^BP	目录页码，正文第 126 页	^BP	0	待核完适用分支
+zpl	4	^BQ	目录页码，正文第 128 页	^BQ	0	待核完适用分支
+zpl	4	^BR	目录页码，正文第 135 页	^BR	0	待核完适用分支
+zpl	4	^BS	目录页码，正文第 137 页	^BS	0	待核完适用分支
+zpl	4	^BT	目录页码，正文第 140 页	^BT	0	待核完适用分支
+zpl	4	^BU	目录页码，正文第 142 页	^BU	0	待核完适用分支
+zpl	4	^BX	目录页码，正文第 144 页	^BX	0	待核完适用分支
+zpl	4	^BY	目录页码，正文第 148 页	^BY	2	待核完适用分支
+zpl	4	^BZ	目录页码，正文第 150 页	^BZ	0	待核完适用分支
+zpl	4	^CC	目录页码，正文第 152 页	^CC	0	待核完适用分支
+zpl	4	~CC	目录页码，正文第 152 页	~CC	0	待核完适用分支
+zpl	4	^CD	目录页码，正文第 153 页	^CD	0	待核完适用分支
+zpl	4	~CD	目录页码，正文第 153 页	~CD	0	待核完适用分支
+zpl	4	^CF	目录页码，正文第 154 页	^CF	0	待核完适用分支
+zpl	4	^CI	目录页码，正文第 155 页	^CI	0	待核完适用分支
+zpl	4	^CM	目录页码，正文第 160 页	^CM	0	待核完适用分支
+zpl	4	^CN	目录页码，正文第 162 页	^CN	0	待核完适用分支
+zpl	4	^CO	目录页码，正文第 163 页	^CO	0	待核完适用分支
+zpl	4	^CP	目录页码，正文第 165 页	^CP	0	待核完适用分支
+zpl	4	^CT	目录页码，正文第 166 页	^CT	0	待核完适用分支
+zpl	4	~CT	目录页码，正文第 166 页	~CT	0	待核完适用分支
+zpl	4	^CV	目录页码，正文第 167 页	^CV	0	待核完适用分支
+zpl	4	^CW	目录页码，正文第 168 页	^CW	0	待核完适用分支
+zpl	5	~DB	目录页码，正文第 170 页	~DB	0	待核完适用分支
+zpl	5	~DE	目录页码，正文第 172 页	~DE	0	待核完适用分支
+zpl	5	^DF	目录页码，正文第 174 页	^DF	0	待核完适用分支
+zpl	5	~DG	目录页码，正文第 175 页	~DG	0	待核完适用分支
+zpl	5	~DN	目录页码，正文第 177 页	~DN	0	待核完适用分支
+zpl	5	~DS	目录页码，正文第 178 页	~DS	0	待核完适用分支
+zpl	5	~DT	目录页码，正文第 179 页	~DT	0	待核完适用分支
+zpl	5	~DU	目录页码，正文第 180 页	~DU	0	待核完适用分支
+zpl	5	~DY	目录页码，正文第 181 页	~DY	0	待核完适用分支
+zpl	5	~EG	目录页码，正文第 185 页	~EG	0	待核完适用分支
+zpl	5	^FB	目录页码，正文第 186 页	^FB	0	待核完适用分支
+zpl	5	^FC	目录页码，正文第 189 页	^FC	0	待核完适用分支
+zpl	5	^FD	目录页码，正文第 190 页	^FD	0	待核完适用分支
+zpl	5	^FE	目录页码，正文第 191 页	^FE	0	待核完适用分支
+zpl	5	^FH	目录页码，正文第 193 页	^FH	0	待核完适用分支
+zpl	5	^FL	目录页码，正文第 195 页	^FL	0	待核完适用分支
+zpl	5	^FM	目录页码，正文第 197 页	^FM	0	待核完适用分支
+zpl	5	^FN	目录页码，正文第 200 页	^FN	0	待核完适用分支
+zpl	5	^FO	目录页码，正文第 201 页	^FO	0	待核完适用分支
+zpl	5	^FP	目录页码，正文第 202 页	^FP	0	待核完适用分支
+zpl	5	^FR	目录页码，正文第 203 页	^FR	0	待核完适用分支
+zpl	5	^FS	目录页码，正文第 204 页	^FS	0	待核完适用分支
+zpl	5	^FT	目录页码，正文第 205 页	^FT	0	待核完适用分支
+zpl	5	^FV	目录页码，正文第 207 页	^FV	0	待核完适用分支
+zpl	5	^FW	目录页码，正文第 208 页	^FW	0	待核完适用分支
+zpl	5	^FX	目录页码，正文第 209 页	^FX	0	待核完适用分支
+zpl	5	^GB	目录页码，正文第 210 页	^GB	0	待核完适用分支
+zpl	5	^GC	目录页码，正文第 212 页	^GC	0	待核完适用分支
+zpl	5	^GD	目录页码，正文第 213 页	^GD	0	待核完适用分支
+zpl	5	^GE	目录页码，正文第 214 页	^GE	0	待核完适用分支
+zpl	5	^GF	目录页码，正文第 215 页	^GF	0	待核完适用分支
+zpl	5	^GS	目录页码，正文第 217 页	^GS	0	待核完适用分支
+zpl	5	~HB	目录页码，正文第 218 页	~HB	23	待核完适用分支
+zpl	5	~HD	目录页码，正文第 219 页	~HD	0	待核完适用分支
+zpl	6	^HF	目录页码，正文第 220 页	^HF	0	待核完适用分支
+zpl	6	^HG	目录页码，正文第 221 页	^HG	0	待核完适用分支
+zpl	6	^HH	目录页码，正文第 222 页	^HH	0	待核完适用分支
+zpl	6	~HI	目录页码，正文第 224 页	~HI	0	待核完适用分支
+zpl	6	~HM	目录页码，正文第 225 页	~HM	0	待核完适用分支
+zpl	6	~HQ	目录页码，正文第 226 页	~HQ	0	待核完适用分支
+zpl	6	~HS	目录页码，正文第 233 页	~HS	0	待核完适用分支
+zpl	6	^HT	目录页码，正文第 237 页	^HT	0	待核完适用分支
+zpl	6	~HU	目录页码，正文第 238 页	~HU	0	待核完适用分支
+zpl	6	^HV	目录页码，正文第 239 页	^HV	0	待核完适用分支
+zpl	6	^HW	目录页码，正文第 240 页	^HW	0	待核完适用分支
+zpl	6	^HY	目录页码，正文第 242 页	^HY	0	待核完适用分支
+zpl	6	^HZ	目录页码，正文第 243 页	^HZ	0	待核完适用分支
+zpl	6	^ID	目录页码，正文第 245 页	^ID	0	待核完适用分支
+zpl	6	^IL	目录页码，正文第 247 页	^IL	0	待核完适用分支
+zpl	6	^IM	目录页码，正文第 248 页	^IM	0	待核完适用分支
+zpl	6	^IS	目录页码，正文第 249 页	^IS	0	待核完适用分支
+zpl	6	~JA	目录页码，正文第 251 页	~JA	0	待核完适用分支
+zpl	6	^JB	目录页码，正文第 252 页	^JB	0	待核完适用分支
+zpl	6	~JB	目录页码，正文第 253 页	~JB	0	待核完适用分支
+zpl	6	~JC	目录页码，正文第 254 页	~JC	0	待核完适用分支
+zpl	6	~JD	目录页码，正文第 255 页	~JD	0	待核完适用分支
+zpl	6	~JE	目录页码，正文第 256 页	~JE	0	待核完适用分支
+zpl	6	~JF	目录页码，正文第 257 页	~JF	0	待核完适用分支
+zpl	6	~JG	目录页码，正文第 258 页	~JG	0	待核完适用分支
+zpl	6	^JH	目录页码，正文第 259 页	^JH	0	待核完适用分支
+zpl	6	^JI	目录页码，正文第 263 页	^JI	0	待核完适用分支
+zpl	6	~JI	目录页码，正文第 265 页	~JI	0	待核完适用分支
+zpl	6	^JJ	目录页码，正文第 266 页	^JJ	0	待核完适用分支
+zpl	6	~JL	目录页码，正文第 268 页	~JL	0	待核完适用分支
+zpl	6	^JM	目录页码，正文第 269 页	^JM	0	待核完适用分支
+zpl	6	~JN	目录页码，正文第 270 页	~JN	0	待核完适用分支
+zpl	6	~JO	目录页码，正文第 271 页	~JO	0	待核完适用分支
+zpl	6	~JP	目录页码，正文第 272 页	~JP	0	待核完适用分支
+zpl	7	~JQ	目录页码，正文第 273 页	~JQ	0	待核完适用分支
+zpl	7	~JR	目录页码，正文第 274 页	~JR	0	待核完适用分支
+zpl	7	^JS	目录页码，正文第 275 页	^JS	0	待核完适用分支
+zpl	7	~JS	目录页码，正文第 276 页	~JS	0	待核完适用分支
+zpl	7	^JT	目录页码，正文第 277 页	^JT	0	待核完适用分支
+zpl	7	^JU	目录页码，正文第 278 页	^JU	0	待核完适用分支
+zpl	7	^JW	目录页码，正文第 279 页	^JW	0	待核完适用分支
+zpl	7	~JX	目录页码，正文第 280 页	~JX	0	待核完适用分支
+zpl	7	^JZ	目录页码，正文第 281 页	^JZ	0	待核完适用分支
+zpl	7	~KB	目录页码，正文第 282 页	~KB	0	待核完适用分支
+zpl	7	^KD	目录页码，正文第 283 页	^KD	0	待核完适用分支
+zpl	7	^KL	目录页码，正文第 284 页	^KL	0	待核完适用分支
+zpl	7	^KN	目录页码，正文第 285 页	^KN	0	待核完适用分支
+zpl	7	^KP	目录页码，正文第 287 页	^KP	0	待核完适用分支
+zpl	7	^KV	目录页码，正文第 288 页	^KV	0	待核完适用分支
+zpl	7	^LF	目录页码，正文第 292 页	^LF	0	待核完适用分支
+zpl	7	^LH	目录页码，正文第 293 页	^LH	0	待核完适用分支
+zpl	7	^LL	目录页码，正文第 294 页	^LL	0	待核完适用分支
+zpl	7	^LR	目录页码，正文第 295 页	^LR	0	待核完适用分支
+zpl	7	^LS	目录页码，正文第 296 页	^LS	0	待核完适用分支
+zpl	7	^LT	目录页码，正文第 297 页	^LT	0	待核完适用分支
+zpl	7	^MA	目录页码，正文第 298 页	^MA	0	待核完适用分支
+zpl	7	^MC	目录页码，正文第 300 页	^MC	0	待核完适用分支
+zpl	7	^MD	目录页码，正文第 301 页	^MD	0	待核完适用分支
+zpl	7	^MF	目录页码，正文第 302 页	^MF	0	待核完适用分支
+zpl	7	^MI	目录页码，正文第 303 页	^MI	0	待核完适用分支
+zpl	7	^ML	目录页码，正文第 304 页	^ML	0	待核完适用分支
+zpl	7	^MM	目录页码，正文第 305 页	^MM	0	待核完适用分支
+zpl	7	^MN	目录页码，正文第 307 页	^MN	0	待核完适用分支
+zpl	7	^MP	目录页码，正文第 309 页	^MP	0	待核完适用分支
+zpl	7	^MT	目录页码，正文第 311 页	^MT	0	待核完适用分支
+zpl	7	^MU	目录页码，正文第 312 页	^MU	0	待核完适用分支
+zpl	7	^MW	目录页码，正文第 314 页	^MW	0	待核完适用分支
+zpl	7	^PA	目录页码，正文第 315 页	^PA	0	待核完适用分支
+zpl	8	^PF	目录页码，正文第 316 页	^PF	0	待核完适用分支
+zpl	8	^PH	目录页码，正文第 317 页	^PH	0	待核完适用分支
+zpl	8	~PH	目录页码，正文第 317 页	~PH	0	待核完适用分支
+zpl	8	~PL	目录页码，正文第 318 页	~PL	0	待核完适用分支
+zpl	8	^PM	目录页码，正文第 319 页	^PM	0	待核完适用分支
+zpl	8	~PM	目录页码，正文第 320 页	~PM	0	待核完适用分支
+zpl	8	^PN	目录页码，正文第 321 页	^PN	0	待核完适用分支
+zpl	8	^PO	目录页码，正文第 322 页	^PO	0	待核完适用分支
+zpl	8	^PP	目录页码，正文第 323 页	^PP	0	待核完适用分支
+zpl	8	~PP	目录页码，正文第 323 页	~PP	0	待核完适用分支
+zpl	8	^PQ	目录页码，正文第 324 页	^PQ	0	待核完适用分支
+zpl	8	~PR	目录页码，正文第 325 页	~PR	0	待核完适用分支
+zpl	8	^PR	目录页码，正文第 326 页	^PR	7227	待核完适用分支
+zpl	8	~PS	目录页码，正文第 328 页	~PS	0	待核完适用分支
+zpl	8	^PW	目录页码，正文第 329 页	^PW	0	待核完适用分支
+zpl	8	~RO	目录页码，正文第 330 页	~RO	0	待核完适用分支
+zpl	8	^SC	目录页码，正文第 332 页	^SC	0	待核完适用分支
+zpl	8	~SD	目录页码，正文第 333 页	~SD	0	待核完适用分支
+zpl	8	^SE	目录页码，正文第 334 页	^SE	0	待核完适用分支
+zpl	8	^SF	目录页码，正文第 335 页	^SF	0	待核完适用分支
+zpl	8	^SI	目录页码，正文第 338 页	^SI	0	待核完适用分支
+zpl	8	^SL	目录页码，正文第 339 页	^SL	0	待核完适用分支
+zpl	8	^SN	目录页码，正文第 341 页	^SN	0	待核完适用分支
+zpl	8	^SO	目录页码，正文第 343 页	^SO	0	待核完适用分支
+zpl	8	^SP	目录页码，正文第 344 页	^SP	0	待核完适用分支
+zpl	8	^SQ	目录页码，正文第 346 页	^SQ	0	待核完适用分支
+zpl	8	^SR	目录页码，正文第 348 页	^SR	0	待核完适用分支
+zpl	8	^SS	目录页码，正文第 349 页	^SS	0	待核完适用分支
+zpl	8	^ST	目录页码，正文第 351 页	^ST	0	待核完适用分支
+zpl	8	^SX	目录页码，正文第 352 页	^SX	0	待核完适用分支
+zpl	8	^SZ	目录页码，正文第 354 页	^SZ	0	待核完适用分支
+zpl	8	~TA	目录页码，正文第 355 页	~TA	0	待核完适用分支
+zpl	8	^TB	目录页码，正文第 356 页	^TB	0	待核完适用分支
+zpl	8	^TO	目录页码，正文第 357 页	^TO	0	待核完适用分支
+zpl	8	~WC	目录页码，正文第 359 页	~WC	0	待核完适用分支
+zpl	8	^WD	目录页码，正文第 361 页	^WD	0	待核完适用分支
+zpl	9	~WQ	目录页码，正文第 363 页	~WQ	0	待核完适用分支
+zpl	9	^XA	目录页码，正文第 370 页	^XA	0	待核完适用分支
+zpl	9	^XB	目录页码，正文第 371 页	^XB	0	待核完适用分支
+zpl	9	^XF	目录页码，正文第 372 页	^XF	0	待核完适用分支
+zpl	9	^XG	目录页码，正文第 373 页	^XG	0	待核完适用分支
+zpl	9	^XS	目录页码，正文第 374 页	^XS	0	待核完适用分支
+zpl	9	^XZ	目录页码，正文第 375 页	^XZ	0	待核完适用分支
+zpl	9	^ZZ	目录页码，正文第 376 页	^ZZ	0	待核完适用分支
+zpl	9	^KC	目录页码，正文第 378 页	^KC	0	待核完适用分支
+zpl	9	^NB	目录页码，正文第 379 页	^NB	0	待核完适用分支
+zpl	9	^NC	目录页码，正文第 380 页	^NC	0	待核完适用分支
+zpl	9	~NC	目录页码，正文第 381 页	~NC	0	待核完适用分支
+zpl	9	^ND	目录页码，正文第 382 页	^ND	0	待核完适用分支
+zpl	9	^NI	目录页码，正文第 384 页	^NI	0	待核完适用分支
+zpl	9	^NN	目录页码，正文第 385 页	^NN	0	待核完适用分支
+zpl	9	^NP	目录页码，正文第 386 页	^NP	0	待核完适用分支
+zpl	9	~NR	目录页码，正文第 387 页	~NR	0	待核完适用分支
+zpl	9	^NS	目录页码，正文第 388 页	^NS	0	待核完适用分支
+zpl	9	^NT	目录页码，正文第 390 页	^NT	0	待核完适用分支
+zpl	9	~NT	目录页码，正文第 391 页	~NT	0	待核完适用分支
+zpl	9	^NW	目录页码，正文第 392 页	^NW	0	待核完适用分支
+zpl	9	^WA	目录页码，正文第 393 页	^WA	0	待核完适用分支
+zpl	9	^WE	目录页码，正文第 394 页	^WE	0	待核完适用分支
+zpl	9	^WL	目录页码，正文第 396 页	^WL	0	待核完适用分支
+zpl	9	~WL	目录页码，正文第 397 页	~WL	0	待核完适用分支
+zpl	9	^WP	目录页码，正文第 399 页	^WP	0	待核完适用分支
+zpl	9	^WR	目录页码，正文第 400 页	^WR	0	待核完适用分支
+zpl	9	~WR	目录页码，正文第 401 页	~WR	0	待核完适用分支
+zpl	9	^WS	目录页码，正文第 402 页	^WS	0	待核完适用分支
+zpl	9	^WX	目录页码，正文第 404 页	^WX	0	待核完适用分支
+zpl	10	^HL	目录页码，正文第 413 页	^HL	0	待核完适用分支
+zpl	10	~HL	目录页码，正文第 413 页	~HL	0	待核完适用分支
+zpl	10	^HR	目录页码，正文第 415 页	^HR	0	待核完适用分支
+zpl	10	^RB	目录页码，正文第 424 页	^RB	0	待核完适用分支
+zpl	10	^RF	目录页码，正文第 426 页	^RF	0	待核完适用分支
+zpl	10	^RL	目录页码，正文第 431 页	^RL	0	待核完适用分支
+zpl	10	^RS	目录页码，正文第 434 页	^RS	0	待核完适用分支
+zpl	10	^RU	目录页码，正文第 439 页	^RU	0	待核完适用分支
+zpl	10	^RW	目录页码，正文第 441 页	^RW	0	待核完适用分支
+zpl	306	~JK	正文页码	~JK	1	待核完适用分支

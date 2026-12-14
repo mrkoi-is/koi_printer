@@ -13,6 +13,8 @@ extension KoiElementTransform on KoiPrintElement {
     ),
     final KoiQrCodeElement e => e.copyWith(data: transform(e.data)),
     final KoiBarcodeElement e => e.copyWith(data: transform(e.data)),
+    // Treat printer-side expressions as syntax, never as template data.
+    final KoiPositionedTextElement e when e.tsplDeviceExpression => e,
     final KoiPositionedTextElement e => e.copyWith(text: transform(e.text)),
     final KoiPositionedBarcodeElement e => e.copyWith(data: transform(e.data)),
     final KoiPositionedQrCodeElement e => e.copyWith(data: transform(e.data)),

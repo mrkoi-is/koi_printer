@@ -308,7 +308,8 @@ void main() {
   });
 
   test('ESC/POS validates Code 128 controls and expanded UPC-E forms', () {
-    for (final value in ['{XABC', 'AB{CD', '{B{{']) {
+    // Epson GS k m=73 uses {{ for one literal brace. A lone { is truncated.
+    for (final value in ['{XABC', 'AB{CD', '{B{']) {
       final rejected = const KoiEscPosRenderer().render(
         KoiTicketDocument(
           elements: [

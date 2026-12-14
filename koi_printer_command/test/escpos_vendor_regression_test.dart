@@ -10,6 +10,98 @@ const _renderer = KoiEscPosRenderer();
 const _qrPrefix = [0x1d, 0x28, 0x6b, 3, 0, 0x31];
 
 void main() {
+  test('FS q checks every image width, even with complete pixel data', () {
+    final forms = KoiNativeCommandCatalog.forProtocol(
+      KoiCommandProtocol.escPos,
+    );
+    final single = forms.singleWhere((item) => item.id == 'FS q <image>');
+    final batch = forms.singleWhere((item) => item.id == 'FS q');
+    final good = 'aa' * (1023 * 8);
+    final bad = 'aa' * (1024 * 8);
+    expect(single.encode(['1023', '1', good]), batch.encode(['ff030100$good']));
+    expect(() => single.encode(['1024', '1', bad]), throwsFormatException);
+    expect(
+      () => batch.encode(['ff030100${good}00040100$bad']),
+      throwsFormatException,
+    );
+  });
+
+  test('Function 113 column graphics use the three documented colors', () {
+    final forms = KoiNativeCommandCatalog.forProtocol(
+      KoiCommandProtocol.escPos,
+    );
+    for (final prefix in ['GS ( L', 'GS 8 L']) {
+      final command = forms.singleWhere(
+        (item) => item.id == '$prefix <fn=113>',
+      );
+      for (final c in [48, 49, 50, 51, 52, 255]) {
+        final args = ['1', '1', '$c', '1', '1', '80'];
+        if (c >= 49 && c <= 51) {
+          expect(command.encode(args).skip(prefix == 'GS ( L' ? 5 : 7), [
+            48,
+            113,
+            48,
+            1,
+            1,
+            c,
+            1,
+            0,
+            1,
+            0,
+            128,
+          ]);
+        } else {
+          expect(() => command.encode(args), throwsFormatException);
+        }
+      }
+    }
+  });
+
+  test('GS ( Q enforces line axes and strict rectangle bounds', () {
+    final forms = KoiNativeCommandCatalog.forProtocol(
+      KoiCommandProtocol.escPos,
+    );
+    final line = forms.singleWhere((item) => item.id == 'GS ( Q <fn=48>');
+    final box = forms.singleWhere((item) => item.id == 'GS ( Q <fn=49>');
+    for (final coords in ['10 20 270 125', '10 20 10 20']) {
+      expect(
+        () => line.encode([...coords.split(' '), '1', '1']),
+        throwsFormatException,
+      );
+    }
+    for (final coords in [
+      '10 20 9 21',
+      '10 20 11 19',
+      '10 20 10 21',
+      '10 20 11 20',
+    ]) {
+      expect(
+        () => box.encode([...coords.split(' '), '1', '1']),
+        throwsFormatException,
+      );
+    }
+    for (final coords in [
+      '10 20 10 5',
+      '10 5 10 20',
+      '20 5 10 5',
+      '10 5 20 5',
+    ]) {
+      final args = coords.split(' ');
+      expect(line.encode([...args, '1', '3']), [
+        29,
+        40,
+        81,
+        12,
+        0,
+        48,
+        for (final coord in args) ...[int.parse(coord), 0],
+        1,
+        3,
+        48,
+      ]);
+    }
+  });
+
   test('ESC/POS Code 39 accepts explicitly authored start and stop guards', () {
     const barcode = KoiBarcodeElement(data: 'ABC', type: KoiBarcodeType.code39);
     final baseline = KoiLayoutPlanner.barcodePatternDots(barcode);

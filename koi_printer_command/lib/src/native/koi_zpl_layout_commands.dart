@@ -1,14 +1,14 @@
 part of 'koi_native_commands.dart';
 
-const _zplHeight = KoiNativeArgument._integer('高度（点）', 0, 32000, '30');
-const _zplWidth = KoiNativeArgument._integer('宽度（点）', 0, 32000, '30');
-const _zplInk = KoiNativeArgument._choice('颜色', ['B', 'W'], 'B');
+const _zplHeight = KoiNativeArgument._optionalInteger('高度（点）', 0, 32000, '30');
+const _zplWidth = KoiNativeArgument._optionalInteger('宽度（点）', 0, 32000, '30');
+const _zplInk = KoiNativeArgument._choice('颜色', ['B', 'W', ''], 'B');
 const _zplAlign = KoiNativeArgument._choice('对齐', ['0', '1', '2', ''], '0');
 const _zplFieldX = KoiNativeArgument._zplLength('X', 0, 32000, '0');
 const _zplFieldY = KoiNativeArgument._zplLength('Y', 0, 32000, '0');
 const _zplUnits = KoiNativeArgument._choice(
   '单位',
-  ['D', 'I', 'M', ''],
+  ['D', 'I', 'M', 'd', 'i', 'm', ''],
   'D',
   _ArgumentWire.zplUnit,
 );
@@ -43,6 +43,21 @@ KoiNativeArgument _zplSelect(
 KoiNativeArgument _zplInteger(String label, int min, int max, int example) =>
     KoiNativeArgument._integer(label, min, max, example.toString());
 
+// An empty choice preserves a printer default, which can differ by model
+// or depend on the previous command in the active ZPL session.
+KoiNativeArgument _zplOptionalSelect(
+  String label,
+  List<String> values, [
+  String? example,
+]) => _zplSelect(label, [...values, ''], example);
+
+KoiNativeArgument _zplOptionalInteger(
+  String label,
+  int min,
+  int max,
+  int example,
+) => KoiNativeArgument._optionalInteger(label, min, max, example.toString());
+
 KoiNativeArgument _zplObject(String example) =>
     KoiNativeArgument._text('存储设备、文件名和扩展名', example, _ArgumentWire.text, 22);
 
@@ -54,6 +69,7 @@ KoiNativeCommand _zplForm(
   List<KoiNativeArgument> arguments = const [],
   bool device = false,
   _ReplyBuilder? reply,
+  bool Function(List<String>)? expectsReplyWhen,
   bool changesMeasurement = false,
   bool allowTrailingExample = false,
   void Function(List<String>)? validate,
@@ -67,6 +83,7 @@ KoiNativeCommand _zplForm(
   separator: separator,
   deviceOperation: device,
   reply: reply,
+  expectsReplyWhen: expectsReplyWhen,
   zplChangesMeasurement: changesMeasurement,
   validateValues: validate,
   encodeZplValues: encode,
@@ -121,15 +138,12 @@ Uint8List _encodeZplCodepageRemap(List<String> values, KoiZplSyntax syntax) {
 }
 
 void _validateZplClock(List<String> values) {
-  final month = values[0];
-  final day = values[1];
-  final year = values[2];
-  final parsed = DateTime.utc(
-    int.parse(year),
-    int.parse(month),
-    int.parse(day),
-  );
-  if (parsed.day != int.parse(day) || parsed.month != int.parse(month)) {
+  final month = int.tryParse(values[0]);
+  final day = int.tryParse(values[1]);
+  if (month == null || day == null) return;
+  // An omitted year belongs to the printer clock, so allow February 29.
+  final year = int.tryParse(values[2]) ?? 2000;
+  if (DateTime.utc(year, month, day).month != month) {
     throw const FormatException('日期无效');
   }
 }
@@ -140,7 +154,12 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '按掩码递增字段序列号',
     arguments: const [
       KoiNativeArgument._text('序列掩码', 'AAdd%d', _ArgumentWire.text, 3072),
-      KoiNativeArgument._text('增量（留空按默认值 1）', '1%1', _ArgumentWire.text, 3072),
+      KoiNativeArgument._text(
+        '增量（留空按默认值 1）',
+        '1%1',
+        _ArgumentWire.zplOptionalText,
+        3072,
+      ),
     ],
     validate: (values) {
       if (!_zplSerializationMask.hasMatch(values[0]) ||
@@ -156,15 +175,15 @@ final _zplLayoutCommands = <KoiNativeCommand>[
       const KoiNativeArgument._text(
         '取时方式（S、T 或 0–999 秒）',
         'S',
-        _ArgumentWire.text,
+        _ArgumentWire.zplOptionalText,
         3,
       ),
-      _zplSelect('打印语言编号', [
+      _zplOptionalSelect('打印语言编号', [
         for (var index = 1; index <= 18; index++) '$index',
       ]),
     ],
     validate: (values) {
-      if (!const ['S', 'T'].contains(values[0]) &&
+      if (!const ['', 'S', 'T'].contains(values[0]) &&
           !_zplBetween(values[0], 999)) {
         throw const FormatException('取时方式须为 S、T 或 0–999 秒');
       }
@@ -189,7 +208,11 @@ final _zplLayoutCommands = <KoiNativeCommand>[
       final rotation = values[1];
       final height = values[2];
       final width = values[3];
-      final fields = syntax._parameters(['$id$rotation', height, width]);
+      final fields = syntax._parameters([
+        '$id$rotation',
+        height,
+        width,
+      ], trimTrailingEmpty: true);
       return Uint8List.fromList(ascii.encode('${syntax._format}A$fields'));
     },
   ),
@@ -200,9 +223,16 @@ final _zplLayoutCommands = <KoiNativeCommand>[
       _zplOrientation,
       _zplHeight,
       _zplWidth,
-      _zplObject('E:FONT.TTF'),
+      const KoiNativeArgument._text(
+        '字体文件（留空沿用前一字体）',
+        'E:FONT.TTF',
+        _ArgumentWire.zplOptionalText,
+        22,
+      ),
     ],
-    validate: (values) => _validateZplObject(values.last),
+    validate: (values) {
+      if (values.last.isNotEmpty) _validateZplObject(values.last);
+    },
   ),
   _zplForm(
     '^CF',
@@ -263,20 +293,20 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '^FB',
     '设置自动换行的字段块',
     arguments: [
-      _zplInteger('行宽（点）', 0, 32000, 320),
-      _zplInteger('最大行数', 1, 9999, 2),
-      _zplInteger('行距增量（点）', -9999, 9999, 0),
-      _zplSelect('对齐', ['L', 'C', 'R', 'J']),
-      _zplInteger('第二行起的缩进（点）', 0, 9999, 0),
+      _zplOptionalInteger('行宽（点）', 0, 32000, 320),
+      _zplOptionalInteger('最大行数', 1, 9999, 2),
+      _zplOptionalInteger('行距增量（点）', -9999, 9999, 0),
+      _zplOptionalSelect('对齐', ['L', 'C', 'R', 'J']),
+      _zplOptionalInteger('第二行起的缩进（点）', 0, 9999, 0),
     ],
   ),
   _zplForm(
     '^FC',
     '设置字段中的实时时钟指示符',
     arguments: const [
-      KoiNativeArgument._text('主时钟指示符', '%', _ArgumentWire.text, 1),
-      KoiNativeArgument._text('副时钟指示符', '#', _ArgumentWire.text, 1),
-      KoiNativeArgument._text('第三时钟指示符', '&', _ArgumentWire.text, 1),
+      KoiNativeArgument._text('主时钟指示符', '%', _ArgumentWire.zplOptionalText, 1),
+      KoiNativeArgument._text('副时钟指示符', '#', _ArgumentWire.zplOptionalText, 1),
+      KoiNativeArgument._text('第三时钟指示符', '&', _ArgumentWire.zplOptionalText, 1),
     ],
     validate: (values) {
       final primary = values[0];
@@ -306,7 +336,12 @@ final _zplLayoutCommands = <KoiNativeCommand>[
       label,
       separator: '',
       arguments: [
-        KoiNativeArgument._text('指示符', defaultValue, _ArgumentWire.text, 1),
+        KoiNativeArgument._text(
+          '指示符',
+          defaultValue,
+          _ArgumentWire.zplOptionalText,
+          1,
+        ),
       ],
     ),
   _zplForm(
@@ -361,8 +396,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '^FP',
     '设置字段的书写方向和字距',
     arguments: [
-      _zplSelect('书写方向', ['H', 'V', 'R']),
-      _zplInteger('额外字距（点）', 0, 9999, 0),
+      _zplOptionalSelect('书写方向', ['H', 'V', 'R']),
+      _zplOptionalInteger('额外字距（点）', 0, 9999, 0),
     ],
   ),
   _zplForm(
@@ -437,8 +472,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '^GC',
     '绘制圆',
     arguments: [
-      _zplInteger('直径（点）', 3, 4095, 24),
-      _zplInteger('线条厚度（点）', 1, 4095, 2),
+      _zplOptionalInteger('直径（点）', 3, 4095, 24),
+      _zplOptionalInteger('线条厚度（点）', 1, 4095, 2),
       _zplInk,
     ],
   ),
@@ -446,20 +481,20 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '^GD',
     '绘制对角线',
     arguments: [
-      _zplInteger('外接框宽度（点）', 3, 32000, 100),
-      _zplInteger('外接框高度（点）', 3, 32000, 30),
-      _zplInteger('线条厚度（点）', 1, 32000, 2),
+      _zplOptionalInteger('外接框宽度（点）', 3, 32000, 100),
+      _zplOptionalInteger('外接框高度（点）', 3, 32000, 30),
+      _zplOptionalInteger('线条厚度（点）', 1, 32000, 2),
       _zplInk,
-      _zplSelect('倾斜方向', ['R', '/', 'L', r'\']),
+      _zplOptionalSelect('倾斜方向', ['R', '/', 'L', r'\']),
     ],
   ),
   _zplForm(
     '^GE',
     '绘制椭圆',
     arguments: [
-      _zplInteger('宽度（点）', 3, 4095, 48),
-      _zplInteger('高度（点）', 3, 4095, 24),
-      _zplInteger('线条厚度（点）', 1, 4095, 2),
+      _zplOptionalInteger('宽度（点）', 3, 4095, 48),
+      _zplOptionalInteger('高度（点）', 3, 4095, 24),
+      _zplOptionalInteger('线条厚度（点）', 1, 4095, 2),
       _zplInk,
     ],
   ),
@@ -483,8 +518,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '设置宽度和高度固定的文字块',
     arguments: [
       _zplOrientation,
-      _zplInteger('宽度（点）', 1, 32000, 320),
-      _zplInteger('高度（点）', 1, 32000, 100),
+      _zplOptionalInteger('宽度（点）', 1, 32000, 320),
+      _zplOptionalInteger('高度（点）', 1, 32000, 100),
     ],
   ),
   _zplForm(
@@ -515,10 +550,10 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '^PA',
     '设置双向文字、字形整形和 OpenType',
     arguments: [
-      _zplSelect('字体默认字形', _zplBit),
-      _zplSelect('双向布局', _zplBit),
-      _zplSelect('字符整形', _zplBit),
-      _zplSelect('OpenType 布局', _zplBit),
+      _zplOptionalSelect('字体默认字形', _zplBit),
+      _zplOptionalSelect('双向布局', _zplBit),
+      _zplOptionalSelect('字符整形', _zplBit),
+      _zplOptionalSelect('OpenType 布局', _zplBit),
     ],
   ),
   _zplForm(
@@ -531,8 +566,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
         _ArgumentWire.zplField,
         3072,
       ),
-      _zplInteger('增量', -999999999999, 999999999999, 1),
-      _zplSelect('保留前导零', _zplYesNo),
+      _zplOptionalInteger('增量', -999999999999, 999999999999, 1),
+      _zplOptionalSelect('保留前导零', _zplYesNo),
     ],
     wire: '^FH_^SN',
     validate: (values) {
@@ -551,7 +586,7 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     arguments: [
       _zplSelect('时钟编号', ['2', '3']),
       for (final field in const ['月', '日', '年', '小时', '分钟', '秒'])
-        _zplInteger('$field 偏移', -32000, 32000, 0),
+        _zplOptionalInteger('$field 偏移', -32000, 32000, 0),
     ],
   ),
   _zplForm(
@@ -559,20 +594,23 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '设置设备实时时钟',
     device: true,
     arguments: [
-      _zplInteger('月', 1, 12, 1),
-      _zplInteger('日', 1, 31, 1),
-      _zplInteger('年', 1998, 2097, 2026),
-      _zplInteger('时', 0, 23, 12),
-      _zplInteger('分', 0, 59, 0),
-      _zplInteger('秒', 0, 59, 0),
-      _zplSelect('时制', ['M', 'A', 'P']),
+      _zplOptionalInteger('月', 1, 12, 1),
+      _zplOptionalInteger('日', 1, 31, 1),
+      _zplOptionalInteger('年', 1998, 2097, 2026),
+      _zplOptionalInteger('时', 0, 23, 12),
+      _zplOptionalInteger('分', 0, 59, 0),
+      _zplOptionalInteger('秒', 0, 59, 0),
+      _zplOptionalSelect('时制', ['M', 'A', 'P']),
     ],
     validate: _validateZplClock,
     encode: (values, syntax) {
       final fields = syntax._parameters([
         for (final (index, value) in values.indexed)
-          if (index != 2 && index < 6) value.padLeft(2, '0') else value,
-      ]);
+          if (value.isNotEmpty && index != 2 && index < 6)
+            value.padLeft(2, '0')
+          else
+            value,
+      ], trimTrailingEmpty: true);
       return Uint8List.fromList(ascii.encode('${syntax._format}ST$fields'));
     },
   ),
@@ -581,8 +619,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '设置动态长度和阈值校准',
     device: true,
     arguments: [
-      _zplSelect('动态长度', _zplYesNo, 'Y'),
-      _zplSelect('动态阈值', _zplYesNo, 'Y'),
+      _zplOptionalSelect('动态长度', _zplYesNo, 'Y'),
+      _zplOptionalSelect('动态阈值', _zplYesNo, 'Y'),
     ],
   ),
   for (final (id, label, suffix, device, reply, maxName) in const [
@@ -621,7 +659,7 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     device: true,
     arguments: [
       _zplObject('R:IMAGE.GRF'),
-      _zplSelect('保存后打印', _zplYesNo),
+      _zplOptionalSelect('保存后打印', _zplYesNo),
     ],
     validate: (values) =>
         _validateZplObject(values.first, extensions: ['GRF', 'PNG']),
@@ -631,8 +669,8 @@ final _zplLayoutCommands = <KoiNativeCommand>[
     '调用并缩放已存图像',
     arguments: [
       _zplObject('R:IMAGE.GRF'),
-      _zplInteger('横向倍数', 1, 10, 1),
-      _zplInteger('纵向倍数', 1, 10, 1),
+      _zplOptionalInteger('横向倍数', 1, 10, 1),
+      _zplOptionalInteger('纵向倍数', 1, 10, 1),
     ],
     validate: (values) => _validateZplObject(values.first, extensions: ['GRF']),
   ),

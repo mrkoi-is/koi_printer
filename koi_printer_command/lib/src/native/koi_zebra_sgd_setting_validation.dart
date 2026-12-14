@@ -238,6 +238,26 @@ bool _sgdIsIp(String value) => _sgdIsIpv4(value) || _sgdIsIpv6(value);
 bool _sgdIsNetworkHost(String value) =>
     _sgdIsIp(value) || !_sgdNumericHost.hasMatch(value) && _sgdIsDnsName(value);
 
+// P1134473-11EN, p. 903: the omitted MQTT port defaults to 8883.
+// Uri.port itself is zero for an unknown scheme without a port.
+bool _sgdIsMqttAddress(String value) {
+  if (_sgdUriSpace.hasMatch(value) || value.contains(r'\')) return false;
+  final uri = Uri.tryParse(value);
+  if (uri == null ||
+      uri.scheme != 'mqtts' ||
+      !uri.hasAuthority ||
+      uri.hasFragment ||
+      uri.hasQuery ||
+      uri.userInfo.isNotEmpty ||
+      !_sgdIsNetworkHost(uri.host)) {
+    return false;
+  }
+  final authority = value.substring('mqtts://'.length).split('/').first;
+  return !authority.contains('@') &&
+      !RegExp(r':0*$').hasMatch(authority) &&
+      (!uri.hasPort || uri.port >= 1 && uri.port <= 65535);
+}
+
 bool _sgdIsIpv6Network(String value) {
   final fields = value.split('/');
   if (fields.length > 2 || !_sgdIsIpv6(fields.first)) return false;

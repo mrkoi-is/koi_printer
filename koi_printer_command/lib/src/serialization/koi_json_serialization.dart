@@ -518,6 +518,14 @@ Map<String, dynamic> _labelSetupToJson(KoiLabelSetupElement e) => {
   if (e.direction != KoiLabelDirection.backward) 'direction': e.direction.name,
   if (e.paperType != KoiLabelPaperType.gap) 'paperType': e.paperType.name,
   if (e.blackMarkMm != 0) 'blackMarkMm': e.blackMarkMm,
+  if (e.zplPrintSpeed?.isNotEmpty == true) 'zplPrintSpeed': e.zplPrintSpeed,
+  if (e.zplSlewSpeed?.isNotEmpty == true) 'zplSlewSpeed': e.zplSlewSpeed,
+  if (e.zplBackfeedSpeed?.isNotEmpty == true)
+    'zplBackfeedSpeed': e.zplBackfeedSpeed,
+  if (e.zplBarcodeHeight != null) 'zplBarcodeHeight': e.zplBarcodeHeight,
+  if (e.cpclSensor != null) 'cpclSensor': e.cpclSensor!.name,
+  if (e.cpclSensorThreshold != null)
+    'cpclSensorThreshold': e.cpclSensorThreshold,
 };
 
 KoiLabelSetupElement _labelSetupFromJson(Map<String, dynamic> j) =>
@@ -542,6 +550,14 @@ KoiLabelSetupElement _labelSetupFromJson(Map<String, dynamic> j) =>
         KoiLabelPaperType.gap,
       ),
       blackMarkMm: j['blackMarkMm'] as int? ?? 0,
+      zplPrintSpeed: j['zplPrintSpeed'] as String?,
+      zplSlewSpeed: j['zplSlewSpeed'] as String?,
+      zplBackfeedSpeed: j['zplBackfeedSpeed'] as String?,
+      zplBarcodeHeight: j['zplBarcodeHeight'] as int?,
+      cpclSensor: j['cpclSensor'] == null
+          ? null
+          : KoiCpclSensor.values.byName(j['cpclSensor'] as String),
+      cpclSensorThreshold: j['cpclSensorThreshold'] as int?,
     );
 
 // ── Positioned Text ──
@@ -550,6 +566,8 @@ Map<String, dynamic> _positionedTextToJson(KoiPositionedTextElement e) => {
   'x': e.x,
   'y': e.y,
   'text': e.text,
+  if (e.tsplDeviceExpression) 'tsplDeviceExpression': true,
+  if (e.tsplAlignment != null) 'tsplAlignment': e.tsplAlignment,
   if (e.fontSize != 24) 'fontSize': e.fontSize,
   if (e.font != 'TSS24.BF2') 'font': e.font,
   if (e.rotation != 0) 'rotation': e.rotation,
@@ -563,6 +581,8 @@ KoiPositionedTextElement _positionedTextFromJson(Map<String, dynamic> j) =>
       x: j['x'] as int,
       y: j['y'] as int,
       text: j['text'] as String,
+      tsplDeviceExpression: j['tsplDeviceExpression'] as bool? ?? false,
+      tsplAlignment: j['tsplAlignment'] as int?,
       fontSize: j['fontSize'] as int? ?? 24,
       font: j['font'] as String? ?? 'TSS24.BF2',
       rotation: j['rotation'] as int? ?? 0,
@@ -579,6 +599,7 @@ Map<String, dynamic> _positionedBarcodeToJson(KoiPositionedBarcodeElement e) =>
       'y': e.y,
       'data': e.data,
       if (e.height != 60) 'height': e.height,
+      if (e.inheritZplHeight) 'inheritZplHeight': true,
       if (e.type != '128') 'barcodeType': e.type,
       if (e.readable != 1) 'readable': e.readable,
       if (e.rotation != 0) 'rotation': e.rotation,
@@ -593,6 +614,7 @@ KoiPositionedBarcodeElement _positionedBarcodeFromJson(
   y: j['y'] as int,
   data: j['data'] as String,
   height: j['height'] as int? ?? 60,
+  inheritZplHeight: j['inheritZplHeight'] as bool? ?? false,
   type: j['barcodeType'] as String? ?? '128',
   readable: j['readable'] as int? ?? 1,
   rotation: j['rotation'] as int? ?? 0,

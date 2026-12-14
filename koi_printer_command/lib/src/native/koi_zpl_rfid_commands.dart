@@ -5,13 +5,13 @@ const _zplRfidLockModes = ['', 'U', 'L', 'O', 'P'];
 const _zplRfidStartBlock = KoiNativeArgument._text(
   '起始块（留空使用打印机默认值）',
   '',
-  _ArgumentWire.text,
+  _ArgumentWire.zplOptionalText,
   5,
 );
 const _zplRfidLength = KoiNativeArgument._text(
   '数据字节数（可留空）',
   '',
-  _ArgumentWire.text,
+  _ArgumentWire.zplOptionalText,
   5,
 );
 const _zplRfidAccessPassword = KoiNativeArgument._hex(
@@ -22,7 +22,7 @@ const _zplRfidAccessPassword = KoiNativeArgument._hex(
 const _zplRfidSerialPrefix = KoiNativeArgument._text(
   '二进制序列号前缀（可留空）',
   '',
-  _ArgumentWire.text,
+  _ArgumentWire.zplOptionalText,
   38,
 );
 final _zplRfidBinary = RegExp(r'^[01]*$');
@@ -260,15 +260,30 @@ final _zplRfidCommands = <KoiNativeCommand>[
     device: true,
     reply: (fields) => KoiZplCalibrationReply(fields[0], fields[1]),
     arguments: [
-      const KoiNativeArgument._text('结果开头', 'start', _ArgumentWire.text, 64),
-      const KoiNativeArgument._text('结果结尾', 'end', _ArgumentWire.text, 64),
+      const KoiNativeArgument._text(
+        '结果开头',
+        'start',
+        _ArgumentWire.zplOptionalText,
+        64,
+      ),
+      const KoiNativeArgument._text(
+        '结果结尾',
+        'end',
+        _ArgumentWire.zplOptionalText,
+        64,
+      ),
       const KoiNativeArgument._text(
         '起点（F0–F999 或 B0–B30）',
         'B20',
-        _ArgumentWire.text,
+        _ArgumentWire.zplOptionalText,
         4,
       ),
-      const KoiNativeArgument._text('终点（A 为自动结束）', 'A', _ArgumentWire.text, 4),
+      const KoiNativeArgument._text(
+        '终点（A 为自动结束）',
+        'A',
+        _ArgumentWire.zplOptionalText,
+        4,
+      ),
       _zplSelect('扫描方式', ['A', 'M', '']),
       const KoiNativeArgument._optionalInteger('起始功率', 0, 30, '0'),
       const KoiNativeArgument._optionalInteger('结束功率', 0, 30, '30'),
@@ -286,7 +301,7 @@ final _zplRfidCommands = <KoiNativeCommand>[
       const KoiNativeArgument._text(
         '分区位数（逗号分隔）',
         '10,26,60',
-        _ArgumentWire.text,
+        _ArgumentWire.zplOptionalText,
         63,
       ),
     ],
@@ -400,7 +415,7 @@ final _zplRfidCommands = <KoiNativeCommand>[
       const KoiNativeArgument._text(
         '走纸位置（点数、F/B 毫米或 up/down）',
         'F0',
-        _ArgumentWire.text,
+        _ArgumentWire.zplOptionalText,
         5,
       ),
       const KoiNativeArgument._optionalInteger('报废标记长度（点）', 0, 32000, '100'),
@@ -409,7 +424,7 @@ final _zplRfidCommands = <KoiNativeCommand>[
       _zplSelect('输出信号', ['S', 'D', '']),
       _zplSelect(
         '报废标记速度（留空使用默认值）',
-        ['', '1', ..._zplDpiSpeeds],
+        ['', ...koiZplPrintSpeeds],
       ),
     ],
     encode: (values, syntax) {
@@ -434,7 +449,12 @@ final _zplRfidCommands = <KoiNativeCommand>[
     device: true,
     arguments: const [
       _zplRfidSerialPrefix,
-      KoiNativeArgument._text('代入字符（可留空）', '', _ArgumentWire.text, 1),
+      KoiNativeArgument._text(
+        '代入字符（可留空）',
+        '',
+        _ArgumentWire.zplOptionalText,
+        1,
+      ),
     ],
     encode: (values, syntax) {
       if (!_zplRfidBinary.hasMatch(values.first)) {

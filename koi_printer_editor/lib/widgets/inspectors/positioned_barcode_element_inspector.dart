@@ -107,12 +107,27 @@ class PositionedBarcodeElementInspector
           ),
           const SizedBox(height: 16),
 
-          _buildNumberField(
-            label: '高度 (点数)',
-            value: element.height,
-            onChanged: (v) =>
-                update(context, elementId, element.copyWith(height: v)),
-          ),
+          if (protocol == KoiCommandProtocol.zpl)
+            Material(
+              type: MaterialType.transparency,
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: const Text('继承标签默认条码高度'),
+                value: element.inheritZplHeight,
+                onChanged: (enabled) => update(
+                  context,
+                  elementId,
+                  element.copyWith(inheritZplHeight: enabled),
+                ),
+              ),
+            ),
+          if (protocol != KoiCommandProtocol.zpl || !element.inheritZplHeight)
+            _buildNumberField(
+              label: '高度 (点数)',
+              value: element.height,
+              onChanged: (v) =>
+                  update(context, elementId, element.copyWith(height: v)),
+            ),
           const SizedBox(height: 8),
           DropdownButtonFormField<int>(
             key: ValueKey((protocol, element.rotation)),

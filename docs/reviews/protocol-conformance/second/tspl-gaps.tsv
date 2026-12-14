@@ -1,0 +1,338 @@
+protocol	locator	form	参数数	3302版成功	3302版拒绝	3924版成功	3924版拒绝	修复前错误接受输入数	代表证据ID	独立期望	原生与程序实测	分类	未验分支或限制
+tspl	143	<ESC> Y	0	1	0	1	0	0	tspl/<ESC> Y/9c6329b86fd22a941057	固定字节 1b59	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	144	<ESC> Z	0	1	0	1	0	0	tspl/<ESC> Z/32583dede8e6289ab378	固定字节 1b5a	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	134	<ESC>!.	0	1	0	1	0	0	tspl/<ESC>!./cf33e1047585ee30968b	固定字节 1b212e	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	122	<ESC>!?	0	1	0	1	0	0	tspl/<ESC>!?/26853e999f56cb72c82c	固定字节 1b213f	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	123	<ESC>!C	0	1	0	1	0	0	tspl/<ESC>!C/ad93327f13965710b098	固定字节 1b2143	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	124	<ESC>!D	0	1	0	1	0	0	tspl/<ESC>!D/40e6275b46d69718afbe	固定字节 1b2144	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	133	<ESC>!F	0	1	0	1	0	0	tspl/<ESC>!F/acefd7c1a9aaad067e22	固定字节 1b2146	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	125	<ESC>!O	0	1	0	1	0	0	tspl/<ESC>!O/fb3c9022d5fb7d30edc4	固定字节 1b214f	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	126	<ESC>!P	0	1	0	1	0	0	tspl/<ESC>!P/7aef13163ab6d8c24584	固定字节 1b2150	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	127	<ESC>!Q	0	1	0	1	0	0	tspl/<ESC>!Q/69f1b19fc5cd93ddd514	固定字节 1b2151	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	128	<ESC>!R	0	1	0	1	0	0	tspl/<ESC>!R/b2c2f14d7aa61b1a8d18	固定字节 1b2152	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	129	<ESC>!S	0	1	0	1	0	0	tspl/<ESC>!S/279ad59a8d50c3427df2	固定字节 1b2153	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	201	<assignment>	2	1	0	1	1	0	tspl/<assignment>/7b0f40109fd30c6419d7	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	351	@DATE <read>	1	1	0	1	1	0	tspl/@DATE <read>/60678f241bb231dc8c0d	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	352	@DAY	1	1	0	1	1	0	tspl/@DAY/1b7f681c2dc7ff50d5e7	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	353	@HOUR <read>	1	1	0	1	1	0	tspl/@HOUR <read>/dd623779f7a2b4562471	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	354	@MINUTE <read>	1	1	0	1	1	0	tspl/@MINUTE <read>/a685206815c754601944	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	350	@MONTH <read>	1	1	0	1	1	0	tspl/@MONTH <read>/baf75645d188746c4b5d	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	355	@SECOND <read>	1	1	0	1	1	0	tspl/@SECOND <read>/65c91f3dec8c1d3816e7	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	349	@YEAR <read>	1	1	0	1	1	0	tspl/@YEAR <read>/db17ce3b70f5b3b1f0d5	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	159	ABS( )	2	1	0	1	1	0	tspl/ABS( )/b0ce677975fe4312182a	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	160	ASC( )	2	1	0	1	1	0	tspl/ASC( )/1e080d693b776c2f20c6	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	8	AUTODETECT	0	1	0	1	0	0	tspl/AUTODETECT/62f190cb29738d2ef9b1	固定字节 4155544f4445544543540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	8	AUTODETECT <size>	2	1	0	1	1	0	tspl/AUTODETECT <size>/3f9da0a478b19f285ee1	纸长必须以点数指定	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	88	AZTEC	10	4	0	4	5	0	tspl/AZTEC/5f5965994f062070ef7e	AZTEC 第 8 项表外值 27	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	88	AZTEC <bytes>	10	4	0	4	5	0	tspl/AZTEC <bytes>/002602d25fb687df7831	AZTEC 第 5 项表外值 100	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	52	BAR	4	1	0	1	1	0	tspl/BAR/e7598633c5dff43f82f6	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	56,61–62	BARCODE	10	28	0	78	30	30	tspl/BARCODE/113c7275ccfcfd7aba1d	EAN128M SHIFT 的目标必须为数据字符	均拒绝	已修正	第 56、61 页的手工码集切换和 SHIFT 已核。FNC4 高位扩展和未列 !ddd 需复核
+tspl	54–63	BARCODE 11	9	1	0	1	1	0	tspl/BARCODE 11/0dd624bf039c8711897a	X 不在字符表中	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 128	9	1	0	2	1	0	tspl/BARCODE 128/b4cac7faa6d0b6bfc646	可读文字选项只列 0 至 3	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	56,61–62	BARCODE 128M	9	1	0	26	15	15	tspl/BARCODE 128M/1a83a22fe677e685b1aa	128M C 切 A 后不接受小写	均拒绝	已修正	第 56、61 页的手工码集切换和 SHIFT 已核。FNC4 高位扩展和未列 !ddd 需复核
+tspl	54–63	BARCODE 25I	9	1	0	1	1	0	tspl/BARCODE 25I/a99921dad85cf7ecb360	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 25S	9	1	0	1	1	0	tspl/BARCODE 25S/8d0a0d7b4767620168fd	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 39	9	1	0	1	1	0	tspl/BARCODE 39/48de272f4deb0b71a980	可读文字选项只列 0 至 3	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 39C	9	1	0	1	1	0	tspl/BARCODE 39C/d40a8e8875468c4d7218	可读文字选项只列 0 至 3	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 39S	9	1	0	1	1	0	tspl/BARCODE 39S/8ba41af1ae47f88eb3ad	标准 Code 39 不接受小写字母	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE 93	9	1	0	1	1	0	tspl/BARCODE 93/0e5dd84a9e05aa78e58c	可读文字选项只列 0 至 3	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	56,61–62	BARCODE <bytes>	10	80	0	130	30	30	tspl/BARCODE <bytes>/072b78e4fa4ad5c47718	128M SHIFT 只作用于一个字符	均拒绝	已修正	第 56、61 页的手工码集切换和 SHIFT 已核。FNC4 高位扩展和未列 !ddd 需复核
+tspl	54–63	BARCODE CODA	9	1	0	1	1	0	tspl/BARCODE CODA/d49db4a952104639f917	X 不在字符表中	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE CPOST	9	1	0	1	1	0	tspl/BARCODE CPOST/956a5b37c924ea495974	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE DPI	9	1	0	1	1	0	tspl/BARCODE DPI/3850054625e97b265886	超出 11 位数据上限	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE DPL	9	1	0	1	1	0	tspl/BARCODE DPL/f7959cb444ac1d41df23	超出 13 位数据上限	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE EAN128	9	1	0	2	1	0	tspl/BARCODE EAN128/9410b122f6fe92ed91b4	可读文字选项只列 0 至 3	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	56,61–62	BARCODE EAN128M	9	1	0	26	15	15	tspl/BARCODE EAN128M/031f1fab40b93f2dbe9f	EAN128M FNC1 不能切开数字对	均拒绝	已修正	第 56、61 页的手工码集切换和 SHIFT 已核。FNC4 高位扩展和未列 !ddd 需复核
+tspl	54–63	BARCODE EAN14	9	1	0	1	1	0	tspl/BARCODE EAN14/74b1eb481e8dfd85b30b	超出 13 位数据上限	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE ITF14	9	1	0	1	1	0	tspl/BARCODE ITF14/f13e5c9c284b662f08f0	超出 13 位数据上限	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE LOGMARS	9	1	0	1	1	0	tspl/BARCODE LOGMARS/e8e89cfd62b5227e623f	标准 Code 39 不接受小写字母	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE MSI	9	1	0	1	1	0	tspl/BARCODE MSI/dc62733a970624542c34	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE MSIC	9	1	0	1	1	0	tspl/BARCODE MSIC/ede9330d6bf7aae7710e	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	54–63	BARCODE PLESSEY	9	1	0	1	1	0	tspl/BARCODE PLESSEY/33d55818207101fa56a1	只允许十进制数字	均拒绝	P1	第 58–59 页的比例表倍数、机型字符集和数据容量交叉条件未穷举
+tspl	241	BARCODEPIXEL( )	5	1	0	1	1	0	tspl/BARCODEPIXEL( )/1b78ab21b54a9fdcd513	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	245	BEEP	0	1	0	1	0	0	tspl/BEEP/aa04e9f2e84641eb53dd	固定字节 424545500d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	7	BLINEDETECT	0	1	0	1	0	0	tspl/BLINEDETECT/e4d6ae60d02ff254240a	固定字节 424c494e454445544543540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	7	BLINEDETECT <size>	2	1	0	1	1	0	tspl/BLINEDETECT <size>/66a61afc0be58d99c9ca	纸长必须以点数指定	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	118–119	BLOCK <bytes>	12	32	0	32	1	0	tspl/BLOCK <bytes>/760479509e142823531a	自动缩放选项只列 0 或 1	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	70	BOX	5	1	0	1	1	0	tspl/BOX/bf021a79077854b818cb	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	70	BOX RADIUS	6	1	0	1	1	0	tspl/BOX RADIUS/f3e8bf66ca0106559f3a	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	362	BT MODE	1	3	0	3	1	0	tspl/BT MODE/03a1ae0272cb8f517f8b	BT MODE 无 UNKNOWN 模式	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	362	BT MODE <wlan>	1	2	0	2	1	0	tspl/BT MODE <wlan>/286db5a69ec8a80855ba	BT MODE <wlan> 无 UNKNOWN 模式	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	359	BT NAME	1	1	0	1	1	0	tspl/BT NAME/4faab468cd03f3087607	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	361	BT PAIRMODE	1	3	0	3	1	0	tspl/BT PAIRMODE/6b21bfac4be0aa9d8727	BT PAIRMODE 无 UNKNOWN 模式	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	361	BT PAIRMODE <unquoted>	1	3	0	3	1	0	tspl/BT PAIRMODE <unquoted>/8c55b73a40648c2a95db	BT PAIRMODE <unquoted> 无 UNKNOWN 模式	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	360	BT PINCODE	1	1	0	1	1	0	tspl/BT PINCODE/d479b30aa64232b61897	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	161	CHR$( )	2	1	0	1	1	0	tspl/CHR$( )/15c957baca36d1ab06ac	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	72	CIRCLE	4	1	0	1	1	0	tspl/CIRCLE/7596b22c56e31b3f079f	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	26	CLS	0	1	0	1	0	0	tspl/CLS/e0b3ec8d7c6560972284	固定字节 434c530d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	74	CODABLOCK	6	4	0	4	1	0	tspl/CODABLOCK/671437417ea73a11f981	只列四个直角方向	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	24	CODEPAGE	1	49	0	49	1	0	tspl/CODEPAGE/b5af98edd9882d709b36	代码页表未列 UTF-32	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	185	COPY	4	8	0	8	1	0	tspl/COPY/a7e8c5ff7c5b56ce7aba	来源存储器不存在 Z 区	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	22	COUNTRY	1	22	0	22	1	0	tspl/COUNTRY/02c4fe2ce034596d3217	键盘国家编号表外值	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	34	CUT	0	1	0	1	0	0	tspl/CUT/d03eb1dc9d99fd8151dc	固定字节 4355540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	340	DATE <read>	1	1	0	1	1	0	tspl/DATE <read>/2b05395061d82e86cbd4	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	254	DATEADD()	4	10	0	10	1	0	tspl/DATEADD()/e3fadf562177c9692930	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	41	DELAY	1	1	0	1	1	0	tspl/DELAY/ec1a5c9e8819e1c3856f	延迟要求毫秒数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	113	DIAGONAL	5	1	0	1	1	0	tspl/DIAGONAL/9b6fd875397ff2014ca9	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	17	DIRECTION	1	2	0	2	1	0	tspl/DIRECTION/e222a941b6161c5999ab	方向仅 0、1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	43–44	DISPLAY <align>	8	1	0	1	1	0	tspl/DISPLAY <align>/1e06f6156e4b622ebf33	旋转角度未列 45 度	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <bar>	4	1	0	1	1	0	tspl/DISPLAY <bar>/120b021db980f1f72f32	宽度需为点数	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <bmp>	3	1	0	1	1	0	tspl/DISPLAY <bmp>/a85ec16e64239e8a62a7	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <colors>	2	1	0	1	1	0	tspl/DISPLAY <colors>/b0521b4c54d0e43be78e	颜色参数要求十进制	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <frame>	5	1	0	1	1	0	tspl/DISPLAY <frame>/46dfd3da9730e2aa60a6	宽度需为点数	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <rotate>	5	1	0	1	1	0	tspl/DISPLAY <rotate>/3f4f6fd2e6ae3dbb847c	旋转角度未列 45 度	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <rounded>	6	1	0	1	1	0	tspl/DISPLAY <rounded>/06d53d731c0b567ee54a	宽度需为点数	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <scale-xy>	7	1	0	1	1	0	tspl/DISPLAY <scale-xy>/dc980f83fe000f4e8bf5	旋转角度未列 45 度	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <scale>	6	1	0	1	1	0	tspl/DISPLAY <scale>/0247f5716eaf97f1a837	旋转角度未列 45 度	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43–44	DISPLAY <text>	4	1	0	1	1	0	tspl/DISPLAY <text>/8e829327f4d756f52be3	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	43	DISPLAY CLS	0	1	0	1	0	0	tspl/DISPLAY CLS/a9c569ff617b4f3ea919	固定字节 444953504c415920434c530d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	43	DISPLAY IMAGE	0	1	0	1	0	0	tspl/DISPLAY IMAGE/3a57c744895b82f501f9	固定字节 444953504c415920494d4147450d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	43	DISPLAY OFF	0	1	0	1	0	0	tspl/DISPLAY OFF/9fee1ba483bd76ad9781	固定字节 444953504c4159204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	76–78	DMATRIX	11	120	0	120	2	0	tspl/DMATRIX/118211d973d9479c56e7	ECC 200 尺寸表无 10×11 正方形	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	76–78	DMATRIX <bytes>	11	120	0	120	1	0	tspl/DMATRIX <bytes>/c1f82217278cfd6d5800	ECC 200 尺寸表无 10×11 正方形	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	191	DO	0	1	0	1	0	0	tspl/DO/3c09f109a247bb1320ca	固定字节 444f0d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	191–192	DO UNTIL	1	6	0	6	1	0	tspl/DO UNTIL/00b5d8699e42ebe52edc	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	191–192	DO WHILE	1	6	0	6	1	0	tspl/DO WHILE/cf3ba930b9bd4287de0e	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	150	DOWNLOAD DATA	2	3	0	3	1	0	tspl/DOWNLOAD DATA/a1e23dd6760c1bba4956	文件名不能包含命令结束符，二进制载荷另计	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	150	DOWNLOAD DATA E	2	3	0	3	1	0	tspl/DOWNLOAD DATA E/2aa445c6c6b06f46b21e	文件名不能包含命令结束符，二进制载荷另计	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	150	DOWNLOAD DATA F	2	3	0	3	1	0	tspl/DOWNLOAD DATA F/17bef4693e521c39ed86	文件名不能包含命令结束符，二进制载荷另计	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	73	ELLIPSE	5	1	0	1	1	0	tspl/ELLIPSE/e8f35eda138fe146bf66	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	195	ELSE	0	1	0	1	0	0	tspl/ELSE/8883a7aa4caff12eeb7b	固定字节 454c53450d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	195	ELSEIF	1	1	0	1	1	0	tspl/ELSEIF/8f698d2ce538e974197d	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	163	END	0	1	0	1	0	0	tspl/END/c927bdd321126406635e	固定字节 454e440d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	412	END IF	0	1	0	1	0	0	tspl/END IF/57617767cf86d8e722aa	固定字节 454e442049460d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	195	ENDIF	0	1	0	1	0	0	tspl/ENDIF/e6809857e77a188ed442	固定字节 454e4449460d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	39	EOJ	0	1	0	1	0	0	tspl/EOJ/e335b0ede98d06f81cdc	固定字节 454f4a0d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	152	EOP	0	1	0	1	0	0	tspl/EOP/14a4716e17418c535051	固定字节 454f500d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	80	ERASE	4	1	0	1	1	0	tspl/ERASE/68418fc7a506126e5039	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	191	EXITDO	0	1	0	1	0	0	tspl/EXITDO/e17a846fbe704f6ebe62	固定字节 45584954444f0d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	187	EXITFOR	0	1	0	1	0	0	tspl/EXITFOR/3fa1c8c1c5ce78a1c00a	固定字节 45584954464f520d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	50	EXPORT CONFIG <device>	2	3	0	3	2	0	tspl/EXPORT CONFIG <device>/4ebdd9c7882f0e27c2cf	固件与配置的扩展名不能互换	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	50	EXPORT FIRMWARE <device>	2	3	0	3	2	0	tspl/EXPORT FIRMWARE <device>/0e7f293dda0549b42d08	导出设备仅 E、U、C	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	153	FILES	0	1	0	1	0	0	tspl/FILES/f21d24aa44f73d6d6c75	固定字节 46494c45530d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	187	FOR	4	2	0	2	2	0	tspl/FOR/8efe551bdf2879ee0c32	步长须为正数或负数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	248	FORMAT$( )	3	2	0	2	1	0	tspl/FORMAT$( )/455c88c28b18b0a5a00c	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	29	FORMFEED	0	1	0	1	0	0	tspl/FORMFEED/c14ec02289e80342cd3a	固定字节 464f524d464545440d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	179	FREAD$( )	3	1	0	1	1	0	tspl/FREAD$( )/54efef62eb818faa8f8c	文件句柄只列 0 或 1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	257	FSEARCH()	3	1	0	1	1	0	tspl/FSEARCH()/a753e069d3b9ab597ade	文件句柄只列 0 或 1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	6	GAPDETECT	0	1	0	1	0	0	tspl/GAPDETECT/16142a77420c681b3747	固定字节 4741504445544543540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	6	GAPDETECT <size>	2	1	0	1	1	0	tspl/GAPDETECT <size>/5a2a8e1a95c5d2696fb8	纸长必须以点数指定	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	183	GET	2	2	0	2	1	0	tspl/GET/109ba0ba3d8533eea0d1	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	219	GETKEY( )	1	1	0	1	1	0	tspl/GETKEY( )/8938471eb327233f09f4	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	301	GETSENSOR()	3	13	0	13	1	0	tspl/GETSENSOR()/de3592056f67e47934c6	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	305	GETSETTING$()	5	2	0	2	1	0	tspl/GETSETTING$()/4531bf958d3fc7174049	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,409,412	GPI1	1	1	0	1	1	0	tspl/GPI1/6f8b9b8559e3588aa74a	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,409,412	GPI2	1	1	0	1	1	0	tspl/GPI2/32bb381eaafc36f6fee2	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,409,412	GPI3	1	1	0	1	1	0	tspl/GPI3/53093e02699b1cf1b78c	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,409,412	GPI4	1	1	0	1	1	0	tspl/GPI4/b5793a7897f73d825b68	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	407,412	GPM	2	14	0	14	1	0	tspl/GPM/aab5a7d95f4690839760	电平值只能是 0 或 1	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	30	HOME	0	1	0	1	0	0	tspl/HOME/5ef09b55392f467628fd	固定字节 484f4d450d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	343	HOUR <read>	1	1	0	1	1	0	tspl/HOUR <read>/fc9877f5a400b4715ff5	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	195	IF	3	3	0	3	1	0	tspl/IF/b72c5f419f04597b65a6	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	45	INITIALPRINTER	0	1	0	1	0	0	tspl/INITIALPRINTER/6be0b750de888ca3a4f7	固定字节 494e495449414c5052494e5445520d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	203	INP$( )	2	1	0	1	1	0	tspl/INP$( )/49e7a991642ff9aaa8c7	串口只列 COM1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	204	INP( )	2	1	0	1	1	0	tspl/INP( )/2c3a9d7acf499ba18b99	串口只列 COM1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	208	INPUT	4	2	0	2	2	0	tspl/INPUT/3cca27d242ce1a87c6fb	输入长度最多 255	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	231	INSTR( )	4	2	0	2	1	0	tspl/INSTR( )/b2ef97538bca242fb0a6	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	221	INT( )	2	1	0	1	1	0	tspl/INT( )/9bf2ba26f23a0f53a8ee	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	326	KEY1	1	1	0	1	1	0	tspl/KEY1/8f0270a8de4ceca611d7	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	326	KEY2	1	1	0	1	1	0	tspl/KEY2/681cfc0e06fad7fc5249	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	326	KEY3	1	1	0	1	1	0	tspl/KEY3/b836fe819b0f495e0a27	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,263,326	KEY4	1	1	0	1	1	0	tspl/KEY4/27a901a5b3892316031c	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,263,326	KEY5	1	1	0	1	1	0	tspl/KEY5/d2a8fcca19d0d9baf37c	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	201,263,326	KEY6	1	1	0	1	1	0	tspl/KEY6/eb89658c198320653387	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	154	KILL	1	2	0	2	1	0	tspl/KILL/7167cd8a89c82d435e9c	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	154	KILL E	1	2	0	2	1	0	tspl/KILL E/25c6bbc5f1308d9615de	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	154	KILL F	1	2	0	2	1	0	tspl/KILL F/b325217adf91fb5b2e79	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	334	LABEL <read string>	1	1	0	1	1	0	tspl/LABEL <read string>/a75e797de23791c735cf	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	334	LABEL <read>	1	1	0	1	1	0	tspl/LABEL <read>/85b569f2e21f7ee71b9f	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	267	LABELRATIO	0	1	0	1	0	0	tspl/LABELRATIO/5372c60a477b05aced05	固定字节 4c4142454c524154494f0d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	324	LED1	1	2	0	2	1	0	tspl/LED1/4321be5d8ff766cea004	LED 只接受 0 或 1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	324	LED2	1	2	0	2	1	0	tspl/LED2/1cfb231702a52ab367ba	LED 只接受 0 或 1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	324	LED3	1	2	0	2	1	0	tspl/LED3/5d3d56187621e907693a	LED 只接受 0 或 1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	223	LEFT$( )	3	1	0	1	1	0	tspl/LEFT$( )/6560ed0552b138e73ddf	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	224	LEN( )	2	1	0	1	1	0	tspl/LEN( )/b25129846c42a9342a39	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	35	LIMITFEED	2	3	0	3	1	0	tspl/LIMITFEED/d2c4f6472aa4563fcbdb	单位只列 inch、mm、dot	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	35	LIMITFEED <paper>	4	3	0	3	1	0	tspl/LIMITFEED <paper>/5e176372aac017a89945	单位只列 inch、mm、dot	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	206	LOB( )	1	1	0	1	1	0	tspl/LOB( )/6a58a9e113915adf0d4f	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	175	LOF( )	2	1	0	1	1	0	tspl/LOF( )/e3e626a5334a6ebebd8e	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	191	LOOP	0	1	0	1	0	0	tspl/LOOP/3fafe7f599cf7038ad64	固定字节 4c4f4f500d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	191–192	LOOP UNTIL	1	6	0	6	1	0	tspl/LOOP UNTIL/f7953d83d57fe200c4eb	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	191–192	LOOP WHILE	1	6	0	6	1	0	tspl/LOOP WHILE/a736b2a4af15c9f97861	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	235	LTRIM$( )	3	2	0	2	1	0	tspl/LTRIM$( )/1cd5ea2727ffcacc5adb	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	81	MAXICODE	4	2	0	3	1	0	tspl/MAXICODE/eed4c561bc216fca7126	模式表不含 7	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	81	MAXICODE <bytes>	4	2	0	2	2	0	tspl/MAXICODE <bytes>/88df91a4ec1e66a8e450	模式表不含 7	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	81	MAXICODE <postal>	7	2	0	2	1	0	tspl/MAXICODE <postal>/a2e201391f8f8bbfbf26	美国模式 2 缺少附加 4 位	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	46	MENU	3	1	0	1	1	0	tspl/MENU/559068cb5c8269b17a22	选择结果必须写入变量	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	46	MENU <items>	3	1	0	1	1	0	tspl/MENU <items>/8a7bcc1ecbb12adc278c	选择结果必须写入变量	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	225	MID$( )	4	1	0	1	1	0	tspl/MID$( )/365ae4b2893888cfcd2b	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	345	MINUTE <read>	1	1	0	1	1	0	tspl/MINUTE <read>/a8a704021f1cfd462963	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	338	MONTH <read>	1	1	0	1	1	0	tspl/MONTH <read>/9f7731a4fd7e85d190d7	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	156	MOVE	0	1	0	1	0	0	tspl/MOVE/397bd8df46cb919610f7	固定字节 4d4f56450d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	90	MPDF417	7	20	0	20	1	0	tspl/MPDF417/45c633712ba81625fb55	列数只列 0 至 4	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	261	MULTIKEY()	2	1	0	1	1	0	tspl/MULTIKEY()/5f912d9c6b87035820db	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	370	NET DHCP	0	1	0	1	0	0	tspl/NET DHCP/ac026e9a1424b36f203d	固定字节 4e455420444843500d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	374	NET DNS	2	1	0	1	1	0	tspl/NET DNS/4821a9cdd6af348414ed	备用 DNS 必须是 IP 地址	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	373	NET NAME	1	1	0	1	1	0	tspl/NET NAME/b7ae775cd4043eca641d	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	372	NET PORT	1	1	0	1	1	0	tspl/NET PORT/d24d2526b69e76da6b02	原始端口要求端口号	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	375	NET SNMP	1	4	0	4	1	0	tspl/NET SNMP/96550f275fd4ef256e79	NET SNMP 无 UNKNOWN 模式	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	187	NEXT	0	1	0	1	0	0	tspl/NEXT/fecc2b76bbbf8013674b	固定字节 4e4558540d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	398	NFC FEATURE	0	1	0	1	0	0	tspl/NFC FEATURE/bf5730bdc9e9803be47f	固定字节 4e464320464541545552450d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	403	NFC MODE	1	3	0	3	1	0	tspl/NFC MODE/6e956ed845302cc17f31	NFC MODE 无 UNKNOWN 模式	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	401	NFC READ	0	1	0	1	0	0	tspl/NFC READ/b52dc84213839cc87647	固定字节 4e464320524541440d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	399	NFC STATUS	0	1	0	1	0	0	tspl/NFC STATUS/f0c022c12e5ec67a3ad4	固定字节 4e4643205354415455530d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	402	NFC WRITE	1	1	0	1	1	0	tspl/NFC WRITE/fcbf68adb55007d1b210	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	247	NOW	1	1	0	1	1	0	tspl/NOW/24a6500094b328686b76	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	246	NOW$( )	1	1	0	1	1	0	tspl/NOW$( )/98019b2ecbc048052ae9	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	167	OPEN	3	6	0	6	1	0	tspl/OPEN/b6cfbdab5cf10ed2ca2f	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	167	OPEN <expression>	3	6	0	6	1	0	tspl/OPEN <expression>/2b813e8995fde67ef616	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	215	OUT	4	8	0	8	1	0	tspl/OUT/fb72d9267ee7e634e813	端口只列 COM、USB、NET	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	217	OUTR	3	2	0	2	1	0	tspl/OUTR/7ea20cdad8e9dec4dd6b	只列逗号与分号	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	83–84	PDF417	17	4	0	4	7	0	tspl/PDF417/05bd111161939bb96c2d	PDF417 第 12 项表外值 1	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	83–84	PDF417 <bytes>	17	4	0	4	7	0	tspl/PDF417 <bytes>/304b445bae5cdf7e9041	PDF417 第 6 项表外值 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	322	PEEL	1	1	0	1	1	0	tspl/PEEL/87249323ac3e35ba5f40	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	211	POSTINPUT	1	1	0	1	1	0	tspl/POSTINPUT/3ba4eb5e531bc3496df6	字符串表达式缺少右引号	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	210	PREINPUT	1	1	0	1	1	0	tspl/PREINPUT/cce8251021206287112a	字符串表达式缺少右引号	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	181	PUT	2	2	0	2	1	0	tspl/PUT/0c12f3bd7e955b47bb05	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	92	PUTBMP	3	1	0	1	1	0	tspl/PUTBMP/a0a0dcf86dced0ca228d	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	92	PUTBMP BPP CONTRAST	5	4	0	4	1	0	tspl/PUTBMP BPP CONTRAST/7c5dcc72a2b991267999	灰阶位深为 1 或 8，建议对比度不作为硬限制	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	94	PUTPCX	3	1	0	1	1	0	tspl/PUTPCX/5507e0e993b9c1169c3b	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	95	PUTPNG	3	1	0	1	1	0	tspl/PUTPNG/9bbbb15d886ba5870fed	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	96–98	QRCODE <manual quoted>	10	18	0	18	3	0	tspl/QRCODE <manual quoted>/2c2ee0da6d80d0422aba	日文分段超出列明的 Shift JIS 范围	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	96–98	QRCODE <manual>	10	18	0	18	3	0	tspl/QRCODE <manual>/133d04b6d6c20f9d4e96	日文分段超出列明的 Shift JIS 范围	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	171	READ	2	2	0	2	1	0	tspl/READ/2e95a03404297641b5af	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	264	RECORDSET$ ( )	5	2	0	2	1	0	tspl/RECORDSET$ ( )/f0f1f5753f351a70572a	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	18	REFERENCE	2	1	0	1	1	0	tspl/REFERENCE/5628cba5797cdf9feaee	纵坐标必须用点数	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	214	REM	1	1	0	1	1	0	tspl/REM/976e88f8e2abcf88979e	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	268	REPLACE$()	4	1	0	1	1	0	tspl/REPLACE$()/531daa5143ab76092bbd	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	199	RETURN	0	1	0	1	0	0	tspl/RETURN/bb93b69ec9e49c7d037d	固定字节 52455455524e0d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	112	REVERSE	4	1	0	1	1	0	tspl/REVERSE/122a8b8bdc9cfb9dd2bf	图形端点或尺寸须为点数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	382	RFID COUNTRESET	0	1	0	1	0	0	tspl/RFID COUNTRESET/daf27f7fd51038eb40e8	固定字节 5246494420434f554e5452455345540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	377	RFID ERROR	1	3	0	3	1	0	tspl/RFID ERROR/31241e4853c186ff89ad	RFID ERROR 无 UNKNOWN 模式	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	376	RFID ON/OFF	1	2	0	2	1	0	tspl/RFID ON/OFF/b020656ac7c4e4aa84fe	RFID ON/OFF 无 UNKNOWN 模式	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	380	RFID POSITION	2	3	0	3	1	0	tspl/RFID POSITION/6e8747e8fd73879ac1a9	单位只列 inch、mm、dot	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	381	RFID POWER	2	9	0	9	4	0	tspl/RFID POWER/02b1baad0b78b3b8ad28	表内所有机型的读写功率均落在 1 至 30 内	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	383–384	RFID READ <UHF>	6	4	0	4	1	0	tspl/RFID READ <UHF>/5ceb20e379f7218c4bb0	解锁口令超过 FFFFFFFF	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	379	RFID RETRYERROR ON/OFF	1	2	0	2	1	0	tspl/RFID RETRYERROR ON/OFF/1f3b29d8a6713bdb4cd3	RFID RETRYERROR ON/OFF 无 UNKNOWN 模式	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	389–390	RFID RFLOCK PERMABLOCK	4	1	0	1	1	0	tspl/RFID RFLOCK PERMABLOCK/c4ecaf2b4ded34c17556	H 格式口令要求十六进制	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	390	RFID RFLOCK PERMACHIP	0	1	0	1	0	0	tspl/RFID RFLOCK PERMACHIP/73f63a4c9c4edebe6d8b	固定字节 524649442052464c4f434b2c5045524d41434849500d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	396–397	RFID WRITE <HF variable>	7	3	0	3	1	0	tspl/RFID WRITE <HF variable>/76239bc1c583ccace358	写入锁定位只取 0、1	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	396–397	RFID WRITE <HF>	7	3	0	3	1	0	tspl/RFID WRITE <HF>/6a36fde5c3733263b6a3	写入锁定位只取 0、1	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	383–384	RFID WRITE <UHF variable>	6	2	0	2	1	0	tspl/RFID WRITE <UHF variable>/74b7d265629388159106	UHF 的 TID 区不能写入	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	383–384	RFID WRITE <UHF>	6	2	0	2	1	0	tspl/RFID WRITE <UHF>/a2963dc73f69180d1e93	UHF 的 TID 区不能写入	均拒绝	P1	分清存储区、数据长度单位、填充与锁定位，设备写入效果未核
+tspl	392	RFIDDETECT	0	1	0	1	0	0	tspl/RFIDDETECT/4d7e1040706dcfa003e3	固定字节 524649444445544543540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	226	RIGHT$( )	3	1	0	1	1	0	tspl/RIGHT$( )/269e7cba081ddcd79d84	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	107–110	RSS	9	15	0	21	4	4	tspl/RSS/09ca2bd0dbe4d74ce2dd	十二位数据未以 00 开头	均拒绝	已修正	12 位 UPC-E 需符合四条压缩规则。第 108 页短值仍兼容，其他短值语义待核
+tspl	106–110	RSS EAN13	6	1	0	1	4	0	tspl/RSS EAN13/090c29ed8a74ac444d43	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS EAN8	6	1	0	1	4	0	tspl/RSS EAN8/03ed73789714b064063d	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSS14	6	1	0	1	4	0	tspl/RSS RSS14/3ae54f96da71be3ed952	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSS14S	6	1	0	1	4	0	tspl/RSS RSS14S/77b05cc4b407569411b2	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSS14SO	6	1	0	1	4	0	tspl/RSS RSS14SO/0b600ec514ca0aca59d0	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSS14T	6	1	0	1	4	0	tspl/RSS RSS14T/08ae3a9197f2931f1392	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSSEXP	7	1	0	1	8	0	tspl/RSS RSSEXP/1b6cf663ccecb70ed90d	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS RSSLIM	6	1	0	1	4	0	tspl/RSS RSSLIM/8b019a3f2ad06755e8fe	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS UCC128CCA	7	1	0	1	6	0	tspl/RSS UCC128CCA/2ccb113a643b8b9a5ab9	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS UCC128CCC	7	1	0	1	6	0	tspl/RSS UCC128CCC/0a3b7568b60ce2bb4f2c	线性码高度限 1 至 500 点	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	106–110	RSS UPCA	6	1	0	1	4	0	tspl/RSS UPCA/1fad1eb78674d204f41f	模块宽度限 1 至 10，分隔行高度限 1 至 2	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	107–110	RSS UPCE	6	4	0	10	8	4	tspl/RSS UPCE/4f811cccfa16c171617e	规则四填零位非零	均拒绝	已修正	12 位 UPC-E 需符合四条压缩规则。第 108 页短值仍兼容，其他短值语义待核
+tspl	237	RTRIM$( )	3	2	0	2	1	0	tspl/RTRIM$( )/e3afd5041033deb328c8	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	157	RUN	1	1	0	1	1	0	tspl/RUN/70279d547f19ccfaa588	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	347	SECOND <read>	1	1	0	1	1	0	tspl/SECOND <read>/572833574bd9b8c204f5	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	173	SEEK	2	2	0	2	1	0	tspl/SEEK/6a0506adb2d72df9d81d	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	36	SELFTEST	0	1	0	1	0	0	tspl/SELFTEST/95a1d1df577a2c9e5f2b	固定字节 53454c46544553540d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	36	SELFTEST <page>	1	7	0	7	1	0	tspl/SELFTEST <page>/7fecfd402954c9c9bdec	自检页名表外值	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	320	SET APPLICATOR	1	2	0	2	1	0	tspl/SET APPLICATOR/390fe46ebff5a70634a3	APPLICATOR 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	311	SET AUTORUN	1	1	0	1	1	0	tspl/SET AUTORUN/fcf25a6eb00b18fdfcc5	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	275	SET BACK	1	3	0	3	1	0	tspl/SET BACK/cd8e73f2520b2071d0c5	BACK 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	288	SET BLINE	1	2	0	2	1	0	tspl/SET BLINE/caa0ee535c7281a76a4f	BLINE 无 UNKNOWN 模式	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	295	SET COM1	4	84	0	84	4	0	tspl/SET COM1/10e63377d0ab97da69a2	波特率、校验、数据位、停止位第 4 项表外值	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	333	SET COVER	1	2	0	2	1	0	tspl/SET COVER/cf3d5282a4129afbf74f	COVER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	271	SET CUTTER	1	2	0	2	1	0	tspl/SET CUTTER/fc6bf3e1a619eedd782d	CUTTER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	316	SET DAYLIGHT_SAVE	1	2	0	2	1	0	tspl/SET DAYLIGHT_SAVE/b9cc7c117599b007722d	DAYLIGHT_SAVE 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	316–317	SET DAYLIGHT_SAVE <schedule>	2	2	0	2	1	0	tspl/SET DAYLIGHT_SAVE <schedule>/8c363946954d2e62b17b	第 316 页月份枚举外值	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	331	SET DPLIMCMD	1	2	0	2	1	0	tspl/SET DPLIMCMD/a679d3c541a80420aaf4	DPLIMCMD 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	293	SET ENCODER	1	2	0	2	1	0	tspl/SET ENCODER/5f30aff78d55f5c6c1b4	ENCODER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	300	SET FEED_LEN	1	1	0	1	1	0	tspl/SET FEED_LEN/e213c3ba5991bfdd44fc	走纸长度要求点数	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	212	SET FILTER ON/OFF	1	2	0	2	1	0	tspl/SET FILTER ON/OFF/eb12623b9c693441c673	SET FILTER ON/OFF 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	286	SET GAP	1	5	0	5	1	0	tspl/SET GAP/4a5fa9eaf51720a869e8	GAP 无 UNKNOWN 模式	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	286	SET GAP <power>	1	1	0	1	1	0	tspl/SET GAP <power>/0d2499e0e84ac28a45f8	最低灵敏度为 0	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	407–408	SET GPO	7	28	0	28	6	0	tspl/SET GPO/32d792cd23e78219dcbb	输出引脚只列 1 至 7	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	290	SET HEAD	1	2	0	2	1	0	tspl/SET HEAD/f57b0c46b10b6affb2ea	HEAD 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY0	1	9	0	9	1	0	tspl/SET KEY0/236e39a444d82eb9f312	KEY0 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY0 INPUT	1	1	0	1	1	0	tspl/SET KEY0 INPUT/bc00fad1b4cdc9bb9c7c	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY1	1	9	0	9	1	0	tspl/SET KEY1/f63e06869702971fd841	KEY1 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY1 INPUT	1	1	0	1	1	0	tspl/SET KEY1 INPUT/09bdb38be6d9101290e2	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY2	1	9	0	9	1	0	tspl/SET KEY2/dac3b1eb8bc54966da5f	KEY2 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY2 INPUT	1	1	0	1	1	0	tspl/SET KEY2 INPUT/6090d395d676518cd6b0	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY3	1	9	0	9	1	0	tspl/SET KEY3/facc087c1c66db3c1298	KEY3 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY3 INPUT	1	1	0	1	1	0	tspl/SET KEY3 INPUT/c572f691142fd0eba74d	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY4	1	9	0	9	1	0	tspl/SET KEY4/0976f16647fd62bc1e44	KEY4 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY4 INPUT	1	1	0	1	1	0	tspl/SET KEY4 INPUT/6811198ebef4380d9bfc	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY5	1	9	0	9	1	0	tspl/SET KEY5/078df64b668ef338d8cd	KEY5 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY5 INPUT	1	1	0	1	1	0	tspl/SET KEY5 INPUT/c080596315908d342401	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY6	1	9	0	9	1	0	tspl/SET KEY6/ef31d31c837d15b9fa05	KEY6 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	276	SET KEY6 INPUT	1	1	0	1	1	0	tspl/SET KEY6 INPUT/b7acdffe68ccd52b2866	第 X 页 CR LF 结束命令，单行字段不能追加 CLS	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	279	SET LED1	1	2	0	2	1	0	tspl/SET LED1/105d24a712fbda81ec22	LED1 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	279	SET LED2	1	2	0	2	1	0	tspl/SET LED2/d0c5bae883f12bc90a92	LED2 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	279	SET LED3	1	2	0	2	1	0	tspl/SET LED3/bd2b657082398e6630f3	LED3 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	321	SET MENULOCK	1	2	0	2	1	0	tspl/SET MENULOCK/47e793f0048580b5ea42	MENULOCK 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	273	SET PARTIAL_CUTTER	1	2	0	2	1	0	tspl/SET PARTIAL_CUTTER/8f3f898c2aa763578af3	PARTIAL_CUTTER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	281	SET PEEL	1	2	0	2	1	0	tspl/SET PEEL/069aee24a847d583d0fb	PEEL 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	297	SET PRINTKEY	1	3	0	3	1	0	tspl/SET PRINTKEY/e99b9911299fb5e2f517	PRINTKEY 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	297	SET PRINTKEY <copies>	1	1	0	1	1	0	tspl/SET PRINTKEY <copies>/52058e76b20d4c04e385	数字模式要求标签数	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	404	SET PRINTQUALITY	1	3	0	3	1	0	tspl/SET PRINTQUALITY/caee47074f1ad9c8f4c4	PRINTQUALITY 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	318	SET REGISTRATION	1	2	0	2	1	0	tspl/SET REGISTRATION/b97de749c2e282bbf2f5	REGISTRATION 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	299	SET REPRINT	1	2	0	2	1	0	tspl/SET REPRINT/2a815439a96d55932535	REPRINT 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	313	SET RESPONSE	1	3	0	3	1	0	tspl/SET RESPONSE/bf620915f091039f22ab	RESPONSE 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	313	SET RESPONSE <job>	2	3	0	3	1	0	tspl/SET RESPONSE <job>/e3ae9b4667fba69e565d	回执模式只列 ON、OFF、BATCH	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	282	SET REWIND	1	3	0	3	1	0	tspl/SET REWIND/e3e40611da1529489353	REWIND 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	291	SET RIBBON	1	4	0	4	1	0	tspl/SET RIBBON/127ab599722b2372202d	RIBBON 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	294	SET RIBBONEND	1	2	0	2	1	0	tspl/SET RIBBONEND/7d82a89c49b5bf6210ff	RIBBONEND 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	329	SET RIBBON_SAVER	1	2	0	2	1	0	tspl/SET RIBBON_SAVER/ffe508212b1cb4cb1b36	RIBBON_SAVER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	330	SET SBPLIMCMD	1	2	0	2	1	0	tspl/SET SBPLIMCMD/441d2ab428966541fc80	SBPLIMCMD 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	328	SET SENSOR_REF	1	2	0	2	1	0	tspl/SET SENSOR_REF/07d1ae1cbc1443095451	SENSOR_REF 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	406	SET SLEEPTIME OFF	0	1	0	1	0	0	tspl/SET SLEEPTIME OFF/413a588c2d27df4cb41a	固定字节 53455420534c45455054494d45204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	405	SET STANDBYTIME OFF	0	1	0	1	0	0	tspl/SET STANDBYTIME OFF/ae1b07e87fdc9e129f1e	固定字节 534554205354414e44425954494d45204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	284	SET STRIPER	1	2	0	2	1	0	tspl/SET STRIPER/e488f70a6b14794457d9	STRIPER 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	284	SET TEAR	1	2	0	2	1	0	tspl/SET TEAR/13b0fcd5847925306db8	TEAR 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	310	SET USBHOST	1	2	0	2	1	0	tspl/SET USBHOST/7a2dc5e93e914d55988c	USBHOST 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	332	SET ZPLIMCMD	1	2	0	2	1	0	tspl/SET ZPLIMCMD/5e1b1ac04ea1da364953	ZPLIMCMD 无 UNKNOWN 模式	均拒绝	P2	需补默认值、模式变更、机型或版本限制及重启后的保留行为
+tspl	20	SHIFT	1	1	0	1	1	0	tspl/SHIFT/ef1f0c1fb5762c8f1285	超出 203/300 dpi 的一英寸偏移	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	20	SHIFT <xy>	2	1	0	1	1	0	tspl/SHIFT <xy>/06f782789c957eb184d0	超出 203/300 dpi 的一英寸偏移	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	1	SIZE	3	3	0	3	1	0	tspl/SIZE/5bdb703ec3653291e488	单位只列 inch、mm、dot	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	1	SIZE <width>	2	3	0	3	1	0	tspl/SIZE <width>/f559b081d21b58993391	单位只列 inch、mm、dot	均拒绝	P1	机型、分辨率、传感器或信号状态与参数范围联动待核
+tspl	13–14	SPEED	1	21	0	21	1	0	tspl/SPEED/4948551c2386d40aff00	零速不在机型表内	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	227	STR$( )	2	1	0	1	1	0	tspl/STR$( )/ec7dad3858fb6c8c0e3c	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	229	STRCOMP( )	4	3	0	3	1	0	tspl/STRCOMP( )/3c786b598aaf90cbf959	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	114–115,353–354	TEXT <bytes>	8	20	0	20	1	0	tspl/TEXT <bytes>/df675b30189d748a6a2d	只列四个直角方向	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	114–115,353–354	TEXT <expression>	8	20	0	20	1	0	tspl/TEXT <expression>/c9a498aa8eed69d11b74	对齐参数只列 0 至 3	均拒绝	P1	需核字体资源、转义后字节长度和不同固件的可选字段
+tspl	239	TEXTPIXEL( )	4	1	0	1	1	0	tspl/TEXTPIXEL( )/b095505ab8f7f4842cf2	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	65	TLC39	10	4	0	4	1	0	tspl/TLC39/4c2d35c57e5fb6ba6583	ECI 必须为 6 位数字	均拒绝	P1	需补容量、可选字段省略与不同内容模式的组合，另核真实符号
+tspl	259	TOUCHPRESS()	5	1	0	1	1	0	tspl/TOUCHPRESS()/ce10b7462fb87dd930e6	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	233	TRIM$( )	3	2	0	2	1	0	tspl/TRIM$( )/f50cb93db6d6974e2be0	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	243	VAL( )	2	1	0	1	1	0	tspl/VAL( )/3a38f41ad8328a108d7d	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	49	VERTICAL OFF	0	1	0	1	0	0	tspl/VERTICAL OFF/0b8196be9d29f91869a9	固定字节 564552544943414c204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	342	WEEK	1	1	0	1	1	0	tspl/WEEK/0029a3c6210e3fc5d7ac	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	189	WEND	0	1	0	1	0	0	tspl/WEND/4be624d849bee56ee0b6	固定字节 57454e440d0a	均逐字节一致	固定	无参数。脱离合法 BASIC 嵌套时的执行结果未核
+tspl	189	WHILE	1	6	0	6	1	0	tspl/WHILE/ec0815d037561443ca97	条件缺少右括号和操作数	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核
+tspl	367	WLAN DHCP	0	1	0	1	0	0	tspl/WLAN DHCP/0f0b4cd84738d60ffe36	固定字节 574c414e20444843500d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	363	WLAN MODULE SAVECFG	0	1	0	1	0	0	tspl/WLAN MODULE SAVECFG/f444b2480df4e6638357	固定字节 574c414e204d4f44554c4520534156454346470d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	369	WLAN PORT	1	1	0	1	1	0	tspl/WLAN PORT/88cba1e52ecb1bf091cc	原始端口要求端口号	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	366	WLAN WEP	2	16	0	16	6	0	tspl/WLAN WEP/3157edfe8ed77a7f0f4c	长度须为 5/13 字符或 10/26 十六进制数位	均拒绝	P2	需补接口和机型限制，区分保存配置与生效状态
+tspl	366	WLAN WEP OFF	0	1	0	1	0	0	tspl/WLAN WEP OFF/00c4ca072337b2d27eab	固定字节 574c414e20574550204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	365	WLAN WPA OFF	0	1	0	1	0	0	tspl/WLAN WPA OFF/02b1d0e8de6806aec253	固定字节 574c414e20575041204f46460d0a	均逐字节一致	固定	本入口无参数。还需设备状态和执行效果证据
+tspl	170	WRITE	2	2	0	2	1	0	tspl/WRITE/bd05651d46d4ef427e9e	文件句柄只列 0 或 1	均拒绝	P1	存储区、文件存在性、句柄或文件名约束的组合及副作用未核
+tspl	162	XOR$( )	3	1	0	1	1	0	tspl/XOR$( )/af758150bf685c46b52e	调用函数的赋值左侧必须是变量	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	336	YEAR <read>	1	1	0	1	1	0	tspl/YEAR <read>/b18e79aec19517ba4201	时钟变量读取到可赋值目标	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	356	_MODEL$	1	1	0	1	1	0	tspl/_MODEL$/fb2b65d0d649f3716bc0	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	357	_SERIAL$	1	1	0	1	1	0	tspl/_SERIAL$/68daa2d90ccb1e58f95e	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	358	_VERSION$	1	1	0	1	1	0	tspl/_VERSION$/c6dc21c2cdf91dacb99d	赋值左侧不能是算术表达式	均拒绝	P2	仅否定非法赋值目标。表达式类型、操作数及运行时返回值需分别验证
+tspl	135	~!@	0	1	0	1	0	0	tspl/~!@/041148dbce35e04e00d0	固定字节 7e2140	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	136	~!A	0	1	0	1	0	0	tspl/~!A/44511957254fd51cec88	固定字节 7e2141	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	137	~!C	0	1	0	1	0	0	tspl/~!C/df984f58e8aa7b1a47b9	固定字节 7e2143	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	138	~!D	0	1	0	1	0	0	tspl/~!D/4ec294b08a1f7d09b679	固定字节 7e2144	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	139	~!E	0	1	0	1	0	0	tspl/~!E/2c88f01a689459a8c96c	固定字节 7e2145	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	140	~!F	0	1	0	1	0	0	tspl/~!F/aa6eb08fddaabb55aa45	固定字节 7e2146	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	141	~!I	0	1	0	1	0	0	tspl/~!I/773d649b80cedc8c412a	固定字节 7e2149	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	142	~!T	0	1	0	1	0	0	tspl/~!T/bb52c681cf1075efe8f0	固定字节 7e2154	均逐字节一致	固定	无参数。即时和就绪后执行的先后次序尚需设备证据
+tspl	145	~#	2	2	0	2	1	0	tspl/~#/9683279c73aac00507ef	屏幕只列 @0、@1	均拒绝	P2	所列输入仅检查一个语法分支。其他参数组合及执行效果待核

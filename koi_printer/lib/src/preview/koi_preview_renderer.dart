@@ -12,6 +12,8 @@ import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
+part 'koi_tspl_preview.dart';
+
 /// Ready-to-display pages plus errors and warnings with print job paths.
 typedef KoiPreviewPreparation = ({
   List<KoiPrintDocument> pages,
@@ -100,7 +102,74 @@ class KoiPreviewRenderer {
     return (pages: pages, diagnostics: diagnostics);
   }
 
+  /// Ordered device actions for a prepared page, kept outside the paper layout.
+  ///
+  /// This lists authored operations only. It never opens a device connection.
+  static List<String> deviceActions(
+    KoiPrintDocument page, {
+    KoiCommandProtocol labelProtocol = KoiCommandProtocol.tspl,
+  }) {
+    final elements = switch (page) {
+      KoiTicketDocument() => page.elements,
+      KoiLabelDocument() => page.elements,
+    };
+    final actions = <String>[];
+    for (final item in elements) {
+      final description = switch (item) {
+        KoiLabelSetupElement(hasZplPrintRate: true)
+            when labelProtocol == KoiCommandProtocol.zpl =>
+          _zplPrintRateAction(item),
+        KoiLabelSetupElement(cpclSensor: final sensor?)
+            when labelProtocol == KoiCommandProtocol.cpcl =>
+          _sensorAction(sensor, item.cpclSensorThreshold),
+        KoiBeepElement() => _beepAction(item),
+        KoiCashDrawerElement() =>
+          '打开钱箱（引脚 ${item.pin == KoiCashDrawerPin.pin2 ? 2 : 5}）',
+        KoiCutElement() =>
+          '走纸 ${item.feedLines} 行后'
+              '${item.mode == KoiCutMode.full ? '全切' : '半切'}',
+        KoiLabelCutElement() => '切纸',
+        KoiLabelFeedElement() => '走纸 ${item.dots} 点',
+        KoiLabelBeepElement() when labelProtocol == KoiCommandProtocol.cpcl =>
+          '蜂鸣 ${item.cpclDurationUnits * 125} ms',
+        KoiLabelBeepElement() => '蜂鸣（SOUND ${item.level},${item.interval}）',
+        KoiRawBytesElement() => '原始字节的设备效果未模拟',
+        KoiRawCommandElement() => '原始指令的设备效果未模拟',
+        _ => null,
+      };
+      if (description != null) actions.add(description);
+    }
+    return actions;
+  }
+
+  static String _sensorAction(KoiCpclSensor sensor, int? threshold) {
+    final label = sensor == KoiCpclSensor.gap ? '间隙' : '黑标';
+    final setting = threshold == null ? '' : '，阈值 $threshold';
+    return '切换到$label传感器$setting（影响后续标签）';
+  }
+
+  static String _beepAction(KoiBeepElement item) {
+    final count = item.escPosCount;
+    final duration = item.escPosDurationUnits * 50;
+    final adjusted = count != item.count || duration != item.durationMs;
+    return '蜂鸣 $count 次，每次 $duration ms${adjusted ? '（已按设备步长和范围调整）' : ''}';
+  }
+
+  static String _zplPrintRateAction(KoiLabelSetupElement setup) {
+    final rates = [
+      if (setup.zplPrintSpeed?.isNotEmpty == true) '打印 ${setup.zplPrintSpeed}',
+      if (setup.zplSlewSpeed?.isNotEmpty == true) '空白走纸 ${setup.zplSlewSpeed}',
+      if (setup.zplBackfeedSpeed?.isNotEmpty == true)
+        '回退 ${setup.zplBackfeedSpeed}',
+    ];
+    return '设置 ZPL ^PR 速度代号（${rates.join('，')}），影响后续标签，实际速度取决于机型';
+  }
+
   /// 构建预览 Widget，按 [labelProtocol] 分隔多张结构化标签。
+  ///
+  /// [tsplPreviewValues] supplies simulated registers for this preview only.
+  /// Missing values remain unknown. Never use them to compile a print.
+  /// [tsplResources] supplies local stand-ins for device fonts and graphics.
   static Widget build({
     required KoiPrintDocument document,
     required double paperWidthPx,
@@ -109,6 +178,8 @@ class KoiPreviewRenderer {
     String? fontFamily,
     KoiCommandProtocol labelProtocol = KoiCommandProtocol.tspl,
     bool rasterizeChinese = false,
+    Map<String, String> tsplPreviewValues = const {},
+    KoiTsplPreviewResources tsplResources = const KoiTsplPreviewResources(),
     int? dotsPerLine,
     KoiPrinterProfile? profile,
   }) {
@@ -131,6 +202,8 @@ class KoiPreviewRenderer {
         textColor: textColor,
         protocol: labelProtocol,
         rasterizeChinese: useHostChinese,
+        tsplPreviewValues: tsplPreviewValues,
+        tsplResources: tsplResources,
         dotsPerLine: dotsPerLine ?? profile?.dotsPerLine,
       );
     }
@@ -145,6 +218,8 @@ class KoiPreviewRenderer {
       ),
       KoiLabelDocument() => _buildLabelPreview(
         document,
+        tsplPreviewValues: tsplPreviewValues,
+        tsplResources: tsplResources,
         protocol: labelProtocol,
         paperWidthPx: paperWidthPx,
         backgroundColor: backgroundColor,
@@ -518,24 +593,33 @@ class KoiPreviewRenderer {
     String fontFamily,
     KoiEscPosCapabilities capabilities,
   ) {
+    final code128 = e.type == KoiBarcodeType.code128
+        ? KoiEscPosCode128.tryParse(e.data)
+        : null;
+    if (e.type == KoiBarcodeType.code128 && code128 == null) {
+      return const Text(
+        '条码数据错误（Code 128）',
+        style: TextStyle(color: Colors.red),
+      );
+    }
     final data = switch (e.type) {
-      KoiBarcodeType.code128 when e.data.startsWith('{B') => e.data.substring(
-        2,
-      ),
+      KoiBarcodeType.code128 => code128!.caption,
       KoiBarcodeType.code39 =>
         KoiLayoutPlanner.escPosCode39Data(e.data) ?? e.data,
       _ => e.data,
     };
     final widths = capabilities.barcodeWidths[e.width];
     final code93 = e.type == KoiBarcodeType.code93;
-    final runs = widths == null && !code93
-        ? const <int>[]
-        : koiBinaryBarcodeRuns(
-            e.type,
-            data,
-            narrow: widths?.narrow ?? e.width,
-            wide: widths?.wide ?? e.width,
-          );
+    final runs =
+        code128?.runs(widths?.narrow ?? e.width) ??
+        (widths == null && !code93
+            ? const <int>[]
+            : koiBinaryBarcodeRuns(
+                e.type,
+                data,
+                narrow: widths?.narrow ?? e.width,
+                wide: widths?.wide ?? e.width,
+              ));
     final pattern = _barcode(e.type);
     final width = runs.isEmpty
         ? _barcodeWidth(pattern, data, widths?.narrow ?? e.width)
@@ -710,18 +794,52 @@ class KoiPreviewRenderer {
 
   static Widget _buildLabelPreview(
     KoiLabelDocument document, {
+    required Map<String, String> tsplPreviewValues,
+    required KoiTsplPreviewResources tsplResources,
     required KoiCommandProtocol protocol,
     required double paperWidthPx,
     required Color backgroundColor,
     required Color textColor,
   }) {
-    Widget page(KoiLabelDocument label) => _buildPositionedPreview(
-      label,
-      paperWidthPx: paperWidthPx,
-      backgroundColor: backgroundColor,
-      textColor: textColor,
-      protocol: protocol,
-    );
+    Widget page(KoiLabelDocument label) {
+      final resolved = protocol == KoiCommandProtocol.tspl
+          ? tsplResources._resolve(label)
+          : null;
+      final paper = _buildPositionedPreview(
+        resolved?.page ?? label,
+        tsplPreviewValues: tsplPreviewValues,
+        tsplResources: tsplResources,
+        paperWidthPx: paperWidthPx,
+        backgroundColor: backgroundColor,
+        textColor: textColor,
+        protocol: protocol,
+      );
+      if (resolved == null || resolved.notes.isEmpty) return paper;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 6,
+        children: [
+          paper,
+          for (final note in resolved.notes)
+            SizedBox(
+              width: paperWidthPx,
+              child: RichText(
+                text: TextSpan(
+                  style: TextStyle(color: textColor, fontSize: 12),
+                  children: [
+                    const TextSpan(
+                      text: '预览提示  ',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    TextSpan(text: note),
+                  ],
+                ),
+              ),
+            ),
+        ],
+      );
+    }
+
     if (document.elements.firstOrNull is! KoiLabelSetupElement ||
         document.elements.whereType<KoiLabelSetupElement>().length != 1 ||
         koiHasRawLabelPrint(document, protocol)) {
@@ -738,6 +856,8 @@ class KoiPreviewRenderer {
 
   static Widget _buildPositionedPreview(
     KoiLabelDocument document, {
+    required Map<String, String> tsplPreviewValues,
+    required KoiTsplPreviewResources tsplResources,
     required double paperWidthPx,
     required Color backgroundColor,
     required Color textColor,
@@ -779,6 +899,8 @@ class KoiPreviewRenderer {
               scale,
               document: document,
               protocol: protocol,
+              tsplPreviewValues: tsplPreviewValues,
+              tsplResources: tsplResources,
             ),
           )
           .toList(),
@@ -797,12 +919,16 @@ class KoiPreviewRenderer {
     return Container(
       width: labelWidth,
       height: labelHeight,
-      foregroundDecoration: zpl
-          ? BoxDecoration(border: Border.all(color: Colors.grey.shade300))
-          : null,
+      // Keep the paper edge outside the printable dot grid. A decoration
+      // border adds layout padding and shifts the origin at every DPI.
+      foregroundDecoration: BoxDecoration(
+        border: Border.all(
+          color: Colors.grey.shade300,
+          strokeAlign: BorderSide.strokeAlignOutside,
+        ),
+      ),
       decoration: BoxDecoration(
         color: backgroundColor,
-        border: zpl ? null : Border.all(color: Colors.grey.shade300),
         boxShadow: [
           BoxShadow(
             color: Colors.black.withValues(alpha: 0.1),
@@ -811,7 +937,7 @@ class KoiPreviewRenderer {
           ),
         ],
       ),
-      clipBehavior: zpl ? Clip.hardEdge : Clip.none,
+      clipBehavior: Clip.hardEdge,
       child: fields,
     );
   }
@@ -822,6 +948,8 @@ class KoiPreviewRenderer {
     Color textColor,
     double scale, {
     KoiLabelDocument? document,
+    Map<String, String> tsplPreviewValues = const {},
+    KoiTsplPreviewResources tsplResources = const KoiTsplPreviewResources(),
     KoiCommandProtocol protocol = KoiCommandProtocol.tspl,
   }) {
     return switch (element) {
@@ -830,12 +958,15 @@ class KoiPreviewRenderer {
         textColor,
         scale,
         protocol,
+        tsplPreviewValues,
+        tsplResources,
       ),
       KoiPositionedBarcodeElement() => _posBarcode(
         element,
         textColor,
         scale,
         protocol,
+        document,
       ),
       KoiPositionedQrCodeElement() => _posQr(
         element,
@@ -860,6 +991,7 @@ class KoiPreviewRenderer {
         textColor,
         scale,
         protocol,
+        tsplResources,
       ),
       KoiLabelCircleElement() => _posCircle(element, textColor, scale),
       KoiLabelEllipseElement() => _posEllipse(element, textColor, scale),
@@ -923,7 +1055,71 @@ class KoiPreviewRenderer {
     Color color,
     double scale,
     KoiCommandProtocol protocol,
+    Map<String, String> tsplPreviewValues,
+    KoiTsplPreviewResources tsplResources,
   ) {
+    var text = e.text;
+    var simulated = false;
+    if (e.tsplDeviceExpression) {
+      if (protocol != KoiCommandProtocol.tspl) {
+        text = '仅 TSPL 支持设备变量表达式';
+      } else {
+        try {
+          final value = KoiTsplDeviceExpression.parse(e.text)
+              .simulate(tsplPreviewValues);
+          simulated = value != null;
+          text = value ?? '变量当前值由打印机决定';
+        } on FormatException {
+          // The editor renders incomplete fields while the user is typing.
+          text = '设备变量表达式无效';
+        }
+      }
+    }
+    final tspl = protocol == KoiCommandProtocol.tspl;
+    final metrics = tspl ? koiTsplFontMetrics(e.font) : null;
+    final family = tspl ? tsplResources.fontFamilies[e.font] : null;
+    Widget glyphs = Text(
+      text,
+      style: TextStyle(
+        fontFamily: family ?? 'monospace',
+        fontSize: (metrics?.height ?? e.fontSize) * scale * 0.6,
+        fontWeight: e.bold ? FontWeight.bold : FontWeight.normal,
+        color: color,
+      ),
+    );
+    // Only printable ASCII has a verifiable one-cell advance in these fonts.
+    if (metrics != null &&
+        text.isNotEmpty &&
+        text.codeUnits.every((c) => c >= 32 && c < 127)) {
+      glyphs = SizedBox(
+        width: metrics.width * scale * text.length,
+        height: metrics.height * scale,
+        child: FittedBox(fit: BoxFit.fill, child: glyphs),
+      );
+    }
+    if (simulated) {
+      // A preview annotation must not increase the printed advance.
+      glyphs = Stack(
+        clipBehavior: Clip.none,
+        children: [
+          glyphs,
+          const Positioned(
+            top: 0,
+            right: 0,
+            child: FractionalTranslation(
+              translation: Offset(1, 0),
+              child: Text('（模拟）', style: TextStyle(fontSize: 10)),
+            ),
+          ),
+        ],
+      );
+    }
+    if (tspl && (e.tsplAlignment == 2 || e.tsplAlignment == 3)) {
+      glyphs = FractionalTranslation(
+        translation: Offset(e.tsplAlignment == 2 ? -0.5 : -1, 0),
+        child: glyphs,
+      );
+    }
     return Positioned(
       left: e.x * scale,
       top: e.y * scale,
@@ -934,15 +1130,7 @@ class KoiPreviewRenderer {
           scaleX: e.xScale.toDouble(),
           scaleY: e.yScale.toDouble(),
           alignment: Alignment.topLeft,
-          child: Text(
-            e.text,
-            style: TextStyle(
-              fontFamily: 'monospace',
-              fontSize: e.fontSize * scale * 0.6,
-              fontWeight: e.bold ? FontWeight.bold : FontWeight.normal,
-              color: color,
-            ),
-          ),
+          child: glyphs,
         ),
       ),
     );
@@ -953,6 +1141,7 @@ class KoiPreviewRenderer {
     Color color,
     double scale,
     KoiCommandProtocol protocol,
+    KoiLabelDocument? document,
   ) {
     final zpl = protocol == KoiCommandProtocol.zpl;
     final cpclVertical =
@@ -961,10 +1150,20 @@ class KoiPreviewRenderer {
     final String data;
     final double width;
     final double height;
+    var barHeight = e.height;
     ({String text, int x, int y, int width, int height})? caption;
     if (zpl) {
       try {
-        final (:layout, :runs) = KoiZplRenderer.linearBarcodePattern(e);
+        final (:layout, :runs) = KoiZplRenderer.linearBarcodePattern(
+          e,
+          setup: document?.elements
+              .whereType<KoiLabelSetupElement>()
+              .firstOrNull,
+        );
+        barHeight =
+            layout.heightDots -
+            layout.captionHeightDots -
+            layout.captionGapDots;
         final base = switch (layout.type) {
           '128' => _barcode(KoiBarcodeType.code128),
           'CODABAR' => Barcode.codabar(explicitStartStop: true),
@@ -984,7 +1183,7 @@ class KoiPreviewRenderer {
           caption = (
             text: text,
             x: layout.captionOffsetDots,
-            y: e.height + layout.captionGapDots,
+            y: barHeight + layout.captionGapDots,
             width: layout.captionWidthDots,
             height: layout.captionHeightDots,
           );
@@ -1064,7 +1263,7 @@ class KoiPreviewRenderer {
                   children: [
                     SizedBox(
                       width: width * scale,
-                      height: e.height * scale,
+                      height: barHeight * scale,
                       child: pattern,
                     ),
                     Positioned(
@@ -1219,6 +1418,7 @@ class KoiPreviewRenderer {
     Color color,
     double scale,
     KoiCommandProtocol protocol,
+    KoiTsplPreviewResources tsplResources,
   ) {
     final textAlign = switch (e.align) {
       1 => TextAlign.center,
@@ -1226,7 +1426,10 @@ class KoiPreviewRenderer {
       3 => TextAlign.justify,
       _ => TextAlign.left,
     };
-    final lineHeight = 24.0 * scale * e.yScale.clamp(1, 10);
+    final tspl = protocol == KoiCommandProtocol.tspl;
+    final metrics = tspl ? koiTsplFontMetrics(e.font) : null;
+    final family = tspl ? tsplResources.fontFamilies[e.font] : null;
+    final lineHeight = (metrics?.height ?? 24) * scale * e.yScale.clamp(1, 10);
     final fontSize = lineHeight * 0.6;
     final justify = e.align == 3;
 
@@ -1257,7 +1460,7 @@ class KoiPreviewRenderer {
               forceStrutHeight: true,
             ),
             style: TextStyle(
-              fontFamily: 'monospace',
+              fontFamily: family ?? 'monospace',
               fontSize: fontSize,
               color: color,
             ),
@@ -1441,6 +1644,8 @@ class _HostTextPreview extends StatefulWidget {
     required this.textColor,
     required this.protocol,
     required this.rasterizeChinese,
+    required this.tsplPreviewValues,
+    required this.tsplResources,
     required this.dotsPerLine,
   });
 
@@ -1450,6 +1655,8 @@ class _HostTextPreview extends StatefulWidget {
   final Color textColor;
   final KoiCommandProtocol protocol;
   final bool rasterizeChinese;
+  final Map<String, String> tsplPreviewValues;
+  final KoiTsplPreviewResources tsplResources;
   final int? dotsPerLine;
 
   @override
@@ -1498,6 +1705,8 @@ class _HostTextPreviewState extends State<_HostTextPreview> {
       }
       return KoiPreviewRenderer._buildLabelPreview(
         snapshot.requireData,
+        tsplPreviewValues: widget.tsplPreviewValues,
+        tsplResources: widget.tsplResources,
         paperWidthPx: widget.paperWidthPx,
         backgroundColor: widget.backgroundColor,
         textColor: widget.textColor,

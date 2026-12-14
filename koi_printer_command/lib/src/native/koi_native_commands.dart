@@ -66,6 +66,7 @@ enum _ArgumentWire {
   hex,
   quoted,
   variable,
+  zplOptionalText,
   zplField,
   zplLatin1,
   zplLength,
@@ -191,6 +192,11 @@ class KoiNativeArgument {
   bool get canOmitNumber =>
       _wire == _ArgumentWire.optionalNumber || usesZplMeasurementUnit;
 
+  bool get _canOmitZplField =>
+      canOmitNumber ||
+      _wire == _ArgumentWire.zplOptionalText ||
+      choices.contains('');
+
   /// Whether this length can use the active ZPL units instead of whole dots.
   bool get usesZplMeasurementUnit => _wire == _ArgumentWire.zplLength;
 
@@ -281,10 +287,7 @@ class KoiNativeArgument {
       }
       return fractionDigits == 0 ? number.toString() : value;
     }
-    if (choices.isNotEmpty &&
-        !choices.contains(value) &&
-        !(_wire == _ArgumentWire.zplUnit &&
-            const {'d', 'i', 'm'}.contains(value))) {
+    if (choices.isNotEmpty && !choices.contains(value)) {
       throw FormatException('$label (${choices.join(', ')})');
     }
     if (_wire == _ArgumentWire.variable && !_variable.hasMatch(value)) {
@@ -307,6 +310,7 @@ class KoiNativeArgument {
       throw FormatException('$label 包含无法编码的字符');
     }
     if ((_wire == _ArgumentWire.text ||
+            _wire == _ArgumentWire.zplOptionalText ||
             _wire == _ArgumentWire.quoted ||
             _wire == _ArgumentWire.zplField) &&
         (_textLimit != null && value.length > _textLimit ||
@@ -338,6 +342,7 @@ class KoiNativeCommand {
     this.arguments,
     this._prefix, {
     this.deviceOperation = false,
+    this.requiresSeparateTransmission = false,
     this._reply,
     this._separator = '',
     this._suffix = '',
@@ -373,6 +378,9 @@ class KoiNativeCommand {
 
   /// Whether the command operates on the device or its configuration.
   final bool deviceOperation;
+
+  /// Whether a sequence builder must keep this form in its own transmission.
+  final bool requiresSeparateTransmission;
 
   /// Whether the command can produce a response on supported hardware.
   bool get expectsReply => _reply != null;
@@ -429,6 +437,9 @@ class KoiNativeCommand {
   }
 
   /// Emits one instruction. Use the required native session around it.
+  ///
+  /// In ZPL, use an empty string for an omitted optional field before another
+  /// parameter. Optional fields at the end can be left off the list.
   Uint8List encode(List<String> values) =>
       encodeWithZplSyntax(values, const KoiZplSyntax.standard()).bytes;
 
@@ -505,20 +516,41 @@ class KoiNativeCommand {
     );
   }
 
-  List<String> _normalizeArguments(
-    List<String> values, [
-    KoiZplMeasurementUnit measurementUnit = KoiZplMeasurementUnit.dots,
-  ]) {
+  /// Expands packed and omitted fields for editing, preserving the original
+  /// spelling of supplied values. Use [encodeRequest] to validate and send.
+  List<String> editableValues(List<String> values) =>
+      List<String>.unmodifiable(_expandArguments(values));
+
+  List<String> _expandArguments(List<String> values) {
     final packedSeparator = _packedArgumentSeparator;
     var supplied = values.length == 1 && packedSeparator != null
         ? values.single.split(packedSeparator)
         : values;
-    if (supplied.length != arguments.length) {
-      if (!_allowTrailingExample || supplied.length + 1 != arguments.length) {
-        throw FormatException('$id 需要 ${arguments.length} 个参数');
-      }
+    if (_allowTrailingExample && supplied.length + 1 == arguments.length) {
       supplied = [...supplied, arguments.last.example];
+    } else if (protocol == KoiCommandProtocol.zpl &&
+        !_isZebraSgd &&
+        supplied.length < arguments.length &&
+        arguments
+            .skip(supplied.length)
+            .every((field) => field._canOmitZplField)) {
+      // Preserve the positions consumed by cross-field checks and encoders.
+      // Using the form's example here would override printer/session defaults.
+      supplied = [
+        ...supplied,
+        ...List.filled(arguments.length - supplied.length, ''),
+      ];
+    } else if (supplied.length != arguments.length) {
+      throw FormatException('$id 需要 ${arguments.length} 个参数');
     }
+    return supplied;
+  }
+
+  List<String> _normalizeArguments(
+    List<String> values, [
+    KoiZplMeasurementUnit measurementUnit = KoiZplMeasurementUnit.dots,
+  ]) {
+    final supplied = _expandArguments(values);
     // Encoders read fixed positions from this validated form.
     final normalized = List<String>.generate(
       arguments.length,
@@ -555,7 +587,7 @@ class KoiNativeCommand {
           argument.choices.contains('') &&
           (argument._wire == _ArgumentWire.text ||
               argument._wire == _ArgumentWire.zplUnit);
-      if (!omitsChoice && !(usesZplSyntax && argument.canOmitNumber)) break;
+      if (!omitsChoice && !(usesZplSyntax && argument._canOmitZplField)) break;
       fieldCount--;
     }
     for (var index = 0; index < fieldCount; index++) {
@@ -566,6 +598,7 @@ class KoiNativeCommand {
       final value = normalized[index];
       if (usesZplSyntax &&
           (argument._wire == _ArgumentWire.text ||
+              argument._wire == _ArgumentWire.zplOptionalText ||
               argument.canOmitNumber ||
               argument._wire == _ArgumentWire.zplUnit ||
               argument._wire == _ArgumentWire.quoted ||
@@ -620,6 +653,7 @@ class KoiNativeCommand {
         case _ArgumentWire.zplLatin1:
           result.add(latin1.encode(value));
         case _ArgumentWire.text:
+        case _ArgumentWire.zplOptionalText:
         case _ArgumentWire.optionalNumber:
         case _ArgumentWire.zplLength:
         case _ArgumentWire.zplUnit:
@@ -678,8 +712,8 @@ abstract interface class KoiNativeCommandCatalog {
   static const _x = KoiNativeArgument._integer('X', 0, 65535, '0');
   static const _y = KoiNativeArgument._integer('Y', 0, 65535, '0');
   static const _dots = KoiNativeArgument._integer('点数', 1, 9999, '24');
-  static const _zplX = KoiNativeArgument._integer('X', 0, 32000, '0');
-  static const _zplY = KoiNativeArgument._integer('Y', 0, 32000, '0');
+  static const _zplX = KoiNativeArgument._optionalInteger('X', 0, 32000, '0');
+  static const _zplY = KoiNativeArgument._optionalInteger('Y', 0, 32000, '0');
   static const _variable = KoiNativeArgument._text(
     '变量名',
     'device.languages',
@@ -921,7 +955,7 @@ abstract interface class KoiNativeCommandCatalog {
     _line(_zpl, '^LH', '设置标签原点', [_zplX, _zplY]),
     _line(_zpl, '^FO', '开始定位字段', [_zplFieldX, _zplFieldY]),
     KoiNativeCommand._(_zpl, '^FD', '写入 ASCII 字段数据', const [
-      KoiNativeArgument._text('字段数据', 'SAMPLE', _ArgumentWire.zplField),
+      KoiNativeArgument._text('字段数据', 'SAMPLE', _ArgumentWire.zplField, 3072),
     ], ascii.encode('^FH_^FD')),
     _line(_zpl, '^FS', '结束定位字段'),
     _line(_zpl, '^PW', '设置打印宽度', [
@@ -929,10 +963,10 @@ abstract interface class KoiNativeCommandCatalog {
     ]),
     _line(_zpl, '^LL', '设置标签长度', [
       const KoiNativeArgument._integer('长度', 1, 32000, '400'),
-      const KoiNativeArgument._choice('应用于所有介质', ['Y', 'N'], 'N'),
+      const KoiNativeArgument._choice('应用于所有介质', ['Y', 'N', 'y', 'n', ''], 'N'),
     ]),
     _line(_zpl, '^MD', '相对调节打印浓度', [
-      const KoiNativeArgument._integer('调整量', -30, 30, '0'),
+      const KoiNativeArgument._decimal('调整量（部分机型支持一位小数）', -30, 30, '0', 1),
     ], true),
     _line(_zpl, '^PH', '当前格式打印后送一张标签'),
     _line(_zpl, '~PH', '送一张标签', [], true),

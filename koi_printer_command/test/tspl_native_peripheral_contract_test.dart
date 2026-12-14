@@ -8,6 +8,35 @@ KoiNativeCommand _tspl(String id) =>
         .singleWhere((command) => command.id == id);
 
 void main() {
+  test('TSPL menu PIN preserves the two spellings on manual page 321', () {
+    final pin = _tspl('SET MENULOCK <password>');
+    for (final (input, field) in const [
+      ('5', '0005'),
+      ('0000', '0000'),
+      ('9999', '9999'),
+      ('"0007"', '"0007"'),
+      ('"1234"', '"1234"'),
+    ]) {
+      expect(pin.encode([input]), ascii.encode('SET MENULOCK $field\r\n'));
+    }
+    for (final input in [
+      '',
+      '-1',
+      '10000',
+      '"123"',
+      '"12345"',
+      '"1234',
+      '1234"',
+      '12"3',
+      '"12"3"',
+      '1234\r\nPRINT 1',
+      '"1234"\x00',
+      '1234\n',
+    ]) {
+      expect(() => pin.encode([input]), throwsFormatException, reason: input);
+    }
+  });
+
   test(
     'TSPL extended status exposes each documented warning and error bit',
     () {

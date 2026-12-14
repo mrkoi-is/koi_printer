@@ -26,6 +26,24 @@ List<String> _lines(KoiRenderResult result) {
 }
 
 void main() {
+  test(
+    'P1073699-001 p.289 negative one restores required label coordinates',
+    () {
+      final forms = KoiNativeCommandCatalog.forProtocol(
+        KoiCommandProtocol.cpcl,
+      );
+      for (final id in ['X', 'Y', 'XY']) {
+        final label = forms.singleWhere((c) => c.id == id);
+        final line = forms.singleWhere((c) => c.id == '$id (Line Print)');
+        expect(
+          label.arguments.map((a) => a.label),
+          id.split('').map((axis) => '$axis（-1 取消省略）'),
+        );
+        expect(line.arguments.map((a) => a.label), id.split(''));
+      }
+    },
+  );
+
   test('CPCL PAGE-WIDTH matches the smallest media or print-head limit', () {
     const renderer = KoiCpclRenderer(maxWidthDots: 576);
     for (final (media, requested, expected) in [

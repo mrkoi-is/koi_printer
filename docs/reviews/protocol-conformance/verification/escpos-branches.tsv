@@ -1,0 +1,22 @@
+编号	Epson 索引行	前置与输入	独立检查的行为	测试文件及起始行	尚未证明
+EP-01	6	DLE EOT n=1..4	实时查询三字节和回包声明；0x16 为可恢复错误，非法帧拒绝	vectors.py:53；escpos_vendor_regression_test.dart:535	扩展 n 和实时数据与自动状态交错
+EP-02	26	ESC *，模式 0、1、32、33，宽度 1、2、256	小端长度，每列 1 或 3 字节，超长拒绝	vectors.py:58	各机型宽度上限和实际图像
+EP-03	27、45、48	ESC -、V、a	0–2 及 ASCII 数字变体，逐值比较 -1 至 256	vectors.py:35	行首、页模式及旋转状态
+EP-04	29、35–37、52	ESC 3、E、G、J、d	单字节 0–255，越界拒绝	vectors.py:32	实际步长与设备计量单位
+EP-05	33、58	ESC @ 后传统 QR 与代码页	核对复位后重新选择代码页和后续文字	escpos_vendor_regression_test.dart:72	所有复位序列及字体状态
+EP-06	40、243	ESC M 和 GS f	字体枚举及数字别名，逐值比较 -1 至 256	vectors.py:30	真实字体与具体机型
+EP-07	41、58	ESC R 和 ESC t	区域与代码页选择字节，检查日元字符在正文和列的一致性	vectors.py:38；escpos_vendor_regression_test.dart:163	全码页与区域替换表
+EP-08	43、46	ESC T、ESC W	方向枚举与 ASCII 别名；区域坐标及尺寸为四组小端整数	vectors.py:36,64	区域越界裁剪与方向组合
+EP-09	96	GS !，横纵倍数 0–9	1–8 有效，各方向减一后分别进入高低半字节	vectors.py:55	混合字号对分页的影响
+EP-10	140–159	图形容量、键列表握手	终止符、标识和续帧位的正反例	epson_native_user_contract_test.dart:17,204	下载、删除、断开恢复的全序列
+EP-11	187–192	QR Model 2、原生和分块打印	选择模型，打印命令与尺寸查询分离，静区和图形解码	escpos_vendor_regression_test.dart:44,356,390；preview_decode_contract_test.dart:193	所有模型、编码和纠错交叉
+EP-12	230、246、251	GS H、h、w	四种文字位置与数字别名，条高 1–255，条宽按机型并集	vectors.py:34；code128_preview_test.dart:43	特定机型条宽和旋转
+EP-13	236	部分切纸及走纸	纸面外提示操作顺序	device_action_preview_test.dart:20	切刀模式与物理走纸
+EP-14	245	GS g 2 维护计数旧帧迟到	新连接仅解析新值 42	protocol_loopback_test.dart:24	其他参数与自动状态并发
+EP-15	248	GS k m=73，普通 1234 与显式 A、B、C	旧模板补 B，显式选择器保留，C 数字成对；原生缺起始码拒绝	escpos_code128_sets_test.dart:7,75；protocol_form_roundtrip_test.dart:126	GS1 及自动选集另核
+EP-16	248	A/B 间 SHIFT、控制字符和 {{	单字符切换、可读文字占位和转义；截断或越界失败	escpos_code128_sets_test.dart:35,88；preview_decode_contract_test.dart:237	所有设备对功能码的显示差异
+EP-17	248	C 中 FNC1、A/B 中 FNC1–4	功能码占位，C 中 FNC2、末尾半对数字拒绝	escpos_code128_sets_test.dart:35,88；vectors.py:45	复合载荷和扫描仪解释
+EP-18	248	重复同集选择器	保留线上字节，预览暂按无附加码字处理	escpos_code128_sets_test.dart:35	手册未明确该行为，待实测
+EP-19	248	m=73 载荷边界和校验	选择器计入 255 上限；ABC 的模 103 校验值 1；从纸面条空反解	escpos_code128_sets_test.dart:75；preview_decode_contract_test.dart:148,237	全长度与所有分辨率
+EP-20	248	Code 39、EAN-13、UPC-E	显式起止、静区、补位、前导位及宽度	escpos_vendor_regression_test.dart:13,183,278,502	全部码制的自动及手工校验
+EP-21	250	GS v 0 与 BMP	行填充与左边距影响可用宽度；几何尺寸不符拒绝	epson_native_user_contract_test.dart:141；escpos_vendor_regression_test.dart:224	最大图形和分块缺失

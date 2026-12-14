@@ -71,6 +71,8 @@ python3 tool/run_quality.py --repeat 1 --output build/quality/my-change
 python3 tool/run_quality.py --repeat 3 --output build/quality/my-change-stability
 ```
 
+四协议变更还要检查 [手册清单和独立样本](docs/reviews/protocol-conformance/README.md)。质量入口会比较手册行、表单 ID、SGD 快照和样本摘要，并将输入、实测值与每个测试文件的执行情况写入结果目录。表单变更应列出理由和相对于历史基线的增减。更新预期须先核对厂商资料，再独立复核，保留原失败样本。严禁从生产输出生成正确答案。
+
 [run_quality.py](tool/run_quality.py) 执行锁定依赖解析、覆盖率库存与 README 示例生成、格式检查、静态分析、覆盖率门槛工具测试、四包测试及 SDK example 测试。它保存命令、退出码、LCOV、统计和源码哈希；运行期间源码变化会使整轮证据失效。CI 当前步骤见 [ci.yml](.github/workflows/ci.yml)，本地通过不能替代远端 CI 的实际结果。
 
 ### 跨平台稳定性复验

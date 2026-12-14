@@ -346,7 +346,6 @@ void _expectSgdWire(KoiNativeCommand form, List<String> values) {
       ? name.substring(0, name.length - 1) + values.first
       : name;
   final value = switch (form.id) {
-    'do device.unpause' => 'now',
     'setvar device.user_vars.create' ||
     'setvar device.user_vars.set_range' => values.join(':'),
     _ => values.lastOrNull ?? '',

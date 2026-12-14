@@ -195,6 +195,17 @@ const _tsplRssNumeric = {
   'EAN8': 8,
 };
 
+// TSC pp. 107–110 specify four compression patterns for a 12-digit
+// source. Keep the printer's short-input form (e.g. "000" on p. 108).
+bool _tsplRssUpceValid(String digits) {
+  if (digits.length != 12) return true;
+  if (!digits.startsWith('00')) return false;
+  return (digits.codeUnitAt(4) <= 0x32 && digits.startsWith('0000', 5)) ||
+      digits.startsWith('00000', 5) ||
+      digits.startsWith('00000', 6) ||
+      (digits.startsWith('0000', 7) && digits.codeUnitAt(11) >= 0x35);
+}
+
 KoiNativeCommand _tsplRss([String? type]) => KoiNativeCommand._(
   KoiCommandProtocol.tspl,
   type == null ? 'RSS' : 'RSS $type',
@@ -210,9 +221,9 @@ KoiNativeCommand _tsplRss([String? type]) => KoiNativeCommand._(
       const KoiNativeArgument._integer('扩展段宽（偶数）', 2, 22, '22'),
     if (type == null || type.startsWith('UCC128'))
       const KoiNativeArgument._integer('UCC/EAN-128 高度（点）', 1, 500, '25'),
-    const KoiNativeArgument._text(
+    KoiNativeArgument._text(
       '线性数据或 线性数据|二维数据',
-      '1234567|ABCDEFG',
+      type == 'UPCE' ? '001200000456|ABCDEFG' : '1234567|ABCDEFG',
       _ArgumentWire.text,
       8191,
     ),
@@ -231,6 +242,9 @@ KoiNativeCommand _tsplRss([String? type]) => KoiNativeCommand._(
             (linear.length > maximum ||
                 !linear.codeUnits.every(_cpclAsciiDigit)))) {
       throw FormatException('RSS $selected 的线性数据长度或字符无效');
+    }
+    if (selected == 'UPCE' && !_tsplRssUpceValid(linear)) {
+      throw const FormatException('RSS UPCE 的 12 位线性数据不符合压缩规则');
     }
     if (selected == 'RSSEXP' && int.parse(values[offset + 3]).isOdd) {
       throw const FormatException('RSS Expanded 的段宽必须为 2–22 内的偶数');

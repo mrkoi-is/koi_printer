@@ -39,6 +39,57 @@ void main() {
     );
   });
 
+  test('CISDFCRC16 uses the documented filename rules for each entry', () {
+    final zpl = KoiNativeCommandCatalog.forProtocol(KoiCommandProtocol.zpl)
+        .singleWhere((command) => command.id == '! CISDFCRC16');
+    final cpcl = _cpcl('! CISDFCRC16');
+    for (final name in ['SAMPLE', 'E:FILE', 'Z:TEST.NRD', 'r:TEST.NRD']) {
+      final args = [name, '0', '0', '61'];
+      expect(() => zpl.encode(args), throwsFormatException, reason: name);
+      expect(
+        cpcl.encode(args),
+        ascii.encode('! CISDFCRC16\r\n0000\r\n$name\r\n00000001\r\n0000\r\na'),
+      );
+    }
+    for (final name in ['privkey.nrd', 'E:TEST.NRD', 'e:TEST.NRD']) {
+      expect(
+        zpl.encode([name, '0', '0', '61']),
+        ascii.encode('! CISDFCRC16\r\n0000\r\n$name\r\n00000001\r\n0000\r\na'),
+      );
+    }
+  });
+
+  test(
+    'CISDF accepts both CPCL checksum conventions without changing defaults',
+    () {
+      // Sum = 0x10001. The guide's formula wraps it at 16 bits, and the
+      // worked example takes the two's complement of the wrapped value.
+      final data = List.filled(258, 255)..last = 0x02;
+      for (final name in ['! CISDF', '! CISDFCRC16', '! CISDFRCRC16']) {
+        final form = _cpcl(name);
+        final hasCrc = name != '! CISDF';
+        final prefix = ['ITEM.DAT', if (hasCrc) '0'];
+        final header =
+            '$name\r\n${hasCrc ? '0000\r\n' : ''}ITEM.DAT\r\n00000102\r\n';
+        expect(form.arguments[prefix.length].example, '1');
+        for (final (mode, word) in [
+          ('0', '0000'),
+          ('1', 'FFFF'),
+          ('2', '0001'),
+        ]) {
+          expect(form.encode([...prefix, mode, _hex(data)]), [
+            ...ascii.encode('$header$word\r\n'),
+            ...data,
+          ]);
+        }
+        expect(
+          () => form.encode([...prefix, '3', '00']),
+          throwsFormatException,
+        );
+      }
+    },
+  );
+
   test('SET retains embedded newlines and omits the command terminator', () {
     expect(
       _cpcl('! U1 SET').encode(['A\n', 'TEXT 7 0 0 0 Quote: "']),

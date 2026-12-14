@@ -32,6 +32,7 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   very_good_analysis: ^10.2.0
+  zxing2: ^0.2.4
 
 flutter:
   assets:

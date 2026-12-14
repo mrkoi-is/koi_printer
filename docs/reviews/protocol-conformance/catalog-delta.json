@@ -1,0 +1,131 @@
+{
+  "baseline": "c694dd533db71edf7f54731856d5b09cdacff635",
+  "catalogs": {
+    "escPos": {
+      "previous": {
+        "count": 295,
+        "idsSha256": "e5d78127510e271cdb0802453b96614d7131f17f0534fa84f620c61a6b767d11"
+      },
+      "current": {
+        "count": 295,
+        "idsSha256": "e5d78127510e271cdb0802453b96614d7131f17f0534fa84f620c61a6b767d11"
+      },
+      "added": [],
+      "removed": []
+    },
+    "tspl": {
+      "previous": {
+        "count": 429,
+        "idsSha256": "664bcee455bd998eecfcc63f8616d17ceb808c3314254dba76dc9ce5d658af47"
+      },
+      "current": {
+        "count": 430,
+        "idsSha256": "b612414808f2243734fbac5dc18dbb1c19413358feae16adf36b881b03f94198"
+      },
+      "added": [
+        "TEXT <expression>"
+      ],
+      "removed": []
+    },
+    "cpcl": {
+      "previous": {
+        "count": 514,
+        "idsSha256": "df9a0651e84a78f09f42112106a6771c7dc1471b8083aef68fc869f57f716641"
+      },
+      "current": {
+        "count": 514,
+        "idsSha256": "df9a0651e84a78f09f42112106a6771c7dc1471b8083aef68fc869f57f716641"
+      },
+      "added": [],
+      "removed": []
+    },
+    "zpl": {
+      "previous": {
+        "count": 267,
+        "idsSha256": "7d2add0f2dff964074f9ca882cd4668dcafab5999005b4cd920d6b18f38cba66"
+      },
+      "current": {
+        "count": 268,
+        "idsSha256": "40d66a5f454ffb40308ac628ca61f29eda1edd8bc4f37fe454644f5d05bff00c"
+      },
+      "added": [
+        "~JK"
+      ],
+      "removed": []
+    },
+    "cpcl.sgd": {
+      "previous": {
+        "count": 1482,
+        "idsSha256": "e1bff3014e96b36a75d4b16e3ca466ee9cf0f7db8934642eb9ff0d0d859b9792"
+      },
+      "current": {
+        "count": 1506,
+        "idsSha256": "43c0a122c6a8032fee4ccdb786e78f1e06fd7c43fb941606b05eab2c4c66613a"
+      },
+      "added": [
+        "do alerts.tracked_settings.zbi_notified",
+        "do alerts.tracked_sgds.max_log_entries",
+        "do device.reset",
+        "do weblink.logging.max_entries",
+        "getvar alerts",
+        "getvar alerts.tracked_settings.log",
+        "getvar device.applicator.error_on_pause",
+        "getvar device.serial_number.option_board_date",
+        "getvar ezpl.take_label",
+        "getvar internal_wired.ip.port_alternate",
+        "getvar ip.firewall.proxy",
+        "getvar ip.telnet.enable",
+        "getvar rfid.adaptive_antenna",
+        "getvar rfid.antenna_sweep",
+        "getvar weblink",
+        "getvar wlan.8021x.peap.peap_password",
+        "setvar alerts.http.logging.max_entries",
+        "setvar interface.network.active.arp_interval",
+        "setvar mqtt.conn1.server_address",
+        "setvar mqtt.conn2.server_address",
+        "setvar usb.host.template_list",
+        "setvar usb.mirror.path",
+        "setvar wlan.8021x.peap.peap_username",
+        "setvar wlan.band_preference"
+      ],
+      "removed": []
+    },
+    "zpl.sgd": {
+      "previous": {
+        "count": 1482,
+        "idsSha256": "e1bff3014e96b36a75d4b16e3ca466ee9cf0f7db8934642eb9ff0d0d859b9792"
+      },
+      "current": {
+        "count": 1506,
+        "idsSha256": "43c0a122c6a8032fee4ccdb786e78f1e06fd7c43fb941606b05eab2c4c66613a"
+      },
+      "added": [
+        "do alerts.tracked_settings.zbi_notified",
+        "do alerts.tracked_sgds.max_log_entries",
+        "do device.reset",
+        "do weblink.logging.max_entries",
+        "getvar alerts",
+        "getvar alerts.tracked_settings.log",
+        "getvar device.applicator.error_on_pause",
+        "getvar device.serial_number.option_board_date",
+        "getvar ezpl.take_label",
+        "getvar internal_wired.ip.port_alternate",
+        "getvar ip.firewall.proxy",
+        "getvar ip.telnet.enable",
+        "getvar rfid.adaptive_antenna",
+        "getvar rfid.antenna_sweep",
+        "getvar weblink",
+        "getvar wlan.8021x.peap.peap_password",
+        "setvar alerts.http.logging.max_entries",
+        "setvar interface.network.active.arp_interval",
+        "setvar mqtt.conn1.server_address",
+        "setvar mqtt.conn2.server_address",
+        "setvar usb.host.template_list",
+        "setvar usb.mirror.path",
+        "setvar wlan.8021x.peap.peap_username",
+        "setvar wlan.band_preference"
+      ],
+      "removed": []
+    }
+  }
+}

@@ -1,5 +1,39 @@
 import 'package:meta/meta.dart';
 
+/// ZPL ^PR slew and backfeed codes. The supported rates depend on the model.
+const koiZplFeedSpeeds = [
+  '2',
+  '3',
+  '4',
+  '5',
+  '6',
+  '7',
+  '8',
+  '9',
+  '10',
+  '11',
+  '12',
+  '13',
+  '14',
+  'A',
+  'B',
+  'C',
+  'D',
+  'E',
+];
+
+/// ZPL ^PR print codes. Only the print slot accepts one inch per second.
+const List<String> koiZplPrintSpeeds = ['1', ...koiZplFeedSpeeds];
+
+/// Link-OS media sensor selection, retained by the device until power off.
+enum KoiCpclSensor {
+  /// Transmissive gap or notch sensor.
+  gap,
+
+  /// Reflective mark or bar sensor.
+  bar,
+}
+
 /// 打印指令协议类型。
 enum KoiCommandProtocol {
   /// ESC/POS 协议 (小票打印机)

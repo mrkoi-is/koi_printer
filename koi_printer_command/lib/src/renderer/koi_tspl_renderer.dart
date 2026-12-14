@@ -87,6 +87,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
             property: 'codepage',
           )
         else if (document is KoiLabelDocument) ...[
+          ..._checkGeometry(document),
           ...encoder._checkBlockContent(document),
           if (setup is KoiLabelSetupElement)
             ...encoder._checkQr(document, setup, widthLimit!),
@@ -132,15 +133,23 @@ class KoiTsplRenderer implements KoiCommandRenderer {
           commands.add(_cmd('CLS'));
 
         case KoiPositionedTextElement():
+          final fields = [
+            '${element.x}',
+            '${element.y}',
+            '"${element.font}"',
+            '${element.rotation}',
+            '${element.xScale}',
+            '${element.yScale}',
+            if (element.tsplAlignment != null) '${element.tsplAlignment}',
+          ];
           commands.add(
-            koiTsplLabelLine('TEXT', [
-              '${element.x}',
-              '${element.y}',
-              '"${element.font}"',
-              '${element.rotation}',
-              '${element.xScale}',
-              '${element.yScale}',
-            ], textEncoding.encode(element.text)),
+            element.tsplDeviceExpression
+                ? koiTsplExpressionLine(fields, element.text)
+                : koiTsplLabelLine(
+                    'TEXT',
+                    fields,
+                    textEncoding.encode(element.text),
+                  ),
           );
         case KoiPositionedBarcodeElement():
           final type = koiTsplLabelBarcodeType(element.type);
@@ -260,6 +269,89 @@ class KoiTsplRenderer implements KoiCommandRenderer {
     _ => data,
   };
 
+  // The native forms use unsigned 16-bit dot fields. This checks encodability,
+  // independent of whether a particular device clips a drawing at the edge.
+  static Iterable<KoiDiagnostic> _checkGeometry(
+    KoiLabelDocument document,
+  ) sync* {
+    for (final (index, field) in document.elements.indexed) {
+      final origin = switch (field) {
+        KoiLabelLineElement(:final x, :final y) ||
+        KoiLabelBoxElement(:final x, :final y) ||
+        KoiLabelCircleElement(:final x, :final y) ||
+        KoiLabelEllipseElement(:final x, :final y) ||
+        KoiLabelDiagonalElement(:final x, :final y) ||
+        KoiLabelReverseElement(:final x, :final y) ||
+        KoiLabelImageElement(:final x, :final y) ||
+        KoiPositionedTextElement(:final x, :final y) ||
+        KoiPositionedBarcodeElement(:final x, :final y) ||
+        KoiLabelPdf417Element(:final x, :final y) => (x, y),
+        // QR has its own bounds check. BLOCK can generate new origins.
+        _ => null,
+      };
+      if (origin == null) continue;
+      final problem = _originError(origin.$1, origin.$2, index);
+      if (problem != null) {
+        yield problem;
+        continue;
+      }
+      String? size;
+      void check(String property, int value, {int min = 1, int max = 65535}) {
+        if (value < min || value > max) size ??= property;
+      }
+
+      switch (field) {
+        case KoiLabelLineElement(:final width, :final height) ||
+            KoiLabelReverseElement(:final width, :final height):
+          check('width', width);
+          check('height', height);
+        case KoiLabelBoxElement():
+          // BOX has absolute end coordinates. Check before adding to avoid
+          // integer overflow and preserve the native zero-span case.
+          check('width', field.width, min: 0, max: 65535 - field.x);
+          check('height', field.height, min: 0, max: 65535 - field.y);
+          check('thickness', field.thickness);
+        case KoiLabelCircleElement():
+          check('diameter', field.diameter);
+          check('thickness', field.thickness);
+        case KoiLabelEllipseElement():
+          check('width', field.width);
+          check('height', field.height);
+          check('thickness', field.thickness);
+        case KoiLabelDiagonalElement():
+          check('xEnd', field.xEnd, min: 0);
+          check('yEnd', field.yEnd, min: 0);
+          check('thickness', field.thickness);
+        case KoiPositionedBarcodeElement() when field.height > 65535:
+          size = 'height';
+        case KoiLabelPdf417Element()
+            when field.width > 65535 || field.height > 65535:
+          size = field.width > 65535 ? 'width' : 'height';
+        default:
+          break;
+      }
+      if (size != null) {
+        yield KoiDiagnostic(
+          'invalidSize',
+          'TSPL drawing exceeds the native field range for $size',
+          path: 'elements[$index]',
+          property: size,
+        );
+      }
+    }
+  }
+
+  static KoiDiagnostic? _originError(int x, int y, int index) {
+    final badX = x < 0 || x > 65535;
+    if (!badX && y >= 0 && y <= 65535) return null;
+    return KoiDiagnostic(
+      'invalidPosition',
+      'TSPL field coordinates must be in 0..65535 dots',
+      path: 'elements[$index]',
+      property: badX ? 'x' : 'y',
+    );
+  }
+
   Iterable<KoiDiagnostic> _checkPdf417(KoiLabelDocument document) sync* {
     for (final (index, element) in document.elements.indexed) {
       if (element is! KoiLabelPdf417Element ||
@@ -329,6 +421,11 @@ class KoiTsplRenderer implements KoiCommandRenderer {
         continue;
       }
       final path = 'elements[$index]';
+      final problem = _originError(element.x, element.y, index);
+      if (problem != null) {
+        yield problem;
+        continue;
+      }
       final int? modules;
       try {
         modules = koiTsplQrModules(
@@ -388,12 +485,35 @@ class KoiTsplRenderer implements KoiCommandRenderer {
           element.xScale < 1) {
         continue;
       }
-      try {
-        final overflow = _nativeBlocks(element).any(
-          (block) =>
-              koiTsplQuotedDataLength(textEncoding.encode(block.text)) > 4092,
+      if (element.width > 65535 ||
+          element.height > 65535 ||
+          element.space < -65535 ||
+          element.space > 65535) {
+        diagnostics.add(
+          KoiDiagnostic(
+            'invalidSize',
+            'TSPL BLOCK dimensions or spacing exceed the native field range',
+            path: 'elements[$index]',
+            property: element.width > 65535
+                ? 'width'
+                : element.height > 65535
+                ? 'height'
+                : 'space',
+          ),
         );
-        if (overflow) {
+        continue;
+      }
+      try {
+        for (final block in _nativeBlocks(element)) {
+          final problem = _originError(block.x, block.y, index);
+          if (problem != null) {
+            diagnostics.add(problem);
+            break;
+          }
+          if (koiTsplQuotedDataLength(textEncoding.encode(block.text)) <=
+              4092) {
+            continue;
+          }
           diagnostics.add(
             KoiDiagnostic(
               'textLength',
@@ -402,6 +522,7 @@ class KoiTsplRenderer implements KoiCommandRenderer {
               property: 'text',
             ),
           );
+          break;
         }
       } on Object catch (error) {
         diagnostics.add(

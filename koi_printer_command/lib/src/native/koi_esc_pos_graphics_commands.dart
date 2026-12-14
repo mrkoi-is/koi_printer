@@ -168,7 +168,13 @@ KoiNativeCommand _defineGraphics(
         ),
       if (buffered) ...[
         ..._graphicsScale,
-        const KoiNativeArgument._integer('颜色编号', 49, 255, '49', _graphicsByte),
+        KoiNativeArgument._integer(
+          '颜色编号',
+          49,
+          column ? 51 : 255,
+          '49',
+          _graphicsByte,
+        ),
       ] else ...[
         ..._graphicsKey,
         KoiNativeArgument._integer(

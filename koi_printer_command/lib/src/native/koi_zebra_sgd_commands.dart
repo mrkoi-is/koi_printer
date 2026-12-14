@@ -1,5 +1,60 @@
 part of 'koi_native_commands.dart';
 
+/// Zebra SGD request framing, P1134473-11EN Rev A, pp. 607–608.
+enum KoiSgdFraming {
+  /// One independently terminated `! U1` command per line.
+  crLf,
+
+  /// A space after each `! U1` command including the last one.
+  space,
+
+  /// One `! U` prefix, space-separated operations and a final `END ` + CR/LF.
+  batch;
+
+  /// Encodes an ordered program using only typed SGD operations.
+  ///
+  /// [KoiNativeCommand.encodeRequest] validates all values before framing.
+  /// Each operation retains its own reply contract (null for no direct reply).
+  /// This does not imply that a transport can split arbitrary binary replies.
+  ({Uint8List bytes, List<KoiNativeReply?> replies}) encode(
+    Iterable<(KoiNativeCommand, List<String>)> operations,
+  ) {
+    final bytes = BytesBuilder(copy: false);
+    final replies = <KoiNativeReply?>[];
+    KoiCommandProtocol? protocol;
+    if (this == batch) bytes.add(ascii.encode('! U '));
+    for (final (command, values) in operations) {
+      protocol ??= command.protocol;
+      if (!command._isZebraSgd || command.protocol != protocol) {
+        throw const FormatException('SGD 序列只能包含同一协议入口的 SGD 指令');
+      }
+      final request = command.encodeRequest(values);
+      replies.add(request.reply);
+      if (this == crLf) {
+        bytes.add(request.bytes);
+        continue;
+      }
+      // Remove only the known frame boundaries. A quoted value may itself
+      // contain spaces, "! U1" or "END".
+      bytes
+        ..add(
+          Uint8List.sublistView(
+            request.bytes,
+            this == batch ? '! U1 '.length : 0,
+            request.bytes.length - 2,
+          ),
+        )
+        ..addByte(0x20);
+    }
+    if (replies.isEmpty) throw const FormatException('SGD 序列不能为空');
+    if (this == batch) bytes.add(ascii.encode('END \r\n'));
+    return (
+      bytes: bytes.takeBytes().asUnmodifiableView(),
+      replies: List<KoiNativeReply?>.unmodifiable(replies),
+    );
+  }
+}
+
 final Map<KoiCommandProtocol, List<KoiNativeCommand>> _zebraSgdCommands = {
   for (final protocol in const [
     KoiCommandProtocol.zpl,
@@ -119,10 +174,12 @@ class _SgdMutation {
     this.name,
     this.argument, {
     this.rule,
+    this.allowTrailingExample = false,
   }) : literal = null;
 
   const _SgdMutation.fixed(this.operation, this.name, this.literal)
     : argument = null,
+      allowTrailingExample = false,
       rule = null;
 
   final _SgdOperation operation;
@@ -130,6 +187,7 @@ class _SgdMutation {
   final KoiNativeArgument? argument;
   final String? literal;
   final _SgdRule? rule;
+  final bool allowTrailingExample;
 
   KoiNativeCommand form(KoiCommandProtocol protocol) {
     final id = '${operation.mnemonic} $name';
@@ -149,9 +207,8 @@ class _SgdMutation {
       suffix: '\r\n',
       deviceOperation: true,
       isZebraSgd: true,
-      reply:
-          (name == 'file.type' ||
-              operation == _SgdOperation.invoke && name == 'file.dir')
+      allowTrailingExample: allowTrailingExample,
+      reply: (name == 'file.type' || name == 'file.dir')
           ? _fixedReply(KoiNativeReplyFormat.responseWindow)
           : null,
       validateValues: valueRule == null
@@ -281,6 +338,14 @@ enum _SgdRule {
   mediaTopOffset(KoiNativeArgument._text('纸张分隔点偏移（点）', '0', _sgdQuoted)),
   unsignedInteger(KoiNativeArgument._text('非负整数', '0', _sgdQuoted)),
   positiveInteger(KoiNativeArgument._text('正整数', '1', _sgdQuoted)),
+  mqttAddress(
+    KoiNativeArgument._text(
+      'MQTT 服务器 URI',
+      'mqtts://broker.example:8883',
+      _sgdQuoted,
+      2048,
+    ),
+  ),
   mqttTenant(KoiNativeArgument._text('MQTT 租户 ID', 'zebra', _sgdQuoted, 64)),
   avalancheProperty(
     KoiNativeArgument._text('属性名=值', 'Zebra.Location=VH', _sgdQuoted, null),
@@ -503,6 +568,7 @@ enum _SgdRule {
     mediaTopOffset => (int.tryParse(value, radix: 10) ?? -401) >= -400,
     unsignedInteger => _sgdUnsigned.hasMatch(value),
     positiveInteger => _sgdPositiveInteger.hasMatch(value),
+    mqttAddress => _sgdIsMqttAddress(value),
     mqttTenant => _sgdMqttTenant.hasMatch(value),
     avalancheProperty => _sgdAvalancheProperty.hasMatch(value),
     posixTimezone => _sgdPosixTimezone.hasMatch(value),

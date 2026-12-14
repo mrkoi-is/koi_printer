@@ -147,6 +147,11 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             // The protocol resolution is independent of the physical head.
             ..add(_cmd('! 0 200 200 $heightDots $copies'))
             ..add(_cmd('PAGE-WIDTH $dotsPerLine'));
+          if (element.cpclSensor case final sensor?) {
+            final threshold = element.cpclSensorThreshold;
+            final id = sensor == KoiCpclSensor.bar ? 'BAR-SENSE' : 'GAP-SENSE';
+            commands.add(_cmd(threshold == null ? id : '$id $threshold'));
+          }
           final encodingCommand = _encodingCommand(
             textEncoding,
             element.codepage,
@@ -278,8 +283,7 @@ class KoiCpclRenderer implements KoiCommandRenderer {
             ),
           );
         case KoiLabelBeepElement():
-          final beepLen = (element.interval / 125.0).round().clamp(1, 20);
-          commands.add(_cmd('BEEP $beepLen'));
+          commands.add(_cmd('BEEP ${element.cpclDurationUnits}'));
         case KoiLabelFeedElement():
           commands.add(_cmd('POSTFEED ${element.dots}'));
         case KoiLabelCutElement():

@@ -38,6 +38,18 @@ bool koiLabelNeedsHostText(
   required KoiCommandProtocol protocol,
   bool rasterizeChinese = false,
 }) {
+  // Neither device expressions nor unsupported TSPL options can become
+  // portable bitmaps. Keep the original element for protocol validation.
+  if (element is KoiPositionedTextElement) {
+    if (element.tsplDeviceExpression) return false;
+    final alignment = element.tsplAlignment;
+    if (alignment != null &&
+        (protocol != KoiCommandProtocol.tspl ||
+            alignment < 0 ||
+            alignment > 3)) {
+      return false;
+    }
+  }
   final field = switch (element) {
     KoiPositionedTextElement() => (element.text, element.font),
     KoiLabelBlockTextElement() => (element.text, element.font),
@@ -115,6 +127,7 @@ class _TextField {
     required this.text,
     required this.font,
     this.fontSize = 24,
+    this.tsplAlignment,
     this.bold = false,
     this.width,
     this.height,
@@ -138,6 +151,7 @@ class _TextField {
       text: element.text,
       font: element.font,
       fontSize: element.fontSize,
+      tsplAlignment: element.tsplAlignment,
       bold: element.bold,
     ),
     final KoiLabelBlockTextElement block => _TextField(
@@ -150,7 +164,7 @@ class _TextField {
       text: block.text,
       font: block.font,
       fontSize: protocol == KoiCommandProtocol.tspl && block.align == 3
-          ? _tsplBlockFontHeight(block.font)
+          ? koiTsplFontMetrics(block.font)?.height ?? 24
           : 24,
       width: block.width,
       height: block.height,
@@ -159,17 +173,6 @@ class _TextField {
       fit: block.fit,
     ),
     _ => throw ArgumentError.value(element, 'element'),
-  };
-
-  static int _tsplBlockFontHeight(String font) => switch (font) {
-    '1' => 12,
-    '2' => 20,
-    '4' => 32,
-    '5' => 48,
-    '6' => 14,
-    '7' => 19,
-    '8' => 25,
-    _ => 24,
   };
 
   final int index;
@@ -181,6 +184,7 @@ class _TextField {
   final String text;
   final String font;
   final int fontSize;
+  final int? tsplAlignment;
   final bool bold;
   final int? width;
   final int? height;
@@ -356,11 +360,30 @@ class _TextField {
       ((setup.heightMm * dotsPerMm).round() - setup.referenceY).toDouble(),
     );
     final clockwise = koiLabelClockwiseRotation(protocol, rotation);
+    final shift = switch (tsplAlignment) {
+      2 => width ~/ 2,
+      3 => width,
+      _ => 0,
+    };
+    final originX =
+        x +
+        switch (clockwise) {
+          0 => -shift,
+          180 => shift,
+          _ => 0,
+        };
+    final originY =
+        y +
+        switch (clockwise) {
+          90 => -shift,
+          270 => shift,
+          _ => 0,
+        };
     final (left, top, rotatedWidth, rotatedHeight) = switch (clockwise) {
-      90 => (x - height, y, height, width),
-      180 => (x - width, y - height, width, height),
-      270 => (x, y - width, height, width),
-      _ => (x, y, width, height),
+      90 => (originX - height, originY, height, width),
+      180 => (originX - width, originY - height, width, height),
+      270 => (originX, originY - width, height, width),
+      _ => (originX, originY, width, height),
     };
     var printArea = ui.Rect.fromLTWH(
       left.toDouble(),
@@ -396,7 +419,7 @@ class _TextField {
     }
     final recorder = ui.PictureRecorder();
     final canvas = ui.Canvas(recorder)
-      ..translate(x - printArea.left, y - printArea.top)
+      ..translate(originX - printArea.left, originY - printArea.top)
       ..rotate(clockwise * math.pi / 180)
       ..scale(xScale.toDouble(), scaleY);
     // Leading is shared by adjacent lines. Remove half at the block origin

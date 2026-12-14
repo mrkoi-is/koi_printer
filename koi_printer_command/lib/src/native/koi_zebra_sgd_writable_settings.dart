@@ -43,7 +43,12 @@ const _zebraSgdWritableSettings = [
     'alerts.http.logging.clear',
     KoiNativeArgument._text('设置值', '', _sgdQuoted, null),
   ),
-  _SgdMutation.fixed(_set, 'alerts.http.logging.clear', ''),
+  _SgdMutation(
+    _set,
+    'alerts.http.logging.clear',
+    KoiNativeArgument._text('设置值', '', _sgdQuoted, null),
+    allowTrailingExample: true,
+  ),
   // Guide page 624.
   _SgdMutation(
     _invoke,
@@ -1334,6 +1339,13 @@ const _zebraSgdWritableSettings = [
   ),
   // Guide page 1055.
   _SgdMutation.fixed(_invoke, 'usb.mirror.fetch', null),
+  // ZE511/521 P1117212-03EN p.115 explicitly distinguishes the root
+  // from appl_path. The programming guide p.1058 gives the length limit.
+  _SgdMutation(
+    _set,
+    'usb.mirror.path',
+    KoiNativeArgument._text('根目录', 'zebra', _sgdQuoted, 255),
+  ),
   // Guide page 1059.
   _SgdMutation(
     _set,

@@ -1,0 +1,11 @@
+{
+  "counts": {
+    "escPos": 4306,
+    "tspl": 435,
+    "cpcl": 1051,
+    "zpl": 10633
+  },
+  "casesSha256": "89f93e695490cbd42bd4803d27c9c75fa12f2df8e853023102d22b520437f212",
+  "manualsSha256": "78d6e284c87b5fee5ffb8f4698dafb458b9d9610bee60258738effe4a922fa18",
+  "sgdSha256": "3658bf4a404f60741dbb689c91d7e8f366ea027bad2953750bce7272afa6760b"
+}

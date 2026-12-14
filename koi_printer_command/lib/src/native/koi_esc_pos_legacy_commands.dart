@@ -216,11 +216,23 @@ KoiNativeCommand _escPageGeometry(int function, String label) => _escControl(
     _escWord('起点 X', 0, 4799, 0),
     _escWord('起点 Y', 0, 4799, 0),
     _escWord('终点 X', 0, 4799, 100),
-    _escWord('终点 Y', 0, 4799, 30),
+    _escWord('终点 Y', 0, 4799, function == 48 ? 0 : 30),
     _escChoice('颜色编号', ['1']),
     _escNumber('线宽', 1, 3, 1),
   ],
   suffix: function == 48 ? '0' : '00\x01',
+  validate: (values) {
+    final dx = int.parse(values[2]) - int.parse(values[0]);
+    final dy = int.parse(values[3]) - int.parse(values[1]);
+    // GS ( Q functions 48 and 49. Reverse traversal is valid for lines.
+    if (function == 48) {
+      if ((dx == 0) == (dy == 0)) {
+        throw const FormatException('直线必须水平或垂直，起点和终点不能重合');
+      }
+    } else if (dx <= 0 || dy <= 0) {
+      throw const FormatException('矩形终点的 X 和 Y 必须分别大于起点坐标');
+    }
+  },
 );
 
 void _validateEscDownloadedImage(List<String> values) {

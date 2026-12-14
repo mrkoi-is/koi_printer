@@ -101,7 +101,12 @@ void main() {
       ascii.encode('^BXN,3,200,0,0,6,!,1'),
     );
     expect(() => form.encode([...fields, ',', '1']), throwsFormatException);
-    expect(() => form.encode([...fields, '', '1']), throwsFormatException);
+    // P1134473-11EN p. 146 explicitly leaves the ECC 200 escape blank.
+    expect(
+      form.encode([...fields, '', '1']),
+      ascii.encode('^BXN,3,200,0,0,6,,1'),
+    );
+    expect(() => form.encode([...fields, '^', '1']), throwsFormatException);
     final syntax = KoiZplSyntax(formatPrefix: 0x2f, delimiter: 0x3b);
     expect(
       form.encodeWithZplSyntax([...fields, ',', '1'], syntax).bytes,

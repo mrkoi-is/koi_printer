@@ -181,6 +181,42 @@ void main() {
     },
   );
 
+  test(
+    'ZPL preview resolves ^BY before sizing bars and positioning captions',
+    () {
+      const field = KoiPositionedBarcodeElement(
+        x: 60,
+        y: 30,
+        data: '12345678',
+        inheritZplHeight: true,
+      );
+      for (final height in [193, 120]) {
+        final setup = _setup.copyWith(zplBarcodeHeight: height);
+        final view = KoiPreviewRenderer.renderPositionedElement(
+          field,
+          Colors.black,
+          2,
+          document: KoiLabelDocument(elements: [setup, field]),
+          protocol: KoiCommandProtocol.zpl,
+        ) as Positioned;
+        final box = (view.child as Transform).child! as SizedBox;
+        final children = (box.child! as Stack).children;
+        final bars = children.first as SizedBox;
+        final caption = children.last as Positioned;
+        expect(bars.height, 2 * height);
+        expect(caption.top, greaterThan(2 * height));
+        expect(box.height, caption.top! + caption.height!);
+      }
+      final missing = KoiPreviewRenderer.renderPositionedElement(
+        field,
+        Colors.black,
+        1,
+        protocol: KoiCommandProtocol.zpl,
+      ) as Positioned;
+      expect((missing.child as Text).data, contains('^BY'));
+    },
+  );
+
   test('ZPL QR preview uses the numeric plan and quiet zone', () {
     const field = KoiPositionedQrCodeElement(
       x: 80,

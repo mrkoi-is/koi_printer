@@ -1,0 +1,26 @@
+{
+  "escPos": {
+    "cases": 9111,
+    "sha256": "7f493b081280c8021a7ff16438f5c50696942884301612523c6f28be97123085"
+  },
+  "cpcl": {
+    "cases": 4037,
+    "sha256": "0782206ddb7d3c93f899af6b22885b2f42a32da10ccc44f56fe5d148b4923e48"
+  },
+  "tspl": {
+    "cases": 7589,
+    "sha256": "12b249a2a6011180e6d974ca9c50ee815830e17844df3bb8912fe31382935247"
+  },
+  "zpl": {
+    "cases": 12434,
+    "sha256": "b62bad0b30608e4e3fb8f2090bf28ec11a1335424847d1700456f7be830c1032"
+  },
+  "cpcl.sgd": {
+    "cases": 8925,
+    "sha256": "bef03d29167e9d2caf11fc7313925a84f7e47baf765fee37c7c8935c21116227"
+  },
+  "zpl.sgd": {
+    "cases": 8925,
+    "sha256": "302d07dc28c1e58375e5124d5e63688040a8a5130730496f0bc0bf84d98d31ee"
+  }
+}

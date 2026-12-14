@@ -1,0 +1,26 @@
+编号	CPCL 手册页	前置与输入	独立检查的行为	测试文件及起始行	尚未证明
+CP-01	18–22	默认会话和自定义起始字节 #	标签、! U、! UTILITIES 头随状态变化，默认调用不变	cpcl_syntax_contract_test.dart:20	设备保存和所有命令的交叉组合
+CP-02	18–19	偏移 .56、+.56、负数与多余小数位	规范化为 0.56，负数与超精度拒绝	cpcl_syntax_contract_test.dart:44	各种单位及打印头边界
+CP-03	22–23	多行工具会话及 UF / USE-FORMAT	END、空行、字段换行和文件名错误	cpcl_syntax_contract_test.dart:76	编辑器存储格式的所有参数
+CP-04	24	CISDF 二进制文件	长度、两类校验与原始文件数据一致	cpcl_graphic_text_contract_test.dart:14	损坏传输、分块和文件系统状态
+CP-05	40–41	一维码横纵方向，EAN 长度和校验	别名、附加数字长度及校验错误	cpcl_linear_command_contract_test.dart:11,29	全码制和旋转的上层等价性
+CP-06	40–41	二进制 Code 128	转义保留行控制字节和 FNC1	cpcl_linear_command_contract_test.dart:53；preview_decode_contract_test.dart:148	预览只解码基础样本
+CP-07	44、78	AZTEC 与 QR	按上下文区分终止符，AZTEC 专用 ENDAZTEC	cpcl_matrix_composite_contract_test.dart:236	第 44 页的 ENDQR 不与第 78 页合并
+CP-08	51	Data Matrix ECC 200	转义参数错误与容量不足分别诊断	cpcl_matrix_composite_contract_test.dart:11,349	所有转义与码型容量组合
+CP-09	58、69	DataBar 与 MaxiCode	字段和组合容量限制	cpcl_matrix_composite_contract_test.dart:153	复合码的结构化等价和解码
+CP-10	73	PDF417 固定及自动行列	纠错后容量、数字与 UTF-8 片段及模块大小	cpcl_manual_contract_test.dart:253,279,295	全纠错级别及跨页布局
+CP-11	78	QR Model 2	纠错、字节模式、纸边及静区，解码实际图形	cpcl_manual_contract_test.dart:113,139,168；preview_decode_contract_test.dart:193	全部版本和模型切换
+CP-12	89、118	BOX / LINE	物理单位到点的几何转换	cpcl_manual_contract_test.dart:642	旋转与负方向裁剪
+CP-13	94、104	CG 和 EG	相同行宽下二进制及 ASCII 行数据、纸边界	cpcl_manual_contract_test.dart:705,748；cpcl_graphic_text_contract_test.dart:164	图像极限尺寸与压缩组合
+CP-14	96	CONCAT	段数和文字总长度分别约束	cpcl_graphic_text_contract_test.dart:147	超出打印宽度时的模拟
+CP-15	124–126	ML 及 MULTILINE，位图、FG、TrueType、缩放与适配	同一行和换行开头，ENDML 和 ENDMULTILINE，保留正文空行	cpcl_multiline_syntax_test.dart:43；protocol_form_roundtrip_test.dart:83	结构化段落与原生行高、字体等价性
+CP-16	124–126	非法终止或正文带命令	编码前拒绝	cpcl_multiline_syntax_test.dart:78	各设备行模式的行为差异
+CP-17	127	顶部 PAGE-WIDTH	受纸张与打印头较小值约束并检查取整	cpcl_manual_contract_test.dart:29,51	自动检测宽度和会话中途改变
+CP-18	134	PCX 图像	文件头及完整性错误拒绝	cpcl_graphic_text_contract_test.dart:185	所有旋转、倍率与资源缺失
+CP-19	151、158	SETMAG 和 TEXT	后续字号不受污染，检查编码行和原点	cpcl_manual_contract_test.dart:582,674	字体下载和未知字形
+CP-20	212、216	旧模板无传感器	省略 -SENSE，旧状态不被改写	cpcl_sensor_contract_test.dart:19	物理传感器初始状态
+CP-21	212、216	BAR-SENSE / GAP-SENSE，标签与 ! U1	逐值 0–255 和不传参数，-1 与 256 拒绝	vectors.py:105；cpcl_sensor_contract_test.dart:19；protocol_form_roundtrip_test.dart:11	其他单位及 30–225 以外的实物识别
+CP-22	212、216	无传感器的孤立阈值及跨协议调用	诊断并阻止发送	cpcl_sensor_contract_test.dart:19,49	所有机型转换路径
+CP-23	212、216	黑标阈值 0、蜂鸣、走纸	纸外提示按发送顺序，重复预览字节不变	device_action_preview_test.dart:20	断电状态和 zpl.save
+CP-24	267	GET-DATE 旧连接末字节迟到、重连后分片	只接受新连接 02-29-2024	protocol_loopback_test.dart:43	全部时钟与查询帧
+CP-25	272	LT 改变会话换行	影响下一条指令，二进制数据原样保留	cpcl_syntax_contract_test.dart:152	固件及跨进程状态

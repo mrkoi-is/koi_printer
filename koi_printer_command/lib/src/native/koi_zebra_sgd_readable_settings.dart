@@ -1,7 +1,8 @@
 part of 'koi_native_commands.dart';
 
 // Zebra ZPL II / SGD Programming Guide, 2026 revision A.
-// Only settings with a matching getvar syntax in the public guide.
+// Include documented Getvar sections even when the example repeats the
+// Setvar verb. The web and PDF versions on p. 769 differ by one plural "s".
 const _zebraSgdReadableSettings = [
   'alerts.conditions',
   'alerts.configured',
@@ -78,6 +79,7 @@ const _zebraSgdReadableSettings = [
   'device.applicator.data_ready',
   'device.applicator.data_ready_activation',
   'device.applicator.end_print',
+  'device.applicator.error_on_pause',
   'device.applicator.feed',
   'device.applicator.media_out',
   'device.applicator.pause',
@@ -153,6 +155,7 @@ const _zebraSgdReadableSettings = [
   'device.sensor_profile',
   'device.sensor_profile_select',
   'device.sensor_select',
+  'device.serial_number.option_board_date',
   'device.serial_numbers.applicator_option_board',
   'device.serial_numbers.applicator_option_board_date',
   'device.serial_numbers.control_panel_date',
@@ -221,6 +224,7 @@ const _zebraSgdReadableSettings = [
   'ezpl.print_method',
   'ezpl.print_width',
   'ezpl.reprint_mode',
+  'ezpl.take_label',
   'ezpl.tear_off',
   'file.capture_response.destination',
   'file.cert.expiration',
@@ -292,6 +296,7 @@ const _zebraSgdReadableSettings = [
   'internal_wired.ip.gateway',
   'internal_wired.ip.netmask',
   'internal_wired.ip.port',
+  'internal_wired.ip.port_alternate',
   'internal_wired.ip.port_json_config',
   'internal_wired.ip.protocol',
   'internal_wired.ip.timeout.enable',
@@ -344,6 +349,7 @@ const _zebraSgdReadableSettings = [
   'ip.dns.domain',
   'ip.dns.servers',
   'ip.firewall.authentication.entries',
+  'ip.firewall.proxy',
   'ip.firewall.whitelist_in',
   'ip.ftp.enable',
   'ip.ftp.execute_file',
@@ -550,7 +556,9 @@ const _zebraSgdReadableSettings = [
   'print.tone',
   'print.troubleshooting_label_print',
   'relative_darkness',
+  'rfid.adaptive_antenna', // Older ZPL guide, p. 868.
   'rfid.adaptive_sweep',
+  'rfid.antenna_sweep', // RFID guide P1062165-004, p.82. Legacy query.
   'rfid.country_code',
   'rfid.error.response',
   'rfid.hop_table_version',
@@ -706,6 +714,7 @@ const _zebraSgdReadableSettings = [
   'wlan.8021x.eap.username',
   'wlan.8021x.enable',
   'wlan.8021x.peap.anonymous_identity',
+  'wlan.8021x.peap.peap_password',
   'wlan.8021x.peap.peap_username',
   'wlan.8021x.peap.privkey_password',
   'wlan.8021x.ttls_anonymous_identity',
@@ -855,4 +864,9 @@ const _zebraSgdReadableSettings = [
   'zpl.system_error',
   'zpl.system_status',
   'zpl.zpl_mode',
+  // Explicit Getvar examples outside the command headings.
+  'ip.telnet.enable', // p. 608
+  'alerts.tracked_settings.log', // p. 632
+  'weblink', // p. 1742
+  'alerts', // p. 1750
 ];

@@ -39,61 +39,6 @@ final _escDataBarPrefix = RegExp(r'^(?:\{?\()?[0-9]{2}');
 
 bool _isEscBarcodeDigit(int byte) => byte >= 0x30 && byte <= 0x39;
 
-bool _fitsEscCode128Set(int codeSet, int byte) => switch (codeSet) {
-  0x41 => byte <= 0x5f,
-  0x42 => byte >= 0x20 && byte <= 0x7f,
-  _ => _isEscBarcodeDigit(byte),
-};
-
-bool _escCode128Data(List<int> bytes) {
-  const escape = 0x7b;
-  const setA = 0x41;
-  const setB = 0x42;
-  const setC = 0x43;
-  if (bytes.length < 2 ||
-      bytes[0] != escape ||
-      bytes[1] < setA ||
-      bytes[1] > setC) {
-    return false;
-  }
-  var codeSet = bytes[1];
-  var halfPair = false;
-  var symbols = 0;
-  for (var index = 2; index < bytes.length; index++) {
-    final byte = bytes[index];
-    if (byte == escape) {
-      if (halfPair || ++index == bytes.length) return false;
-      final token = bytes[index];
-      if (token >= setA && token <= setC) {
-        codeSet = token;
-      } else if (token == 0x31 ||
-          (token >= 0x32 && token <= 0x34 && codeSet != setC)) {
-        symbols++;
-      } else if (token == 0x53 && codeSet != setC) {
-        final other = codeSet == setA ? setB : setA;
-        if (++index == bytes.length ||
-            !_fitsEscCode128Set(other, bytes[index])) {
-          return false;
-        }
-        if (bytes[index] == escape &&
-            (++index == bytes.length || bytes[index] != escape)) {
-          return false;
-        }
-        symbols++;
-      } else if (token == escape && codeSet == setB) {
-        symbols++;
-      } else {
-        return false;
-      }
-    } else {
-      if (!_fitsEscCode128Set(codeSet, byte)) return false;
-      if (codeSet == setC) halfPair = !halfPair;
-      if (!halfPair) symbols++;
-    }
-  }
-  return !halfPair && symbols != 0;
-}
-
 bool _escGs1Data(List<int> data, {required bool expanded}) {
   if (data.length < 2) return false;
   if (expanded &&
@@ -146,7 +91,9 @@ bool _escLinearData(
     _EscLinearFamily.itf => digits && length.isEven,
     _EscLinearFamily.codabar => _escCodabarData.hasMatch(latin1.decode(data)),
     _EscLinearFamily.code93 => data.every((byte) => byte <= 0x7f),
-    _EscLinearFamily.code128 => _escCode128Data(data),
+    _EscLinearFamily.code128 =>
+      KoiEscPosCode128.tryParse(latin1.decode(data), requirePrefix: true) !=
+          null,
     _EscLinearFamily.gs1Code128 => _escGs1Data(data, expanded: false),
     _EscLinearFamily.dataBarOmnidirectional ||
     _EscLinearFamily.dataBarTruncated => digits && length == 13,

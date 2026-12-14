@@ -24,6 +24,7 @@ def snapshot():
         '.fvmrc', 'pubspec.yaml', 'pubspec.lock', 'tool', 'koi_printer*',
         'docs/reviews/2026-12-12/receipts/json_store.dart.txt',
         'docs/remediation/0.3.0/public-command-index.json',
+        'docs/reviews/protocol-conformance/*.json',
     ], cwd=ROOT).decode().split('\0')
     return {
         path: hashlib.sha256((ROOT / path).read_bytes()).hexdigest()

@@ -275,6 +275,57 @@ KoiRenderResult koiCompile(
       path,
       property,
     );
+    if (e is KoiLabelSetupElement) {
+      final threshold = e.cpclSensorThreshold;
+      if (protocol != KoiCommandProtocol.cpcl) {
+        if (e.cpclSensor != null) unsupported('cpclSensor');
+        if (threshold != null) unsupported('cpclSensorThreshold');
+      } else if (threshold != null &&
+          (e.cpclSensor == null || threshold < 0 || threshold > 255)) {
+        fail(
+          'invalidSensorThreshold',
+          'Select a CPCL sensor and use a threshold of 0..255',
+          path,
+          'cpclSensorThreshold',
+        );
+      }
+    }
+    if (protocol != KoiCommandProtocol.zpl) {
+      if (e is KoiLabelSetupElement) {
+        if (e.zplBarcodeHeight != null) unsupported('zplBarcodeHeight');
+        if (e.zplPrintSpeed?.isNotEmpty == true) unsupported('zplPrintSpeed');
+        if (e.zplSlewSpeed?.isNotEmpty == true) unsupported('zplSlewSpeed');
+        if (e.zplBackfeedSpeed?.isNotEmpty == true) {
+          unsupported('zplBackfeedSpeed');
+        }
+      }
+      if (e is KoiPositionedBarcodeElement && e.inheritZplHeight) {
+        unsupported('inheritZplHeight');
+      }
+    }
+    if (e case KoiPositionedTextElement(tsplAlignment: final alignment?)) {
+      if (protocol != KoiCommandProtocol.tspl) {
+        unsupported('tsplAlignment');
+      } else if (alignment < 0 || alignment > 3) {
+        fail(
+          'invalidAlignment',
+          'Use TSPL TEXT alignment 0..3',
+          path,
+          'tsplAlignment',
+        );
+      }
+    }
+    if (e is KoiPositionedTextElement && e.tsplDeviceExpression) {
+      if (protocol != KoiCommandProtocol.tspl) {
+        unsupported('tsplDeviceExpression');
+      } else {
+        try {
+          KoiTsplDeviceExpression.parse(e.text);
+        } on FormatException catch (error) {
+          fail('invalidDeviceExpression', error.message, path, 'text');
+        }
+      }
+    }
     final parameter = switch (e) {
       KoiPositionedTextElement() => e.font,
       KoiLabelBlockTextElement() => e.font,
@@ -691,31 +742,26 @@ KoiRenderResult koiCompile(
     if (e is KoiBarcodeElement) {
       final text = e.data;
       final code93 = e.type == KoiBarcodeType.code93;
+      final code128 = e.type == KoiBarcodeType.code128;
+      final invalidData =
+          !code128 &&
+          text.codeUnits.any((c) => code93 ? c > 127 : c < 32 || c > 126);
       if (text.isEmpty ||
-          text.codeUnits.any((c) => code93 ? c > 127 : c < 32 || c > 126) ||
+          invalidData ||
           e.height < 1 ||
           e.height > 255 ||
           e.width < 2 ||
           e.width > 6) {
         fail('invalidBarcode', 'Invalid barcode data or dimensions', path);
       }
-      final length =
-          text.length +
-          (e.type == KoiBarcodeType.code128 && !text.startsWith('{') ? 2 : 0);
-      if (length > 255 ||
-          (e.type == KoiBarcodeType.code128 &&
-              text.contains('{') &&
-              !RegExp(r'^\{[ABC][^{}]*$').hasMatch(text))) {
+      if (text.length > 255 ||
+          (code128 && KoiEscPosCode128.tryParse(text) == null)) {
         fail(
           'barcodeLength',
           'Invalid Code128 control sequence or byte length',
           path,
           'data',
         );
-      }
-      if (e.type == KoiBarcodeType.code128 &&
-          (text.startsWith('{C') || text.startsWith('{A'))) {
-        unsupported('controlPrefix; use explicit raw bytes for Code A/C');
       }
       if (e.type == KoiBarcodeType.codabar &&
           !RegExp(r'^[A-Da-d][0-9$+\-./:]*[A-Da-d]$').hasMatch(text)) {
@@ -768,14 +814,6 @@ KoiRenderResult koiCompile(
           KoiLayoutPlanner.escPosCode39Data(text) == null) {
         fail('barcodeCharacters', 'Invalid CODE39 character', path, 'data');
       }
-      if (e.type == KoiBarcodeType.code128 && text == '{B') {
-        fail(
-          'barcodeLength',
-          'Code128 requires data after the code set',
-          path,
-          'data',
-        );
-      }
       if (!_barcodeFits(e, width - leftMargin, escPosCapabilities)) {
         fail(
           'barcodeWidth',
@@ -819,7 +857,9 @@ KoiRenderResult koiCompile(
           (fieldText.codeUnits.any(
                 (c) => c < 32 && !(multiline && (c == 10 || tspl && c == 13)),
               ) ||
-              tspl && koiTsplHasQuotedEscape(fieldText))) {
+              tspl &&
+                  !(e is KoiPositionedTextElement && e.tsplDeviceExpression) &&
+                  koiTsplHasQuotedEscape(fieldText))) {
         fail(
           'invalidText',
           'Unsupported protocol delimiter in ordinary data',

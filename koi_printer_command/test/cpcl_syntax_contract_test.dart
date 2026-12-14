@@ -8,6 +8,27 @@ KoiNativeCommand _cpcl(String id) =>
         .singleWhere((command) => command.id == id);
 
 void main() {
+  test('SETFF excludes zero in all units but direct SGD still permits it', () {
+    for (final form in ['SETFF', '! U1 SETFF']) {
+      final command = _cpcl(form);
+      for (final value in ['0', '0.0000']) {
+        expect(() => command.encode(['120', value]), throwsFormatException);
+      }
+      for (final value in ['0.125', '4', '5', '50']) {
+        expect(
+          command.encode(['120', value]),
+          ascii.encode('$form 120 $value\r\n'),
+        );
+      }
+    }
+    final sgd = KoiNativeCommandCatalog.forZebraSgd(KoiCommandProtocol.cpcl)
+        .singleWhere((form) => form.id == 'setvar media.feed_skip');
+    expect(
+      sgd.encode(['0']),
+      ascii.encode('! U1 setvar "media.feed_skip" "0"\r\n'),
+    );
+  });
+
   test('Zebra SGD retains its own framing with CPCL syntax in the SDK', () {
     final command = KoiNativeCommandCatalog.forZebraSgd(KoiCommandProtocol.cpcl)
         .singleWhere((command) => command.id == 'getvar device.languages');

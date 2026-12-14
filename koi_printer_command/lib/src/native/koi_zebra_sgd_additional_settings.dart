@@ -1,7 +1,31 @@
 part of 'koi_native_commands.dart';
 
-// Zebra ZPL II / SGD Programming Guide, revision A, pages 664–1562.
+// Zebra ZPL II / SGD Programming Guide, revision A, pages 624–1562.
 final _zebraSgdAdditionalSettings = <_SgdMutation>[
+  // The July 2026 guide contains several setter and action sections that
+  // repeat another verb in the example. Keep the section's verb and range.
+  _sgdRange('alerts.http.logging.max_entries', 0, 10000, 0),
+  for (final name in [
+    'alerts.tracked_sgds.max_log_entries',
+    'weblink.logging.max_entries',
+  ])
+    _SgdMutation(
+      _invoke,
+      name,
+      const KoiNativeArgument._integer('最大日志条数', 0, 10000, '100', _sgdQuoted),
+    ),
+  const _SgdMutation(
+    _invoke,
+    'alerts.tracked_settings.zbi_notified',
+    null,
+    rule: _SgdRule.variableList,
+  ),
+  // The RTC examples on pages 983–984 also use "do" with an empty value.
+  const _SgdMutation.fixed(_invoke, 'device.reset', ''),
+  _sgdChoice('usb.host.template_list', ['fill', 'up', 'down'], 'fill'),
+  _sgdRange('interface.network.active.arp_interval', 0, 30, 0),
+  _sgdText('wlan.8021x.peap.peap_username', 'PEAP 用户名', 'username', 32),
+  _sgdChoice('wlan.band_preference', ['none', '2.4', '5'], 'none'),
   const _SgdMutation(
     _invoke,
     'alerts.tracked_settings.max_log_entries',
@@ -14,8 +38,14 @@ final _zebraSgdAdditionalSettings = <_SgdMutation>[
     'no print',
   ], 'print'),
   _sgdEnabled('device.diagnostic_print'),
-  // Zebra's calibration support article uses do "device.unpause" "now".
-  const _SgdMutation.fixed(_invoke, 'device.unpause', 'now'),
+  // Support article 000034877 uses "now". The older ZPL guide (p. 703)
+  // documents an empty string. Preserve "now" for callers passing [].
+  const _SgdMutation(
+    _invoke,
+    'device.unpause',
+    KoiNativeArgument._choice('恢复打印', ['now', ''], 'now', _sgdQuoted),
+    allowTrailingExample: true,
+  ),
   _sgdOnOff('device.xml.enable', on: true),
   _sgdChoice('file.capture_response.destination', [
     'printer_file',
@@ -99,6 +129,7 @@ final _zebraSgdAdditionalSettings = <_SgdMutation>[
   _sgdValidated('media.tof', _SgdRule.mediaTopOffset),
   _sgdRange('mqtt.logging.max_entries', 0, 10000, 0),
   for (final connection in ['mqtt.conn1', 'mqtt.conn2']) ...[
+    _sgdValidated('$connection.server_address', _SgdRule.mqttAddress),
     _sgdText('$connection.password', 'MQTT 密码', '', 64),
     _sgdRange('$connection.ping_interval', 1, 300, 30),
     _sgdValidated('$connection.tenant_id', _SgdRule.mqttTenant),

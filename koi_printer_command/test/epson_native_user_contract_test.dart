@@ -15,6 +15,59 @@ List<int> _user(int function, List<int> data) {
 
 void main() {
   test(
+    'FS ( E fn 64 accepts both switches independently of the event default',
+    () {
+      final form = _epson('FS ( E <fn=64>');
+      const events = [48, 64, 65, 66, 67];
+      String hex(List<int> data) =>
+          data.map((n) => n.toRadixString(16).padLeft(2, '0')).join();
+      for (final event in events) {
+        for (var n = 0; n <= 255; n++) {
+          final pair = [event, n];
+          if (n == 48 || n == 49) {
+            expect(form.encode([hex(pair)]), [
+              28,
+              40,
+              69,
+              4,
+              0,
+              64,
+              2,
+              ...pair,
+            ]);
+          } else {
+            expect(() => form.encode([hex(pair)]), throwsFormatException);
+          }
+        }
+      }
+      for (var mask = 0; mask < 32; mask++) {
+        final data = [
+          for (var i = 0; i < events.length; i++) ...[
+            events[i],
+            48 + ((mask >> i) & 1),
+          ],
+        ];
+        expect(form.encode([hex(data)]), [28, 40, 69, 12, 0, 64, 2, ...data]);
+      }
+      for (final data in ['4031413042304331', '4031']) {
+        expect(form.encode([data]).sublist(7), [
+          for (var i = 0; i < data.length; i += 2)
+            int.parse(data.substring(i, i + 2), radix: 16),
+        ]);
+      }
+      for (final data in [
+        '',
+        '403141',
+        '40314431',
+        '40314130423043323030',
+        '303040304130423043303031',
+      ]) {
+        expect(() => form.encode([data]), throwsFormatException);
+      }
+    },
+  );
+
+  test(
     'malformed replies reject missing terminators, identifiers and digits',
     () {
       for (final frame in const [
@@ -311,6 +364,36 @@ void main() {
         KoiEscPosSettingReplyKind.customized.tryDecode(reply.take(6).toList()),
         isNull,
       );
+    },
+  );
+
+  test(
+    'GS ( E function 7 pairs documented and legacy selectors separately',
+    () {
+      final command = _epson('GS ( E <fn=7>');
+      const destinations = {30: 31, 31: 30, 48: 49, 49: 48};
+      for (final font in [10, 12, 17, 18]) {
+        for (final source in destinations.keys) {
+          for (final target in destinations.keys) {
+            final args = ['$font', '$source', '$target'];
+            if (destinations[source] == target) {
+              expect(command.encode(args), [
+                29,
+                40,
+                69,
+                4,
+                0,
+                7,
+                font,
+                source,
+                target,
+              ]);
+            } else {
+              expect(() => command.encodeRequest(args), throwsFormatException);
+            }
+          }
+        }
+      }
     },
   );
 

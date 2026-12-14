@@ -85,6 +85,15 @@ class KoiZplRenderer implements KoiCommandRenderer {
 
     final diagnostics = <KoiDiagnostic>[];
     final raw = elements.any((e) => e is KoiRawCommandElement);
+    if (raw && setup.hasZplPrintRate) {
+      diagnostics.add(
+        const KoiDiagnostic(
+          'zplRaw',
+          'Specify ^PR inside the raw format or use a structured label',
+          path: 'elements[0]',
+        ),
+      );
+    }
     if (elements.length == 1) {
       diagnostics.add(
         const KoiDiagnostic(
@@ -175,9 +184,15 @@ class KoiZplRenderer implements KoiCommandRenderer {
           );
         case KoiPositionedBarcodeElement():
           try {
-            _linearBarcode(e);
+            _linearBarcode(_resolveBarHeight(e, setup));
           } on FormatException catch (error) {
-            fail('invalidBarcode', error.message);
+            fail(
+              'invalidBarcode',
+              error.message,
+              e.inheritZplHeight && setup.zplBarcodeHeight == null
+                  ? 'inheritZplHeight'
+                  : null,
+            );
           }
         case KoiPositionedQrCodeElement():
           if (e.data.isEmpty ||
@@ -265,25 +280,31 @@ class KoiZplRenderer implements KoiCommandRenderer {
   /// [element] uses its authored data. The result supplies a normalized
   /// symbology, the printed pattern width, the larger of the two quiet zones,
   /// the selected bar ratio, and the separately positioned interpretation text
-  /// when enabled. Invalid inputs throw [FormatException].
+  /// when enabled. Pass [setup] for bars inheriting the label height.
+  /// Invalid inputs throw [FormatException].
   static KoiZplLinearBarcodeLayout linearBarcodeLayout(
-    KoiPositionedBarcodeElement element,
-  ) => linearBarcodePattern(element).layout;
+    KoiPositionedBarcodeElement element, {
+    KoiLabelSetupElement? setup,
+  }) => linearBarcodePattern(element, setup: setup).layout;
 
   /// Returns the layout and alternating ink/gap widths for a linear barcode.
   ///
   /// Code39, Code93, ITF and Codabar use the same runs for width validation.
   /// The pattern excludes quiet zones.
   static ({KoiZplLinearBarcodeLayout layout, List<int> runs})
-  linearBarcodePattern(KoiPositionedBarcodeElement element) {
-    final field = _linearBarcode(element);
+  linearBarcodePattern(
+    KoiPositionedBarcodeElement element, {
+    KoiLabelSetupElement? setup,
+  }) {
+    final resolved = _resolveBarHeight(element, setup);
+    final field = _linearBarcode(resolved);
     final caption = field.caption;
     return (
       layout: (
         type: field.type,
         widthDots: field.width,
         heightDots:
-            element.height + (caption?.gap ?? 0) + (caption?.height ?? 0),
+            resolved.height + (caption?.gap ?? 0) + (caption?.height ?? 0),
         quietZoneDots: field.quiet,
         wideToNarrowRatio: field.ratio,
         displayData: field.displayData,
@@ -482,6 +503,22 @@ void _validateSetup(
   if (e.codepage != null) {
     fail('unsupported', 'ZPL selects the field encoding', 'codepage');
   }
+  for (final (property, code, choices) in [
+    ('zplPrintSpeed', e.zplPrintSpeed, koiZplPrintSpeeds),
+    ('zplSlewSpeed', e.zplSlewSpeed, koiZplFeedSpeeds),
+    ('zplBackfeedSpeed', e.zplBackfeedSpeed, koiZplFeedSpeeds),
+  ]) {
+    if (code != null && code.isNotEmpty && !choices.contains(code)) {
+      fail('invalidParameter', 'Invalid ZPL ^PR speed code', property);
+    }
+  }
+  if (e.zplBarcodeHeight case final height? when !_size(height)) {
+    fail(
+      'invalidSize',
+      'ZPL ^BY height must be in 1..32000 dots',
+      'zplBarcodeHeight',
+    );
+  }
   if (e.density != null || e.speed != null) {
     fail('unsupported', 'Set density and speed on the target ZPL device');
   }
@@ -619,6 +656,17 @@ List<int> _renderPage(
     ..writeln('^LH${setup.referenceX},${setup.referenceY}')
     ..writeln('^PO${setup.direction == KoiLabelDirection.forward ? 'N' : 'I'}')
     ..writeln('^CI13^FWN^LRN^PMN');
+  if (setup.hasZplPrintRate) {
+    final rates = [
+      setup.zplPrintSpeed ?? '',
+      setup.zplSlewSpeed ?? '',
+      setup.zplBackfeedSpeed ?? '',
+    ];
+    while (rates.last.isEmpty) {
+      rates.removeLast();
+    }
+    out.writeln('^PR${rates.join(',')}');
+  }
   for (var i = 1; i < page.elements.length; i++) {
     final field = page.elements[i];
     try {
@@ -673,7 +721,7 @@ List<int> _renderPage(
         case KoiLabelDiagonalElement():
           _writeDiagonal(out, e);
         case KoiPositionedBarcodeElement():
-          _writeBarcode(out, e, area);
+          _writeBarcode(out, _resolveBarHeight(e, setup), area);
         case KoiPositionedQrCodeElement():
           _writeQr(out, e, area);
         case KoiLabelPdf417Element():
@@ -925,6 +973,20 @@ const _linearAlphabet = r'0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ .$/+%-';
 final _digits = RegExp(r'^\d+$');
 final _codabar = RegExp(r'^[A-D][0-9$+\-./:]+[A-D]$');
 
+KoiPositionedBarcodeElement _resolveBarHeight(
+  KoiPositionedBarcodeElement element,
+  KoiLabelSetupElement? setup,
+) {
+  if (!element.inheritZplHeight) return element;
+  final height = setup?.zplBarcodeHeight;
+  if (height == null) {
+    throw const FormatException(
+      'Set the ZPL ^BY default barcode height on the label',
+    );
+  }
+  return element.copyWith(height: height);
+}
+
 _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
   if (e.narrow < 1 ||
       e.narrow > 10 ||
@@ -952,7 +1014,8 @@ _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
     throw const FormatException('Use printable ASCII ZPL barcode data');
   }
   final orientation = _orientation(e.rotation);
-  final style = '$orientation,${e.height},N,N';
+  final height = e.inheritZplHeight ? '' : e.height.toString();
+  final style = '$orientation,$height,N,N';
   final n = e.narrow;
   final w = e.wide;
   // Legacy fixed-ratio elements use the same default value in both fields.
@@ -981,7 +1044,7 @@ _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
       10,
     ),
     '39' => (
-      '^B3$orientation,N,${e.height},N,N',
+      '^B3$orientation,N,$height,N,N',
       _requireAlphabet(data, _linearAlphabet),
       null,
       10,
@@ -1002,7 +1065,7 @@ _BarcodeField _linearBarcode(KoiPositionedBarcodeElement e) {
       null,
       10,
     ),
-    'CODABAR' => _codabarField(data, orientation, e.height),
+    'CODABAR' => _codabarField(data, orientation, height),
     _ => throw const FormatException('Unsupported ZPL linear symbology'),
   };
   if (payload.length > _maxFieldBytes) {
@@ -1096,7 +1159,7 @@ String _itfPayload(String value) {
 (String, String, int?, int) _codabarField(
   String value,
   String orientation,
-  int height,
+  String height,
 ) {
   final data = value.toUpperCase();
   if (!_codabar.hasMatch(data)) {
@@ -1243,8 +1306,11 @@ void _writeBarcode(
       'ZPL barcode pattern and its quiet zone must fit the label',
     );
   }
+  // Repeat the inherited value alongside the module width and ratio so
+  // intervening symbols and page boundaries cannot alter the selected height.
+  final byHeight = e.inheritZplHeight ? ',${e.height}' : '';
   out.writeln(
-    '^FO$x,$y^BY${e.narrow},${field.ratio.toStringAsFixed(1)}'
+    '^FO$x,$y^BY${e.narrow},${field.ratio.toStringAsFixed(1)}$byHeight'
     '${field.command}${_field(field.data)}',
   );
   final caption = field.caption;

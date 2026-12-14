@@ -337,16 +337,23 @@ class _PreparedPreviewState extends State<_PreparedPreview> {
             diagnostic.toString(),
             style: const TextStyle(color: Colors.red),
           ),
-        for (final page in result.pages)
+        for (final page in result.pages) ...[
+          for (final (index, action) in KoiPreviewRenderer.deviceActions(
+            page,
+            labelProtocol: widget.protocol,
+          ).indexed)
+            Text('设备动作 ${index + 1} · $action（仅预览）'),
           IgnorePointer(
             child: KoiPreviewRenderer.build(
               document: page,
               paperWidthPx: context.read<EditorState>().paperWidthFor(page),
               fontFamily: koiPrintingFontFamily,
               labelProtocol: widget.protocol,
+              tsplPreviewValues: context.read<EditorState>().tsplPreviewValues,
               profile: widget.profile,
             ),
           ),
+        ],
       ],
     ),
   );
@@ -576,6 +583,8 @@ class _EditableLabelElementWrapState extends State<_EditableLabelElementWrap> {
       Colors.black,
       widget.scale,
       document: state.document as KoiLabelDocument,
+      protocol: state.targetProtocol,
+      tsplPreviewValues: state.tsplPreviewValues,
     );
 
     if (innerPositioned is! Positioned) {

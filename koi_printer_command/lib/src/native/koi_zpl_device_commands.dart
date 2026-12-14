@@ -4,26 +4,6 @@ final _zplOmittedDescriptionName = RegExp(r'^([REBA]:)?(?=\.)');
 
 const _zplEnableDisable = ['D', 'E'];
 const _zplMemoryAliases = ['B', 'E', 'R', 'A', 'NONE'];
-const _zplDpiSpeeds = [
-  '2',
-  '3',
-  '4',
-  '5',
-  '6',
-  '7',
-  '8',
-  '9',
-  '10',
-  '11',
-  '12',
-  '13',
-  '14',
-  'A',
-  'B',
-  'C',
-  'D',
-  'E',
-];
 const _zplHostQueries = [
   'ES',
   'HA',
@@ -168,7 +148,6 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     ('^PP', '打印当前标签后暂停'),
     ('~EG', '擦除图像存储设备的图像'),
     ('~JB', '重置电池供电记忆卡'),
-    ('~JI', '启动 ZBI 解释器'),
     ('~KB', '启动电池放电模式'),
     ('~NR', '将串行网络打印机恢复为透明模式'),
     ('~NT', '在串行网络打印机上进入透明模式'),
@@ -184,8 +163,18 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     arguments: [
       _zplVariableReturnField,
       _zplVariableReturnCount,
-      const KoiNativeArgument._text('回复开头', '', _ArgumentWire.text, 3072),
-      const KoiNativeArgument._text('回复结尾', '', _ArgumentWire.text, 3072),
+      const KoiNativeArgument._text(
+        '回复开头',
+        '',
+        _ArgumentWire.zplOptionalText,
+        3072,
+      ),
+      const KoiNativeArgument._text(
+        '回复结尾',
+        '',
+        _ArgumentWire.zplOptionalText,
+        3072,
+      ),
       _zplVariableReturnMode,
     ],
     encode: _encodeZplVariableReturn,
@@ -256,6 +245,11 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     ],
     validate: (values) {
       final drives = values.take(4).where((drive) => drive != 'NONE').toList();
+      // P1134473-11EN p. 161 explicitly limits M to these three mappings.
+      if (values.last == 'M' &&
+          !const {'EERA', 'BERE', 'EERE'}.contains(values.take(4).join())) {
+        throw const FormatException('多别名仅支持 E,E,R,A、B,E,R,E 或 E,E,R,E');
+      }
       if (values.last != 'M' && drives.toSet().length != drives.length) {
         throw const FormatException('启用多别名后才可重复使用存储设备');
       }
@@ -303,9 +297,18 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     },
   ),
   _zplForm(
+    '~JI',
+    '启动 ZBI 解释器',
+    device: true,
+    reply: _fixedReply(KoiNativeReplyFormat.responseWindow),
+  ),
+  _zplForm(
     '^JI',
     '启动 ZBI 并运行存储程序',
     device: true,
+    // P1134473-11EN pp. 263–265. Echo does not select the console.
+    reply: _fixedReply(KoiNativeReplyFormat.responseWindow),
+    expectsReplyWhen: (values) => values.length > 1 && values[1] == 'Y',
     arguments: [
       _zplObject('E:START.BAS'),
       _zplSelect('启用控制台', _zplYesNo, 'Y'),
@@ -353,12 +356,13 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     '设置切纸后的回送比例',
     device: true,
     arguments: [
-      _zplSelect('回送顺序与比例', [
+      _zplSelect('回送顺序与比例（设备按 10% 取整）', [
         'N',
         'A',
         'B',
         'O',
-        for (var n = 10; n <= 90; n += 10) '$n',
+        // The printer accepts ~JS55 and rounds to 60% (p. 276).
+        for (var n = 10; n <= 90; n++) '$n',
       ]),
     ],
   ),
@@ -416,13 +420,15 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     device: true,
     arguments: [
       _zplSelect('维护提醒类型', ['R', 'C', '']),
-      _zplSelect('打印提醒标签', _zplYesNo),
-      _zplInteger('首次提醒距离（更换用千米，清洁用米）', 0, 2000, 50),
-      _zplInteger('重复提醒间隔（米）', 0, 2000, 0),
-      _zplSelect('计数器单位', ['I', 'C', 'M']),
+      _zplOptionalSelect('打印提醒标签', _zplYesNo),
+      _zplOptionalInteger('首次提醒距离（更换用千米，清洁用米）', 0, 2000, 50),
+      _zplOptionalInteger('重复提醒间隔（米）', 0, 2000, 0),
+      _zplOptionalSelect('计数器单位', ['I', 'C', 'M']),
     ],
     validate: (values) {
-      if (values[0] == 'R' && int.parse(values[2]) > 150) {
+      if (values[0] == 'R' &&
+          values[2].isNotEmpty &&
+          int.parse(values[2]) > 150) {
         throw const FormatException('打印头更换间隔须在 0–150 千米内');
       }
     },
@@ -478,8 +484,8 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     '设置开机和关闭打印头后的走纸动作',
     device: true,
     arguments: [
-      _zplSelect('开机动作', ['N', 'F', 'C', 'L', 'S']),
-      _zplSelect('关闭打印头后动作', ['N', 'F', 'C', 'L', 'S']),
+      _zplOptionalSelect('开机动作', ['N', 'F', 'C', 'L', 'S']),
+      _zplOptionalSelect('关闭打印头后动作', ['N', 'F', 'C', 'L', 'S']),
     ],
   ),
   _zplForm(
@@ -488,7 +494,7 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     device: true,
     arguments: [
       _zplSelect('打印模式', ['T', 'P', 'R', 'A', 'C', 'D', 'F', 'K']),
-      _zplSelect('提前剥离', _zplYesNo),
+      _zplOptionalSelect('提前剥离', _zplYesNo),
     ],
   ),
   _zplForm(
@@ -540,7 +546,7 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     device: true,
     arguments: [
       const KoiNativeArgument._text('打印机序列号', 'EXAMPLE01', _ArgumentWire.text),
-      _zplInteger('闪存擦除次数', 0, 3, 0),
+      _zplOptionalInteger('闪存擦除次数', 0, 3, 0),
     ],
     validate: (values) {
       if (!_zplAlphanumeric.hasMatch(values.first)) {
@@ -552,9 +558,9 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     '^PR',
     '设置打印、空白走纸和回送速度',
     arguments: [
-      _zplSelect('打印速度', [..._zplDpiSpeeds, '1'], '2'),
-      _zplSelect('空白走纸速度', _zplDpiSpeeds, '6'),
-      _zplSelect('回送速度', _zplDpiSpeeds),
+      _zplOptionalSelect('打印速度', koiZplPrintSpeeds, '2'),
+      _zplOptionalSelect('空白走纸速度', koiZplFeedSpeeds, '6'),
+      _zplOptionalSelect('回送速度', koiZplFeedSpeeds),
     ],
   ),
   _zplForm(
@@ -670,8 +676,18 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     arguments: [
       _zplSelect('标识来源', ['0', '1', '2', '3', '']),
       _zplSelect('生效接口', ['0', '1', '2', '3', '']),
-      const KoiNativeArgument._text('标识前缀（可留空）', '', _ArgumentWire.text, 22),
-      const KoiNativeArgument._text('自定义标识', '', _ArgumentWire.text, 120),
+      const KoiNativeArgument._text(
+        '标识前缀（可留空）',
+        '',
+        _ArgumentWire.zplOptionalText,
+        22,
+      ),
+      const KoiNativeArgument._text(
+        '自定义标识',
+        '',
+        _ArgumentWire.zplOptionalText,
+        120,
+      ),
     ],
     encode: _encodeZplDhcpClientId,
   ),
@@ -702,15 +718,34 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     '设置 SNMP 系统信息及团体名称',
     device: true,
     arguments: const [
-      KoiNativeArgument._text('系统名', 'PRINTER1', _ArgumentWire.text),
-      KoiNativeArgument._text('联系人', 'OPERATOR', _ArgumentWire.text),
-      KoiNativeArgument._text('位置', 'DESK', _ArgumentWire.text),
-      KoiNativeArgument._text('GET 团体', 'public', _ArgumentWire.text, 19),
-      KoiNativeArgument._text('SET 团体', 'private', _ArgumentWire.text, 19),
-      KoiNativeArgument._text('TRAP 团体', 'public', _ArgumentWire.text, 19),
+      KoiNativeArgument._text('系统名', 'PRINTER1', _ArgumentWire.text, 17),
+      KoiNativeArgument._text('联系人', 'OPERATOR', _ArgumentWire.text, 50),
+      KoiNativeArgument._text('位置', 'DESK', _ArgumentWire.text, 50),
+      KoiNativeArgument._text(
+        'GET 团体',
+        'public',
+        _ArgumentWire.zplOptionalText,
+        19,
+      ),
+      KoiNativeArgument._text(
+        'SET 团体',
+        'private',
+        _ArgumentWire.zplOptionalText,
+        19,
+      ),
+      KoiNativeArgument._text(
+        'TRAP 团体',
+        'public',
+        _ArgumentWire.zplOptionalText,
+        20,
+      ),
     ],
     validate: (values) {
-      if (values.skip(3).any((value) => !_zplAlphanumeric.hasMatch(value))) {
+      if (values
+          .skip(3)
+          .any(
+            (value) => value.isNotEmpty && !_zplAlphanumeric.hasMatch(value),
+          )) {
         throw const FormatException('SNMP 团体名称只允许字母和数字');
       }
     },
@@ -762,9 +797,10 @@ final _zplDeviceCommands = <KoiNativeCommand>[
       _zplSelect('告警类型', [
         ..._zplAlerts.split('').where((id) => id != 'P'),
         'W',
+        '*',
       ]),
-      _zplSelect('目的途径', ['A', 'B', 'C', 'D', 'E', 'F']),
-      _zplSelect('暂停消息', _zplYesNo),
+      _zplSelect('目的途径', ['A', 'B', 'C', 'D', 'E', 'F', '*']),
+      _zplOptionalSelect('暂停消息', _zplYesNo),
     ],
   ),
   _zplForm(
@@ -772,12 +808,16 @@ final _zplDeviceCommands = <KoiNativeCommand>[
     '设置 ZebraNet 告警路由',
     device: true,
     arguments: [
-      _zplSelect('告警类型', _zplAlerts.split('')),
-      _zplSelect('目的途径', ['D', 'A', 'C', 'E', 'F']),
-      _zplSelect('事件出现时告警', _zplYesNo),
-      _zplSelect('事件解除时告警', _zplYesNo),
-      const KoiNativeArgument._text('告警目的地址', '192.0.2.10', _ArgumentWire.text),
-      _zplInteger('目的端口', 1, 65535, 9100),
+      _zplSelect('告警类型', [..._zplAlerts.split(''), '*']),
+      _zplSelect('目的途径', ['D', 'A', 'B', 'C', 'E', 'F']),
+      _zplOptionalSelect('事件出现时告警', _zplYesNo),
+      _zplOptionalSelect('事件解除时告警', _zplYesNo),
+      const KoiNativeArgument._text(
+        '告警目的地址',
+        '192.0.2.10',
+        _ArgumentWire.zplOptionalText,
+      ),
+      _zplOptionalInteger('目的端口', 0, 65535, 9100),
     ],
   ),
 ];

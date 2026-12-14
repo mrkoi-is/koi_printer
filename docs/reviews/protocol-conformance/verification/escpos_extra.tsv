@@ -1,0 +1,62 @@
+protocol	locator	form	expectedHex	observedHex	args	verdict
+escPos	3	FF	0c	0c		PASS
+escPos	99	ACK	06	06		PASS
+escPos	99	NAK	15	15		PASS
+escPos	99	CAN <response>	18	18		PASS
+escPos	ASCII	TEXT	417a203039	417a203039	Az 09	PASS
+escPos	10	DLE DC4 <fn=3> <pattern>	1014030101010101	1014030101010101	1,1,1,1,1	PASS
+escPos	146	GS ( L <fn=64>	1d284c040030404b43	1d284c040030404b43		PASS
+escPos	141	GS ( L <fn=0>	1d284c02003000	1d284c02003000		PASS
+escPos	141	GS ( L <fn=48>	1d284c02003030	1d284c02003030		PASS
+escPos	143	GS ( L <fn=2>	1d284c02003002	1d284c02003002		PASS
+escPos	143	GS ( L <fn=50>	1d284c02003032	1d284c02003032		PASS
+escPos	144	GS ( L <fn=3>	1d284c02003003	1d284c02003003		PASS
+escPos	144	GS ( L <fn=51>	1d284c02003033	1d284c02003033		PASS
+escPos	145	GS ( L <fn=4>	1d284c02003004	1d284c02003004		PASS
+escPos	145	GS ( L <fn=52>	1d284c02003034	1d284c02003034		PASS
+escPos	142	GS ( L <fn=1>	reject	reject	49,49	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	49,50	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	49,51	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	49,52	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	50,49	PASS
+escPos	142	GS ( L <fn=1>	1d284c040030013232	1d284c040030013232	50,50	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	50,51	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	50,52	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	51,49	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	51,50	PASS
+escPos	142	GS ( L <fn=1>	1d284c040030013333	1d284c040030013333	51,51	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	51,52	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	52,49	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	52,50	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	52,51	PASS
+escPos	142	GS ( L <fn=1>	reject	reject	52,52	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	49,49	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	49,50	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	49,51	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	49,52	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	50,49	PASS
+escPos	142	GS ( L <fn=49>	1d284c040030313232	1d284c040030313232	50,50	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	50,51	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	50,52	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	51,49	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	51,50	PASS
+escPos	142	GS ( L <fn=49>	1d284c040030313333	1d284c040030313333	51,51	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	51,52	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	52,49	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	52,50	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	52,51	PASS
+escPos	142	GS ( L <fn=49>	reject	reject	52,52	PASS
+escPos	161	GS ( M <fn=1>	1d284d02000101	1d284d02000101	1	PASS
+escPos	161	GS ( M <fn=49>	1d284d02003101	1d284d02003101	1	PASS
+escPos	162	GS ( M <fn=2>	1d284d02000200	1d284d02000200	0	PASS
+escPos	162	GS ( M <fn=2>	1d284d02000230	1d284d02000230	48	PASS
+escPos	162	GS ( M <fn=2>	1d284d02000201	1d284d02000201	1	PASS
+escPos	162	GS ( M <fn=50>	1d284d02003200	1d284d02003200	0	PASS
+escPos	162	GS ( M <fn=50>	1d284d02003230	1d284d02003230	48	PASS
+escPos	162	GS ( M <fn=50>	1d284d02003201	1d284d02003201	1	PASS
+escPos	163	GS ( M <fn=3>	1d284d02000300	1d284d02000300	0	PASS
+escPos	163	GS ( M <fn=3>	1d284d02000330	1d284d02000330	48	PASS
+escPos	163	GS ( M <fn=3>	1d284d02000301	1d284d02000301	1	PASS
+escPos	163	GS ( M <fn=51>	1d284d02003300	1d284d02003300	0	PASS
+escPos	163	GS ( M <fn=51>	1d284d02003330	1d284d02003330	48	PASS
+escPos	163	GS ( M <fn=51>	1d284d02003301	1d284d02003301	1	PASS

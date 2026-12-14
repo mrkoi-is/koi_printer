@@ -16,18 +16,18 @@
 | Ticket QR zk | 仅明确 GBK；不兼容编码报错 | 不适用 | 不适用 |
 | Ticket QR img | 明确选择的栅格 QR；GBK/rawData 未实现并报错 | 不适用 | 不适用 |
 | Ticket QR barcode | 历史 1D 条码替代策略；仅 253 字节内无控制前缀的可打印 ASCII，固定尺寸/无 QR 纠错；非 QR 输出 | 不适用 | 不适用 |
-| Ticket Barcode | 码制、ASCII、长度、Code128 自动/显式 B 前缀和尺寸校验；A/C 与高级控制数据走显式 RawBytes | 不适用 | 不适用 |
+| Ticket Barcode | Code 128 默认 B，支持显式 A/B/C、混合集、SHIFT、FNC 和双花括号转义。按码字计算条宽 | 不适用 | 不适用 |
 | TicketImage | raster / graphics / bitImage；统一图像处理 | 不适用 | 不适用 |
 | Beep / Cut / CashDrawer | 支持；切刀能力受 SDK 约束 | 不适用 | 不适用 |
 | RawBytes | 显式 0..255 字节 | 不适用 | 不适用 |
 | ForEach | SDK 递归展开，command 拒绝未展开元素 | SDK 递归展开 | SDK 递归展开 |
 | Setup 物理宽高 / DPI | 不适用 | SIZE 使用毫米，DPI 决定布局点数 | 物理 DPI 用于计算点数，Link-OS 会话头使用 `200 200` |
-| Setup gap / blackMark / continuous | 不适用 | GAP / BLINE / GAP 0 | 黑标和连续纸未验证，拒绝；间隙纸按设备已配置介质使用 FORM |
+| Setup gap / blackMark / continuous | 不适用 | GAP / BLINE / GAP 0 | 保留默认 FORM。显式 cpclSensor 可选间隙或黑标传感器，阈值可省略。拒绝直接套用 TSPL 的黑标高度或连续纸语义 |
 | Setup direction | 不适用 | forward / backward | 仅 forward；backward 拒绝 |
 | Setup density / speed | 不适用 | DENSITY / SPEED | TONE / SPEED |
 | Setup referenceX/Y | 不适用 | 每个结构化页面发出 REFERENCE，包含默认原点 0,0 | 非零拒绝 |
 | Setup codepage | 不适用 | 使用 TSC 原生 CODEPAGE 值，GBK 默认发 936 | GBK/GB18030、UTF-8 和 CP850 使用已核对的命令 |
-| PositionedText | 不适用 | x/y、font、0/90/180/270、x/yScale；bold=true 和非默认 fontSize 拒绝 | x/y、原生 font/fontSize、四种旋转、SETMAG、SETBOLD |
+| PositionedText | 不适用 | x/y、font、0/90/180/270、x/yScale，可选 tsplAlignment 和 tsplDeviceExpression。bold=true 和非默认 fontSize 拒绝 | x/y、原生 font/fontSize、四种旋转、SETMAG、SETBOLD |
 | PositionedBarcode | 不适用 | 类型别名转为原生命令值，保留宽窄条点数 | H/V（0/90），宽窄条点数转换为原生比例代码，180/270 拒绝 |
 | PositionedQR | 不适用 | 模块大小、纠错等级、四种旋转 | 横向和竖向。ASCII 使用自动模式，含高字节的载荷使用显式字节模式。按页面和打印头宽度预检。 |
 | Box | 不适用 | BOX | BOX |
@@ -46,7 +46,7 @@
 
 | 元素或属性 | 支持及诊断 |
 |---|---|
-| 标签设置与页 | 单一首部 Setup，203 dpi 使用 8 点/mm，300 dpi 使用 12 点/mm。每个版面页输出独立格式。按标签原点和设备幅宽预检。SDK 检查模板与设备分辨率。 |
+| 标签设置与页 | 单一首部 Setup，203 dpi 使用 8 点/mm，300 dpi 使用 12 点/mm。每个版面页输出独立格式。按标签原点和设备幅宽预检。SDK 检查模板与设备分辨率。支持显式 ^PR 三种速度字段及 ^BY 一维条码默认高度。 |
 | 定位文字与段落 | 指令包支持原生 ASCII。Flutter SDK 将中文、加粗、缩放、旋转和定宽段落渲染为单色图形。预览复用相同字形和点阵。 |
 | 一维码 | Code 128、Code 39、Code 93、EAN-8/13、UPC-A/E、Codabar、ITF。校验码制、校验位、静区与可读文字的尺寸。预览复用码制选择和尺寸。 |
 | QR 与 PDF417 | 正向 ASCII QR 使用原生命令，预览采用与预检相同的数据模式。旋转或非 ASCII QR 使用带静区的 UTF-8 位图。PDF417 模块为 2 至 10 点，按宽高和行列上限选取。三列符号至少需要 240 点宽，另需扫码静区。 |
@@ -76,7 +76,7 @@ CPCL 的通用参考为 [Zebra CPCL for Link-OS](https://www.zebra.com/content/d
 
 TSPL 的位图、代码页、条码、份数和蜂鸣参数参考 [TSC TSPL/TSPL2 编程手册](https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf)。
 
-条码字符、长度与 CODABAR 起止字符规则参考 [Epson GS k](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lk.html)。普通 String 的 Code128 入口只支持自动/显式 B 集；其它集合及高级控制数据明确拒绝，避免把原生字节索引误当普通文本。标签 EAN/UPC/ITF 同样预检符号长度。
+条码字符、长度与 CODABAR 起止字符规则参考 [Epson GS k](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lk.html)。结构化 Code 128 使用显式前缀选择字符集，未指定时沿用 B。详见 [Code 128 迁移说明](../../reviews/protocol-conformance/escpos-code128.md)。标签 EAN/UPC/ITF 同样预检符号长度。
 
 ## 公开指令的代码验证
 
@@ -101,16 +101,18 @@ CPCL 序列可设置起始 CCL 字节和行结束方式。SDK 使用 `encodeWith
 
 TSPL BASIC 表单可生成赋值、函数调用、条件与循环、程序标签和子程序、文件句柄操作、输入输出及设备属性读取。可在同一序列中组合 `DOWNLOAD`、程序语句、`EOP` 和 `RUN`。 [TSC TSPL/TSPL2 手册](https://fs.tscprinters.com/system/files/31-0000001-00_tspl_tspl2_programming_3_0.pdf)
 
-CPCL 和 ZPL II 的「Zebra SGD」模式提供 852 个 `getvar`、584 个 `setvar` 和 46 个 `do` 表单，覆盖 DNS、IPv6、WLAN、RFID、系统日志、ZBI 和自定义变量等设备设置。编辑器为该模式保存独立序列，SDK 可通过 `KoiNativeCommandCatalog.forZebraSgd` 取得相同的表单与参数校验。CPCL 还支持大小写两种 SGD 动词、单行工具会话和会话内指令。设备恢复打印使用 Zebra 支持文档给出的 `do "device.unpause" "now"`。 [设备恢复打印](https://support.zebra.com/article/000034877) · [Zebra SGD 指令](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-sgd-printer-commands.html) · [Zebra WEP 格式查询](https://docs.zebra.com/us/en/printers/software/zpl-pg/r-sgd-wireless-sgd-wireless-commands/r-sgd-wireless-wlan-wep-key-format.html)
+CPCL 和 ZPL II 的「Zebra SGD」模式提供 863 个 `getvar`、591 个 `setvar` 和 50 个 `do` 表单，覆盖 DNS、IPv6、WLAN、RFID、系统日志、ZBI 和自定义变量等设备设置。编辑器为该模式保存独立序列，SDK 可通过 `KoiNativeCommandCatalog.forZebraSgd` 取得相同的表单与参数校验。CPCL 还支持大小写两种 SGD 动词、单行工具会话和会话内指令。设备恢复打印使用 Zebra 支持文档给出的 `do "device.unpause" "now"`。 [设备恢复打印](https://support.zebra.com/article/000034877) · [Zebra SGD 指令](https://docs.zebra.com/us/en/printers/software/zpl-pg/c-sgd-printer-commands.html) · [Zebra WEP 格式查询](https://docs.zebra.com/us/en/printers/software/zpl-pg/r-sgd-wireless-sgd-wireless-commands/r-sgd-wireless-wlan-wep-key-format.html)
 
 | 协议 | 可配置表单 | 设备管理表单 | 本次覆盖举例 |
 | --- | ---: | ---: | --- |
 | ESC/POS | 295 | 135 | 页模式、字模和代码页、实时蜂鸣、NV 设置、设备标识与接口状态、一维与二维条码、双长度图形及 Windows BMP |
-| TSPL | 429 | 274 | 标签文字与条码、BASIC 程序与文件操作、定长二进制数据、标签计数器、无线模块保存、接口设置、RFID、NFC 及 GPIO |
+| TSPL | 430 | 274 | 标签文字与条码、BASIC 程序与文件操作、定长二进制数据、标签计数器、无线模块保存、接口设置、RFID、NFC 及 GPIO |
 | CPCL | 514 | 222 | 标签、工具和文件会话、一维与二维条码、组合码、位图与 PCX、可缩放文字、在线宏、设备屏幕、诊断与传感器设置、定长文件传输及大小写 SGD 动词 |
-| ZPL II | 267 | 173 | 字段与条码、图像和字库下载、维护、无线与有线设置、RFID 校准、读写和锁定、前缀和分隔符切换、定长文件传输 |
+| ZPL II | 268 | 174 | 字段与条码、图像和字库下载、维护、无线与有线设置、RFID 校准、读写和锁定、前缀和分隔符切换、定长文件传输 |
 
-公开索引包含 962 行指令、命令族、子功能和别名，以及 901 条 Zebra SGD 手册条目。全量回归逐行检查对应表单，展开命令族和带参数编号的 SGD，并分别检查手册列出的 `getvar`、`setvar` 和 `do` 操作。编辑器组件测试逐条选择指令，核对参数控件的顺序、名称、选项与初始值，并将生成的字节与 SDK 核对。手册示例测试另行给出预期字节，验证编码与参数边界。 [公开指令索引](public-command-index.json) · [清单核对脚本](../../../tool/check_command_coverage.dart) · [编辑器组件测试](../../../koi_printer_editor/test/native_command_catalog_widget_test.dart) · [手册示例测试](../../../koi_printer_command/test/official_command_variants_test.dart)
+[四协议专项报告](../../reviews/protocol-conformance/README.md) 另列正文补充项、命令分支、未确认写法及 [SGD 双入口验证](../../reviews/protocol-conformance/sgd.md)。表单数用于核对入口，无法作为全语法完成率。
+
+历史公开索引包含 962 行指令、命令族、子功能和别名，以及 901 条 Zebra SGD 手册条目。全量回归逐行检查对应表单，展开命令族和带参数编号的 SGD，并分别检查手册列出的 `getvar`、`setvar` 和 `do` 操作。编辑器组件测试逐条选择指令，核对参数控件的顺序、名称、选项与初始值，并将生成的字节与 SDK 核对。手册示例测试另行给出预期字节，验证编码与参数边界。 [公开指令索引](public-command-index.json) · [清单核对脚本](../../../tool/check_command_coverage.dart) · [编辑器组件测试](../../../koi_printer_editor/test/native_command_catalog_widget_test.dart) · [手册示例测试](../../../koi_printer_command/test/official_command_variants_test.dart)
 
 Epson 的 `DLE EOT` 扩展查询可按手册选择墨盒、打印接口或客显。`GS I` 的机型信息和 `GS g 2` 的计数回包按 `NUL` 结束，参数适用性由机型决定。CPCL 的单指令工具会话入口沿用当前会话起始字节和行结束方式，包括调速、浓度、走纸、卡纸和屏幕信息等设置。 [Epson DLE EOT](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/dle_eot.html) · [Epson GS I](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_ci.html) · [Epson GS g 2](https://download4.epson.biz/sec_pubs/pos/reference_en/escpos/gs_lg_2.html) · [Zebra CPCL 屏幕指令](https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/cpcl-link-os-pg-en.pdf#page=262)
 

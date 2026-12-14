@@ -189,11 +189,16 @@ final _escPosUserCommands = <KoiNativeCommand>[
     '在存储区和编辑区之间复制代码页',
     arguments: [
       _escChoice('字体编号', ['12', '10', '17', '18']),
-      _escChoice('源区（48 编辑区，49 存储区）', ['49', '48']),
-      _escChoice('目标区（48 编辑区，49 存储区）', ['48', '49']),
+      _escChoice('源区（30 编辑，31 存储，旧版 48/49）', ['49', '48', '31', '30']),
+      _escChoice('目标区（30 编辑，31 存储，旧版 48/49）', ['48', '49', '30', '31']),
     ],
     validate: (values) {
+      // Epson GS ( E Function 7 lists 30 and 31. Keep existing ASCII
+      // selections byte-for-byte, but never combine the two conventions.
       if (values[1] == values[2]) throw const FormatException('源区和目标区须不同');
+      if (values[1][0] != values[2][0]) {
+        throw const FormatException('源区和目标区须使用同一组编号（30/31 或 48/49）');
+      }
     },
   ),
   _escUserPageGlyphs(8),

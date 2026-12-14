@@ -1,0 +1,38 @@
+[esc-red.log] SHA256 7617efc1ea455d1f72443365c7cabf3578678b91ee84ccf718a62e620b9b87f2
+00:00 +0: loading test/escpos_code128_sets_test.dart
+00:00 +0: Epson GS k 73 keeps explicit sets and counts pairs as one symbol
+00:00 +0 -1: Epson GS k 73 keeps explicit sets and counts pairs as one symbol [E]
+  Expected: true
+    Actual: <false>
+  {A1Z
+
+[tspl/before.log] SHA256 7f7f1ce1f13e76d4375eb48f145b3cf2e8a48e3e29314560a8374a79c308a648
+TEXT: TEXT 10,10,"3",0,1,1,"@1"
+TEXT <bytes>: TEXT 10,10,"3",0,1,1,"@1"
+TEXT <counter>: unavailable
+SDK: TEXT 10,10,"3",0,1,1,"@1"
+Unhandled exception:
+Bad state: Counter became literal
+
+[cpcl-red.log] SHA256 c9099118680ee7faf638cc2b7e42daf4a22b2e357047fef49ae96816d245011a
+00:00 +0: loading test/cpcl_multiline_syntax_test.dart
+00:00 +0: ML supports either closing verb and heading layout
+00:00 +0 -1: ML supports either closing verb and heading layout [E]
+  FormatException: ML 需要 7 个参数
+
+[zpl/defaults-red.log] SHA256 015ac815ec841d6d1c69b54536fb9a75213f97ebc998f045a7b0f8d02a1ef6e7
+00:00 +0: loading test/zpl_defaults_contract_test.dart
+00:00 +0: pp. 94–95 and 104 Code 128 inherits the current ^BY height
+00:00 +0 -1: pp. 94–95 and 104 Code 128 inherits the current ^BY height [E]
+  FormatException: 条码高度（点） (1–32000)
+...
+00:00 +0 -2: p. 54 exercise: omitted ^PR, ^BY and ^PQ suffixes [E]
+  FormatException: ^PR 需要 3 个参数
+
+[sgd/red-file.log] SHA256 6e813ce7213dd07953c94be391a1b2622e69fc66d9b84f9651e9e596d016fdfe
+00:00 +0: loading test/sgd_manual_contract_test.dart
+00:00 +0: zpl SGD manual operations have exact bytes and reply types
+00:00 +0 -1: zpl SGD manual operations have exact bytes and reply types [E]
+  Expected: KoiNativeReplyFormat:<KoiNativeReplyFormat.responseWindow>
+    Actual: <null>
+  KoiCommandProtocol.zpl p.831 setvar file.dir

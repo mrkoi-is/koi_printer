@@ -1,0 +1,53 @@
+入口	命令	位置	字段名	未见目标	字面值	分类	手册页或表行	依据	同值写法	同值ID	参考正例ID	参考拒绝ID
+escPos	DLE DC4 <fn=3> <pattern>	1	实时操作 a（按机型）	上界	255	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	下界	0	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	上界	255	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	3	重复次数（0 为持续）	上界	255	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	下界	0	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	上界	255	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	下界	0	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	上界	255	机型依据缺失	10	a、n、r、t1、t2 按机型指定，需同一机型的组合表	-	-	escPos/DLE DC4 <fn=3> <pattern>/5bb604e30185eabb632f	-
+escPos	ESC ( A <fn=48>	2	蜂鸣次数（按机型）	上界	255	机型依据缺失	21	蜂鸣次数和周期未获此端点的适用机型依据	-	-	escPos/ESC ( A <fn=48>/b12350d80c23682ac0eb	-
+escPos	ESC ( A <fn=48>	3	周期（100 毫秒）	下界	1	机型依据缺失	21	蜂鸣次数和周期未获此端点的适用机型依据	-	-	escPos/ESC ( A <fn=48>/4d714fd09c132f45bff6	-
+escPos	ESC ( A <fn=97> <timed>	1	蜂鸣次数（0 为持续，按机型）	上界	255	机型依据缺失	22	不能套用预设音型的次数范围	-	-	escPos/ESC ( A <fn=97> <timed>/0ba34fd3dbf3c73fb097	-
+escPos	FS ( L <fn=80>	1	检测容差（0.1 毫米，按机型）	上界	99	机型依据缺失	83	两位十进制字符能表示 99，容差还取决于机型	-	-	escPos/FS ( L <fn=80>/e6b974da2101534bb193	-
+escPos	FS q <image>	1	横向字节（每字节八点）	上界	65535	超出明文范围	95	横向字节数上界 1023，需另验超限拒绝	-	-	escPos/FS q <image>/8135a6afc775cd81c846	-
+escPos	FS q <image>	2	纵向字节（每字节八点）	上界	65535	机型依据缺失	95	纵向字节数与可用 NV 容量受机型限制	-	-	escPos/FS q <image>/e9e5918d12741d529dae	-
+escPos	GS ( E <fn=3>	1	内存开关编号（按机型）	上界	255	机型依据缺失	111	内存开关编号与写入位掩码取决于机型	-	-	escPos/GS ( E <fn=3>/f9bd435e1c9730e053d3	-
+escPos	GS ( E <fn=4>	1	内存开关编号（按机型）	上界	255	机型依据缺失	112	内存开关编号取决于机型	-	-	escPos/GS ( E <fn=4>/70de40f39806629e5ea0	-
+escPos	GS ( E <fn=52>	1	查询参数 m（按机型）	上界	255	手册未列值域	129	格式出现 m，范围只列长度、功能和介质串	-	-	escPos/GS ( E <fn=52>/6c46fb20a4cd86350fab	-
+escPos	GS ( E <fn=5>	1	设置项编号（按机型）	上界	255	机型依据缺失	113	自定义项编号与取值需配对，依机型而定	-	-	escPos/GS ( E <fn=5>/bff22fe7c57ad15ad801	-
+escPos	GS ( E <fn=6>	1	设置项编号（按机型）	上界	255	机型依据缺失	114	可查询的自定义项编号取决于机型	-	-	escPos/GS ( E <fn=6>/1568082cc79b6229061c	-
+escPos	GS ( L <fn=113>	3	颜色编号	上界	255	颜色表未列	159	列图颜色表只列 49、50、51，不能套用光栅图 255	-	-	escPos/GS ( L <fn=113>/322660c582ccacb97836	-
+escPos	GS ( L <fn=113>	4	宽度（点）	上界	8192	机型依据缺失	159	列格式两轴按机型指定，功能 112 的样本不能代替	-	-	escPos/GS ( L <fn=113>/eb8683a18c27b3366ce7	-
+escPos	GS ( L <fn=113>	5	高度（点）	上界	2400	机型依据缺失	159	列格式两轴按机型指定，功能 112 的样本不能代替	-	-	escPos/GS ( L <fn=113>/6d32a4ba05050c887d6f	-
+escPos	GS ( M <fn=1>	1	存储区编号（按机型）	上界	255	机型依据缺失	161	存储区编号取决于机型	-	-	escPos/GS ( M <fn=1>/da4a1bd0bc8748428655	-
+escPos	GS ( M <fn=2>	1	存储区编号（按机型）	上界	255	机型依据缺失	162	存储区编号取决于机型	-	-	escPos/GS ( M <fn=2>/9187f546e043f57ebb09	-
+escPos	GS ( M <fn=3>	1	存储区编号（按机型）	上界	255	机型依据缺失	163	存储区编号取决于机型	-	-	escPos/GS ( M <fn=3>/cb450fd43e503f053ee3	-
+escPos	GS ( M <fn=49>	1	存储区编号（按机型）	上界	255	机型依据缺失	161	存储区编号取决于机型	-	-	escPos/GS ( M <fn=49>/475257d9850298ab653e	-
+escPos	GS ( M <fn=50>	1	存储区编号（按机型）	上界	255	机型依据缺失	162	存储区编号取决于机型	-	-	escPos/GS ( M <fn=50>/583288b50883ac9e6554	-
+escPos	GS ( M <fn=51>	1	存储区编号（按机型）	上界	255	机型依据缺失	163	存储区编号取决于机型	-	-	escPos/GS ( M <fn=51>/63951ee70434587afc9f	-
+escPos	GS ( Q <fn=49>	1	起点 X	上界	4799	端点互斥	172	矩形的起点必须在两个轴上都严格小于终点	-	-	escPos/GS ( Q <fn=49>/6bcf3173ba538114438c	escPos/GS ( Q <fn=49>/48a33365eb5b9f3cd5ce
+escPos	GS ( Q <fn=49>	2	起点 Y	上界	4799	端点互斥	172	矩形的起点必须在两个轴上都严格小于终点	-	-	escPos/GS ( Q <fn=49>/b5c97eb5196d92d74f76	escPos/GS ( Q <fn=49>/b94c694668e4b0e00f8d
+escPos	GS ( Q <fn=49>	3	终点 X	下界	0	端点互斥	172	矩形的起点必须在两个轴上都严格小于终点	-	-	escPos/GS ( Q <fn=49>/8c474aa9a03d1d4be40b	escPos/GS ( Q <fn=49>/48a33365eb5b9f3cd5ce
+escPos	GS ( Q <fn=49>	4	终点 Y	下界	0	端点互斥	172	矩形的起点必须在两个轴上都严格小于终点	-	-	escPos/GS ( Q <fn=49>/8c474aa9a03d1d4be40b	escPos/GS ( Q <fn=49>/b94c694668e4b0e00f8d
+escPos	GS 8 L <fn=113>	3	颜色编号	上界	255	颜色表未列	159	列图颜色表只列 49、50、51，不能套用光栅图 255	-	-	escPos/GS 8 L <fn=113>/6eb71b0a4dc1587f9ffd	-
+escPos	GS 8 L <fn=113>	4	宽度（点）	上界	8192	机型依据缺失	159	列格式两轴按机型指定，功能 112 的样本不能代替	-	-	escPos/GS 8 L <fn=113>/f6ae3a2cd9e626f07648	-
+escPos	GS 8 L <fn=113>	5	高度（点）	上界	2400	机型依据缺失	159	列格式两轴按机型指定，功能 112 的样本不能代替	-	-	escPos/GS 8 L <fn=113>/18382a0a21f7f3742ea5	-
+escPos	GS v 0	3	行数	上界	65535	机型依据缺失	250	纵向点数按机型确定，横向字节数上限不能横移	-	-	escPos/GS v 0/ccdcdc100e19369114fd	-
+cpcl	! U1 SETFF	2	越过标记后多送的距离（换算后 5–50 点）	下界	0	违反单位约束	232	换算后至少五点，零无法满足	-	-	cpcl/! U1 SETFF/5d762ac0fe320202dfe7	cpcl/! U1 SETFF/a41ce5d2eeaae0ae8518
+cpcl	SETFF	2	越过标记后多送的距离（换算后 5–50 点）	下界	0	违反单位约束	232	换算后至少五点，零无法满足	-	-	cpcl/SETFF/a6fa8625679d5df3e39a	cpcl/SETFF/df692f1e982e1e0265f1
+zpl	^SS	1	间隙传感器读数	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	2	介质读数	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	3	碳带读数	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	4	标签点行数	下界	1	定宽同值	349	字节含前导零，未验证无前导零的输入	0001	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	5	介质 LED 强度	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	6	碳带 LED 强度	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	7	黑标读数	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	8	黑标介质读数	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^SS	9	黑标 LED 强度	下界	0	定宽同值	349	字节含前导零，未验证无前导零的输入	000	zpl/^SS/917ab2cf2c3d3e0bd275	-	-
+zpl	^ST	1	月	下界	1	定宽同值	351	字节含前导零，未验证无前导零的输入	01	zpl/^ST/179c5c503e3d5db97ffd	-	-
+zpl	^ST	2	日	下界	1	定宽同值	351	字节含前导零，未验证无前导零的输入	01	zpl/^ST/179c5c503e3d5db97ffd	-	-
+zpl	^ST	4	时	下界	0	定宽同值	351	字节含前导零，未验证无前导零的输入	00	zpl/^ST/179c5c503e3d5db97ffd	-	-
+zpl	^ST	5	分	下界	0	定宽同值	351	字节含前导零，未验证无前导零的输入	00	zpl/^ST/179c5c503e3d5db97ffd	-	-
+zpl	^ST	6	秒	下界	0	定宽同值	351	字节含前导零，未验证无前导零的输入	00	zpl/^ST/179c5c503e3d5db97ffd	-	-

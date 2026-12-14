@@ -8,6 +8,78 @@ KoiNativeCommand _tspl(String id) =>
         .singleWhere((command) => command.id == id);
 
 void main() {
+  test('Manual Code 128 validates subsets before quoting TSPL bytes', () {
+    // TSC pp. 56 and 61–62. B is the default and SHIFT changes one symbol.
+    for (final sym in ['128M', 'EAN128M']) {
+      final bytes = _tspl('BARCODE <bytes>');
+      final fields = ['10', '20', sym, '64', '1', '90', '2', '2', ''];
+      final header = 'BARCODE 10,20,"$sym",64,1,90,2,2,';
+      expect(
+        bytes.encode([...fields, '21 30 39 38 0d 61']),
+        ascii.encode('$header"!098\\[R]a"\r\n'),
+      );
+      for (final invalid in [
+        '0d', // CR in B
+        '21 31 30 33 60', // A stops at 0x5f
+        '21 30 39 38 0d 0d', // SHIFT already ended
+        '21 31 30 35 31 32 33', // unmatched digit in C
+        '21 31 30 35 21 30 39 36 31 32', // no FNC3 in C
+      ]) {
+        expect(() => bytes.encode([...fields, invalid]), throwsFormatException);
+      }
+      final dedicated = _tspl('BARCODE $sym');
+      final basic = [...fields]..removeAt(2);
+      for (final value in [
+        'Sale!',
+        '!104!096ABCD!101EFGH',
+        '!105!10200!100z',
+      ]) {
+        expect(
+          dedicated.encode([...basic, value]),
+          ascii.encode('$header"$value"\r\n'),
+        );
+      }
+      for (final value in ['!105!09612', '!103!098ab', '!104A!10501']) {
+        expect(
+          () => dedicated.encode([...basic, value]),
+          throwsFormatException,
+        );
+        expect(
+          () => _tspl('BARCODE').encode([...fields, value]),
+          throwsFormatException,
+        );
+      }
+    }
+  });
+
+  test('RSS UPCE keeps short data and checks the four 12-digit rules', () {
+    // TSC pp. 107–110. A composite suffix is not part of the numeric data.
+    const fields = ['10', '10', '0', '2', '2'];
+    final upce = _tspl('RSS UPCE');
+    for (final value in [
+      '000|ABCDEFG',
+      '1234567|ABCDEFG',
+      '001220000456',
+      '001230000045',
+      '001234000005',
+      '001234500009|ABCDEFG',
+    ]) {
+      expect(
+        upce.encode([...fields, value]),
+        ascii.encode('RSS 10,10,"UPCE",0,2,2,"$value"\r\n'),
+      );
+    }
+    for (final value in ['123456789012|A', '001230000456', '001234500004']) {
+      expect(() => upce.encode([...fields, value]), throwsFormatException);
+      expect(
+        () =>
+            _tspl('RSS')
+                .encode(['10', '10', 'UPCE', '0', '2', '2', '2', '1', value]),
+        throwsFormatException,
+      );
+    }
+  });
+
   test(
     'TSPL Data Matrix retains control escapes and rejects truncated ones',
     () {

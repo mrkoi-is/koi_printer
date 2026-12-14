@@ -25,6 +25,7 @@ import 'package:koi_printer/koi_printer.dart'
 export 'package:koi_printer_command/koi_printer_command.dart';
 export 'package:koi_printer_connection/koi_printer_connection.dart';
 
+export 'koi_native_program.dart';
 // 配置
 export 'src/config/koi_print_config.dart';
 export 'src/config/koi_user_preferences.dart';

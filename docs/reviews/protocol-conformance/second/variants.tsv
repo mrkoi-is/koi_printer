@@ -1,0 +1,308 @@
+协议	变体	原候选	原定位	归一正文	本轮直接定位	样本ID	独立断言	对应依据	定位交集
+cpcl	B <bytes>	B	29	40	40–41|40–42|40–42,272,293|42	cpcl/B <bytes>/00f7389fdfd03f7327d7	一维条码 MSI 字节入口，保持 ASCII 数据	目录指标签会话，条码语法在 6.2	相交
+cpcl	B AZTEC	B	29	44	44–50|44–50,272,293|45|46|47	cpcl/B AZTEC/184223444f0191222f00	开启菜单符号和两张结构化追加，标识位于张数后，文本形式	条码分项	相交
+cpcl	B AZTEC <bytes>	B	29	44	44–50|44–50,272,293|47	cpcl/B AZTEC <bytes>/12fa3f16c0d566a1fe52	单个 Rune 的十进制上界，省略追加字段，原始字节形式	条码分项	相交
+cpcl	B DATAMATRIX	B	29	51	51–53|51–56|51–56,272,293|52|54	cpcl/B DATAMATRIX/37d62b51d81a313ba027	旧版 ECC 指定编码格式，省略尺寸，文本形式	条码分项	相交
+cpcl	B DATAMATRIX <bytes>	B	29	51	51–53|51–55|51–55,272,293|52|53–54	cpcl/B DATAMATRIX <bytes>/09bf853c739de6eef7ce	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 原始字节含 NUL、CR、LF、字面 !1 和 FF，转义值固定三位	条码分项	相交
+cpcl	B MAXICODE	B	29	69	69–72|69–72,272,293|70	cpcl/B MAXICODE/6cda3cc04abe0ce2c2bb	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，MaxiCode 主消息邮编、国家、服务级别及次消息分行	条码分项	相交
+cpcl	B PDF-417	B	29	73	73–75|73–75,272,293|74	cpcl/B PDF-417/52e4323a7e9c1dfacb0b	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，强制字节压缩，B1 连写，ENDPDF 独立成行	条码分项	相交
+cpcl	B QR	B	29	78	78–81|78–82|78–82,272,293|79	cpcl/B QR/05f8c7483a6e29f4f6b5	指定掩码与自动编码标记	条码分项	相交
+cpcl	B QR BYTES	B	29	78	78–82|78–82,272,293|79|81	cpcl/B QR BYTES/0f4c0e69f99211935c56	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，省略自动标记，原始代码页字节紧跟逗号	条码分项	相交
+cpcl	B QR MANUAL	B	29	78	78–82|78–82,272,293|80|81	cpcl/B QR MANUAL/81e70528ad340ed77bd3	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，数字、字母数字、二进制及 Shift-JIS 分段，字节数固定四位	条码分项	相交
+cpcl	B RSS	B	29	58	58–63|58–63,272,293|59|60	cpcl/B RSS/3af84ac82902c6143feb	一维符号，省略分隔符	条码分项	相交
+cpcl	B RSS <bytes>	B	29	58	58–63|58–63,272,293|59|60	cpcl/B RSS <bytes>/17f6de0cf5be6ce93b33	一维符号，省略分隔符，原始字节形式	条码分项	相交
+cpcl	BAR-SENSE <threshold>	BAR-SENSE	29	212	212|212,272,293	cpcl/BAR-SENSE <threshold>/002fd44273cc498f5af1	不改写会话内正文或控制字节，lf 下使用当前行终止规则，显式传感器阈值 0	字母索引目的页	相交
+cpcl	BARCODE <bytes>	BARCODE	29	40	40–41|40–42|40–42,272,293|42	cpcl/BARCODE <bytes>/03408e28ee3027b63b09	一维条码 EAN13 字节入口，保持 ASCII 数据	目录指标签会话，条码语法在 6.2	相交
+cpcl	BARCODE AZTEC <bytes>	BARCODE AZTEC	44	44	44–50|44–50,272,293|47	cpcl/BARCODE AZTEC <bytes>/4149ae9bf087664b102a	不改写会话内正文或控制字节，crXLf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，开启菜单符号和两张结构化追加，标识位于张数后，原始字节形式	正文	相交
+cpcl	BARCODE DATAMATRIX <bytes>	BARCODE DATAMATRIX	51	51	51–53|51–55|51–55,272,293|52|53–54	cpcl/BARCODE DATAMATRIX <bytes>/00b72375b90d150b92a1	ECC 200 原始字节含 NUL、CR、LF、字面 !1 和 FF，转义值固定三位	正文	相交
+cpcl	BARCODE QR BYTES	BARCODE QR	78	78	78–82|78–82,272,293|79|81	cpcl/BARCODE QR BYTES/0b1c9c78020ac59879de	不改写会话内正文或控制字节，crXLf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，省略自动标记，原始代码页字节紧跟逗号	正文	相交
+cpcl	BARCODE QR MANUAL	BARCODE QR	78	78	78–82|78–82,272,293|80|81	cpcl/BARCODE QR MANUAL/218e028f3d6c9f4bc5b8	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，数字、字母数字、二进制及 Shift-JIS 分段，字节数固定四位	正文	相交
+cpcl	BARCODE RSS <bytes>	BARCODE RSS	58	58	58–63|58–63,272,293|59|60	cpcl/BARCODE RSS <bytes>/1bf92bc3a4fc2f7203e3	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，一维符号，省略分隔符，原始字节形式	正文	相交
+cpcl	BARCODE-TEXT <scalable font>	BARCODE-TEXT	29	85	85|85,272,293	cpcl/BARCODE-TEXT <scalable font>/1b3f2b24439fd4cac764	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 两个点数与偏移量分开	字母索引目的页	相交
+cpcl	BT <scalable font>	BT	29	85	85|85,272,293	cpcl/BT <scalable font>/11021361bbcb00be3c25	不改写会话内正文或控制字节，lf 下使用当前行终止规则，TTF 两个点数与偏移量分开	字母索引目的页	相交
+cpcl	DO <session>	DO	29	284	21,284|284–285|284–285,272,293	cpcl/DO <session>/435fd649b7d9d5087fa8	不改写会话内正文或控制字节，crXLf 下保留固定格式，执行空字符串参数保留双引号	字母索引目的页	相交
+cpcl	GAP-SENSE <threshold>	GAP-SENSE	30	216	216|216,272,293	cpcl/GAP-SENSE <threshold>/00a2bd9b7ae5784871c8	显式传感器阈值 128	字母索引目的页	相交
+cpcl	GETVAR <session>	GETVAR	30	269	21,269|269–270|269–270,272,293	cpcl/GETVAR <session>/0fd97a6931b87dc0e4bb	不改写会话内正文或控制字节，cr 下保留固定格式，读取名称带引号，保留动词大小写	字母索引目的页	相交
+cpcl	LINE PRINT TEXT	LINE	30	25	25|25,164|25,272,293	cpcl/LINE PRINT TEXT/0a3b195f23da19fb7571	不改写会话内正文或控制字节，crXLf 下保留固定格式，行打印模式纯文字直接以 CR/LF 结束	原候选 LINE 为绘线，行打印正文另见第 25 页	相交
+cpcl	ML <TrueType>	ML	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/ML <TrueType>/003c145d03035666d59b	TEXT 采用换行分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	ML <fitted>	ML	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/ML <fitted>/1e216988e57603f6c570	STF 采用换行分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	ML <scaled>	ML	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/ML <scaled>/51a004e3812031b8ae34	SCALE-TEXT 采用换行分隔，两行独立数据后以 ENDMULTILINE 结束	字母索引目的页	相交
+cpcl	ML FG	ML	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/ML FG/03e119ef314260596066	TEXT 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	MULTILINE <TrueType>	MULTILINE	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/MULTILINE <TrueType>/2eacb697584dbdb47a13	不改写会话内正文或控制字节，cr 下使用当前行终止规则，T 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	MULTILINE <fitted>	MULTILINE	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/MULTILINE <fitted>/077f94d84b04bf9fe3fc	不改写会话内正文或控制字节，lf 下使用当前行终止规则，STF 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	MULTILINE <scaled>	MULTILINE	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/MULTILINE <scaled>/024b61f449f3eb2f6c95	不改写会话内正文或控制字节，cr 下使用当前行终止规则，ST 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	MULTILINE FG	MULTILINE	30	124	124|124–125|124–126|124–126,272,293|125	cpcl/MULTILINE FG/0f18ec2d3060519c963b	TEXT 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	OLB <alert alarm>	OLB	30	276	276|276,272,293|276–277	cpcl/OLB <alert alarm>/3b66b0d5e4d2cc910eab	不改写会话内正文或控制字节，lf 下使用当前行终止规则，先通知主机再指定铃声时长	字母索引目的页	相交
+cpcl	OLB ALARM	OLB	30	276	276|276,272,293|277	cpcl/OLB ALARM/07fdf66e84d2dee649ad	只启用低电量提示音	字母索引目的页	相交
+cpcl	OLB ALERT	OLB	30	276	276|276,272,293	cpcl/OLB ALERT/32eb75cbf3ee79cc997c	不改写会话内正文或控制字节，lf 下使用当前行终止规则，只启用低电量主机通知	字母索引目的页	相交
+cpcl	ON-LOW-BATTERY <alert alarm>	ON-LOW-BATTERY	30	276	276|276,272,293|276–277	cpcl/ON-LOW-BATTERY <alert alarm>/04f0943e437b78ada19f	先通知主机再指定铃声时长	字母索引目的页	相交
+cpcl	ON-LOW-BATTERY ALARM	ON-LOW-BATTERY	30	276	276|276,272,293|277	cpcl/ON-LOW-BATTERY ALARM/0dfa4f370297d4c58865	不改写会话内正文或控制字节，cr 下使用当前行终止规则，只启用低电量提示音	字母索引目的页	相交
+cpcl	ON-LOW-BATTERY ALERT	ON-LOW-BATTERY	30	276	276|276,272,293	cpcl/ON-LOW-BATTERY ALERT/687e7c6eee86885e158f	只启用低电量主机通知	字母索引目的页	相交
+cpcl	SCALE-TEXT <bytes>	SCALE-TEXT	31	144	144|144,272,293|21,144	cpcl/SCALE-TEXT <bytes>/57af6bb00f56ea8ff516	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，缩放字号以磅指定，原始高位字节保持不变	字母索引目的页	相交
+cpcl	SCALE-TO-FIT <bytes>	SCALE-TO-FIT	31	146	146|146,272,293|21,146	cpcl/SCALE-TO-FIT <bytes>/3c3203d8b2c4757122fc	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，适配矩形宽度与高度，原始高位字节保持不变	字母索引目的页	相交
+cpcl	SETLP <truetype>	SETLP	31	176	176|176,272,293|22,293	cpcl/SETLP <truetype>/246548b1b6a84639d582	起始键替换，lf 下使用当前行终止规则，单指令工具会话，TTF 横纵字号与行高	字母索引目的页	相交
+cpcl	SETVAR <session>	SETVAR	31	284	21,284|284–285|284–285,272,293	cpcl/SETVAR <session>/073920735c3b6a897a03	设置独立的带引号参数值	字母索引目的页	相交
+cpcl	ST <bytes>	ST	32	144	144|144,272,293|21,144	cpcl/ST <bytes>/716ab9667bf601b54f0f	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，缩放字号以磅指定，原始高位字节保持不变	字母索引目的页	相交
+cpcl	STF <bytes>	STF	32	146	146|146,272,293|21,146	cpcl/STF <bytes>/023c388cd902180466b0	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，适配矩形宽度与高度，原始高位字节保持不变	字母索引目的页	相交
+cpcl	T <TrueType>	T	32	158	158|158,272,293|159	cpcl/T <TrueType>/747cb96abbe51c99e12a	不改写会话内正文或控制字节，lf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T <TrueType> <bytes>	T	32	158	158–159|158–159,272,293|159	cpcl/T <TrueType> <bytes>/46ac4ed663fe59ff9334	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T <bytes>	T	32	158	158–159|158–159,272,293|159	cpcl/T <bytes>/3b585c7ddd24c439622c	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T FG	T	32	158	107|158|158,272,293	cpcl/T FG/33454fb5f0c5e35c6a6b	不改写会话内正文或控制字节，cr 下使用当前行终止规则，已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T FG <bytes>	T	32	158	107|158–159|158–159,272,293	cpcl/T FG <bytes>/4109098fbf9667f376a2	不改写会话内正文或控制字节，lf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T180 <TrueType>	T180	32	158	158|158,272,293|159	cpcl/T180 <TrueType>/196f050be7708058ad63	不改写会话内正文或控制字节，lf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T180 <TrueType> <bytes>	T180	32	158	158–159|158–159,272,293|159	cpcl/T180 <TrueType> <bytes>/545d9e25537c565a05d2	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T180 <bytes>	T180	32	158	158–159|158–159,272,293|159	cpcl/T180 <bytes>/38054718582458c50180	不改写会话内正文或控制字节，cr 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T180 FG	T180	32	158	107|158|158,272,293	cpcl/T180 FG/88d3fc00f110fef1280a	已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T180 FG <bytes>	T180	32	158	107|158–159|158–159,272,293	cpcl/T180 FG <bytes>/18804fa09b7c4b1a596b	不改写会话内正文或控制字节，cr 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T270 <TrueType>	T270	32	158	158|158,272,293|159	cpcl/T270 <TrueType>/065f7fc8f1de0cbccba9	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T270 <TrueType> <bytes>	T270	32	158	158–159|158–159,272,293|159	cpcl/T270 <TrueType> <bytes>/197d9e625a055c347fa3	不改写会话内正文或控制字节，lf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T270 <bytes>	T270	32	158	158–159|158–159,272,293|159	cpcl/T270 <bytes>/17ce2ce789d3e2a285c0	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T270 FG	T270	32	158	107|158|158,272,293	cpcl/T270 FG/1c9fa58fbae543427e70	不改写会话内正文或控制字节，cr 下使用当前行终止规则，已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T270 FG <bytes>	T270	32	158	107|158–159|158–159,272,293	cpcl/T270 FG <bytes>/362f4747d6db4b26dcb0	不改写会话内正文或控制字节，lf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T90 <TrueType>	T90	32	158	158|158,272,293|159	cpcl/T90 <TrueType>/1184bbc617769616e99a	不改写会话内正文或控制字节，cr 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T90 <TrueType> <bytes>	T90	32	158	158–159|158–159,272,293|159	cpcl/T90 <TrueType> <bytes>/25dcff852399a85c3493	不改写会话内正文或控制字节，cr 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T90 <bytes>	T90	32	158	158–159|158–159,272,293|159	cpcl/T90 <bytes>/456b8d8732cd5a1cc3bb	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	T90 FG	T90	32	158	107|158|158,272,293	cpcl/T90 FG/159e99c2163c490ce036	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	T90 FG <bytes>	T90	32	158	107|158–159|158–159,272,293	cpcl/T90 FG <bytes>/136153111e455aa2376b	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT <TrueType>	TEXT	32	158	158|158,272,293|159	cpcl/TEXT <TrueType>/017555ceea04ebd6674f	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT <TrueType> <bytes>	TEXT	32	158	158–159|158–159,272,293|159	cpcl/TEXT <TrueType> <bytes>/6a3699c742383184083a	不改写会话内正文或控制字节，lf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT <bytes>	TEXT	32	158	158–159|158–159,272,293|159	cpcl/TEXT <bytes>/5330457fbf5c4b8b700a	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT FG	TEXT	32	158	107|158|158,272,293	cpcl/TEXT FG/3760739156ccd52352ca	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT FG <bytes>	TEXT	32	158	107|158–159|158–159,272,293	cpcl/TEXT FG <bytes>/36e8e6feb97bed30533f	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT180 <TrueType>	TEXT180	32	158	158|158,272,293|159	cpcl/TEXT180 <TrueType>/891ec0611c15bf7d2494	TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT180 <TrueType> <bytes>	TEXT180	32	158	158–159|158–159,272,293|159	cpcl/TEXT180 <TrueType> <bytes>/4930ba18d6cfcc180a94	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT180 <bytes>	TEXT180	32	158	158–159|158–159,272,293|159	cpcl/TEXT180 <bytes>/0d73b178dde4b82d654b	预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT180 FG	TEXT180	32	158	107|158|158,272,293	cpcl/TEXT180 FG/5fb463b54fca6d7f7624	不改写会话内正文或控制字节，lf 下使用当前行终止规则，已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT180 FG <bytes>	TEXT180	32	158	107|158–159|158–159,272,293	cpcl/TEXT180 FG <bytes>/098c85985ad9ca91498e	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT270 <TrueType>	TEXT270	32	158	158|158,272,293|159	cpcl/TEXT270 <TrueType>/64c5130b1a5816c4ead2	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT270 <TrueType> <bytes>	TEXT270	32	158	158–159|158–159,272,293|159	cpcl/TEXT270 <TrueType> <bytes>/42e19930387c92b00715	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT270 <bytes>	TEXT270	32	158	158–159|158–159,272,293|159	cpcl/TEXT270 <bytes>/8b2dc77f1ee43a32d02e	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT270 FG	TEXT270	32	158	107|158|158,272,293	cpcl/TEXT270 FG/3d03f24e9c930503a050	已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT270 FG <bytes>	TEXT270	32	158	107|158–159|158–159,272,293	cpcl/TEXT270 FG <bytes>/415cdaaa382ce1dfc767	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT90 <TrueType>	TEXT90	32	158	158|158,272,293|159	cpcl/TEXT90 <TrueType>/72422c5b9b59ae97d7cb	不改写会话内正文或控制字节，cr 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT90 <TrueType> <bytes>	TEXT90	32	158	158–159|158–159,272,293|159	cpcl/TEXT90 <TrueType> <bytes>/2bcdd46938fa04577971	不改写会话内正文或控制字节，cr 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT90 <bytes>	TEXT90	32	158	158–159|158–159,272,293|159	cpcl/TEXT90 <bytes>/0c94766fb5242c05c51d	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	TEXT90 FG	TEXT90	32	158	107|158|158,272,293	cpcl/TEXT90 FG/1f4fdd204796e9d2f0ae	已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	TEXT90 FG <bytes>	TEXT90	32	158	107|158–159|158–159,272,293	cpcl/TEXT90 FG <bytes>/71d174fd14cb32662688	已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VB <bytes>	VB	32	40	40–41|40–42|40–42,272,293|42	cpcl/VB <bytes>/04da7f8ca91bb1d4a1a6	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，一维条码 128 字节入口，保持 ASCII 数据	目录指标签会话，条码语法在 6.2	相交
+cpcl	VB AZTEC	VB	32	44	44–50|44–50,272,293|45|46|47	cpcl/VB AZTEC/0671a8e6d58110bae1fb	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，开启菜单符号和两张结构化追加，标识位于张数后，文本形式	条码分项	相交
+cpcl	VB AZTEC <bytes>	VB	32	44	44–50|44–50,272,293|47	cpcl/VB AZTEC <bytes>/6ac6342d3083afa5eeea	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，开启菜单符号和两张结构化追加，标识位于张数后，原始字节形式	条码分项	相交
+cpcl	VB DATAMATRIX	VB	32	51	51–53|51–56|51–56,272,293|52|54	cpcl/VB DATAMATRIX/0f027982630543a5b6bc	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 指定方形尺寸和自定义转义字符，文本形式	条码分项	相交
+cpcl	VB DATAMATRIX <bytes>	VB	32	51	51–53|51–55|51–55,272,293|52|53–54	cpcl/VB DATAMATRIX <bytes>/0e9ae3af2f12774ed2b0	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 原始字节含 NUL、CR、LF、字面 !1 和 FF，转义值固定三位	条码分项	相交
+cpcl	VB MAXICODE	VB	32	69	69–72|69–72,272,293|70	cpcl/VB MAXICODE/3944a3a78a21d6e6bd42	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，MaxiCode 主消息邮编、国家、服务级别及次消息分行	条码分项	相交
+cpcl	VB PDF-417	VB	32	73	73–75|73–75,272,293|74	cpcl/VB PDF-417/202ea7ce6d4f1cbc0918	不改写会话内正文或控制字节，crXLf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，强制字节压缩，B1 连写，ENDPDF 独立成行	条码分项	相交
+cpcl	VB QR	VB	32	78	78–81|78–82|78–82,272,293|79	cpcl/VB QR/21aef19974c9fcf3ee69	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，指定掩码与自动编码标记	条码分项	相交
+cpcl	VB QR BYTES	VB	32	78	78–82|78–82,272,293|79|81	cpcl/VB QR BYTES/43a1f22937fb98670ee1	省略自动标记，原始代码页字节紧跟逗号	条码分项	相交
+cpcl	VB QR MANUAL	VB	32	78	78–82|78–82,272,293|80|81	cpcl/VB QR MANUAL/0225adcfbb081ebe1ef9	不改写会话内正文或控制字节，crXLf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，数字、字母数字、二进制及 Shift-JIS 分段，字节数固定四位	条码分项	相交
+cpcl	VB RSS	VB	32	58	58–63|58–63,272,293|59|60	cpcl/VB RSS/000bded1c406f58536b6	复合符号，竖线分隔两部分	条码分项	相交
+cpcl	VB RSS <bytes>	VB	32	58	58–63|58–63,272,293|59|60	cpcl/VB RSS <bytes>/77031201437b7f0d2c78	复合符号，竖线分隔两部分，原始字节形式	条码分项	相交
+cpcl	VBARCODE <bytes>	VBARCODE	32	40	40–41|40–42|40–42,272,293|42	cpcl/VBARCODE <bytes>/0246f6350816ad6e8f59	一维条码 128C 字节入口，保持 ASCII 数据	目录指标签会话，条码语法在 6.2	相交
+cpcl	VBARCODE AZTEC <bytes>	VBARCODE AZTEC	44	44	44–50|44–50,272,293|47	cpcl/VBARCODE AZTEC <bytes>/25fce10291f4507aa25c	开启菜单符号和两张结构化追加，标识位于张数后，原始字节形式	正文	相交
+cpcl	VBARCODE DATAMATRIX <bytes>	VBARCODE DATAMATRIX	51	51	51–53|51–55|51–55,272,293|52|53–54	cpcl/VBARCODE DATAMATRIX <bytes>/4e3aab2f0f7135d97cc8	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 原始字节含 NUL、CR、LF、字面 !1 和 FF，转义值固定三位	正文	相交
+cpcl	VBARCODE QR BYTES	VBARCODE QR	78	78	78–82|78–82,272,293|79|81	cpcl/VBARCODE QR BYTES/6194fe60896e40729bbb	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，省略自动标记，原始代码页字节紧跟逗号	正文	相交
+cpcl	VBARCODE QR MANUAL	VBARCODE QR	78	78	78–82|78–82,272,293|80|81	cpcl/VBARCODE QR MANUAL/000000160714870fa18a	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，数字、字母数字、二进制及 Shift-JIS 分段，字节数固定四位	正文	相交
+cpcl	VBARCODE RSS <bytes>	VBARCODE RSS	58	58	58–63|58–63,272,293|59|60	cpcl/VBARCODE RSS <bytes>/010c30571a481a09ea44	不改写会话内正文或控制字节，cr 下使用当前行终止规则，一维符号，省略分隔符，原始字节形式	正文	相交
+cpcl	VBARCODE type 128	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 128/14b6958bd7bf36bf1d4b	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 128，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 128A	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 128A/03ef2b62ef6f9e45bbfd	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 128A，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 128B	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 128B/67e5c1a5f259e56ca5fd	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 128B，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 128C	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 128C/8ce558e3726069ef314b	固定码制 128C，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 128E	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 128E/7656664b7a6d4bd29d50	固定码制 128E，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 39	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 39/12a18598ce15b9b39751	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 39，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 39C	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 39C/23d3daeee8572d8b65b4	固定码制 39C，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type 93	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type 93/187af19a4376a2c88d0c	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 93，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type CODABAR	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type CODABAR/1a40569eb229c7b13650	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 CODABAR，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type CODABAR16	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type CODABAR16/08225d26f0c9c02eb315	固定码制 CODABAR16，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN13	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN13/32b17b472b1c9320c682	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 EAN13，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN132	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN132/432c5a3b43d3e0c817f9	固定码制 EAN132，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN135	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN135/045569a858d5cb5c91ee	固定码制 EAN135，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN8	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN8/0b7cce424664267bb27e	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 EAN8，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN82	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN82/612f22510ef0ca6ac2ac	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 EAN82，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type EAN85	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type EAN85/6c1ffeac5b6839043ae8	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 EAN85，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type F39	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type F39/313642fbfe74853d7756	固定码制 F39，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type F39C	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type F39C/8597f19377829aaf3731	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 F39C，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type FIM	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type FIM/1c1630835e19e00f436c	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 FIM，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type I2OF5	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type I2OF5/07c86a8064424afeb5d5	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 I2OF5，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type I2OF5C	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type I2OF5C/138f504b775b9fd676a2	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 I2OF5C，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type I2OF5G	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type I2OF5G/3aa8ddf910aedb34538e	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 I2OF5G，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type INDUST2OF5	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type INDUST2OF5/511bb1e3955681e497e0	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 INDUST2OF5，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type INDUST2OF5C	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type INDUST2OF5C/4464f84a31be0a0c0406	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 INDUST2OF5C，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type MSI	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type MSI/5bd2dbcab0e26168739e	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 MSI，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type MSI10	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type MSI10/2263c9bca07af82d0a1b	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 MSI10，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type MSI1010	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type MSI1010/74ae8f29f4b09d799ff5	固定码制 MSI1010，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type MSI1110	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type MSI1110/4f51d852bf20c3c3275b	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 MSI1110，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type NW7	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type NW7/3460b374e812c8bdd874	固定码制 NW7，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type NW7HEX	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type NW7HEX/0345939bcd808b652859	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 NW7HEX，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type PLESSEY	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type PLESSEY/1d04f8b0fdd6ae4d7597	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 PLESSEY，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type PLUS2	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type PLUS2/0202a5e5eeeca8f39f57	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 PLUS2，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type PLUS5	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type PLUS5/1967db4890bb2f805c3d	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 PLUS5，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type POSTNET	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type POSTNET/74968757ec78fd423d3d	固定码制 POSTNET，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UCCEAN128	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UCCEAN128/1b8376cc76fe31e3c8d7	固定码制 UCCEAN128，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UCCEAN128E	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UCCEAN128E/124fa917be5ba6b831e8	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UCCEAN128E，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCA	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCA/2fcc617f41296ece6684	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 UPCA，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCA2	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCA2/0d21cf7ef363e9347682	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 UPCA2，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCA5	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCA5/5cf54c2dd4c5f5d4627b	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UPCA5，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCE	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCE/3ce772527d6197b110d4	固定码制 UPCE，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCE2	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCE2/7ca6e442b17297bfa144	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 UPCE2，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VBARCODE type UPCE5	VBARCODE	32	40,41	40–41|40–42|40–42,272,293	cpcl/VBARCODE type UPCE5/536fe0e5273a608526ed	固定码制 UPCE5，按类型表核对数据、字段和分隔符	条码类型表	相交
+cpcl	VSCALE-TEXT <bytes>	VSCALE-TEXT	32	144	144|144,272,293|21,144	cpcl/VSCALE-TEXT <bytes>/13bba91720f6faf82f66	不改写会话内正文或控制字节，lf 下使用当前行终止规则，缩放字号以磅指定，原始高位字节保持不变	字母索引目的页	相交
+cpcl	VSCALE-TO-FIT <bytes>	VSCALE-TO-FIT	32	146	146|146,272,293|21,146	cpcl/VSCALE-TO-FIT <bytes>/03792fefff1ed2a7330f	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，适配矩形宽度与高度，原始高位字节保持不变	字母索引目的页	相交
+cpcl	VST <bytes>	VST	32	144	144|144,272,293|21,144	cpcl/VST <bytes>/05e5089cdd3ae1762bb3	不改写会话内正文或控制字节，cr 下使用当前行终止规则，缩放字号以磅指定，原始高位字节保持不变	字母索引目的页	相交
+cpcl	VSTF <bytes>	VSTF	32	146	146|146,272,293|21,146	cpcl/VSTF <bytes>/059fd323934c883c8494	不改写会话内正文或控制字节，lf 下使用当前行终止规则，适配矩形宽度与高度，原始高位字节保持不变	字母索引目的页	相交
+cpcl	VT <TrueType>	VT	32	158	158|158,272,293|159	cpcl/VT <TrueType>/1179b74e9df9b1b29956	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	VT <TrueType> <bytes>	VT	32	158	158–159|158–159,272,293|159	cpcl/VT <TrueType> <bytes>/1eefecf1894eb134791b	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VT <bytes>	VT	32	158	158–159|158–159,272,293|159	cpcl/VT <bytes>/17e06682e103edf777a0	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VT FG	VT	32	158	107|158|158,272,293	cpcl/VT FG/3ef7bb369f877d3dc142	已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	VT FG <bytes>	VT	32	158	107|158–159|158–159,272,293	cpcl/VT FG <bytes>/12d86570a591f0d4de27	不改写会话内正文或控制字节，cr 下使用当前行终止规则，已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VTEXT <TrueType>	VTEXT	32	158	158|158,272,293|159	cpcl/VTEXT <TrueType>/3e55a7b1598ca6674f42	TTF 横纵点数后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	VTEXT <TrueType> <bytes>	VTEXT	32	158	158–159|158–159,272,293|159	cpcl/VTEXT <TrueType> <bytes>/06847543665077d2d82d	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VTEXT <bytes>	VTEXT	32	158	158–159|158–159,272,293|159	cpcl/VTEXT <bytes>/346377ca588514a11950	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	VTEXT FG	VTEXT	32	158	107|158|158,272,293	cpcl/VTEXT FG/2455689d3ddd515568ca	已定义字体组编号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	VTEXT FG <bytes>	VTEXT	32	158	107|158–159|158–159,272,293	cpcl/VTEXT FG <bytes>/250e30139037c97a86bf	已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本	字母索引目的页	相交
+cpcl	do <session>	do	29	284	21,284|284–285|284–285,272,293	cpcl/do <session>/05699a853c599deefef0	不改写会话内正文或控制字节，crXLf 下保留固定格式，执行空字符串参数保留双引号	字母索引目的页	相交
+cpcl	getvar <session>	getvar	30	269	21,269|269–270|269–270,272,293	cpcl/getvar <session>/b9bb1c3a415b5344792f	读取名称带引号，保留动词大小写	字母索引目的页	相交
+cpcl	setvar <session>	setvar	32	284	21,284|284–285|284–285,272,293	cpcl/setvar <session>/04cdbc5e9025b8c7ab85	不改写会话内正文或控制字节，crXLf 下保留固定格式，设置独立的带引号参数值	字母索引目的页	相交
+escPos	ESC ( A <fn=97> <timed>	ESC ( A <fn=97>	20,22	21,22,23,24	22	escPos/ESC ( A <fn=97> <timed>/57e1cc77e98155a08053	定时格式固定 n 为 100	命令组的子功能行 / 正文	相交
+escPos	FS q <image>	FS q	95	95	95	escPos/FS q <image>/873eccb45b72ac36ab93	图形尺寸拆分传入	正文	相交
+escPos	GS ( E <fn=3> <records>	GS ( E <fn=3>	108,111	109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131	111	escPos/GS ( E <fn=3> <records>/1a64b06ec8523753371e	多条开关记录	命令组的子功能行 / 正文	相交
+escPos	GS ( E <fn=5> <records>	GS ( E <fn=5>	108,113	109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131	113	escPos/GS ( E <fn=5> <records>/8e264ee0981762155f2b	逆序写入两种设置，高端区以小端字存储	命令组的子功能行 / 正文	相交
+escPos	GS V <B>	GS V	236	236	236	escPos/GS V <B>/042dddd683f6f57a886c	切纸功能及额外距离	正文	相交
+escPos	GS V <C>	GS V	236	236	236	escPos/GS V <C>/0352b51eab018a6ebd8d	切纸功能及额外距离	正文	相交
+escPos	GS V <D>	GS V	236	236	236	escPos/GS V <D>/6372a1477bbf5fd0a65b	切纸功能及额外距离	正文	相交
+escPos	GS k <m=0>	GS k	248	248	248	escPos/GS k <m=0>/3828380411989da17731	UPC-A 含校验位	正文	相交
+escPos	GS k <m=1>	GS k	248	248	248	escPos/GS k <m=1>/38bd6bc94577d7dc846f	UPC-E 输入未压缩的 12 位	正文	相交
+escPos	GS k <m=2>	GS k	248	248	248	escPos/GS k <m=2>/a2e888c20350a34a4e3d	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=3>	GS k	248	248	248	escPos/GS k <m=3>/0f3048ffdea427e30ec8	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=4>	GS k	248	248	248	escPos/GS k <m=4>/731575f61e4890435297	Code 39 单字符	正文	相交
+escPos	GS k <m=5>	GS k	248	248	248	escPos/GS k <m=5>/565a86d1eb7f6800ddc2	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=65>	GS k	248	248	248	escPos/GS k <m=65>/9702b3df664e56ea83c8	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=66>	GS k	248	248	248	escPos/GS k <m=66>/12b6ecdfd59a2bfda404	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=67>	GS k	248	248	248	escPos/GS k <m=67>/781dfeb37b560233b55c	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=68>	GS k	248	248	248	escPos/GS k <m=68>/2e0f2af1f80246cbcedc	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=69>	GS k	248	248	248	escPos/GS k <m=69>/1309b8637e6b108eede2	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=6>	GS k	248	248	248	escPos/GS k <m=6>/032206d1edeb64c0d0e3	CODABAR 的 C 和 D 起止字符与符号	正文	相交
+escPos	GS k <m=70>	GS k	248	248	248	escPos/GS k <m=70>/3709365bcae746183e77	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=71>	GS k	248	248	248	escPos/GS k <m=71>/6c225be586a103b38a25	CODABAR 的 C 和 D 起止字符与符号	正文	相交
+escPos	GS k <m=72>	GS k	248	248	248	escPos/GS k <m=72>/ab15f6dc987d5334bd84	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=73>	GS k	248	248	248	escPos/GS k <m=73>/203bf81f12c7355ae1f7	Code 128 在 A、B、C 之间切换	正文	相交
+escPos	GS k <m=74>	GS k	248	248	248	escPos/GS k <m=74>/1e7fb9be4191952ba72a	GS1-128 在 AI 01 中明确给出校验位	正文	相交
+escPos	GS k <m=75>	GS k	248	248	248	escPos/GS k <m=75>/f60a6229f9ea448603a2	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=76>	GS k	248	248	248	escPos/GS k <m=76>/820daeacf8366d82aa44	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=77>	GS k	248	248	248	escPos/GS k <m=77>/67c6e92bf2538f1339ff	功能 A 以 NUL 结尾，功能 B 显式写入长度	正文	相交
+escPos	GS k <m=78>	GS k	248	248	248	escPos/GS k <m=78>/10a4b0685de474219afb	扩展码含括号内的应用标识和字母	正文	相交
+escPos	GS k <m=79>	GS k	248	248	248	escPos/GS k <m=79>/0e41d1e01056d0fa021f	Code 128 自动模式的单字节零	正文	相交
+tspl	@DATE <read>	@DATE	351	351	351	tspl/@DATE <read>/7938916b4488c82b4021	TSPL2 时钟字符串保留 @ 及目标类型	正文	相交
+tspl	@HOUR <read>	@HOUR	353	353	353	tspl/@HOUR <read>/2e50d3276da48ea7b06e	TSPL2 时钟字符串保留 @ 及目标类型	正文	相交
+tspl	@MINUTE <read>	@MINUTE	354	354	354	tspl/@MINUTE <read>/03bf2b2d7a2b557a6558	读取时钟分量 @MINUTE	正文	相交
+tspl	@MONTH <read>	@MONTH	350	350	350	tspl/@MONTH <read>/7c0a41bdd31006b23630	TSPL2 时钟字符串保留 @ 及目标类型	正文	相交
+tspl	@SECOND <read>	@SECOND	355	355	355	tspl/@SECOND <read>/06914952631588c66ed8	TSPL2 时钟字符串保留 @ 及目标类型	正文	相交
+tspl	@YEAR <read>	@YEAR	349	349	349	tspl/@YEAR <read>/0528fde2bfd27a951683	TSPL2 时钟字符串保留 @ 及目标类型	正文	相交
+tspl	AUTODETECT <size>	AUTODETECT	8	8	8	tspl/AUTODETECT <size>/4a707aa8b81ad6c9435c	按点给出纸长和标记长度	正文	相交
+tspl	AZTEC <bytes>	AZTEC	88	88	88	tspl/AZTEC <bytes>/7601177ede9ed454bc81	模块宽 4，默认纠错，旋转 0	正文	相交
+tspl	BARCODE 11	BARCODE	54	54	54–63	tspl/BARCODE 11/02656c62f0836cb0786f	11 人眼可读文字 0，旋转 0，条码对齐 3	正文	相交
+tspl	BARCODE 128	BARCODE	54	54	54–63|56	tspl/BARCODE 128/b74621f85c9b43a8a29e	128 比例 2 比 2，居中旋转	正文	相交
+tspl	BARCODE 128M	BARCODE	54	54	54–63|56,61–62	tspl/BARCODE 128M/0a5760dcd34fa9e274f2	128M 比例 2 比 2，居中旋转	正文	相交
+tspl	BARCODE 25	BARCODE	54	54	54–63|59–60	tspl/BARCODE 25/02c13a9d1be174025a96	25 人眼可读文字 3，旋转 270，条码对齐 3	正文	相交
+tspl	BARCODE 25C	BARCODE	54	54	54–63|59–60	tspl/BARCODE 25C/0038212a6bb112ac8dfc	25C 人眼可读文字 0，旋转 180，条码对齐 省略	正文	相交
+tspl	BARCODE 25I	BARCODE	54	54	54–63	tspl/BARCODE 25I/02e75803f3ed6d193991	25I 人眼可读文字 1，旋转 90，条码对齐 0	正文	相交
+tspl	BARCODE 25S	BARCODE	54	54	54–63	tspl/BARCODE 25S/029ca0519a8bfe66bb94	25S 人眼可读文字 2，旋转 270，条码对齐 0	正文	相交
+tspl	BARCODE 39	BARCODE	54	54	54–63	tspl/BARCODE 39/0b4001fad5f0200b2432	39 人眼可读文字 3，旋转 0，条码对齐 3	正文	相交
+tspl	BARCODE 39C	BARCODE	54	54	54–63	tspl/BARCODE 39C/034b9229475408c14da0	39C 人眼可读文字 2，旋转 0，条码对齐 3	正文	相交
+tspl	BARCODE 39S	BARCODE	54	54	54–63	tspl/BARCODE 39S/016e2d787131d0cf691e	39S 人眼可读文字 1，旋转 180，条码对齐 3	正文	相交
+tspl	BARCODE 93	BARCODE	54	54	54–63	tspl/BARCODE 93/0067ceea80c1ce0ab210	93 人眼可读文字 3，旋转 270，条码对齐 1	正文	相交
+tspl	BARCODE <bytes>	BARCODE	54	56,58,59,61,62	56,58–59|56,61–62	tspl/BARCODE <bytes>/03cc5e34189519a0a13e	可读文字 3 旋转 0 对齐 省略	条码参数与数据示例	相交
+tspl	BARCODE CODA	BARCODE	54	54	54–63	tspl/BARCODE CODA/02302f87c21e2946a0b8	CODA 人眼可读文字 0，旋转 0，条码对齐 3	正文	相交
+tspl	BARCODE CODE49	BARCODE	54	54	54–63|59–60	tspl/BARCODE CODE49/015a41361948e0270989	CODE49 人眼可读文字 2，旋转 0，条码对齐 0	正文	相交
+tspl	BARCODE CPOST	BARCODE	54	54	54–63	tspl/BARCODE CPOST/016041228ae687510680	CPOST 人眼可读文字 3，旋转 90，条码对齐 1	正文	相交
+tspl	BARCODE DPI	BARCODE	54	54	54–63	tspl/BARCODE DPI/027461a664fefc72572b	DPI 人眼可读文字 3，旋转 90，条码对齐 0	正文	相交
+tspl	BARCODE DPL	BARCODE	54	54	54–63	tspl/BARCODE DPL/01a4d6aa4400031fecf6	DPL 人眼可读文字 0，旋转 90，条码对齐 省略	正文	相交
+tspl	BARCODE EAN128	BARCODE	54	54	54–63|56	tspl/BARCODE EAN128/6ce365838b7bc08e98c8	EAN128 比例 2 比 2，居中旋转	正文	相交
+tspl	BARCODE EAN128M	BARCODE	54	54	54–63|56,61–62	tspl/BARCODE EAN128M/7cef288d9236d5d084fa	EAN128M 比例 2 比 2，居中旋转	正文	相交
+tspl	BARCODE EAN13	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN13/044f07abf782f2a52110	EAN13 人眼可读文字 2，旋转 90，条码对齐 1	正文	相交
+tspl	BARCODE EAN13+2	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN13+2/020a7a7ff75205a0ef78	EAN13+2 人眼可读文字 1，旋转 180，条码对齐 2	正文	相交
+tspl	BARCODE EAN13+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN13+5/0308074468bafac037aa	EAN13+5 人眼可读文字 2，旋转 90，条码对齐 0	正文	相交
+tspl	BARCODE EAN14	BARCODE	54	54	54–63	tspl/BARCODE EAN14/08e233b1a22ceda4ab08	EAN14 人眼可读文字 0，旋转 270，条码对齐 3	正文	相交
+tspl	BARCODE EAN8	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN8/0378d8c90c886c93e24d	EAN8 人眼可读文字 2，旋转 180，条码对齐 省略	正文	相交
+tspl	BARCODE EAN8+2	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN8+2/0fd9daf788f941707b4d	EAN8+2 人眼可读文字 3，旋转 180，条码对齐 2	正文	相交
+tspl	BARCODE EAN8+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE EAN8+5/05a0bc3f7fe05747047f	EAN8+5 人眼可读文字 2，旋转 180，条码对齐 0	正文	相交
+tspl	BARCODE ITF14	BARCODE	54	54	54–63	tspl/BARCODE ITF14/01a1f5ee5e1cb67fb28f	ITF14 人眼可读文字 3，旋转 180，条码对齐 省略	正文	相交
+tspl	BARCODE LOGMARS	BARCODE	54	54	54–63	tspl/BARCODE LOGMARS/02ef27f0fdb865b7edef	LOGMARS 人眼可读文字 3，旋转 180，条码对齐 1	正文	相交
+tspl	BARCODE MSI	BARCODE	54	54	54–63	tspl/BARCODE MSI/05164280c7fb5abb45e8	MSI 人眼可读文字 1，旋转 0，条码对齐 省略	正文	相交
+tspl	BARCODE MSIC	BARCODE	54	54	54–63	tspl/BARCODE MSIC/01b7c19de5cd16d1d98e	MSIC 人眼可读文字 2，旋转 90，条码对齐 1	正文	相交
+tspl	BARCODE PLANET	BARCODE	54	54	54–63|59–60	tspl/BARCODE PLANET/00d50e98e8c240530356	PLANET 人眼可读文字 3，旋转 0，条码对齐 3	正文	相交
+tspl	BARCODE PLESSEY	BARCODE	54	54	54–63	tspl/BARCODE PLESSEY/00b62f89b56605cc3b9b	PLESSEY 人眼可读文字 2，旋转 0，条码对齐 省略	正文	相交
+tspl	BARCODE POST	BARCODE	54	54	54–63|59–60	tspl/BARCODE POST/00e4bc0c2d287ceb8d91	POST 人眼可读文字 3，旋转 90，条码对齐 2	正文	相交
+tspl	BARCODE TELEPEN	BARCODE	54	54	54–63|59–60	tspl/BARCODE TELEPEN/00e1c28f5e4bbc85d9bc	TELEPEN 人眼可读文字 2，旋转 270，条码对齐 3	正文	相交
+tspl	BARCODE TELEPENN	BARCODE	54	54	54–63|59–60	tspl/BARCODE TELEPENN/06331cf62110001dc79d	TELEPENN 人眼可读文字 2，旋转 0，条码对齐 2	正文	相交
+tspl	BARCODE UPA+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPA+5/026ed2e5b6d0ab10bf4e	UPA+5 人眼可读文字 1，旋转 0，条码对齐 2	正文	相交
+tspl	BARCODE UPCA	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCA/00b43e5cd0dab0c15c2e	UPCA 人眼可读文字 0，旋转 90，条码对齐 3	正文	相交
+tspl	BARCODE UPCA+2	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCA+2/0921ae8379a87641ab90	UPCA+2 人眼可读文字 2，旋转 90，条码对齐 3	正文	相交
+tspl	BARCODE UPCA+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCA+5/018cae2652e684e018db	UPCA+5 人眼可读文字 0，旋转 90，条码对齐 3	正文	相交
+tspl	BARCODE UPCE	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCE/02ec2bedb4475bf76415	UPCE 人眼可读文字 3，旋转 180，条码对齐 2	正文	相交
+tspl	BARCODE UPCE+2	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCE+2/04216911f428598a3d21	UPCE+2 人眼可读文字 2，旋转 0，条码对齐 0	正文	相交
+tspl	BARCODE UPCE+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPCE+5/017d01bbe28cdc05bc86	UPCE+5 人眼可读文字 0，旋转 90，条码对齐 3	正文	相交
+tspl	BARCODE UPE+5	BARCODE	54	54	54,57–60|54–63	tspl/BARCODE UPE+5/05eb61e547600a1658fa	UPE+5 人眼可读文字 3，旋转 270，条码对齐 1	正文	相交
+tspl	BLINEDETECT <size>	BLINEDETECT	7	7	7	tspl/BLINEDETECT <size>/1ced87690b9bd39f703a	300 dpi 对应 100 mm 纸长、3 mm 间隔，发送点数	正文	相交
+tspl	BLOCK <bytes>	BLOCK	118	118	118–119	tspl/BLOCK <bytes>/022807a2250ab34f4097	段落旋转 180 对齐 0 收缩 0	正文	相交
+tspl	BOX RADIUS	BOX	70	70	70	tspl/BOX RADIUS/95cc2a8de1104b14d6c8	显式使用默认半径	正文	相交
+tspl	DATE <read>	DATE	340	340	340	tspl/DATE <read>/50b25145e44fa85e3487	时钟数字分量赋值到双字符目标	正文	相交
+tspl	DMATRIX <bytes>	DMATRIX	76	76	76–78	tspl/DMATRIX <bytes>/00c195f0fcbb76fbea8b	ECC200 尺寸 64×64，旋转 0，NUL 转义	正文	相交
+tspl	DOWNLOAD DATA	DOWNLOAD	149	149,150	150	tspl/DOWNLOAD DATA/3777596ffc7bf310e052	数据文件仅按载荷计 5 字节，不另加换行	下载语法续表	相交
+tspl	DOWNLOAD DATA E	DOWNLOAD	149	149,150	150	tspl/DOWNLOAD DATA E/16988f93ff03b1bd4b03	数据文件仅按载荷计 6 字节，不另加换行	下载语法续表	相交
+tspl	DOWNLOAD DATA F	DOWNLOAD	149	149,150	150	tspl/DOWNLOAD DATA F/1038837133636514c77b	数据文件仅按载荷计 5 字节，不另加换行	下载语法续表	相交
+tspl	DOWNLOAD E	DOWNLOAD	149	149,150	149–150|150	tspl/DOWNLOAD E/5f31e8b98629959ad2bb	程序名恰好占满 8.3，分别指定缺省、主板及扩展存储	下载语法续表	相交
+tspl	DOWNLOAD F	DOWNLOAD	149	149,150	149–150|150	tspl/DOWNLOAD F/2f4342f1a624ee8f4d16	程序名需大写 .BAS 后缀	下载语法续表	相交
+tspl	END IF	END	163	412	412	tspl/END IF/57617767cf86d8e722aa	无参数语句，保留单词间空格	原候选 END 为程序结束，条件分支另见 GPm 示例	相交
+tspl	GAPDETECT <size>	GAPDETECT	6	6	6	tspl/GAPDETECT <size>/7dadb281b1b5c8eeb05a	按点给出纸长和标记长度	正文	相交
+tspl	HOUR <read>	HOUR	343	343	343	tspl/HOUR <read>/43e163f29ae6e5f8d6a0	读取时钟分量 HOUR	正文	相交
+tspl	KILL E	KILL	154	154	154	tspl/KILL E/0d644d8274d73d3d44af	指定存储区和删除目标 *	正文	相交
+tspl	KILL F	KILL	154	154	154	tspl/KILL F/dd06739dd5afe3fdc2f6	指定存储区和删除目标 Data.bin	正文	相交
+tspl	LIMITFEED <paper>	LIMITFEED	35	35	35	tspl/LIMITFEED <paper>/79eb446c8ceecad1cac9	inch 单位，3 个长度参数	正文	相交
+tspl	MAXICODE <bytes>	MAXICODE	81	81	81	tspl/MAXICODE <bytes>/56d6a4909b7a4370cb0e	计长模式 4	正文	相交
+tspl	MAXICODE <postal>	MAXICODE	81	81	81	tspl/MAXICODE <postal>/86f6fbcc9d76d3755af7	国家 124 邮编格式	正文	相交
+tspl	MENU <items>	MENU	46	46	46	tspl/MENU <items>/0964dc818bbcc0610bd6	三项列表插入两对 CR LF 表达式，保留项内空格	正文	相交
+tspl	MINUTE <read>	MINUTE	345	345	345	tspl/MINUTE <read>/89f0e3fd168753049a6c	读取时钟分量 MINUTE	正文	相交
+tspl	MONTH <read>	MONTH	338	338	338	tspl/MONTH <read>/32cd2237340d38d3c695	读取时钟分量 MONTH	正文	相交
+tspl	OPEN <expression>	OPEN	167	167	167	tspl/OPEN <expression>/685dead15b6895e5aa9d	文件名由变量指定，句柄 1	正文	相交
+tspl	PDF417 <bytes>	PDF417	83	83	83–84	tspl/PDF417 <bytes>/a5f7337092d0c1011b51	纠错 2，居中与可读文字，逆时针 90	正文	相交
+tspl	POSTINPUT <character>	POSTINPUT	211	211	211	tspl/POSTINPUT <character>/65f259a513a87f9293f2	标记字符码 255	正文	相交
+tspl	PREINPUT <character>	PREINPUT	210	210	210	tspl/PREINPUT <character>/4683dbac05d1bcf0658c	标记字符码 255	正文	相交
+tspl	PRINT <groups>	PRINT	31	31	31	tspl/PRINT <groups>/021c4e24b8074110393b	省略份数，组数 1	正文	相交
+tspl	PUTBMP BPP	PUTBMP	92	92	92	tspl/PUTBMP BPP/1d6976b483bc1665440c	灰阶位深 8，省略对比度	正文	相交
+tspl	PUTBMP BPP CONTRAST	PUTBMP	92	92	92	tspl/PUTBMP BPP CONTRAST/11cde8a53b110892b578	位深 8，建议对比度边界 100	正文	相交
+tspl	QRCODE <bytes>	QRCODE	96	96	96	tspl/QRCODE <bytes>/0ba95990a78eed14943d	纠错 M 点宽 1 旋转 270	正文	相交
+tspl	QRCODE <manual quoted>	QRCODE	96	96	96–98	tspl/QRCODE <manual quoted>/20436b32bec9677bcb61	多段数据，锚点 3 型号 2 掩码 2	正文	相交
+tspl	QRCODE <manual>	QRCODE	96	96	96–98	tspl/QRCODE <manual>/1c658b17929c91fe6678	多段数据，锚点 7 型号 1 掩码 6	正文	相交
+tspl	RFID RFLOCK PERMABLOCK	RFID RFLOCK	389	389,390	389–390|389–391	tspl/RFID RFLOCK PERMABLOCK/0733cd76d3d6e9e60d76	第 391 页零起始地址，三块	锁定语法及示例	相交
+tspl	RFID RFLOCK PERMACHIP	RFID RFLOCK	389	389,390	390	tspl/RFID RFLOCK PERMACHIP/73f63a4c9c4edebe6d8b	整片操作无额外字段	锁定语法及示例	相交
+tspl	RSS EAN13	RSS	106	106	106–108|106–110	tspl/RSS EAN13/0429199c43ac679e5b24	EAN13 旋转 180，倍率 10，分隔高度 1，段宽或线高 无	正文	相交
+tspl	RSS EAN8	RSS	106	106	106–108|106–110	tspl/RSS EAN8/0750e24a9fa620713656	EAN8 旋转 90，倍率 10，分隔高度 2，段宽或线高 无	正文	相交
+tspl	RSS RSS14	RSS	106	106	106–108|106–110	tspl/RSS RSS14/1c8d051e2fa91f0ab958	RSS14 旋转 0，倍率 10，分隔高度 2，段宽或线高 无	正文	相交
+tspl	RSS RSS14S	RSS	106	106	106–108|106–110	tspl/RSS RSS14S/11f4df2cfdeba502e0a6	RSS14S 旋转 270，倍率 1，分隔高度 1，段宽或线高 无	正文	相交
+tspl	RSS RSS14SO	RSS	106	106	106–108|106–110	tspl/RSS RSS14SO/004bb605d5030d431cb6	RSS14SO 旋转 180，倍率 1，分隔高度 2，段宽或线高 无	正文	相交
+tspl	RSS RSS14T	RSS	106	106	106–108|106–110	tspl/RSS RSS14T/06df43155b86e23a87f8	RSS14T 旋转 0，倍率 10，分隔高度 2，段宽或线高 无	正文	相交
+tspl	RSS RSSEXP	RSS	106	106	106–108|106–110	tspl/RSS RSSEXP/006145812acf9546d0d2	RSSEXP 旋转 180，倍率 1，分隔高度 2，段宽或线高 2	正文	相交
+tspl	RSS RSSLIM	RSS	106	106	106–108|106–110	tspl/RSS RSSLIM/1e8decbdb5fb837a7627	RSSLIM 旋转 0，倍率 1，分隔高度 1，段宽或线高 无	正文	相交
+tspl	RSS UCC128CCA	RSS	106	106	106–108|106–110	tspl/RSS UCC128CCA/24ac4470bfec50be2022	UCC128CCA 旋转 90，倍率 1，分隔高度 2，段宽或线高 500	正文	相交
+tspl	RSS UCC128CCC	RSS	106	106	106–108|106–110	tspl/RSS UCC128CCC/02ba52fa4c1c86b69088	UCC128CCC 旋转 270，倍率 1，分隔高度 1，段宽或线高 500	正文	相交
+tspl	RSS UPCA	RSS	106	106	106–108|106–110	tspl/RSS UPCA/12f823ddf45ed2e140ef	UPCA 旋转 270，倍率 1，分隔高度 2，段宽或线高 无	正文	相交
+tspl	RSS UPCE	RSS	106	106	106–110|107–110	tspl/RSS UPCE/2132365c31c8825e15c9	复合码 UPCE 001234500005	正文	相交
+tspl	SECOND <read>	SECOND	347	347	347	tspl/SECOND <read>/8ea4c1928515f8ae9b24	时钟数字分量赋值到双字符目标	正文	相交
+tspl	SELFTEST <page>	SELFTEST	36	36	36	tspl/SELFTEST <page>/0b6f483b11c8ba5b44fb	指定自检页 Z	正文	相交
+tspl	SET CUTTER <pieces>	SET CUTTER	271	271	271	tspl/SET CUTTER <pieces>/1e53f4a6fb53fb9a7726	每切标签数 0..65535，取 0	正文	相交
+tspl	SET DAYLIGHT_SAVE <schedule>	SET DAYLIGHT_SAVE	316	316	316–317	tspl/SET DAYLIGHT_SAVE <schedule>/41b4797eea17756b5da2	夏令时起止 MAR 1 4:00	正文	相交
+tspl	SET GAP <power>	SET GAP	286	286	286	tspl/SET GAP <power>/3c8db169a7e052f3d828	选择第 286 页不同机型感应范围上端点	正文	相交
+tspl	SET MENULOCK <password>	SET MENULOCK	321	321	321	tspl/SET MENULOCK <password>/3cb53e536f22e43dc326	手册示例带引号的四位菜单码 9999	正文	相交
+tspl	SET PARTIAL_CUTTER <pieces>	SET PARTIAL_CUTTER	273	273	273	tspl/SET PARTIAL_CUTTER <pieces>/370877c20baf3d65dc40	每切标签数 0..65535，取 65535	正文	相交
+tspl	SET PRINTKEY <copies>	SET PRINTKEY	297	297	297	tspl/SET PRINTKEY <copies>/529d8ef3284f24651501	指定 FEED 键打印张数	正文	相交
+tspl	SET RESPONSE <job>	SET RESPONSE	313	313	313	tspl/SET RESPONSE <job>/5d23daebd94b9d6404a1	显式作业标识回传模式 BATCH	正文	相交
+tspl	SET SLEEPTIME OFF	SET SLEEPTIME	406	406	406	tspl/SET SLEEPTIME OFF/413a588c2d27df4cb41a	禁用计时	正文	相交
+tspl	SET STANDBYTIME OFF	SET STANDBYTIME	405	405	405	tspl/SET STANDBYTIME OFF/ae1b07e87fdc9e129f1e	禁用计时	正文	相交
+tspl	SHIFT <xy>	SHIFT	20	20	20	tspl/SHIFT <xy>/1f2e0538e196157b513a	300 dpi 两轴一英寸内的正负方向及零值	正文	相交
+tspl	SIZE <width>	SIZE	1	1	1	tspl/SIZE <width>/5cec8a08d0c089199124	mm 单位，1 个长度参数	正文	相交
+tspl	TEXT <bytes>	TEXT	114	114	114–115,353–354	tspl/TEXT <bytes>/1151735e7515a654f116	文字旋转 90 对齐 1	正文	相交
+tspl	TEXT <expression>	TEXT	114	114	114–115,353–354	tspl/TEXT <expression>/01765e9995a58793b03e	文字旋转 270 对齐 2	正文	相交
+tspl	VERTICAL OFF	VERTICAL	49	49	49	tspl/VERTICAL OFF/0b8196be9d29f91869a9	停止调整	正文	相交
+tspl	WLAN WEP OFF	WLAN WEP	366	366	366	tspl/WLAN WEP OFF/00c4ca072337b2d27eab	禁用无线选项	正文	相交
+tspl	WLAN WPA OFF	WLAN WPA	365	365	365	tspl/WLAN WPA OFF/02b1d0e8de6806aec253	禁用无线选项	正文	相交
+tspl	YEAR <read>	YEAR	336	336	336	tspl/YEAR <read>/2ed9d74f7b8c65977cd9	时钟数字分量赋值到双字符目标	正文	相交
+zpl	~DY <png>	~DY	5	181	181–183|181–183,1602–1604	zpl/~DY <png>/38ec64a8c1335417212b	独立构造 1 位灰度 PNG，计算压缩编码和 CRC	正文起始页	相交

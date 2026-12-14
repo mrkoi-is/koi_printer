@@ -1,0 +1,12 @@
+浏览器	断言	结果
+149.0.7827.55	close before send and during WebSocket upgrade, zero frames	PASS
+149.0.7827.55	close after print without ACK, original ID kept, zero cancel	PASS
+149.0.7827.55	two pre-opened tabs, pending ID cannot be overwritten	PASS
+149.0.7827.55	unbound job requires original host, missing lookup stays unbound	PASS
+149.0.7827.55	incomplete success reply cannot clear the job	PASS
+149.0.7827.55	an outstanding lookup cannot clear a job bound to another receiver	PASS
+149.0.7827.55	reload, stop lookup, retry status with bound identity and resolve	PASS
+149.0.7827.55	without Web Locks, a stale tab reloads the latest pending job	PASS
+149.0.7827.55	close after ACK, wrong receiver cannot clear job after reload	PASS
+149.0.7827.55	disconnect and unknown result stay pending, manual confirmation sends nothing	PASS
+149.0.7827.55	offline editor and proofing dialog requested no external assets	PASS

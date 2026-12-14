@@ -1,0 +1,1509 @@
+证据行	操作	原始分类	工业	桌面	移动	按名称查表
+2	do alerts.add	syntax	1626/1 ---XXXX	1650/23 -----XXXXX	1674/1 X-X-XXX-X-	至少一格 X
+3	do alerts.http.authentication.add	syntax	1626/5 ---XXXX	1651/3 -----XXXXX	1674/5 X-X-XXX-XX	至少一格 X
+4	do alerts.http.authentication.remove	syntax	1626/7 ---XXXX	1651/5 -----XXXXX	1674/7 X-X-XXX-XX	至少一格 X
+5	do alerts.http.logging.clear	syntax	1626/8 ---XXXX	1651/6 -----XXXXX	1674/8 X-X-XXX-XX	至少一格 X
+6	do alerts.http.logging.max_entries	review	1626/10 ---XXXX	1651/8 -----XXXXX	1674/10 X-X-XXX-XX	至少一格 X
+7	do alerts.http.proxy	syntax	1626/11 ---XXXX	1651/9 -----XXXXX	1674/11 X-X-XXX-XX	至少一格 X
+8	do alerts.tracked_settings.clear_log	syntax	1626/12 ---XXXX	1651/10 -----XXXXX	1674/12 X-X-XXX-XX	至少一格 X
+9	do alerts.tracked_settings.log_tracked	syntax	1626/13 ---XXXX	1651/11 -----XXXXX	1674/13 X-X-XXX-XX	至少一格 X
+10	do alerts.tracked_settings.max_log_entries	syntax	1626/14 ---XXXX	1651/12 -----XXXXX	1674/14 X-X-XXX-XX	至少一格 X
+11	do alerts.tracked_settings.zbi_notified	review	1626/15 ---XXXX	1651/13 -----XXXXX	1674/15 X-X-XXX-XX	至少一格 X
+12	do alerts.tracked_sgds.max_log_entries	review	无	无	无	无同名行
+13	do bluetooth.clear_bonding_cache	syntax	1627/8 ----XXX	1651/24 -----XXXXX	1674/26 X-XXXXXXXX	至少一格 X
+14	do device.pause	syntax	1629/27 ---XXXX	1654/5 -----XXXXX	1677/16 X-X-XXX-XX	至少一格 X
+15	do device.print_2key	syntax	1630/2 -------	1654/12 ----------	1677/23 X-X-XXX-XX	至少一格 X
+16	do device.reset	supplement	1630/8 ---XXXX	1654/18 -----XXXXX	1677/29 X-XXXXXXXX	至少一格 X
+17	do device.restore_defaults	syntax	1630/9 ---XXXX	1654/19 -----XXXXX	1677/30 X-XXXXXXXX	至少一格 X
+18	do device.syslog.clear_log	syntax	1630/32 ---XXXX	1655/8 -----XXXXX	1678/23 X-X-XXX-XX	至少一格 X
+19	do device.unpause	review	1631/7 ---XXXX	1655/15 -----XXXXX	1678/30 X-X-XXX-XX	至少一格 X
+20	do display.calibrate	syntax	无	无	无	无同名行
+21	do ezpl.manual_calibration	syntax	1632/11 ---XXXX	1656/16 -----XXXXX	1679/32 X-X-XXX-XX	至少一格 X
+22	do file.capture_response.begin	syntax	无	无	无	无同名行
+23	do file.capture_response.end	syntax	无	无	无	无同名行
+24	do file.delete	syntax	1632/24 ---XXXX	1656/29 -----XXXXX	1680/14 X-XXXXXXXX	至少一格 X
+25	do file.dir	syntax	1632/25 XXXXXXX	1656/30 XXX-XXXXXX	1680/15 X-XXXXXXXX	至少一格 X
+26	do file.dir_format	syntax	1632/26 ---XXXX	1656/31 -----XXXXX	1680/16 X-X-XXX-XX	至少一格 X
+27	do file.run	syntax	1632/27 ---XXXX	1656/32 -----XXXXX	1680/17 X-XXXXXXXX	至少一格 X
+28	do file.type	syntax	1632/28 ---XXXX	1656/33 -----XXXXX	1680/18 X-XXXXXXXX	至少一格 X
+29	do formats.cancel_all	syntax	1632/29 ---XXXX	1656/34 -----XXXXX	1680/19 X-X-XXX-XX	至少一格 X
+30	do head.element_test	syntax	1633/1 -------	1657/4 ----------	1680/23 -----XX--X	至少一格 X
+31	do ip.mirror.fetch	syntax	1636/19 ---XXXX	1660/16 -----XXXXX	1684/7 X-X-XXX-XX	至少一格 X
+32	do media.cut_now	syntax	1638/26 ---XXXX	1662/19 -----XXXXX	1686/14 ----------	至少一格 X
+33	do media.present.eject	syntax	1639/6 -------	1662/30 ----------	1686/26 -X--------	至少一格 X
+34	do mqtt.logging.clear	syntax	无	无	无	无同名行
+35	do power.shutdown	syntax	无	无	无	无同名行
+36	do rfid.log.clear	syntax	1641/21 ----X--	1665/7 -------X--	1689/11 ----------	至少一格 X
+37	do usb.mirror.fetch	syntax	1644/13 ----XXX	1667/28 -----XX-XX	1692/6 -----X----	至少一格 X
+38	do weblink.ip.conn1.proxy	syntax	1644/28 ---XXXX	1668/9 -----XXXXX	1692/21 X-X-XXX-XX	至少一格 X
+39	do weblink.ip.conn1.retry_interval	syntax	1644/29 ---XXXX	1668/10 -----XXXXX	1692/22 X-X-XXX-XX	至少一格 X
+40	do weblink.ip.conn1.test.location	syntax	1644/31 ---XXXX	1668/12 -----XXXXX	1692/24 X-X-XXX-XX	至少一格 X
+41	do weblink.ip.conn1.test.retry_interval	syntax	1644/32 ---XXXX	1668/13 -----XXXXX	1692/25 X-X-XXX-XX	至少一格 X
+42	do weblink.ip.conn1.test.test_on	syntax	1645/1 ---XXXX	1668/14 -----XXXXX	1692/26 X-X-XXX-XX	至少一格 X
+43	do weblink.ip.conn2.proxy	syntax	1645/8 ---XXXX	1668/21 -----XXXXX	1693/1 X-X-XXX-XX	至少一格 X
+44	do weblink.ip.conn2.retry_interval	syntax	1645/9 ---XXXX	1668/22 -----XXXXX	1693/2 X-X-XXX-XX	至少一格 X
+45	do weblink.ip.conn2.test.location	syntax	1645/11 ---XXXX	1668/24 -----XXXXX	1693/4 X-X-XXX-XX	至少一格 X
+46	do weblink.ip.conn2.test.retry_interval	syntax	1645/12 ---XXXX	1668/25 -----XXXXX	1693/5 X-X-XXX-XX	至少一格 X
+47	do weblink.ip.conn2.test.test_on	syntax	1645/13 ---XXXX	1668/26 -----XXXXX	1693/6 X-X-XXX-XX	至少一格 X
+48	do weblink.logging.clear	syntax	1645/14 ---XXXX	1668/27 -----XXXXX	1693/7 X-X-XXX-XX	至少一格 X
+49	do weblink.logging.max_entries	review	1645/16 ---XXXX	1668/29 -----XXXXX	1693/9 X-X-XXX-XX	至少一格 X
+50	do weblink.restore_defaults	syntax	1645/18 ---XXXX	1668/31 -----XXXXX	1693/11 X-X-XXX-XX	至少一格 X
+51	do zpl.calibrate	syntax	1650/12 ---XXXX	1673/13 -----XXXXX	1698/4 X-X-XXX-XX	至少一格 X
+52	getvar alerts	supplement	无	无	无	无同名行
+53	getvar alerts.conditions	syntax	1626/2 ---XXXX	1650/24 -----XXXXX	1674/2 X-X-XXX-XX	至少一格 X
+54	getvar alerts.configured	syntax	1626/3 ---XXXX	1651/1 -----XXXXX	1674/3 X-X-XXX-XX	至少一格 X
+55	getvar alerts.destinations	syntax	1626/4 ---XXXX	1651/2 -----XXXXX	1674/4 X-X-XXX-XX	至少一格 X
+56	getvar alerts.http.authentication.entries	syntax	1626/6 ---XXXX	1651/4 -----XXXXX	1674/6 X-X-XXX-XX	至少一格 X
+57	getvar alerts.http.logging.entries	syntax	1626/9 ---XXXX	1651/7 -----XXXXX	1674/9 X-X-XXX-XX	至少一格 X
+58	getvar alerts.http.logging.max_entries	review	1626/10 ---XXXX	1651/8 -----XXXXX	1674/10 X-X-XXX-XX	至少一格 X
+59	getvar alerts.http.proxy	syntax	1626/11 ---XXXX	1651/9 -----XXXXX	1674/11 X-X-XXX-XX	至少一格 X
+60	getvar alerts.tracked_settings.log	supplement	无	无	无	无同名行
+61	getvar alerts.tracked_settings.log_tracked	syntax	1626/13 ---XXXX	1651/11 -----XXXXX	1674/13 X-X-XXX-XX	至少一格 X
+62	getvar alerts.tracked_settings.max_log_entries	syntax	1626/14 ---XXXX	1651/12 -----XXXXX	1674/14 X-X-XXX-XX	至少一格 X
+63	getvar alerts.tracked_settings.zbi_notified	review	1626/15 ---XXXX	1651/13 -----XXXXX	1674/15 X-X-XXX-XX	至少一格 X
+64	getvar alerts.tracked_sgds.log	syntax	无	无	无	无同名行
+65	getvar alerts.tracked_sgds.max_log_entries	review	无	无	无	无同名行
+66	getvar all	supplement	无	无	无	无同名行
+67	getvar allc	supplement	无	无	无	无同名行
+68	getvar allcv	supplement	无	无	无	无同名行
+69	getvar allv	supplement	无	无	无	无同名行
+70	getvar apl.enable	syntax	1626/16 ---XXXX	1651/14 -----XXXXX	1674/16 X-X-XXX-XX	至少一格 X
+71	getvar apl.framework_version	syntax	1626/17 ---XXXX	1651/15 -----XXXXX	1674/17 X-X-XXX-XX	至少一格 X
+72	getvar apl.settings	syntax	无	无	无	无同名行
+73	getvar apl.version	syntax	1626/18 ---XXXX	1651/16 -----XXXXX	1674/18 X-X-XXX-XX	至少一格 X
+74	getvar appl.bootblock	syntax	1627/1 XXXXXXX	1651/17 XXXXXXXXXX	1674/19 XXXXXXXXXX	至少一格 X
+75	getvar appl.date	syntax	1627/2 XXXXXXX	1651/18 XXXXXXXXXX	1674/20 XXXXXXXXXX	至少一格 X
+76	getvar appl.link_os_version	syntax	1627/3 ---XXXX	1651/19 -----XXXXX	1674/21 X-X-XXX-XX	至少一格 X
+77	getvar appl.link_os_version_full	syntax	无	无	无	无同名行
+78	getvar appl.name	syntax	1627/4 XXXXXXX	1651/20 XXX-XXXXXX	1674/22 XXXXXXXXXX	至少一格 X
+79	getvar appl.option_board_version	syntax	无	无	无	无同名行
+80	getvar bluetooth.address	syntax	1627/5 ----XXX	1651/21 ---X-XXXXX	1674/23 X-XXXXXXXX	至少一格 X
+81	getvar bluetooth.afh_map	syntax	无	无	无	无同名行
+82	getvar bluetooth.afh_map_curr	syntax	无	无	无	无同名行
+83	getvar bluetooth.afh_mode	syntax	无	无	无	无同名行
+84	getvar bluetooth.authentication	syntax	1627/6 -------	1651/22 ---X------	1674/24 ----------	至少一格 X
+85	getvar bluetooth.bluetooth_pin	syntax	1627/7 ----XXX	1651/23 -----XXXXX	1674/25 X-XXXXXXXX	至少一格 X
+86	getvar bluetooth.date	syntax	无	无	无	无同名行
+87	getvar bluetooth.discoverable	syntax	1627/9 ---XXXX	1651/25 ---X-XXXXX	1674/27 X-XXXXXXXX	至少一格 X
+88	getvar bluetooth.enable	syntax	1627/10 ----XXX	1651/26 ---X-XXXXX	1674/28 X-XXXXXXXX	至少一格 X
+89	getvar bluetooth.enable_reconnect	syntax	1627/11 ----XXX	1651/27 -----XXXXX	1674/29 X-XXXXXXXX	至少一格 X
+90	getvar bluetooth.friendly_name	syntax	1627/12 ---XXXX	1651/28 ---X-XXXXX	1674/30 X-XXXXXXXX	至少一格 X
+91	getvar bluetooth.json_config_channel_enable	syntax	1627/13 ----XXX	1651/29 -----XXXXX	1675/1 X-X-XXX-XX	至少一格 X
+92	getvar bluetooth.le.controller_mode	syntax	1627/14 -----XX	1651/30 -----XX-XX	1675/2 -----XX-XX	至少一格 X
+93	getvar bluetooth.le.minimum_security	syntax	1627/15 -----XX	1651/31 -----XX-XX	1675/3 -----X----	至少一格 X
+94	getvar bluetooth.le.power_class	syntax	1627/16 -----XX	1651/32 ----------	无	至少一格 X
+95	getvar bluetooth.local_name	syntax	1627/17 ----XXX	1651/33 ---X-XXXXX	1675/5 X-XXXXXXXX	至少一格 X
+96	getvar bluetooth.minimum_security_mode	syntax	1627/18 ----XXX	1651/34 -----XXXXX	1675/6 X-XXXXXXXX	至少一格 X
+97	getvar bluetooth.page_scan_window	syntax	1627/19 ----XXX	1652/1 -----XXXXX	1675/7 X-XXXXXXXX	至少一格 X
+98	getvar bluetooth.power_class	syntax	无	无	无	无同名行
+99	getvar bluetooth.radio_auto_baud	syntax	无	无	无	无同名行
+100	getvar bluetooth.radio_version	syntax	1627/20 ----XXX	1652/2 ---X-XXXXX	1675/8 X-XXXXXXXX	至少一格 X
+101	getvar bluetooth.short_address	syntax	1627/21 ----XXX	1652/3 ---X-XXXXX	1675/9 X-XXXXXXXX	至少一格 X
+102	getvar bluetooth.version	syntax	1627/22 ----XXX	1652/4 ---X-XXXXX	1675/10 X-XXXXXXXX	至少一格 X
+103	getvar capture.channel1.data.mime	syntax	1627/24 ---XXXX	1652/6 -----XXXXX	1675/12 X-X-XXX-XX	至少一格 X
+104	getvar capture.channel1.data.raw	syntax	1627/25 ---XXXX	1652/7 -----XXXXX	1675/13 X-X-XXX-XX	至少一格 X
+105	getvar capture.channel1.delimiter	syntax	1627/26 ---XXXX	1652/8 -----XXXXX	1675/14 X-X-XXX-XX	至少一格 X
+106	getvar capture.channel1.max_length	syntax	1627/27 ---XXXX	1652/9 -----XXXXX	1675/15 X-X-XXX-XX	至少一格 X
+107	getvar capture.channel1.port	syntax	1627/28 ---XXXX	1652/10 -----XXXXX	1675/16 X-X-XXX-XX	至少一格 X
+108	getvar capture.count	syntax	无	无	无	无同名行
+109	getvar card.inserted	syntax	无	无	无	无同名行
+110	getvar card.mac_addr	syntax	无	无	无	无同名行
+111	getvar comm.baud	syntax	1627/29 XXXXXXX	1652/11 XXXXXXXXXX	1675/17 -XX---X--X	至少一格 X
+112	getvar comm.halt	syntax	1627/30 -------	1652/12 ----------	1675/18 --X---X--X	至少一格 X
+113	getvar comm.mode	syntax	无	无	无	无同名行
+114	getvar comm.parity	syntax	1627/31 XXXXXXX	1652/13 XXXXXXXXXX	1675/19 -XX---X--X	至少一格 X
+115	getvar comm.pnp_option	syntax	无	无	无	无同名行
+116	getvar comm.stop_bits	syntax	1627/32 XX-XXXX	1652/14 XXX-XXXXXX	1675/20 -XX---X--X	至少一格 X
+117	getvar comm.type	syntax	1628/1 -------	1652/15 -----XXXXX	1675/21 ----------	至少一格 X
+118	getvar cradle.comm.baud	syntax	1628/2 -------	1652/16 ----------	1675/22 -----X----	至少一格 X
+119	getvar cradle.comm.handshake	syntax	1628/3 -------	1652/17 ----------	1675/23 -----X----	至少一格 X
+120	getvar cutter.clean_cutter	syntax	1628/4 XXXXXXX	1652/18 XXXXXXXXXX	1675/24 -X--------	至少一格 X
+121	getvar cutter.clean_reminder_enable	syntax	无	无	无	无同名行
+122	getvar cutter.clean_reminder_threshold	syntax	无	无	无	无同名行
+123	getvar device.advanced_security_mode	syntax	无	无	无	无同名行
+124	getvar device.allow_firmware_downloads	syntax	1628/5 ---XXXX	1652/19 -----XXXXX	1675/25 X-XXXXXX--	至少一格 X
+125	getvar device.allow_non_display_numeric_comparison	syntax	无	无	无	无同名行
+126	getvar device.applicator.data_ready	syntax	1628/6 ------X	1652/20 ----------	1675/26 ----------	至少一格 X
+127	getvar device.applicator.data_ready_activation	syntax	1628/7 ------X	1652/21 ----------	1675/27 ----------	至少一格 X
+128	getvar device.applicator.end_print	syntax	1628/8 ------X	1652/22 ----------	1675/28 ----------	至少一格 X
+129	getvar device.applicator.error_on_pause	review	1628/9 ------X	1652/23 ----------	1675/29 ----------	至少一格 X
+130	getvar device.applicator.feed	syntax	1628/10 ------X	1652/24 ----------	1675/30 ----------	至少一格 X
+131	getvar device.applicator.media_out	syntax	1628/11 -----XX	1652/25 ----------	1675/31 ----------	至少一格 X
+132	getvar device.applicator.pause	syntax	1628/12 -----XX	1652/26 ----------	1675/32 ----------	至少一格 X
+133	getvar device.applicator.reprint	syntax	1628/13 -----XX	1652/27 ----------	1676/1 ----------	至少一格 X
+134	getvar device.applicator.rfid_void	syntax	1628/14 -----XX	1652/28 ----------	1676/2 ----------	至少一格 X
+135	getvar device.applicator.ribbon_low	syntax	1628/15 -----XX	1652/29 ----------	1676/3 ----------	至少一格 X
+136	getvar device.applicator.ribbon_out	syntax	1628/16 -----XX	1652/30 ----------	1676/4 ----------	至少一格 X
+137	getvar device.applicator.service_required	syntax	1628/17 -----XX	1652/31 ----------	1676/5 ----------	至少一格 X
+138	getvar device.applicator.start_print	syntax	1628/18 ------X	1652/32 ----------	1676/6 ----------	至少一格 X
+139	getvar device.applicator.start_print_mode	syntax	1628/19 ------X	1652/33 ----------	1676/7 ----------	至少一格 X
+140	getvar device.applicator.voltage	syntax	1628/20 ------X	1652/34 ----------	1676/9 ----------	至少一格 X
+141	getvar device.bluetooth_installed	syntax	1628/21 ----XXX	1653/1 -----XXXXX	1676/10 X-X-XXX-XX	至少一格 X
+142	getvar device.command_override.active	syntax	1628/22 ---XXXX	1653/2 -----XXXXX	1676/11 X-X-XXX-XX	至少一格 X
+143	getvar device.command_override.list	syntax	1628/25 ---XXXX	1653/5 -----XXXXX	1676/14 X-X-XXX-XX	至少一格 X
+144	getvar device.company_contact	syntax	1628/26 ---XXXX	1653/6 -----XXXXX	1676/15 X-X-XXX-XX	至少一格 X
+145	getvar device.configuration_number	syntax	1628/27 ------X	1653/7 -----XX-XX	1676/16 X-X-XXX-X-	至少一格 X
+146	getvar device.cpcl_synchronous_mode	syntax	1628/28 ---XXXX	1653/8 -----XXXXX	1676/17 X-X-XXX-XX	至少一格 X
+147	getvar device.cutter_installed	syntax	1628/29 ---XXXX	1653/9 -----XXXXX	1676/18 X-X-XXX-XX	至少一格 X
+148	getvar device.download_connection_timeout	syntax	1628/30 XXXXXXX	1653/10 XXXXXXXXXX	1676/19 XXX-XXX-XX	至少一格 X
+149	getvar device.download_interactive_mode	syntax	1628/31 -------	1653/11 -----X----	1676/20 ----------	至少一格 X
+150	getvar device.epl_legacy_mode	syntax	1628/32 ---XXXX	1653/12 -----XXXXX	无	至少一格 X
+151	getvar device.feature.802_11ac	syntax	1629/1 ---XXXX	1653/13 -----XXXXX	无	至少一格 X
+152	getvar device.feature.802_11ax	syntax	无	无	无	无同名行
+153	getvar device.feature.bluetooth_le	syntax	1629/2 ----XXX	1653/14 -----XXXXX	无	至少一格 X
+154	getvar device.feature.front_sensor	syntax	无	无	无	无同名行
+155	getvar device.feature.head_element_test	syntax	1629/3 ----XXX	1653/15 -----XXXXX	无	至少一格 X
+156	getvar device.feature.lighted_arrows	syntax	1629/4 ---XXXX	1653/16 -----XXXXX	无	至少一格 X
+157	getvar device.feature.mcr	syntax	1629/5 ---XXXX	1653/17 -----XXXXX	1676/26 X-X-XXX-XX	至少一格 X
+158	getvar device.feature.nfc	syntax	1629/6 ---XXXX	1653/18 -----XXXXX	1676/27 X-X-XXX-XX	至少一格 X
+159	getvar device.feature.ribbon_cartridge	syntax	1629/7 ---XX-X	1653/19 -----XXXXX	1676/28 X-X-XXX-XX	至少一格 X
+160	getvar device.friendly_name	syntax	1629/8 XXXXXXX	1653/20 XXXXXXXXXX	1676/29 XXXXXXXXXX	至少一格 X
+161	getvar device.frontpanel.feedenabled	syntax	无	无	无	无同名行
+162	getvar device.frontpanel.line1	syntax	1629/10 XXXXXXX	1653/22 XX-X-XXXXX	1676/31 -XX---X--X	至少一格 X
+163	getvar device.frontpanel.line2	syntax	1629/11 XXXXXXX	1653/23 XX-X-XXXXX	1676/32 -XX---X--X	至少一格 X
+164	getvar device.frontpanel.xml	syntax	1629/13 XXXXXXX	1653/24 XXXXXXXXXX	1677/1 -XX--XX--X	至少一格 X
+165	getvar device.host_identification	syntax	1629/14 ---XXXX	1653/25 -----XXXXX	1677/2 X-X-XXX-XX	至少一格 X
+166	getvar device.host_status	syntax	1629/15 ---XXXX	1653/26 -----XXXXX	1677/3 X-X-XXX-XX	至少一格 X
+167	getvar device.idle_display_format	syntax	1629/16 ---XXXX	1653/27 -----XXXXX	1677/4 --X--XX--X	至少一格 X
+168	getvar device.idle_display_value	syntax	1629/17 ---XXXX	1653/28 -----XXXXX	1677/5 --X--XX--X	至少一格 X
+169	getvar device.internal_wired_setting_location	syntax	1629/18 ---XXXX	1653/29 -----XXXXX	1677/6 --X---X--X	至少一格 X
+170	getvar device.job_log.total_jobs	syntax	1629/19 ---XXXX	1653/30 -----XXXXX	1677/7 X-X-XXX-XX	至少一格 X
+171	getvar device.jobs_print	syntax	1629/20 XXXXXXX	1653/31 XXXXXXXXXX	无	至少一格 X
+172	getvar device.languages	syntax	1629/21 XXXXXXX	1653/32 XXXXXXXXXX	1677/9 XXXXXXXXXX	至少一格 X
+173	getvar device.light.cover_open_brightness	syntax	1629/22 ----XXX	1653/33 ----------	1677/10 ----------	至少一格 X
+174	getvar device.light.head_open_brightness	syntax	1629/23 ----X--	1653/34 ----------	1677/11 ----------	至少一格 X
+175	getvar device.light.media_path_brightness	syntax	1629/24 -----XX	1654/1 ----------	1677/12 ----------	至少一格 X
+176	getvar device.light.ribbon_path_brightness	syntax	1629/25 -----XX	1654/2 ----------	1677/13 ----------	至少一格 X
+177	getvar device.loader_version	syntax	无	无	无	无同名行
+178	getvar device.location	syntax	无	无	无	无同名行
+179	getvar device.ltu_installed	syntax	1629/26 ---XXXX	1654/4 ----------	1677/15 X-X-XXX-XX	至少一格 X
+180	getvar device.mcu_communication.revision	syntax	无	无	无	无同名行
+181	getvar device.mcu_cutter.desired_revision	syntax	无	无	无	无同名行
+182	getvar device.mcu_cutter.revision	syntax	无	无	无	无同名行
+183	getvar device.mcu_io_expand.desired_rev	syntax	无	无	无	无同名行
+184	getvar device.mcu_io_expand.rev	syntax	无	无	无	无同名行
+185	getvar device.orientation	syntax	无	无	无	无同名行
+186	getvar device.pmcu.revision	syntax	1629/28 -----XX	1654/6 -----XX-XX	无	至少一格 X
+187	getvar device.pnp_option	syntax	1629/29 XXXXXXX	1654/7 XXXXXXXXXX	1677/18 XXX-XXX-XX	至少一格 X
+188	getvar device.position.accuracy	syntax	1629/30 ---XXXX	1654/8 -----XXXXX	1677/19 X-X-XXX-XX	至少一格 X
+189	getvar device.position.altitude	syntax	1629/31 ---XXXX	1654/9 -----XXXXX	1677/20 X-X-XXX-XX	至少一格 X
+190	getvar device.position.latitude	syntax	1629/32 ---XXXX	1654/10 -----XXXXX	1677/21 X-X-XXX-XX	至少一格 X
+191	getvar device.position.longitude	syntax	1630/1 ---XXXX	1654/11 -----XXXXX	1677/22 X-X-XXX-XX	至少一格 X
+192	getvar device.print_reprogram_2key	syntax	1630/3 ---XXXX	1654/13 -----XXXXX	1677/24 X-X-XXX-XX	至少一格 X
+193	getvar device.printhead.odometer	syntax	1630/4 -----XX	1654/14 ----------	1677/25 ----------	至少一格 X
+194	getvar device.printhead.test.detail	syntax	无	无	无	无同名行
+195	getvar device.printhead.test.summary	syntax	1630/6 -------	1654/16 ----------	1677/27 ----------	同名全空
+196	getvar device.product_name_submodel	syntax	1630/7 ---XXXX	1654/17 -----XXXXX	1677/28 X-X-XXX-XX	至少一格 X
+197	getvar device.protected_mode	syntax	无	无	无	无同名行
+198	getvar device.protected_mode_allowed	syntax	无	无	无	无同名行
+199	getvar device.reset_button_enable	syntax	无	无	无	无同名行
+200	getvar device.rewinder_installed	syntax	1630/10 ---XXXX	1654/20 ----------	1677/31 X-X-XXX-XX	至少一格 X
+201	getvar device.save_2key	syntax	1630/11 -------	1654/21 ----------	1677/32 X-XXXXXXXX	至少一格 X
+202	getvar device.sensor_profile	syntax	1630/12 ---XXXX	1654/22 ------XXX-	1678/1 X-X-XXX-XX	至少一格 X
+203	getvar device.sensor_profile_select	syntax	无	无	无	无同名行
+204	getvar device.sensor_select	syntax	1630/13 ---XXXX	1654/23 -----XXXXX	无	至少一格 X
+205	getvar device.serial_number.option_board_date	supplement	无	无	无	无同名行
+206	getvar device.serial_numbers.applicator_option_board	syntax	1630/14 -----XX	1654/24 ----------	1678/3 ----------	至少一格 X
+207	getvar device.serial_numbers.applicator_option_board_date	syntax	1630/15 ------X	1654/25 ----------	1678/4 ----------	至少一格 X
+208	getvar device.serial_numbers.control_panel_date	syntax	1630/16 ---XXXX	1654/26 -----XXXXX	无	至少一格 X
+209	getvar device.serial_numbers.cutter	syntax	1630/17 ---XXXX	1654/27 -----XXXXX	无	至少一格 X
+210	getvar device.serial_numbers.cutter_date	syntax	1630/18 ---XXXX	1654/28 -----XXXXX	无	至少一格 X
+211	getvar device.serial_numbers.ethernet_option_board_date	syntax	无	无	无	无同名行
+212	getvar device.serial_numbers.mlb_date	syntax	1630/19 ---XXXX	1654/29 -----XXXXX	1678/8 X-X-XXX-X-	至少一格 X
+213	getvar device.serial_numbers.option_board_date	syntax	无	无	无	无同名行
+214	getvar device.serial_numbers.parallel_option_board	syntax	1630/20 -----XX	1654/30 ----------	1678/11 ----------	至少一格 X
+215	getvar device.serial_numbers.parallel_option_board_date	syntax	1630/21 ------X	1654/31 ----------	1678/12 ----------	至少一格 X
+216	getvar device.serial_numbers.printhead	syntax	1630/22 ---XXXX	1654/32 ----------	1678/13 ----------	至少一格 X
+217	getvar device.serial_numbers.printhead_date	syntax	1630/23 ---XXXX	1654/33 ----------	1678/14 ----------	至少一格 X
+218	getvar device.serial_numbers.processor	syntax	无	无	无	无同名行
+219	getvar device.serial_numbers.usb_host_option_board	syntax	1630/24 -----XX	1654/34 ----------	1678/15 ----------	至少一格 X
+220	getvar device.serial_numbers.usb_host_option_board_date	syntax	1630/25 -----XX	1655/1 ----------	1678/16 ----------	至少一格 X
+221	getvar device.serial_numbers.wired_ethernet_option_board	syntax	1630/26 ---XXXX	1655/2 ----------	1678/17 ----------	至少一格 X
+222	getvar device.set_clock_to_build_date	syntax	1630/28 ---XX-X	1655/4 -----XXXXX	无	至少一格 X
+223	getvar device.slot_1	syntax	1630/29 ---XXXX	1655/5 -----XX-XX	1678/20 ----------	至少一格 X
+224	getvar device.slot_2	syntax	1630/30 ----XXX	1655/6 ----------	1678/21 ----------	至少一格 X
+225	getvar device.super_host_status	syntax	1630/31 ---XXXX	1655/7 -----XXXXX	无	至少一格 X
+226	getvar device.syslog.configuration	syntax	1631/1 ---XXXX	1655/9 -----XXXXX	1678/24 X-X-XXX-XX	至少一格 X
+227	getvar device.syslog.enable	syntax	1631/2 ---XXXX	1655/10 -----XXXXX	1678/25 X-X-XXX-XX	至少一格 X
+228	getvar device.syslog.entries	syntax	1631/3 ---XXXX	1655/11 -----XXXXX	无	至少一格 X
+229	getvar device.syslog.log_max_file_size	syntax	1631/4 ---XXXX	1655/12 -----XXXXX	1678/27 X-X-XXX-XX	至少一格 X
+230	getvar device.syslog.save_local_file	syntax	1631/5 ---XXXX	1655/13 -----XXXXX	1678/28 X-X-XXX-XX	至少一格 X
+231	getvar device.unique_id	syntax	1631/6 XXXXXXX	1655/14 XXXXXXXXXX	1678/29 XXX-XXX-XX	至少一格 X
+232	getvar device.uptime	syntax	1631/8 XXXXXXX	1655/16 XXXXXXXXXX	1678/31 XXXXXXXXXX	至少一格 X
+233	getvar device.user_p1	syntax	1631/9 XXXXXXX	1655/17 XXXXXXXXXX	1678/32 XXXXXXXXXX	至少一格 X
+234	getvar device.user_p2	syntax	1631/10 XXXXXXX	1655/18 XXXXXXXXXX	1679/1 XXXXXXXXXX	至少一格 X
+235	getvar device.user_vars	supplement	无	无	无	无同名行
+236	getvar device.user_vars.*	supplement	无	无	无	无同名行
+237	getvar device.xml.enable	syntax	1631/13 XXXXXXX	1655/21 XXXXXXXXXX	1679/4 XXX-XXX-XX	至少一格 X
+238	getvar device.zuid	syntax	无	无	无	无同名行
+239	getvar display.backlight	syntax	1631/14 ---XXXX	1655/22 -----XXXXX	1679/5 --X--XX--X	至少一格 X
+240	getvar display.backlight_on_time	syntax	1631/15 ---XXXX	1655/23 -----XXXXX	1679/6 --X--XX--X	至少一格 X
+241	getvar display.batch_counter	syntax	1631/16 ---XXXX	1655/24 -------X--	无	至少一格 X
+242	getvar display.bluetooth.mac	syntax	1631/17 -------	1655/25 ----------	1679/8 ---X---X--	至少一格 X
+243	getvar display.language	syntax	1631/18 ---XXXX	1655/26 -----XXXXX	1679/9 --XX-XXX-X	至少一格 X
+244	getvar display.password.level	syntax	1631/20 ---XXXX	1655/28 -------X--	无	至少一格 X
+245	getvar display.root_wml	syntax	1631/21 ---XXXX	1655/29 -------X--	1679/12 --X---X--X	至少一格 X
+246	getvar display.text	syntax	1631/24 XXX-XXX	1655/30 XXXX------	1679/13 -XX--XX--X	至少一格 X
+247	getvar external_wired.check	syntax	1631/25 XXX----	1655/31 XXXXX-----	1679/14 -X--------	至少一格 X
+248	getvar external_wired.ip.addr	syntax	1631/26 XXX----	1655/32 XXXXX-----	1679/15 -X--------	至少一格 X
+249	getvar external_wired.ip.arp_interval	syntax	1631/27 XXX----	1655/33 XXXXX-----	1679/16 -X--------	至少一格 X
+250	getvar external_wired.ip.default_addr_enable	syntax	1631/28 XXX----	1656/1 XXXXX-----	1679/17 -X--------	至少一格 X
+251	getvar external_wired.ip.dhcp.cid_all	syntax	无	无	无	无同名行
+252	getvar external_wired.ip.dhcp.cid_enable	syntax	无	无	无	无同名行
+253	getvar external_wired.ip.dhcp.cid_prefix	syntax	无	无	无	无同名行
+254	getvar external_wired.ip.dhcp.cid_suffix	syntax	无	无	无	无同名行
+255	getvar external_wired.ip.dhcp.cid_type	syntax	无	无	无	无同名行
+256	getvar external_wired.ip.gateway	syntax	1631/29 XXX----	1656/2 XXXXX-----	1679/18 -X--------	至少一格 X
+257	getvar external_wired.ip.netmask	syntax	1631/30 XXX----	1656/3 XXXXX-----	1679/19 -X--------	至少一格 X
+258	getvar external_wired.ip.port	syntax	1631/31 XXX----	1656/4 XXXXX-----	1679/20 -X--------	至少一格 X
+259	getvar external_wired.ip.protocol	syntax	1631/32 XXX----	1656/5 XXXXX-----	1679/21 -X--------	至少一格 X
+260	getvar external_wired.ip.timeout.enable	syntax	1632/1 XXX----	1656/6 XXXXX-----	1679/22 -X--------	至少一格 X
+261	getvar external_wired.ip.timeout.value	syntax	1632/2 XXX----	1656/7 XXXXX-----	1679/23 -X--------	至少一格 X
+262	getvar external_wired.ip.v6.addr	syntax	1632/3 XXX----	1656/8 XXX-------	1679/24 ----------	至少一格 X
+263	getvar external_wired.ip.v6.gateway	syntax	1632/4 XXX----	1656/9 XXX-------	1679/25 ----------	至少一格 X
+264	getvar external_wired.ip.v6.prefix_length	syntax	1632/5 XXX----	1656/10 XXX-------	1679/26 ----------	至少一格 X
+265	getvar external_wired.mac_addr	syntax	1632/6 XXX----	1656/11 XXXXX-----	1679/27 -X--------	至少一格 X
+266	getvar external_wired.mac_raw	syntax	1632/7 XXXXXXX	1656/12 XXXXXXXXXX	1679/28 -X--------	至少一格 X
+267	getvar ezpl.head_close_action	syntax	1632/8 ---XXXX	1656/13 -----XXXXX	1679/29 X-XXXXXXXX	至少一格 X
+268	getvar ezpl.label_length_max	syntax	1632/9 ---XXXX	1656/14 -----XXXXX	1679/30 X-X-XXX-XX	至少一格 X
+269	getvar ezpl.label_sensor	syntax	1632/10 ---XXXX	1656/15 -----XXXXX	1679/31 X-X-XXX-XX	至少一格 X
+270	getvar ezpl.media_type	syntax	1632/12 ---XXXX	1656/17 -----XXXXX	1680/1 X-X-XXX-XX	至少一格 X
+271	getvar ezpl.power_up_action	syntax	1632/13 ---XXXX	1656/18 -----XXXXX	1680/2 X-XXXXXXXX	至少一格 X
+272	getvar ezpl.print_method	syntax	1632/14 ---XXXX	1656/19 -----XXXXX	1680/3 X-X-XXX-XX	至少一格 X
+273	getvar ezpl.print_width	syntax	1632/15 ---XXXX	1656/20 -----XXXXX	1680/4 X-X-XXX-XX	至少一格 X
+274	getvar ezpl.reprint_mode	syntax	1632/16 ---XXXX	1656/21 -----XXXXX	1680/5 X-X-XXX-XX	至少一格 X
+275	getvar ezpl.take_label	review	1632/18 ---XXXX	1656/23 -----XXXXX	1680/7 X-X-XXX-XX	至少一格 X
+276	getvar ezpl.tear_off	syntax	1632/20 ---XXXX	1656/25 -----XXXXX	1680/9 X-X-XXX-XX	至少一格 X
+277	getvar file.capture_response.destination	syntax	1632/21 ---XXXX	1656/26 -----XXXXX	无	至少一格 X
+278	getvar file.cert.expiration	syntax	1632/22 ---XXXX	1656/27 ------XXX-	1680/12 ----XXX---	至少一格 X
+279	getvar file.cert.supported_curves	syntax	1632/23 ---XXXX	1656/28 ------XXX-	无	至少一格 X
+280	getvar file.dir	syntax	1632/25 XXXXXXX	1656/30 XXX-XXXXXX	1680/15 X-XXXXXXXX	至少一格 X
+281	getvar file.dir_format	syntax	1632/26 ---XXXX	1656/31 -----XXXXX	1680/16 X-X-XXX-XX	至少一格 X
+282	getvar head.authenticated	syntax	1632/30 -----XX	1657/1 ----------	1680/20 ----------	至少一格 X
+283	getvar head.darkness_switch	syntax	1632/31 -------	1657/2 -----XX-XX	1680/21 ----------	至少一格 X
+284	getvar head.darkness_switch_enable	syntax	1632/32 -------	1657/3 -----XX-XX	1680/22 ----------	至少一格 X
+285	getvar head.element_test	syntax	1633/1 -------	1657/4 ----------	1680/23 -----XX--X	至少一格 X
+286	getvar head.latch	syntax	1633/2 XXXXXXX	1657/5 XXXXXXXXXX	1680/24 XXXXXXXXXX	至少一格 X
+287	getvar head.resolution.in_dpi	syntax	1633/3 ---XXXX	1657/6 -----XXXXX	无	至少一格 X
+288	getvar input.capture	syntax	1633/4 ---XXXX	1657/7 -----XXXXX	1680/26 X-XXXXXXXX	至少一格 X
+289	getvar interface.network.active.arp_interval	review	1633/5 ---XXXX	1657/8 -----XXXXX	1680/27 X-X-XXX-XX	至少一格 X
+290	getvar interface.network.active.cable_type	syntax	1633/6 ---XXXX	1657/9 -----XXXXX	1680/28 X-X-XXX-XX	至少一格 X
+291	getvar interface.network.active.dhcp_received_host_name	syntax	1633/7 ---XXXX	1657/10 -----XXXXX	1680/29 X-X-XXX-XX	至少一格 X
+292	getvar interface.network.active.gateway	syntax	1633/8 XXXXXXX	1657/11 XXXXXXXXXX	1680/30 XXX-XXX-XX	至少一格 X
+293	getvar interface.network.active.ip_addr	syntax	1633/9 XXXXXXX	1657/12 XXXXXXXXXX	1680/31 XXX-XXX-XX	至少一格 X
+294	getvar interface.network.active.ipv6.address_type	syntax	无	无	无	无同名行
+295	getvar interface.network.active.ipv6.addresses	syntax	无	无	无	无同名行
+296	getvar interface.network.active.ipv6.dhcp_server_duid	syntax	无	无	无	无同名行
+297	getvar interface.network.active.ipv6.gateways	syntax	无	无	无	无同名行
+298	getvar interface.network.active.mac_addr	syntax	1633/10 XXXXXXX	1657/13 XXXXXXXXXX	1680/32 XXX-XXX-XX	至少一格 X
+299	getvar interface.network.active.mac_raw	syntax	1633/11 XXXXXXX	1657/14 XXXXXXXXXX	1681/1 XXX-XXX-XX	至少一格 X
+300	getvar interface.network.active.netmask	syntax	1633/12 XXXXXXX	1657/15 XXXXXXXXXX	1681/2 XXX-XXX-XX	至少一格 X
+301	getvar interface.network.active.protocol	syntax	1633/14 XXXXXXX	1657/17 XXXXXXXXXX	1681/4 XXX-XXX-XX	至少一格 X
+302	getvar interface.network.active.protocol_error	syntax	1633/15 ---XXXX	1657/18 -----XXXXX	1681/5 X-X-XXX-XX	至少一格 X
+303	getvar interface.network.active.rx_errors	syntax	1633/16 ---XXXX	1657/19 -----XXXXX	1681/6 X-X-XXX-XX	至少一格 X
+304	getvar interface.network.active.rx_packets	syntax	1633/17 ---XXXX	1657/20 -----XXXXX	1681/7 X-X-XXX-XX	至少一格 X
+305	getvar interface.network.active.speed	syntax	1633/19 ---XXXX	1657/22 -----XXXXX	1681/9 X-X-XXX-XX	至少一格 X
+306	getvar interface.network.active.tx_errors	syntax	1633/20 ---XXXX	1657/23 -----XXXXX	1681/10 X-X-XXX-XX	至少一格 X
+307	getvar interface.network.active.tx_packets	syntax	1633/21 ---XXXX	1657/24 -----XXXXX	1681/11 X-X-XXX-XX	至少一格 X
+308	getvar interface.network.active.wins_addr	syntax	1633/22 ---XXXX	1657/25 -----XXXXX	1681/12 X-X-XXX-XX	至少一格 X
+309	getvar interface.network.server_address	syntax	无	无	无	无同名行
+310	getvar interface.network.settings_require_reset	syntax	1633/23 ---XXXX	1657/26 -----XXXXX	1681/13 X-X-XXX-XX	至少一格 X
+311	getvar internal_wired.8021x.peap.anonymous_identity	syntax	1633/25 ---XXXX	1657/28 -----XXXXX	无	至少一格 X
+312	getvar internal_wired.8021x.peap.validate_server_certificate	syntax	1633/26 ---XXXX	1657/29 -----XXXXX	无	至少一格 X
+313	getvar internal_wired.8021x.private_key_password	syntax	无	无	无	无同名行
+314	getvar internal_wired.8021x.security	syntax	1633/27 ---XX-X	1657/30 -------X--	无	至少一格 X
+315	getvar internal_wired.8021x.ttls_anonymous_identity	syntax	无	无	无	无同名行
+316	getvar internal_wired.8021x.ttls_tunnel	syntax	1633/28 ---XXXX	1657/31 -----XXXXX	无	至少一格 X
+317	getvar internal_wired.8021x.username	syntax	1633/29 ---XX-X	1657/32 -----XXXXX	无	至少一格 X
+318	getvar internal_wired.activity_led	syntax	1633/30 ---XXXX	1657/33 -----XXXXX	1681/20 --X---X--X	至少一格 X
+319	getvar internal_wired.auto_switchover	syntax	1633/31 XXXXXXX	1657/34 XXXXXXXXXX	1681/21 XXX-XXX-XX	至少一格 X
+320	getvar internal_wired.enable	syntax	1633/32 ---XX-X	1658/1 -------X--	无	至少一格 X
+321	getvar internal_wired.installed	syntax	1634/1 ---XXXX	1658/2 -----XXXXX	1681/23 X-X-XXX-XX	至少一格 X
+322	getvar internal_wired.ip.addr	syntax	1634/2 XXXXXXX	1658/3 XXXXXXXXXX	1681/24 XXX-XXX-XX	至少一格 X
+323	getvar internal_wired.ip.arp_interval	syntax	1634/3 XXXXXXX	1658/4 XXXXXXXXXX	1681/25 XXX-XXX-XX	至少一格 X
+324	getvar internal_wired.ip.default_addr_enable	syntax	1634/4 XXXXXXX	1658/5 XXXXXXXXXX	1681/26 XXX-XXX-XX	至少一格 X
+325	getvar internal_wired.ip.dhcp.arp_verify	syntax	1634/5 ---XXXX	1658/6 -----XXXXX	1681/27 X-X-XXX-XX	至少一格 X
+326	getvar internal_wired.ip.dhcp.cache_ip	syntax	1634/6 XXXXXXX	1658/7 XXXXXXXXXX	1681/28 XXX-XXX-XX	至少一格 X
+327	getvar internal_wired.ip.dhcp.cid_all	syntax	1634/7 XXXXXXX	1658/8 XXXXXXXXXX	1681/29 -XX---X--X	至少一格 X
+328	getvar internal_wired.ip.dhcp.cid_enable	syntax	1634/8 XXXXXXX	1658/9 XXXXXXXXXX	1681/30 XXX-XXX-XX	至少一格 X
+329	getvar internal_wired.ip.dhcp.cid_prefix	syntax	1634/9 XXXXXXX	1658/10 XXXXXXXXXX	1681/31 -XX---X--X	至少一格 X
+330	getvar internal_wired.ip.dhcp.cid_suffix	syntax	1634/10 XXXXXXX	1658/11 XXXXXXXXXX	1681/32 -XX---X--X	至少一格 X
+331	getvar internal_wired.ip.dhcp.cid_type	syntax	1634/11 XXXXXXX	1658/12 XXXXXXXXXX	1682/1 XXX-XXX-XX	至少一格 X
+332	getvar internal_wired.ip.dhcp.lease.last_attempt	syntax	1634/12 XXXXXXX	1658/13 XXXXXXXXXX	1682/2 XXX-XXX-XX	至少一格 X
+333	getvar internal_wired.ip.dhcp.lease.length	syntax	1634/13 XXXXXXX	1658/14 XXXXXXXXXX	1682/3 XXX-XXX-XX	至少一格 X
+334	getvar internal_wired.ip.dhcp.lease.server	syntax	1634/14 XXXXXXX	1658/15 XXXXXXXXXX	1682/4 XXX-XXX-XX	至少一格 X
+335	getvar internal_wired.ip.dhcp.lease.time_left	syntax	1634/15 XXXXXXX	1658/16 XXXXXXXXXX	1682/5 XXX-XXX-XX	至少一格 X
+336	getvar internal_wired.ip.dhcp.option12	syntax	1634/16 XXXXXXX	1658/17 XXXXXXXXXX	1682/6 XXX-XXX-XX	至少一格 X
+337	getvar internal_wired.ip.dhcp.option12_format	syntax	1634/17 XXXXXXX	1658/18 XXXXXXXXXX	1682/7 XXX-XXX-XX	至少一格 X
+338	getvar internal_wired.ip.dhcp.option12_value	syntax	1634/18 XXXXXXX	1658/19 XXXXXXXXXX	1682/8 -XX---X--X	至少一格 X
+339	getvar internal_wired.ip.dhcp.requests_per_session	syntax	1634/19 XXXXXXX	1658/20 XXXXXXXXXX	1682/9 XXX-XXX-XX	至少一格 X
+340	getvar internal_wired.ip.dns.domain	syntax	无	无	无	无同名行
+341	getvar internal_wired.ip.dns.domain_user_value	syntax	无	无	无	无同名行
+342	getvar internal_wired.ip.dns.servers	syntax	1634/20 ---XXXX	1658/21 -----XXXXX	1682/10 --X---X--X	至少一格 X
+343	getvar internal_wired.ip.dns.servers_user_value	syntax	无	无	无	无同名行
+344	getvar internal_wired.ip.gateway	syntax	1634/21 XXXXXXX	1658/22 XXXXXXXXXX	1682/11 XXX-XXX-XX	至少一格 X
+345	getvar internal_wired.ip.netmask	syntax	1634/22 XXXXXXX	1658/23 XXXXXXXXXX	1682/12 XXX-XXX-XX	至少一格 X
+346	getvar internal_wired.ip.port	syntax	1634/23 XXXXXXX	1658/24 XXXXXXXXXX	1682/13 XXX-XXX-XX	至少一格 X
+347	getvar internal_wired.ip.port_alternate	review	1634/24 ---XXXX	1658/25 -----XXXXX	1682/14 X-X-XXX-XX	至少一格 X
+348	getvar internal_wired.ip.port_json_config	syntax	1634/25 ---XXXX	1658/26 -----XXXXX	1682/15 --X---X--X	至少一格 X
+349	getvar internal_wired.ip.protocol	syntax	1634/26 XXXXXXX	1658/27 XXXXXXXXXX	1682/16 XXX-XXX-XX	至少一格 X
+350	getvar internal_wired.ip.timeout.enable	syntax	1634/27 XXXXXXX	1658/28 XXXXXXXXXX	1682/17 XXX-XXX-XX	至少一格 X
+351	getvar internal_wired.ip.timeout.value	syntax	1634/28 XXXXXXX	1658/29 XXXXXXXXXX	1682/18 XXX-XXX-XX	至少一格 X
+352	getvar internal_wired.ip.wins.addr	syntax	1634/29 XXXXXXX	1658/30 XXXXXXXXXX	1682/19 XXX-XXX-XX	至少一格 X
+353	getvar internal_wired.ip.wins.permanent_source	syntax	1634/30 XXXXXXX	1658/31 XXXXXXXXXX	1682/20 XXX-XXX-XX	至少一格 X
+354	getvar internal_wired.ipv6.address_type	syntax	无	无	无	无同名行
+355	getvar internal_wired.ipv6.addresses	syntax	无	无	无	无同名行
+356	getvar internal_wired.ipv6.dhcp.lease.last_attempt	syntax	无	无	无	无同名行
+357	getvar internal_wired.ipv6.dhcp.lease.length	syntax	无	无	无	无同名行
+358	getvar internal_wired.ipv6.dhcp.lease.time_left	syntax	无	无	无	无同名行
+359	getvar internal_wired.ipv6.dhcp.option39_enable	syntax	无	无	无	无同名行
+360	getvar internal_wired.ipv6.dhcp.option39_format	syntax	无	无	无	无同名行
+361	getvar internal_wired.ipv6.dhcp.option39_fqdn	syntax	无	无	无	无同名行
+362	getvar internal_wired.ipv6.dhcp.option39_value	syntax	无	无	无	无同名行
+363	getvar internal_wired.ipv6.gateways	syntax	无	无	无	无同名行
+364	getvar internal_wired.ipv6.static.addresses	syntax	无	无	无	无同名行
+365	getvar internal_wired.ipv6.static.gateways	syntax	无	无	无	无同名行
+366	getvar internal_wired.mac_addr	syntax	1634/31 XXXXXXX	1658/32 XXXXXXXXXX	无	至少一格 X
+367	getvar internal_wired.mac_raw	syntax	1634/32 XXXXXXX	1658/33 XXXXXXXXXX	无	至少一格 X
+368	getvar ip.active_network	syntax	1635/1 XXXXXXX	1658/34 XXXXXXXXXX	1682/21 XXX-XXX-XX	至少一格 X
+369	getvar ip.addr	syntax	1635/2 XXXXXXX	1659/1 XXXXXXXXXX	1682/22 X-X-XXX-XX	至少一格 X
+370	getvar ip.address_mode	syntax	无	无	无	无同名行
+371	getvar ip.arp_interval	syntax	1635/3 XXXXXXX	1659/2 XXXXXXXXXX	1682/23 X-X-XXX-XX	至少一格 X
+372	getvar ip.bootp.enable	syntax	1635/4 XXXXXXX	1659/3 XXXXXXXXXX	1682/24 X-X-XXX-XX	至少一格 X
+373	getvar ip.dhcp.arp_verify	syntax	1635/5 ---XXXX	1659/4 -----XXXXX	1682/25 X-X-XXX-XX	至少一格 X
+374	getvar ip.dhcp.auto_provision_enable	syntax	1635/6 ---XXXX	1659/5 -----XXXXX	1682/26 X-X-XXX-XX	至少一格 X
+375	getvar ip.dhcp.cache_ip	syntax	1635/7 XXXXXXX	1659/6 XXXXXXXXXX	1682/27 X-X-XXX-XX	至少一格 X
+376	getvar ip.dhcp.cid_all	syntax	1635/8 XXXXXXX	1659/7 XXXXXXXXXX	1682/28 X-X-XXX-XX	至少一格 X
+377	getvar ip.dhcp.cid_enable	syntax	1635/9 XXXXXXX	1659/8 XXXXXXXXXX	1682/29 X-X-XXX-XX	至少一格 X
+378	getvar ip.dhcp.cid_prefix	syntax	1635/10 XXXXXXX	1659/9 XXXXXXXXXX	1682/30 X-X-XXX-XX	至少一格 X
+379	getvar ip.dhcp.cid_suffix	syntax	1635/11 XXXXXXX	1659/10 XXXXXXXXXX	1682/31 X-X-XXX-XX	至少一格 X
+380	getvar ip.dhcp.cid_type	syntax	1635/12 XXXXXXX	1659/11 XXXXXXXXXX	1682/32 X-X-XXX-XX	至少一格 X
+381	getvar ip.dhcp.cid_value	syntax	1635/13 XXXXXXX	1659/12 XXXXXXXXXX	1683/1 X-X-XXX-XX	至少一格 X
+382	getvar ip.dhcp.dhcpv6_duid	syntax	无	无	无	无同名行
+383	getvar ip.dhcp.enable	syntax	1635/14 XXXXXXX	1659/13 XXXXXXXXXX	1683/2 X-X-XXX-XX	至少一格 X
+384	getvar ip.dhcp.lease.last_attempt	syntax	1635/15 XXXXXXX	1659/14 XXXXXXXXXX	1683/3 X-X-XXX-XX	至少一格 X
+385	getvar ip.dhcp.lease.server	syntax	1635/16 XXXXXXX	1659/15 XXXXXXXXXX	1683/4 X-X-XXX-XX	至少一格 X
+386	getvar ip.dhcp.lease.time_left	syntax	1635/17 XXXXXXX	1659/16 XXXXXXXXXX	1683/5 X-X-XXX-XX	至少一格 X
+387	getvar ip.dhcp.ntp.enable	syntax	1635/18 ---XXXX	1659/17 -----XXXXX	1683/6 X-X-XXX-XX	至少一格 X
+388	getvar ip.dhcp.ntp.received_servers	syntax	1635/19 ---XXXX	1659/18 -----XXXXX	1683/7 X-X-XXX-XX	至少一格 X
+389	getvar ip.dhcp.option12	syntax	1635/20 XXXXXXX	1659/19 XXXXXXXXXX	1683/8 X-X-XXX-XX	至少一格 X
+390	getvar ip.dhcp.option12_format	syntax	1635/21 XXXXXXX	1659/20 XXXXXXXXXX	1683/9 X-X-XXX-XX	至少一格 X
+391	getvar ip.dhcp.option12_value	syntax	1635/22 XXXXXXX	1659/21 XXXXXXXXXX	1683/10 X-X-XXX-XX	至少一格 X
+392	getvar ip.dhcp.request_timeout	syntax	1635/23 XXXXXXX	1659/22 XXXXXXXXXX	1683/11 X-X-XXX-XX	至少一格 X
+393	getvar ip.dhcp.requests_per_session	syntax	1635/24 XXXXXXX	1659/23 XXXXXXXXXX	1683/12 X-X-XXX-XX	至少一格 X
+394	getvar ip.dhcp.session_interval	syntax	1635/25 XXXXXXX	1659/24 XXXXXXXXXX	1683/13 X-X-XXX-XX	至少一格 X
+395	getvar ip.dhcp.user_class_id	syntax	1635/26 ---XXXX	1659/25 -----XXXXX	1683/14 X-X-XXX-XX	至少一格 X
+396	getvar ip.dhcp.vendor_class_id	syntax	1635/27 ---XXXX	1659/26 -----XXXXX	1683/15 X-X-XXX-XX	至少一格 X
+397	getvar ip.dns.domain	syntax	无	无	无	无同名行
+398	getvar ip.dns.servers	syntax	1635/28 XXXXXXX	1659/27 XXXXXXXXXX	1683/16 XXX-XXX-XX	至少一格 X
+399	getvar ip.firewall.authentication.entries	syntax	无	无	无	无同名行
+400	getvar ip.firewall.proxy	review	无	无	无	无同名行
+401	getvar ip.firewall.whitelist_in	syntax	1635/29 ---XXXX	1659/28 -----XXXXX	无	至少一格 X
+402	getvar ip.ftp.enable	syntax	1635/30 XXXXXXX	1659/29 XXXXXXXXXX	1683/18 XXX-XXX-XX	至少一格 X
+403	getvar ip.ftp.execute_file	syntax	1635/31 XXXXXXX	1659/30 XXXXXXXXXX	1683/19 XXX-XXX-XX	至少一格 X
+404	getvar ip.ftp.request_password	syntax	1635/32 ---XXXX	1659/31 -----XXXXX	1683/20 X-X-XXX-XX	至少一格 X
+405	getvar ip.gateway	syntax	1636/1 XXXXXXX	1659/32 XXXXXXXXXX	1683/21 X-X-XXX-XX	至少一格 X
+406	getvar ip.hostname	syntax	无	无	无	无同名行
+407	getvar ip.http.admin_name	syntax	1636/2 ---XXXX	1659/33 -----XXXXX	1683/22 X-X-XXX-XX	至少一格 X
+408	getvar ip.http.admin_password	syntax	1636/3 ---XXXX	1659/34 -----XXXXX	1683/23 X-X-XXX-XX	至少一格 X
+409	getvar ip.http.custom_link_name	syntax	1636/4 ---XXXX	1660/1 -----XXXXX	1683/24 X-X-XXX-XX	至少一格 X
+410	getvar ip.http.custom_link_url	syntax	1636/5 ---XXXX	1660/2 -----XXXXX	1683/25 X-X-XXX-XX	至少一格 X
+411	getvar ip.http.enable	syntax	1636/6 XXXXXXX	1660/3 XXXXXXXXXX	1683/26 XXX-XXX-XX	至少一格 X
+412	getvar ip.http.faq_url	syntax	1636/7 ---XXXX	1660/4 -----XXXXX	1683/27 X-X-XXX-XX	至少一格 X
+413	getvar ip.http.port	syntax	1636/8 ---XXXX	1660/5 -----XXXXX	1683/28 X-X-XXX-XX	至少一格 X
+414	getvar ip.https.enable	syntax	1636/9 ---XXXX	1660/6 -----XXXXX	无	至少一格 X
+415	getvar ip.https.port	syntax	1636/10 ---XXXX	1660/7 -----XXXXX	无	至少一格 X
+416	getvar ip.ipp.enable	syntax	无	无	无	无同名行
+417	getvar ip.ipp.mode	syntax	无	无	无	无同名行
+418	getvar ip.lpd.enable	syntax	1636/11 XXXXXXX	1660/8 XXXXXXXXXX	1683/31 XXX-XXX-XX	至少一格 X
+419	getvar ip.mac_raw	syntax	无	无	无	无同名行
+420	getvar ip.mirror.appl_path	syntax	1636/12 ---XXXX	1660/9 -----XXXXX	1683/32 X-X-XXX-XX	至少一格 X
+421	getvar ip.mirror.auto	syntax	1636/13 XXXXXXX	1660/10 XXXXXXXXXX	1684/1 XXX-XXX-XX	至少一格 X
+422	getvar ip.mirror.error_retry	syntax	1636/14 XXXXXXX	1660/11 XXXXXXXXXX	1684/2 XXX-XXX-XX	至少一格 X
+423	getvar ip.mirror.feedback.auto	syntax	1636/15 XXXXXXX	1660/12 XXXXXXXXXX	1684/3 XXX-XXX-XX	至少一格 X
+424	getvar ip.mirror.feedback.freq	syntax	1636/16 XXXXXXX	1660/13 XXXXXXXXXX	1684/4 XXX-XXX-XX	至少一格 X
+425	getvar ip.mirror.feedback.odometer	syntax	1636/17 XXXXXXX	1660/14 XXXXXXXXXX	1684/5 XXX-XXX-XX	至少一格 X
+426	getvar ip.mirror.feedback.path	syntax	1636/18 XXXXXXX	1660/15 XXXXXXXXXX	1684/6 XXX-XXX-XX	至少一格 X
+427	getvar ip.mirror.freq	syntax	1636/20 XXXXXXX	1660/17 XXXXXXXXXX	1684/8 XXX-XXX-XX	至少一格 X
+428	getvar ip.mirror.freq_hours	syntax	1636/21 XXXXXXX	1660/18 XXXXXXXXXX	1684/9 XXX-XXX-XX	至少一格 X
+429	getvar ip.mirror.interface	syntax	1636/22 ---XXXX	1660/19 -----XXXXX	1684/10 X-X-XXX-XX	至少一格 X
+430	getvar ip.mirror.last_error	syntax	1636/23 XXXXXXX	1660/20 XXXXXXXXXX	1684/11 XXX-XXX-XX	至少一格 X
+431	getvar ip.mirror.last_time	syntax	1636/24 XXXXXXX	1660/21 XXXXXXXXXX	1684/12 XXX-XXX-XX	至少一格 X
+432	getvar ip.mirror.mode	syntax	1636/25 ---XXXX	1660/22 -----XXXXX	1684/13 X-X-XXX-XX	至少一格 X
+433	getvar ip.mirror.password	syntax	1636/26 XXXXXXX	1660/23 XXXX-XXXXX	1684/14 X-X-XXX-XX	至少一格 X
+434	getvar ip.mirror.path	syntax	1636/27 XXXXXXX	1660/24 XXXXXXXXXX	1684/15 XXX-XXX-XX	至少一格 X
+435	getvar ip.mirror.reset_delay	syntax	1636/28 ---XXXX	1660/25 -----XXXXX	1684/16 X-X-XXX-XX	至少一格 X
+436	getvar ip.mirror.server	syntax	1636/29 XXXXXXX	1660/26 XXXXXXXXXX	1684/17 XXX-XXX-XX	至少一格 X
+437	getvar ip.mirror.success	syntax	1636/30 XXXXXXX	1660/27 XXXXXXXXXX	1684/18 XXX-XXX-XX	至少一格 X
+438	getvar ip.mirror.success_time	syntax	1636/31 XXXXXXX	1660/28 XXXXXXXXXX	1684/19 XXX-XXX-XX	至少一格 X
+439	getvar ip.mirror.username	syntax	1636/32 XXXXXXX	1660/29 XXXXXXXXXX	1684/20 XXX-XXX-XX	至少一格 X
+440	getvar ip.mirror.version	syntax	1637/1 XXXXXXX	1660/30 XXXXXXXXXX	1684/21 XXX-XXX-XX	至少一格 X
+441	getvar ip.netmask	syntax	1637/2 XXXXXXX	1660/31 XXXXXXXXXX	1684/22 X-X-XXX-XX	至少一格 X
+442	getvar ip.ntp.enable	syntax	1637/3 ---XXXX	1660/32 -----XXXXX	1684/23 X-X-XXX-XX	至少一格 X
+443	getvar ip.ntp.log	syntax	1637/4 ---XXXX	1660/33 -----XXXXX	1684/24 X-X-XXX-XX	至少一格 X
+444	getvar ip.ntp.servers	syntax	1637/5 ---XXXX	1660/34 -----XXXXX	1684/25 X-X-XXX-XX	至少一格 X
+445	getvar ip.ping_gateway_interval	syntax	1637/6 ---XXXX	1661/1 -----XXXXX	1684/26 X-X-XXX-XX	至少一格 X
+446	getvar ip.pop3.enable	syntax	1637/8 XXXXXXX	1661/3 XXXXXXXXXX	1684/28 XXX-XXX-XX	至少一格 X
+447	getvar ip.pop3.password	syntax	1637/9 XXXXXXX	1661/4 XXXX-XXXXX	1684/29 X-X-XXX-XX	至少一格 X
+448	getvar ip.pop3.poll	syntax	1637/10 XXXXXXX	1661/5 XXXXXXXXXX	1684/30 XXX-XXX-XX	至少一格 X
+449	getvar ip.pop3.print_body	syntax	1637/11 ---XXXX	1661/6 -----XXXXX	1684/31 X-X-XXX-XX	至少一格 X
+450	getvar ip.pop3.print_headers	syntax	1637/12 ---XXXX	1661/7 -----XXXXX	1684/32 X-X-XXX-XX	至少一格 X
+451	getvar ip.pop3.save_attachments	syntax	1637/13 ---XXXX	1661/8 -----XXXXX	1685/1 X-X-XXX-XX	至少一格 X
+452	getvar ip.pop3.server_addr	syntax	1637/14 XXXXXXX	1661/9 XXXXXXXXXX	1685/2 XXX-XXX-XX	至少一格 X
+453	getvar ip.pop3.username	syntax	1637/15 XXXXXXX	1661/10 XXXXXXXXXX	1685/3 XXX-XXX-XX	至少一格 X
+454	getvar ip.pop3.verbose_headers	syntax	1637/16 ---XXXX	1661/11 -----XXXXX	1685/4 X-X-XXX-XX	至少一格 X
+455	getvar ip.port	syntax	1637/17 XXXXXXX	1661/12 XXXXXXXXXX	1685/5 X-X-XXX-XX	至少一格 X
+456	getvar ip.port_alternate	syntax	1637/18 ---XXXX	1661/13 -----XXXXX	1685/6 X-X-XXX-XX	至少一格 X
+457	getvar ip.port_json_config	syntax	1637/19 ---XXXX	1661/14 -----XXXXX	1685/7 X-X-XXX-XX	至少一格 X
+458	getvar ip.port_single_conn	syntax	1637/20 ---XXXX	1661/15 -----XXXXX	1685/8 X-X-XXX-XX	至少一格 X
+459	getvar ip.port_single_conn_idle_timeout	syntax	1637/21 ---XXXX	1661/16 -----XXXXX	1685/9 X-X-XXX-XX	至少一格 X
+460	getvar ip.primary_network	syntax	1637/22 XXXXXXX	1661/17 XXXXXXXXXX	1685/10 XXX-XXX-XX	至少一格 X
+461	getvar ip.smtp.domain	syntax	1637/23 XXXXXXX	1661/18 XXXXXXXXXX	1685/11 XXX-XXX-XX	至少一格 X
+462	getvar ip.smtp.enable	syntax	1637/24 XXXXXXX	1661/19 XXXXXXXXXX	1685/12 XXX-XXX-XX	至少一格 X
+463	getvar ip.smtp.server_addr	syntax	1637/25 XXXXXXX	1661/20 XXXXXXXXXX	1685/13 XXX-XXX-XX	至少一格 X
+464	getvar ip.snmp.enable	syntax	1637/26 XXXXXXX	1661/21 XXXXXXXXXX	1685/14 XXX-XXX-XX	至少一格 X
+465	getvar ip.snmp.get_community_name	syntax	1637/27 ---XXXX	1661/22 -----XXXXX	1685/15 X-X-XXX-XX	至少一格 X
+466	getvar ip.snmp.set_community_name	syntax	1637/28 ---XXXX	1661/23 -----XXXXX	1685/16 X-X-XXX-XX	至少一格 X
+467	getvar ip.snmp.trap_community_name	syntax	1637/29 ---XXXX	1661/24 -----XXXXX	1685/17 X-X-XXX-XX	至少一格 X
+468	getvar ip.snmpv3.admin.auth_protocol	syntax	无	无	无	无同名行
+469	getvar ip.snmpv3.admin.name	syntax	无	无	无	无同名行
+470	getvar ip.snmpv3.admin.priv_protocol	syntax	无	无	无	无同名行
+471	getvar ip.snmpv3.enable	syntax	无	无	无	无同名行
+472	getvar ip.snmpv3.monitor.auth_protocol	syntax	无	无	无	无同名行
+473	getvar ip.snmpv3.monitor.name	syntax	无	无	无	无同名行
+474	getvar ip.snmpv3.monitor.priv_protocol	syntax	无	无	无	无同名行
+475	getvar ip.tcp.enable	syntax	1637/30 XXXXXXX	1661/25 XXXXXXXXXX	1685/18 XXX-XXX-XX	至少一格 X
+476	getvar ip.tcp.nagle_algorithm	syntax	1637/31 ---XXXX	1661/26 -----XXXXX	1685/19 X-X-XXX-XX	至少一格 X
+477	getvar ip.telnet.enable	supplement	1637/32 XXXXXXX	1661/27 XXXXXXXXXX	无	至少一格 X
+478	getvar ip.tls.enable	syntax	1638/1 ---XXXX	1661/28 -----XXXXX	无	至少一格 X
+479	getvar ip.tls.port	syntax	1638/2 ---XXXX	1661/29 -----XXXXX	无	至少一格 X
+480	getvar ip.tls.port_json_config	syntax	1638/3 ---XXXX	1661/30 -----XXXXX	无	至少一格 X
+481	getvar ip.udp.enable	syntax	1638/4 XXXXXXX	1661/31 XXXXXXXXXX	1685/24 XXX-XXX-XX	至少一格 X
+482	getvar log.reboot.code	syntax	1638/5 ---XXXX	1661/32 -----XXXXX	1685/25 X-XXXXXXXX	至少一格 X
+483	getvar log.reboot.codes	syntax	1638/6 ---XXXX	1661/33 -----XXXXX	1685/26 X-XXXXXXXX	至少一格 X
+484	getvar log.reboot.reason	syntax	1638/7 ---XXXX	1661/34 -----XXXXX	1685/27 X-XXXXXXXX	至少一格 X
+485	getvar log.reboot.report	syntax	1638/8 ---XXXX	1662/1 -----XXXXX	1685/28 X-XXXXXXXX	至少一格 X
+486	getvar mcr.crypt.algorithm	syntax	1638/10 -------	1662/3 ----------	1685/30 -----X----	至少一格 X
+487	getvar mcr.crypt.enabled	syntax	1638/11 -------	1662/4 ----------	1685/31 -----X----	至少一格 X
+488	getvar mcr.crypt.key_mgmt	syntax	1638/12 -------	1662/5 ----------	1685/32 -----X----	至少一格 X
+489	getvar mcr.revision	syntax	1638/15 -------	1662/8 ----------	1686/3 -----X----	至少一格 X
+490	getvar media.bar_location	syntax	1638/16 ---XXXX	1662/9 -----XXXXX	无	至少一格 X
+491	getvar media.cartridge.darkness	syntax	1638/17 -------	1662/10 ----------	1686/5 ----------	同名全空
+492	getvar media.cartridge.inserted	syntax	1638/18 -------	1662/11 ----------	1686/6 ----------	同名全空
+493	getvar media.cartridge.labels_remaining	syntax	1638/19 -------	1662/12 ----------	1686/7 ----------	同名全空
+494	getvar media.cartridge.length	syntax	1638/20 -------	1662/13 ----------	1686/8 ----------	同名全空
+495	getvar media.cartridge.part_number	syntax	1638/21 -------	1662/14 ----X-----	1686/9 ----------	至少一格 X
+496	getvar media.cartridge.speed	syntax	1638/23 -------	1662/16 ----X-----	1686/11 ----------	至少一格 X
+497	getvar media.cartridge.total_label_cnt	syntax	1638/24 -------	1662/17 ----------	1686/12 ----------	同名全空
+498	getvar media.cartridge.width	syntax	1638/25 -------	1662/18 ----------	1686/13 ----------	同名全空
+499	getvar media.draft_mode	syntax	1638/28 -------	1662/21 ----------	无	同名全空
+500	getvar media.dynamic_length_calibration	syntax	1638/29 ---XXXX	1662/22 -----XXXXX	1686/17 ----------	至少一格 X
+501	getvar media.extended_presentation	syntax	1638/30 ----X--	1662/23 ----------	1686/18 ----------	至少一格 X
+502	getvar media.feed_skip	syntax	1638/31 -------	1662/24 ----------	1686/19 X-X-XXX-XX	至少一格 X
+503	getvar media.linerless_offset	syntax	1638/32 ---XXXX	无	1686/20 ----------	至少一格 X
+504	getvar media.media_low.external	syntax	1639/1 -------	1662/25 ----------	1686/21 -X--------	至少一格 X
+505	getvar media.media_low.warning	syntax	1639/2 XXX----	1662/26 XX-XX-----	1686/22 -X--------	至少一格 X
+506	getvar media.part_number	syntax	1639/3 ---XXXX	1662/27 -----XXXXX	无	至少一格 X
+507	getvar media.present.cut_amount	syntax	1639/4 -------	1662/28 ----------	1686/24 -X--------	至少一格 X
+508	getvar media.present.cut_margin	syntax	1639/5 -------	1662/29 ----------	1686/25 -X--------	至少一格 X
+509	getvar media.present.length_addition	syntax	1639/7 -------	1662/31 ----------	1686/27 -X--------	至少一格 X
+510	getvar media.present.loop_length	syntax	1639/8 -------	1662/32 ----------	1686/28 -X--------	至少一格 X
+511	getvar media.present.loop_length_max	syntax	1639/9 -------	1662/33 ----------	1686/29 -X--------	至少一格 X
+512	getvar media.present.present_timeout	syntax	1639/10 -------	1662/34 ----------	1686/30 -X--------	至少一格 X
+513	getvar media.present.present_type	syntax	1639/11 -------	1663/1 ----------	1686/31 -X--------	至少一格 X
+514	getvar media.printmode	syntax	1639/12 XXXXXXX	1663/2 XXXXXXXXXX	1686/32 XXX-XXX-XX	至少一格 X
+515	getvar media.serial_number	syntax	1639/13 ---XXXX	1663/3 -----XXXXX	无	至少一格 X
+516	getvar media.small_label.enhanced_length_calibration	syntax	无	无	无	无同名行
+517	getvar media.speed	syntax	1639/14 XXXXXXX	1663/4 XXXXXXXXXX	1687/2 XXX-XXX-XX	至少一格 X
+518	getvar media.tof	syntax	无	无	无	无同名行
+519	getvar memory.flash_free	syntax	1639/15 XXXXXXX	1663/5 XXXXXXXXXX	1687/3 XXXXXXXXXX	至少一格 X
+520	getvar memory.flash_size	syntax	1639/16 XXXXXXX	1663/6 XXXXXXXXXX	1687/4 XXXXXXXXXX	至少一格 X
+521	getvar memory.ram_free	syntax	1639/17 XXXXXXX	1663/7 XXXXXXXXXX	1687/5 XXXXXXXXXX	至少一格 X
+522	getvar memory.ram_size	syntax	1639/18 XXXXXXX	1663/8 XXXXXXXXXX	1687/6 XXXXXXXXXX	至少一格 X
+523	getvar mqtt.conn1.clean_session_flag	syntax	无	无	无	无同名行
+524	getvar mqtt.conn1.password	syntax	无	无	无	无同名行
+525	getvar mqtt.conn1.ping_interval	syntax	无	无	无	无同名行
+526	getvar mqtt.conn1.reset_required	syntax	无	无	无	无同名行
+527	getvar mqtt.conn1.retry_intreval_random_max	syntax	无	无	无	无同名行
+528	getvar mqtt.conn1.server_address	review	无	无	无	无同名行
+529	getvar mqtt.conn1.tenant_id	syntax	无	无	无	无同名行
+530	getvar mqtt.conn1.username	syntax	无	无	无	无同名行
+531	getvar mqtt.conn2.clean_session_flag	syntax	无	无	无	无同名行
+532	getvar mqtt.conn2.password	syntax	无	无	无	无同名行
+533	getvar mqtt.conn2.ping_interval	syntax	无	无	无	无同名行
+534	getvar mqtt.conn2.reset_required	syntax	无	无	无	无同名行
+535	getvar mqtt.conn2.retry_intreval_random_max	syntax	无	无	无	无同名行
+536	getvar mqtt.conn2.server_address	review	无	无	无	无同名行
+537	getvar mqtt.conn2.tenant_id	syntax	无	无	无	无同名行
+538	getvar mqtt.conn2.username	syntax	无	无	无	无同名行
+539	getvar mqtt.enable	syntax	无	无	无	无同名行
+540	getvar mqtt.logging.entries	syntax	无	无	无	无同名行
+541	getvar mqtt.logging.max_entries	syntax	无	无	无	无同名行
+542	getvar netmanage.avalanche.agent_addr	syntax	1639/20 ---XXXX	1663/10 -----XXXXX	1687/8 X-X-XXX-XX	至少一格 X
+543	getvar netmanage.avalanche.available_agent	syntax	1639/21 ---XXXX	1663/11 -----XXXXX	1687/9 X-X-XXX-XX	至少一格 X
+544	getvar netmanage.avalanche.available_port	syntax	1639/22 ---XXXX	1663/12 -----XXXXX	1687/10 X-X-XXX-XX	至少一格 X
+545	getvar netmanage.avalanche.encryption_type	syntax	1639/23 ---XXXX	1663/13 -----XXXXX	1687/11 X-X-XXX-XX	至少一格 X
+546	getvar netmanage.avalanche.interval	syntax	1639/24 ---XXXX	1663/14 -----XXXXX	1687/12 X-X-XXX-XX	至少一格 X
+547	getvar netmanage.avalanche.interval_update	syntax	1639/25 ---XXXX	1663/15 -----XXXXX	1687/13 X-X-XXX-XX	至少一格 X
+548	getvar netmanage.avalanche.model_name	syntax	1639/26 ---XXXX	1663/16 -----XXXXX	1687/14 X-X-XXX-XX	至少一格 X
+549	getvar netmanage.avalanche.set_property	syntax	1639/27 ---XXXX	1663/17 -----XXXXX	1687/15 X-X-XXX-XX	至少一格 X
+550	getvar netmanage.avalanche.startup_update	syntax	1639/28 ---XXXX	1663/18 -----XXXXX	1687/16 X-X-XXX-XX	至少一格 X
+551	getvar netmanage.avalanche.tcp_connection_timeout	syntax	1639/29 ---XXXX	1663/19 -----XXXXX	1687/17 X-X-XXX-XX	至少一格 X
+552	getvar netmanage.avalanche.terminal_id	syntax	1639/30 ---XXXX	1663/20 -----XXXXX	1687/18 X-X-XXX-XX	至少一格 X
+553	getvar netmanage.avalanche.text_msg.beep	syntax	1639/31 ---XXXX	1663/21 -----XXXXX	1687/19 X-X-XXX-XX	至少一格 X
+554	getvar netmanage.avalanche.text_msg.display	syntax	1639/32 ---XXXX	1663/22 -----XXXXX	1687/20 X-X-XXX-XX	至少一格 X
+555	getvar netmanage.avalanche.text_msg.print	syntax	1640/1 ---XXXX	1663/23 -----XXXXX	1687/21 X-X-XXX-XX	至少一格 X
+556	getvar netmanage.avalanche.udp_timeout	syntax	1640/2 ---XXXX	1663/24 -----XXXXX	1687/22 X-X-XXX-XX	至少一格 X
+557	getvar netmanage.error_code	syntax	1640/3 XXXXXXX	1663/25 XXXXXXXXXX	1687/23 XXX-XXX-XX	至少一格 X
+558	getvar netmanage.state_code	syntax	1640/4 XXXXXXX	1663/26 XXXXXXXXXX	1687/24 XXX-XXX-XX	至少一格 X
+559	getvar netmanage.status_code	syntax	1640/5 XXXXXXX	1663/27 XXXXXXXXXX	1687/25 XXX-XXX-XX	至少一格 X
+560	getvar odometer.cut_marker_count	syntax	无	无	无	无同名行
+561	getvar odometer.headclean	syntax	1640/6 ---XXXX	1663/28 -----XXXXX	1687/26 X-X-XXX-XX	至少一格 X
+562	getvar odometer.headnew	syntax	1640/7 ---XXXX	1663/29 -----XXXXX	1687/27 X-X-XXX-XX	至少一格 X
+563	getvar odometer.label_dot_length	syntax	1640/8 XXXXXXX	1663/30 XXXXXXXXXX	1687/28 XXXXXXXXXX	至少一格 X
+564	getvar odometer.latch_open_count	syntax	1640/9 ---XXXX	1663/31 -----XXXXX	1687/29 X-XXXXXXXX	至少一格 X
+565	getvar odometer.media_marker_count	syntax	1640/10 XXXXXXX	1663/32 XXXXXXXXXX	1687/30 XXXXXXXXXX	至少一格 X
+566	getvar odometer.media_marker_count1	syntax	1640/11 XXXXXXX	1663/33 XXXXXXXXXX	1687/31 XXX-XXX-XX	至少一格 X
+567	getvar odometer.media_marker_count2	syntax	1640/12 XXXXXXX	1663/34 XXXXXXXXXX	1687/32 XXX-XXX-XX	至少一格 X
+568	getvar odometer.net_media_length	syntax	无	无	无	无同名行
+569	getvar odometer.net_ribbon_length	syntax	无	无	无	无同名行
+570	getvar odometer.retracts_count	syntax	1640/13 -------	1664/1 ----------	1688/1 -X--------	至少一格 X
+571	getvar odometer.rfid.valid_resettable	syntax	1640/14 ----XXX	1664/2 -------X--	1688/2 ----------	至少一格 X
+572	getvar odometer.rfid.void_resettable	syntax	1640/15 ----XXX	1664/3 -------X--	1688/3 ----------	至少一格 X
+573	getvar odometer.total_cuts	syntax	1640/16 ---XXXX	1664/4 -----XXXXX	1688/4 ----------	至少一格 X
+574	getvar odometer.total_label_count	syntax	1640/17 ---XXXX	1664/5 -----XXXXX	1688/5 X-XXXXXXXX	至少一格 X
+575	getvar odometer.total_print_length	syntax	1640/18 XXXXXXX	1664/6 XXXXXXXXXX	1688/6 XXXXXXXXXX	至少一格 X
+576	getvar odometer.user_label_count	syntax	1640/19 ---XXXX	1664/7 -----XXXXX	1688/7 X-XXXXXXXX	至少一格 X
+577	getvar odometer.user_label_count1	syntax	1640/20 ---XXXX	1664/8 -----XXXXX	1688/8 X-X-XXX-XX	至少一格 X
+578	getvar odometer.user_label_count2	syntax	1640/21 ---XXXX	1664/9 -----XXXXX	1688/9 X-X-XXX-XX	至少一格 X
+579	getvar odometer.user_total_cuts	syntax	1640/22 ---XXXX	1664/10 -----XXXXX	1688/10 ----------	至少一格 X
+580	getvar parallel_port.mode	syntax	无	无	无	无同名行
+581	getvar parallel_port.present	syntax	无	无	无	无同名行
+582	getvar power.average_current	syntax	1640/23 ---XX--	1664/11 -----XXXXX	1688/11 X-X-XXX-XX	至少一格 X
+583	getvar power.battery_led_blink_rate	syntax	1640/24 -------	1664/12 ----------	无	同名全空
+584	getvar power.battery_led_enable	syntax	1640/25 -------	1664/13 ----------	无	同名全空
+585	getvar power.battery_led_off_duration	syntax	1640/26 -------	1664/14 ----------	无	同名全空
+586	getvar power.battery_led_on_duration	syntax	1640/27 -------	1664/15 ----------	无	同名全空
+587	getvar power.battery_type	syntax	1640/29 -------	1664/17 ----------	无	同名全空
+588	getvar power.current	syntax	1640/30 -------	1664/18 ----------	无	同名全空
+589	getvar power.cycle_count	syntax	1640/31 -------	1664/19 ----------	1688/20 --X-XXX-XX	至少一格 X
+590	getvar power.dtr_power_off	syntax	1640/32 ---XXXX	1664/20 ----------	1688/21 X-X-XXX-XX	至少一格 X
+591	getvar power.energy_star.enable	syntax	1641/1 -----XX	1664/21 ----------	1688/22 ----------	至少一格 X
+592	getvar power.energy_star.timeout	syntax	1641/2 -----XX	1664/22 ----------	1688/23 ----------	至少一格 X
+593	getvar power.hold_cur	syntax	无	无	无	无同名行
+594	getvar power.label_queue.shutdown	syntax	1641/3 -------	1664/23 ----------	1688/24 X-X-XXX-XX	至少一格 X
+595	getvar power.part_number	syntax	1641/4 -------	1664/24 ----------	无	同名全空
+596	getvar power.percent_health	syntax	1641/5 -------	1664/25 ----------	无	同名全空
+597	getvar power.power_on_mode	syntax	1641/6 -------	1664/26 ------X-XX	1688/27 ----------	至少一格 X
+598	getvar power.remaining_capacity	syntax	1641/7 -------	1664/27 ----------	无	同名全空
+599	getvar power.sleep.cradle	syntax	1641/8 -------	1664/28 ----------	1688/30 -----XX--X	至少一格 X
+600	getvar power.temperature	syntax	1641/9 -------	1664/29 ----------	无	同名全空
+601	getvar power.voltage	syntax	1641/10 -------	1664/30 ----------	1688/32 X-XXXXXXXX	至少一格 X
+602	getvar power.wake.radio	syntax	1641/11 -------	1664/31 -----XX-XX	1689/1 -----XX-XX	至少一格 X
+603	getvar print.front_sensor	syntax	无	无	无	无同名行
+604	getvar print.legacy_compatibility	syntax	1641/12 ------X	1664/32 ----------	无	至少一格 X
+605	getvar print.tone	syntax	1641/13 XXXXXXX	1664/33 XXXXXXXXXX	1689/3 XXXXXXXXXX	至少一格 X
+606	getvar print.troubleshooting_label_print	syntax	1641/14 -----XX	1664/34 ----------	无	至少一格 X
+607	getvar relative_darkness	syntax	无	无	无	无同名行
+608	getvar rfid.adaptive_antenna	supplement	1641/15 ----XXX	1665/1 -------X--	1689/5 ----------	至少一格 X
+609	getvar rfid.adaptive_sweep	supplement	无	无	无	无同名行
+610	getvar rfid.antenna_sweep	conflict	1641/16 ----XXX	1665/2 -------X--	1689/6 ----------	至少一格 X
+611	getvar rfid.country_code	syntax	1641/17 ----XXX	1665/3 -------X--	1689/7 ----------	至少一格 X
+612	getvar rfid.error.response	syntax	1641/19 ----XXX	1665/5 -------X--	1689/9 ----------	至少一格 X
+613	getvar rfid.hop_table_version	syntax	1641/20 ----XXX	1665/6 -------X--	1689/10 ----------	至少一格 X
+614	getvar rfid.log.enabled	syntax	1641/22 ----X--	1665/8 -------X--	1689/12 ----------	至少一格 X
+615	getvar rfid.log.entries	syntax	1641/23 ----X--	1665/9 -------X--	1689/13 ----------	至少一格 X
+616	getvar rfid.position.program	syntax	1641/24 ----XXX	1665/10 -------X--	1689/14 ----------	至少一格 X
+617	getvar rfid.reader_1.antenna_port	syntax	1641/25 ----XXX	1665/11 -------X--	1689/15 ----------	至少一格 X
+618	getvar rfid.reader_1.firmware_version	syntax	1641/26 ----XXX	1665/12 -------X--	1689/16 ----------	至少一格 X
+619	getvar rfid.reader_1.hardware_version	syntax	1641/27 ----XXX	1665/13 -------X--	1689/17 ----------	至少一格 X
+620	getvar rfid.reader_1.model	syntax	1641/28 ----XXX	1665/14 -------X--	1689/18 ----------	至少一格 X
+621	getvar rfid.reader_1.power.read	syntax	1641/29 ----XXX	1665/15 -------X--	1689/19 ----------	至少一格 X
+622	getvar rfid.reader_1.power.single_power	syntax	无	无	无	无同名行
+623	getvar rfid.reader_1.power.write	syntax	1641/30 ----XXX	1665/16 -------X--	1689/20 ----------	至少一格 X
+624	getvar rfid.recipe_version	syntax	1641/31 ----XXX	1665/17 -------X--	1689/21 ----------	至少一格 X
+625	getvar rfid.region_code	syntax	1641/32 ----XXX	1665/18 -------X--	1689/22 ----------	至少一格 X
+626	getvar rfid.tag.data	syntax	无	无	无	无同名行
+627	getvar rfid.tag.read.content	syntax	1642/2 ----XXX	1665/20 -------X--	1689/24 ----------	至少一格 X
+628	getvar rfid.tag.read.result_line1	syntax	1642/4 ----XXX	1665/22 -------X--	1689/26 ----------	至少一格 X
+629	getvar rfid.tag.read.result_line1_alternate	review	1642/5 ----XXX	1665/23 -------X--	1689/27 ----------	至少一格 X
+630	getvar rfid.tag.read.result_line2	review	1642/6 ----XXX	1665/24 -------X--	1689/28 ----------	至少一格 X
+631	getvar rfid.tag.read.result_line2_alternate	syntax	1642/7 ----XXX	1665/25 -------X--	1689/29 ----------	至少一格 X
+632	getvar rfid.tag.test.content	syntax	1642/9 ----XXX	1665/27 -------X--	1689/31 ----------	至少一格 X
+633	getvar rfid.tag.test.result_line1	review	1642/11 ----XXX	1665/29 -------X--	1690/1 ----------	至少一格 X
+634	getvar rfid.tag.test.result_line2	review	1642/12 ----XXX	1665/30 -------X--	1690/2 ----------	至少一格 X
+635	getvar rfid.tag.type	syntax	无	无	无	无同名行
+636	getvar ribbon.cartridge.authenticated	syntax	1642/13 -------	无	1690/3 ----------	同名全空
+637	getvar ribbon.cartridge.inserted	syntax	1642/14 -------	无	1690/4 ----------	同名全空
+638	getvar ribbon.cartridge.length	syntax	1642/15 -------	无	1690/5 ----------	同名全空
+639	getvar ribbon.cartridge.length_remaining	syntax	1642/16 -------	无	1690/6 ----------	同名全空
+640	getvar ribbon.cartridge.part_number	syntax	1642/17 -------	无	1690/7 ----------	同名全空
+641	getvar ribbon.coating	syntax	无	无	无	无同名行
+642	getvar ribbon.part_number	syntax	无	无	无	无同名行
+643	getvar ribbon.serial_number	syntax	无	无	无	无同名行
+644	getvar ribbon.tension	syntax	无	无	无	无同名行
+645	getvar rtc.date	syntax	无	无	无	无同名行
+646	getvar rtc.exists	syntax	无	无	无	无同名行
+647	getvar rtc.time	syntax	无	无	无	无同名行
+648	getvar rtc.timezone	syntax	1642/18 ---XXXX	1666/3 -----XXXXX	1690/8 X-X-XXX-XX	至少一格 X
+649	getvar rtc.unix_timestamp	syntax	1642/19 ---X---	1666/4 ----------	1690/9 ----------	至少一格 X
+650	getvar sensor.air_pressure.current_reading	syntax	无	无	无	无同名行
+651	getvar sensor.ambient_light.current_reading	syntax	无	无	无	无同名行
+652	getvar sensor.back_bar.brightness	syntax	1642/20 -----XX	1666/5 ----------	无	至少一格 X
+653	getvar sensor.back_bar.cur	syntax	1642/21 ---XXXX	1666/6 -----XXXXX	无	至少一格 X
+654	getvar sensor.back_bar.offset	syntax	1642/23 ----XXX	1666/8 ----------	无	至少一格 X
+655	getvar sensor.back_bar.ppr_out_thold	syntax	1642/24 ---XXXX	1666/9 -----XXXXX	无	至少一格 X
+656	getvar sensor.battery.in_volts	syntax	1642/26 -------	1666/11 ----------	无	同名全空
+657	getvar sensor.cover_open	syntax	1642/27 ----XXX	1666/12 ----------	1690/17 ----------	至少一格 X
+658	getvar sensor.front_bar.brightness	syntax	1642/28 ---XX--	1666/13 ----------	1690/18 X---------	至少一格 X
+659	getvar sensor.front_bar.cur	syntax	1642/29 ---XX--	1666/14 ----------	1690/19 X---------	至少一格 X
+660	getvar sensor.front_bar.gain	syntax	1642/30 ---XX--	1666/15 ----------	1690/20 X---------	至少一格 X
+661	getvar sensor.front_bar.offset	syntax	1642/31 ---XX--	1666/16 ----------	1690/21 X---------	至少一格 X
+662	getvar sensor.front_bar.paper_out_threshold	syntax	无	无	无	无同名行
+663	getvar sensor.front_bar.thold	syntax	1643/1 ---XX--	1666/18 ----------	1690/23 X---------	至少一格 X
+664	getvar sensor.front_gap.brightness	syntax	无	无	无	无同名行
+665	getvar sensor.front_gap.cur	syntax	无	无	无	无同名行
+666	getvar sensor.front_gap.gain	syntax	无	无	无	无同名行
+667	getvar sensor.front_gap.offset	syntax	无	无	无	无同名行
+668	getvar sensor.front_gap.paper_out_threshold	syntax	无	无	无	无同名行
+669	getvar sensor.front_gap.thold	syntax	无	无	无	无同名行
+670	getvar sensor.gap.brightness	syntax	1643/2 -------	1666/19 ----------	无	同名全空
+671	getvar sensor.gap.gain	syntax	1643/4 -------	1666/21 ----------	无	同名全空
+672	getvar sensor.gap.offset	syntax	1643/5 -------	1666/22 ----------	无	同名全空
+673	getvar sensor.gap.thold	syntax	1643/6 ---XXXX	1666/23 -----XXXXX	无	至少一格 X
+674	getvar sensor.head.temp	syntax	1643/7 ---XXXX	1666/24 -----XXXXX	无	至少一格 X
+675	getvar sensor.head.temp_avg	syntax	1643/8 ---XXXX	1666/25 -----XXXXX	无	至少一格 X
+676	getvar sensor.head.temp_celsius	syntax	1643/9 ---XXXX	1666/26 -----XXXXX	无	至少一格 X
+677	getvar sensor.magnetometer.current_reading	syntax	无	无	无	无同名行
+678	getvar sensor.object_temperature.current_reading	syntax	无	无	无	无同名行
+679	getvar sensor.paper_supply	syntax	无	无	无	无同名行
+680	getvar sensor.peel.brightness	syntax	1643/10 -------	1666/27 ----------	无	同名全空
+681	getvar sensor.peel.gain	syntax	1643/12 -------	1666/29 ----------	无	同名全空
+682	getvar sensor.peel.thold	syntax	1643/13 ---XX--	1666/30 -----XXXXX	1691/3 X-X-XXX-XX	至少一格 X
+683	getvar sensor.peeler	syntax	1643/14 ---XXXX	1666/31 -----XXXXX	1691/4 X-X-XXX-XX	至少一格 X
+684	getvar sensor.proximity.current_reading	syntax	无	无	无	无同名行
+685	getvar sensor.self_adjusting_enable	syntax	无	无	无	无同名行
+686	getvar sensor.width.cur	syntax	1643/15 -------	1666/32 ----------	无	同名全空
+687	getvar sensor.width.in_dots	syntax	1643/16 -------	1666/33 ----------	无	同名全空
+688	getvar usb.device.device_id_string	syntax	1643/17 ---XXXX	1666/34 -----XXXXX	1691/10 X-XXXXXXXX	至少一格 X
+689	getvar usb.device.device_unique_id	syntax	1643/18 ---XXXX	1667/1 -----XXXXX	1691/11 X-XXXXXXXX	至少一格 X
+690	getvar usb.device.device_version	syntax	1643/19 ---XXXX	1667/2 -----XXXXX	1691/12 X-XXXXXXXX	至少一格 X
+691	getvar usb.device.manufacturer_string	syntax	1643/20 ---XXXX	1667/3 -----XXXXX	1691/13 X-XXXXXXXX	至少一格 X
+692	getvar usb.device.mode	syntax	无	无	无	无同名行
+693	getvar usb.device.product_id	syntax	1643/21 ---XXXX	1667/4 -----XXXXX	1691/14 X-XXXXXXXX	至少一格 X
+694	getvar usb.device.product_string	syntax	1643/22 ---XXXX	1667/5 -----XXXXX	1691/15 X-XXXXXXXX	至少一格 X
+695	getvar usb.device.serial_string	syntax	1643/23 ---XXXX	1667/6 -----XXXXX	1691/16 X-XXXXXXXX	至少一格 X
+696	getvar usb.device.vendor_id	syntax	1643/24 ---XXXX	1667/7 -----XXXXX	1691/17 X-XXXXXXXX	至少一格 X
+697	getvar usb.halt	syntax	1643/25 -------	1667/8 ------X---	1691/18 X-X-----XX	至少一格 X
+698	getvar usb.host.fn_field_data	syntax	1643/27 ----XXX	1667/10 ----------	1691/20 ----------	至少一格 X
+699	getvar usb.host.fn_last_field	syntax	1643/28 ----XXX	1667/11 ----------	1691/21 ----------	至少一格 X
+700	getvar usb.host.hid_count	syntax	1643/29 ----XXX	1667/12 -----XX-XX	1691/22 -----X----	至少一格 X
+701	getvar usb.host.keyboard_input	syntax	1643/30 ----XXX	1667/13 ----------	1691/23 ----------	至少一格 X
+702	getvar usb.host.lock_out	syntax	1643/31 ----XXX	1667/14 -----XX-XX	1691/24 -----X----	至少一格 X
+703	getvar usb.host.mass_storage_count	syntax	1643/32 ----XXX	1667/15 -----XX-XX	1691/25 -----X----	至少一格 X
+704	getvar usb.host.read_list	syntax	1644/1 ----XXX	1667/16 -----XX-XX	1691/26 ----------	至少一格 X
+705	getvar usb.host.read_list_print_delay	syntax	1644/2 ----XXX	1667/17 -----XX-XX	1691/27 ----------	至少一格 X
+706	getvar usb.host.template_list	review	1644/3 ----XXX	1667/18 ----------	1691/28 ----------	至少一格 X
+707	getvar usb.host.template_print_amount	syntax	1644/4 ----XXX	1667/19 ----------	1691/29 ----------	至少一格 X
+708	getvar usb.host.write_list	syntax	1644/5 ----XXX	1667/20 -----XX-XX	1691/30 ----------	至少一格 X
+709	getvar usb.mirror.appl_path	syntax	1644/6 ----XXX	1667/21 -----XX-XX	1691/31 -----X----	至少一格 X
+710	getvar usb.mirror.auto	syntax	1644/7 ----XXX	1667/22 -----XX-XX	1691/32 -----X----	至少一格 X
+711	getvar usb.mirror.enable	syntax	1644/8 ----XXX	1667/23 -----XX-XX	1692/1 -----X----	至少一格 X
+712	getvar usb.mirror.error_retry	syntax	1644/9 ----XXX	1667/24 -----XX-XX	1692/2 -----X----	至少一格 X
+713	getvar usb.mirror.feedback.auto	syntax	1644/10 ----XXX	1667/25 -----XX-XX	1692/3 -----X----	至少一格 X
+714	getvar usb.mirror.feedback.odometer	syntax	1644/11 ----XXX	1667/26 -----XX-XX	1692/4 -----X----	至少一格 X
+715	getvar usb.mirror.feedback.path	syntax	1644/12 ----XXX	1667/27 -----XX-XX	1692/5 -----X----	至少一格 X
+716	getvar usb.mirror.last_error	syntax	1644/14 ----XXX	1667/29 -----XX-XX	1692/7 -----X----	至少一格 X
+717	getvar usb.mirror.last_time	syntax	1644/15 ----XXX	1667/30 -----XX-XX	1692/8 -----X----	至少一格 X
+718	getvar usb.mirror.path	syntax	1644/16 ----XXX	1667/31 -----XX-XX	1692/9 -----X----	至少一格 X
+719	getvar usb.mirror.reset_delay	syntax	1644/17 ----XXX	1667/32 -----XX-XX	1692/10 -----X----	至少一格 X
+720	getvar usb.mirror.success	syntax	1644/18 ----XXX	1667/33 -----XX-XX	1692/11 -----X----	至少一格 X
+721	getvar usb.mirror.success_time.fm	syntax	无	无	无	无同名行
+722	getvar weblink	supplement	无	无	无	无同名行
+723	getvar weblink.cloud_connect.enable	syntax	1644/20 ---XXXX	1668/1 -----XXXXX	1692/13 X-X-XXX-XX	至少一格 X
+724	getvar weblink.enable	syntax	1644/21 ---XXXX	1668/2 -----XXXXX	1692/14 X-X-XXX-XX	至少一格 X
+725	getvar weblink.ip.conn1.authentication.entries	syntax	1644/23 ---XXXX	1668/4 -----XXXXX	1692/16 X-X-XXX-XX	至少一格 X
+726	getvar weblink.ip.conn1.location	syntax	1644/25 ---XXXX	1668/6 -----XXXXX	1692/18 X-X-XXX-XX	至少一格 X
+727	getvar weblink.ip.conn1.maximum_simultaneous_connections	syntax	1644/26 ---XXXX	1668/7 -----XXXXX	1692/19 X-X-XXX-XX	至少一格 X
+728	getvar weblink.ip.conn1.num_connections	syntax	1644/27 ---XXXX	1668/8 -----XXXXX	1692/20 X-X-XXX-XX	至少一格 X
+729	getvar weblink.ip.conn1.proxy	syntax	1644/28 ---XXXX	1668/9 -----XXXXX	1692/21 X-X-XXX-XX	至少一格 X
+730	getvar weblink.ip.conn1.retry_interval	syntax	1644/29 ---XXXX	1668/10 -----XXXXX	1692/22 X-X-XXX-XX	至少一格 X
+731	getvar weblink.ip.conn1.retry_interval_random_max	syntax	1644/30 ----X-X	1668/11 -------X--	无	至少一格 X
+732	getvar weblink.ip.conn1.test.location	syntax	1644/31 ---XXXX	1668/12 -----XXXXX	1692/24 X-X-XXX-XX	至少一格 X
+733	getvar weblink.ip.conn1.test.retry_interval	syntax	1644/32 ---XXXX	1668/13 -----XXXXX	1692/25 X-X-XXX-XX	至少一格 X
+734	getvar weblink.ip.conn1.test.test_on	syntax	1645/1 ---XXXX	1668/14 -----XXXXX	1692/26 X-X-XXX-XX	至少一格 X
+735	getvar weblink.ip.conn2.authentication.entries	syntax	1645/3 ---XXXX	1668/16 -----XXXXX	1692/28 X-X-XXX-XX	至少一格 X
+736	getvar weblink.ip.conn2.location	syntax	1645/5 ---XXXX	1668/18 -----XXXXX	1692/30 X-X-XXX-XX	至少一格 X
+737	getvar weblink.ip.conn2.maximum_simultaneous_connections	syntax	1645/6 ---XXXX	1668/19 -----XXXXX	1692/31 X-X-XXX-XX	至少一格 X
+738	getvar weblink.ip.conn2.num_connections	syntax	1645/7 ---XXXX	1668/20 -----XXXXX	1692/32 X-X-XXX-XX	至少一格 X
+739	getvar weblink.ip.conn2.proxy	syntax	1645/8 ---XXXX	1668/21 -----XXXXX	1693/1 X-X-XXX-XX	至少一格 X
+740	getvar weblink.ip.conn2.retry_interval	syntax	1645/9 ---XXXX	1668/22 -----XXXXX	1693/2 X-X-XXX-XX	至少一格 X
+741	getvar weblink.ip.conn2.retry_interval_random_max	syntax	1645/10 ----X-X	1668/23 -------X--	无	至少一格 X
+742	getvar weblink.ip.conn2.test.location	syntax	1645/11 ---XXXX	1668/24 -----XXXXX	1693/4 X-X-XXX-XX	至少一格 X
+743	getvar weblink.ip.conn2.test.retry_interval	syntax	1645/12 ---XXXX	1668/25 -----XXXXX	1693/5 X-X-XXX-XX	至少一格 X
+744	getvar weblink.ip.conn2.test.test_on	syntax	1645/13 ---XXXX	1668/26 -----XXXXX	1693/6 X-X-XXX-XX	至少一格 X
+745	getvar weblink.logging.entries	syntax	1645/15 ---XXXX	1668/28 -----XXXXX	1693/8 X-X-XXX-XX	至少一格 X
+746	getvar weblink.logging.max_entries	review	1645/16 ---XXXX	1668/29 -----XXXXX	1693/9 X-X-XXX-XX	至少一格 X
+747	getvar weblink.printer_reset_required	syntax	1645/17 ---XXXX	1668/30 -----XXXXX	1693/10 X-X-XXX-XX	至少一格 X
+748	getvar weblink.zebra_connector.authentication.entries	syntax	1645/20 ---XXXX	1668/33 -----XXXXX	1693/13 X-X-XXX-XX	至少一格 X
+749	getvar weblink.zebra_connector.enable	syntax	1645/22 ---XXXX	1669/1 -----XXXXX	1693/15 X-X-XXX-XX	至少一格 X
+750	getvar weblink.zebra_connector.proxy	syntax	1645/23 ---XXXX	1669/2 -----XXXXX	1693/16 X-X-XXX-XX	至少一格 X
+751	getvar weblink.zebra_connector.version	syntax	1645/24 ---XXXX	1669/3 -----XXXXX	1693/17 X-X-XXX-XX	至少一格 X
+752	getvar wep.key_format	syntax	无	无	无	无同名行
+753	getvar wlan	supplement	无	无	无	无同名行
+754	getvar wlan.11ac.80mhz_enable	syntax	1645/25 ------X	1669/4 -----XX-XX	无	至少一格 X
+755	getvar wlan.11d.enable	syntax	1645/26 ---XXXX	1669/5 -----XXXXX	1693/19 X-X-XXX-XX	至少一格 X
+756	getvar wlan.11n.20mhz_only	syntax	1645/27 ---XXXX	1669/6 -----XXXXX	1693/20 X-X-XXX-XX	至少一格 X
+757	getvar wlan.11n.aggregation	syntax	无	无	无	无同名行
+758	getvar wlan.11n.greenfield	syntax	1645/28 ---XXXX	1669/7 -----XXXXX	1693/21 X-X-XXX-XX	至少一格 X
+759	getvar wlan.11n.rifs	syntax	1645/29 ---XXXX	1669/8 -----XXXXX	1693/22 X-X-XXX-XX	至少一格 X
+760	getvar wlan.11n.short_gi_20mhz	syntax	1645/30 ---XXXX	1669/9 -----XXXXX	1693/23 X-X-XXX-XX	至少一格 X
+761	getvar wlan.11n.short_gi_40mhz	syntax	1645/31 ---XXXX	1669/10 -----XXXXX	1693/24 X-X-XXX-XX	至少一格 X
+762	getvar wlan.8021x.authentication	syntax	1645/32 XXXXXXX	1669/11 XXXXXXXXXX	1693/25 XXX-XXX-XX	至少一格 X
+763	getvar wlan.8021x.eap.password	syntax	1646/1 ---XXXX	1669/12 -----XXXXX	1693/26 X-X-XXX-XX	至少一格 X
+764	getvar wlan.8021x.eap.privkey_password	syntax	1646/2 ---XXXX	1669/13 -----XXXXX	1693/27 X-X-XXX-XX	至少一格 X
+765	getvar wlan.8021x.eap.username	syntax	1646/3 XXXXXXX	1669/14 XXXXXXXXXX	1693/28 XXX-XXX-XX	至少一格 X
+766	getvar wlan.8021x.enable	syntax	1646/4 XXXXXXX	1669/15 XXXXXXXXXX	1693/29 XXX-XXX-XX	至少一格 X
+767	getvar wlan.8021x.peap.anonymous_identity	syntax	1646/5 ---XX-X	1669/16 -----X-X-X	无	至少一格 X
+768	getvar wlan.8021x.peap.peap_password	review	1646/6 ---XXXX	1669/17 -----XXXXX	1693/31 X-X-XXX-XX	至少一格 X
+769	getvar wlan.8021x.peap.peap_username	review	1646/7 XXXXXXX	1669/18 XXXXXXXXXX	1693/32 XXX-XXX-XX	至少一格 X
+770	getvar wlan.8021x.peap.privkey_password	syntax	1646/8 ---XXXX	1669/19 -----XXXXX	1694/1 X-X-XXX-XX	至少一格 X
+771	getvar wlan.8021x.ttls_anonymous_identity	syntax	无	无	无	无同名行
+772	getvar wlan.8021x.validate_peap_server_certificate	syntax	无	无	无	无同名行
+773	getvar wlan.active_channels	syntax	1646/10 ---XXXX	1669/20 -----XXXXX	1694/2 X-X-XXX-XX	至少一格 X
+774	getvar wlan.adhoc_last_channel	syntax	1646/11 -------	1669/21 ----------	1694/3 ----------	同名全空
+775	getvar wlan.adhocautomode	syntax	1646/12 XXXXXXX	1669/22 XXXXXXXXXX	1694/4 XXX-XXX-XX	至少一格 X
+776	getvar wlan.adhocchannel	syntax	1646/13 XXXXXXX	1669/23 XXXXXXXXXX	1694/5 XXX-XXX-XX	至少一格 X
+777	getvar wlan.allowed_band	syntax	1646/14 ---XXXX	1669/24 -----XXXXX	1694/6 X-X-XXX-XX	至少一格 X
+778	getvar wlan.associated	syntax	1646/15 XXXXXXX	1669/25 XXXXXXXXXX	1694/7 XXX-XXX-XX	至少一格 X
+779	getvar wlan.auth_type	syntax	1646/16 XXXXXXX	1669/26 XXXXXXXXXX	1694/8 XXX-XX--XX	至少一格 X
+780	getvar wlan.authenticated	syntax	1646/17 ---XXXX	1669/27 -----XXXXX	1694/9 X-X-XXX-XX	至少一格 X
+781	getvar wlan.authentication_error	syntax	1646/18 ---XXXX	1669/28 -----XXXXX	1694/10 X-X-XXX-XX	至少一格 X
+782	getvar wlan.available	syntax	1646/19 ---XXXX	1669/29 -----XXXXX	1694/11 X-X-XXX-XX	至少一格 X
+783	getvar wlan.band_preference	review	1646/20 ---XXXX	1669/30 -----XXXXX	1694/12 --X-XXX---	至少一格 X
+784	getvar wlan.bssid	syntax	1646/21 XXXXXXX	1669/31 XXXXXXXXXX	1694/13 XXX-XXX-XX	至少一格 X
+785	getvar wlan.channel	syntax	1646/22 XXXXXXX	1669/32 XXXXXXXXXX	1694/14 XXX-XXX-XX	至少一格 X
+786	getvar wlan.channel_mask	syntax	1646/23 ---XXXX	1669/33 -----XXXXX	1694/15 X-X-XXX-XX	至少一格 X
+787	getvar wlan.country_code	syntax	1646/24 ---XXXX	1669/34 -----XXXXX	1694/16 X-X-XXX-XX	至少一格 X
+788	getvar wlan.current_tx_rate	syntax	1646/25 XXXXXXX	1670/1 XXXXXXXXXX	1694/17 XXX-XXX-XX	至少一格 X
+789	getvar wlan.enable	syntax	1646/26 ---XXXX	1670/2 -----XXXXX	1694/18 X-X-XXX-XX	至少一格 X
+790	getvar wlan.encryption_index	syntax	1646/27 XXX----	1670/3 XXXXX-X---	1694/19 -X------XX	至少一格 X
+791	getvar wlan.encryption_key1	syntax	1646/28 -------	1670/4 ------X---	1694/20 --------XX	至少一格 X
+792	getvar wlan.encryption_key2	syntax	1646/29 -------	1670/5 ------X---	1694/21 --------XX	至少一格 X
+793	getvar wlan.encryption_key3	syntax	1646/30 -------	1670/6 ------X---	1694/22 --------XX	至少一格 X
+794	getvar wlan.encryption_key4	syntax	1646/31 -------	1670/7 ------X---	1694/23 --------XX	至少一格 X
+795	getvar wlan.encryption_mode	syntax	1646/32 XXX----	1670/8 XXXXX-X---	1694/24 -X------XX	至少一格 X
+796	getvar wlan.essid	syntax	1647/1 XXXXXXX	1670/9 XXXXXXXXXX	1694/25 XXX-XXX-XX	至少一格 X
+797	getvar wlan.firmware_version	syntax	1647/2 XXXXXXX	1670/10 XXXXXXXXXX	1694/26 XXX-XXX-XX	至少一格 X
+798	getvar wlan.ip.addr	syntax	1647/3 XXXXXXX	1670/11 XXXXXXXXXX	1694/27 XXX-XXX-XX	至少一格 X
+799	getvar wlan.ip.arp_interval	syntax	1647/4 XXXXXXX	1670/12 XXXXXXXXXX	1694/28 XXX-XXX-XX	至少一格 X
+800	getvar wlan.ip.default_addr_enable	syntax	1647/5 XXXXXXX	1670/13 XXXXXXXXXX	1694/29 XXX-XXX-XX	至少一格 X
+801	getvar wlan.ip.dhcp.arp_verify	syntax	1647/6 ---XXXX	1670/14 -----XXXXX	1694/30 X-X-XXX-XX	至少一格 X
+802	getvar wlan.ip.dhcp.cache_ip	syntax	1647/7 XXXXXXX	1670/15 XXXXXXXXXX	1694/31 XXX-XXX-XX	至少一格 X
+803	getvar wlan.ip.dhcp.cid_all	syntax	1647/8 ---XXXX	1670/16 -----XXXXX	1694/32 X-X-XXX-XX	至少一格 X
+804	getvar wlan.ip.dhcp.cid_enable	syntax	1647/9 XXXXXXX	1670/17 XXXXXXXXXX	1695/1 XXX-XXX-XX	至少一格 X
+805	getvar wlan.ip.dhcp.cid_prefix	syntax	1647/10 ---XXXX	1670/18 -----XXXXX	1695/2 X-X-XXX-XX	至少一格 X
+806	getvar wlan.ip.dhcp.cid_suffix	syntax	1647/11 ---XXXX	1670/19 -----XXXXX	1695/3 X-X-XXX-XX	至少一格 X
+807	getvar wlan.ip.dhcp.cid_type	syntax	1647/12 XXXXXXX	1670/20 XXXXXXXXXX	1695/4 XXX-XXX-XX	至少一格 X
+808	getvar wlan.ip.dhcp.lease.last_attempt	syntax	1647/13 XXXXXXX	1670/21 XXXXXXXXXX	1695/5 XXX-XXX-XX	至少一格 X
+809	getvar wlan.ip.dhcp.lease.length	syntax	1647/14 XXXXXXX	1670/22 XXXXXXXXXX	1695/6 XXX-XXX-XX	至少一格 X
+810	getvar wlan.ip.dhcp.lease.server	syntax	1647/15 XXXXXXX	1670/23 XXXXXXXXXX	1695/7 XXX-XXX-XX	至少一格 X
+811	getvar wlan.ip.dhcp.lease.time_left	syntax	1647/16 XXXXXXX	1670/24 XXXXXXXXXX	1695/8 XXX-XXX-XX	至少一格 X
+812	getvar wlan.ip.dhcp.option12	syntax	1647/17 XXXXXXX	1670/25 XXXXXXXXXX	1695/9 XXX-XXX-XX	至少一格 X
+813	getvar wlan.ip.dhcp.option12_format	syntax	1647/18 XXXXXXX	1670/26 XXXXXXXXXX	1695/10 XXX-XXX-XX	至少一格 X
+814	getvar wlan.ip.dhcp.option12_value	syntax	1647/19 ---XXXX	1670/27 -----XXXXX	1695/11 X-X-XXX-XX	至少一格 X
+815	getvar wlan.ip.dhcp.request_timeout	syntax	1647/20 XXXXXXX	1670/28 XXXXXXXXXX	1695/12 XXX-XXX-XX	至少一格 X
+816	getvar wlan.ip.dhcp.requests_per_session	syntax	1647/21 XXXXXXX	1670/29 XXXXXXXXXX	1695/13 XXX-XXX-XX	至少一格 X
+817	getvar wlan.ip.dhcp.session_interval	syntax	1647/22 XXXXXXX	1670/30 XXXXXXXXXX	1695/14 XXX-XXX-XX	至少一格 X
+818	getvar wlan.ip.dns.domain	syntax	1647/23 ---XXXX	1670/31 -----XXXXX	1695/15 X-X-XXX-XX	至少一格 X
+819	getvar wlan.ip.dns.domain_user_value	syntax	无	无	无	无同名行
+820	getvar wlan.ip.dns.servers	syntax	1647/24 ---XXXX	1670/32 -----XXXXX	1695/16 X-X-XXX-XX	至少一格 X
+821	getvar wlan.ip.dns.servers_user_value	syntax	无	无	无	无同名行
+822	getvar wlan.ip.gateway	syntax	1647/25 XXXXXXX	1670/33 XXXXXXXXXX	1695/17 XXX-XXX-XX	至少一格 X
+823	getvar wlan.ip.netmask	syntax	1647/26 XXXXXXX	1670/34 XXXXXXXXXX	1695/18 XXX-XXX-XX	至少一格 X
+824	getvar wlan.ip.port	syntax	1647/27 XXXXXXX	1671/1 XXXXXXXXXX	1695/19 XXX-XXX-XX	至少一格 X
+825	getvar wlan.ip.port_alternate	syntax	1647/28 ---XXXX	1671/2 -----XXXXX	1695/20 X-X-XXX-XX	至少一格 X
+826	getvar wlan.ip.port_json_config	syntax	1647/29 ---XXXX	1671/3 -----XXXXX	1695/21 X-X-XXX-XX	至少一格 X
+827	getvar wlan.ip.protocol	syntax	1647/30 XXXXXXX	1671/4 XXXXXXXXXX	1695/22 XXX-XXX-XX	至少一格 X
+828	getvar wlan.ip.timeout.enable	syntax	1647/31 XXXXXXX	1671/5 XXXXXXXXXX	1695/23 XXX-XXX-XX	至少一格 X
+829	getvar wlan.ip.timeout.value	syntax	1647/32 XXXXXXX	1671/6 XXXXXXXXXX	1695/24 XXX-XXX-XX	至少一格 X
+830	getvar wlan.ip.wins.addr	syntax	1648/1 XXXXXXX	1671/7 XXXXXXXXXX	1695/25 XXX-XXX-XX	至少一格 X
+831	getvar wlan.ip.wins.permanent_source	syntax	1648/2 XXXXXXX	1671/8 XXXXXXXXXX	1695/26 XXX-XXX-XX	至少一格 X
+832	getvar wlan.ipv6.address_type	syntax	无	无	无	无同名行
+833	getvar wlan.ipv6.addresses	syntax	无	无	无	无同名行
+834	getvar wlan.ipv6.dhcp.lease.last_attempt	syntax	无	无	无	无同名行
+835	getvar wlan.ipv6.dhcp.lease.length	syntax	无	无	无	无同名行
+836	getvar wlan.ipv6.dhcp.lease.time_left	syntax	无	无	无	无同名行
+837	getvar wlan.ipv6.dhcp.option39_enable	syntax	无	无	无	无同名行
+838	getvar wlan.ipv6.dhcp.option39_format	syntax	无	无	无	无同名行
+839	getvar wlan.ipv6.dhcp.option39_fqdn	syntax	无	无	无	无同名行
+840	getvar wlan.ipv6.dhcp.option39_value	syntax	无	无	无	无同名行
+841	getvar wlan.ipv6.gateways	syntax	无	无	无	无同名行
+842	getvar wlan.ipv6.static.addresses	syntax	无	无	无	无同名行
+843	getvar wlan.ipv6.static.gateways	syntax	无	无	无	无同名行
+844	getvar wlan.keep_alive.enable	syntax	1648/3 XXXXXXX	1671/9 XXXXXXXXXX	1695/27 XXX-XXX-XX	至少一格 X
+845	getvar wlan.keep_alive.timeout	syntax	1648/4 XXXXXXX	1671/10 XXXXXXXXXX	1695/28 XXX-XXX-XX	至少一格 X
+846	getvar wlan.kerberos.kdc	syntax	1648/5 XXX----	1671/11 XXXXX-----	1695/29 -X--------	至少一格 X
+847	getvar wlan.kerberos.mode	syntax	1648/6 XXX----	1671/12 XXXXX-----	1695/30 -X--------	至少一格 X
+848	getvar wlan.kerberos.password	syntax	1648/7 XXX----	1671/13 XXX-X-----	1695/31 ----------	至少一格 X
+849	getvar wlan.kerberos.realm	syntax	1648/8 XXX----	1671/14 XXXXX-----	1695/32 -X--------	至少一格 X
+850	getvar wlan.kerberos.username	syntax	1648/9 XXX----	1671/15 XXXXX-----	1696/1 -X--------	至少一格 X
+851	getvar wlan.leap_mode	syntax	1648/10 XXXXXXX	1671/16 XXXXXXXXXX	1696/2 XXX-XXX-XX	至少一格 X
+852	getvar wlan.leap_password	syntax	1648/11 ---XXXX	1671/17 -----XXXXX	1696/3 X-X-XXX-XX	至少一格 X
+853	getvar wlan.leap_username	syntax	1648/12 XXXXXXX	1671/18 XXXXXXXXXX	1696/4 XXX-XXX-XX	至少一格 X
+854	getvar wlan.mac_addr	syntax	1648/13 XXXXXXX	1671/19 XXXXXXXXXX	1696/5 XXX-XXX-XX	至少一格 X
+855	getvar wlan.mac_raw	syntax	1648/14 XXXXXXX	1671/20 XXXXXXXXXX	1696/6 XXX-XXX-XX	至少一格 X
+856	getvar wlan.operating_mode	syntax	1648/15 XXXXXXX	1671/21 XXXXXXXXXX	1696/7 XXX-XXX-XX	至少一格 X
+857	getvar wlan.password	syntax	1648/16 ---XXXX	1671/22 -----XXXXX	1696/8 X-X-XXX-XX	至少一格 X
+858	getvar wlan.permitted_channels	syntax	1648/17 ---XXXX	1671/23 -----XXXXX	1696/9 X-X-XXX-XX	至少一格 X
+859	getvar wlan.pmf	syntax	1648/18 ---XXXX	1671/24 -----XXXXX	无	至少一格 X
+860	getvar wlan.poor_signal_threshold	syntax	1648/19 ---XXXX	1671/25 -----XXXXX	无	至少一格 X
+861	getvar wlan.preamble	syntax	1648/20 XXXXXXX	1671/26 XXXXXXXXXX	1696/13 XXX-XXX-XX	至少一格 X
+862	getvar wlan.private_key_password	syntax	1648/21 ---XXXX	1671/27 -----XXXXX	1696/14 X-X-XXX-XX	至少一格 X
+863	getvar wlan.region_code	conflict	1648/22 ---XXXX	1671/28 -----XXXXX	1696/15 X-X-XXX-XX	至少一格 X
+864	getvar wlan.roam.interchannel_delay	syntax	1648/23 ---XXXX	1671/29 -----XXXXX	1696/16 X-X-XXX-XX	至少一格 X
+865	getvar wlan.roam.interval	syntax	1648/24 XXXXXXX	1671/30 XXXXXXXXXX	1696/17 XXX-XXX-XX	至少一格 X
+866	getvar wlan.roam.max_chan_scan_time	syntax	1648/25 ---XXXX	1671/31 -----XXXXX	1696/18 X-X-XXX-XX	至少一格 X
+867	getvar wlan.roam.max_fail	syntax	1648/26 ---XXXX	1671/32 -----XXXXX	1696/19 X-X-XXX-XX	至少一格 X
+868	getvar wlan.roam.monitor	syntax	1648/27 ---XXXX	1671/33 -----XXXXX	1696/20 X-X-XXX-XX	至少一格 X
+869	getvar wlan.roam.neighbor_assist	syntax	无	无	无	无同名行
+870	getvar wlan.roam.rssi	syntax	1648/28 ---XXXX	1671/34 -----XXXXX	1696/21 X-X-XXX-XX	至少一格 X
+871	getvar wlan.roam.signal	syntax	1648/29 XXXXXXX	1672/1 XXXXXXXXXX	1696/22 XXX-XXX-XX	至少一格 X
+872	getvar wlan.rts_cts_enabled	syntax	1648/30 ---XX--	1672/2 -----XXXXX	1696/23 X-X-XXX-XX	至少一格 X
+873	getvar wlan.security	syntax	1649/1 ---XXXX	1672/4 -----XXXXX	1696/25 X-X-XXX-XX	至少一格 X
+874	getvar wlan.signal_noise	syntax	1649/2 XXX----	1672/5 XXXX------	1696/26 -X--------	至少一格 X
+875	getvar wlan.signal_quality	syntax	1649/3 XXX----	1672/6 XXXX------	1696/27 -X--------	至少一格 X
+876	getvar wlan.signal_strength	syntax	1649/4 XXXXXXX	1672/7 XXXXXXXXXX	1696/28 XXX-XXX-XX	至少一格 X
+877	getvar wlan.station_name	syntax	1649/5 XXXXXXX	1672/8 XXXXXXXXXX	1696/29 XXX-XXX-XX	至少一格 X
+878	getvar wlan.tx_power	syntax	1649/6 XXX----	1672/9 XXXXX-----	1696/30 -X--------	至少一格 X
+879	getvar wlan.tx_rate	syntax	1649/7 XXX----	1672/10 XXXXX-----	1696/31 -X--------	至少一格 X
+880	getvar wlan.user_channel_list	syntax	1649/8 ---XXXX	1672/11 -----XXXXX	1696/32 X-X-XXX-XX	至少一格 X
+881	getvar wlan.username	syntax	1649/9 XXXXXXX	1672/12 XXXXXXXXXX	1697/1 XXX-XXX-XX	至少一格 X
+882	getvar wlan.wep.auth_type	syntax	1649/10 XXX----	1672/13 XXXXX-X---	无	至少一格 X
+883	getvar wlan.wep.index	syntax	1649/11 XXX----	1672/14 XXXXX-X---	无	至少一格 X
+884	getvar wlan.wep.key1	syntax	1649/13 -------	1672/16 ------X---	无	至少一格 X
+885	getvar wlan.wep.key2	syntax	1649/14 -------	1672/17 ------X---	无	至少一格 X
+886	getvar wlan.wep.key3	syntax	1649/15 -------	1672/18 ------X---	无	至少一格 X
+887	getvar wlan.wep.key4	syntax	1649/16 -------	1672/19 ------X---	无	至少一格 X
+888	getvar wlan.wep.key_format	supplement	1649/12 XXX----	1672/15 XXXXX-X---	无	至少一格 X
+889	getvar wlan.wpa.groupkey_ciphersuite	syntax	1649/17 ---XXXX	1672/20 -----XXXXX	1697/9 X-X-XXX-XX	至少一格 X
+890	getvar wlan.wpa.pairwise_ciphersuite	syntax	1649/18 ---XXXX	1672/21 -----XXXXX	1697/10 X-X-XXX-XX	至少一格 X
+891	getvar wlan.wpa.psk	syntax	1649/19 ---XXXX	1672/22 -----XXXXX	1697/11 X-X-XXX-XX	至少一格 X
+892	getvar wlan.wpa.timecheck	syntax	1649/20 ---XXXX	1672/23 -----XXXXX	无	至少一格 X
+893	getvar wlan.wpa.wpa_version	syntax	1649/21 ---XXXX	1672/24 -----XXXXX	1697/13 X-X-XXX-XX	至少一格 X
+894	getvar zbi.control.line_number	syntax	1649/26 ---XXXX	1672/29 -----XXXXX	1697/18 X-X-XXX-XX	至少一格 X
+895	getvar zbi.control.variable_name	syntax	1649/31 ---XXXX	1672/34 -----XXXXX	1697/23 X-X-XXX-XX	至少一格 X
+896	getvar zbi.control.variable_value	syntax	1649/32 ---XXXX	1673/1 -----XXXXX	1697/24 X-X-XXX-XX	至少一格 X
+897	getvar zbi.enable	syntax	1650/1 ---XXXX	1673/2 -----XXXXX	无	至少一格 X
+898	getvar zbi.key	syntax	1650/2 XXXXXXX	1673/3 XXXXXXXXXX	1697/26 XXX-XXX-XX	至少一格 X
+899	getvar zbi.last_error	syntax	1650/3 ---XXXX	1673/4 -----XXXXX	1697/27 X-X-XXX-XX	至少一格 X
+900	getvar zbi.program_list	syntax	1650/4 ---XXXX	1673/5 -----XXXXX	1697/28 X-X-XXX-XX	至少一格 X
+901	getvar zbi.revision	syntax	1650/6 XXXXXXX	1673/7 XXXXXXXXXX	1697/30 XXX-XXX-XX	至少一格 X
+902	getvar zbi.running_program_name	syntax	1650/7 ---XXXX	1673/8 -----XXXXX	1697/31 X-X-XXX-XX	至少一格 X
+903	getvar zbi.start_info.file_name	syntax	1650/9 ---XXXX	1673/10 -----XXXXX	1698/1 X-X-XXX-XX	至少一格 X
+904	getvar zbi.start_info.memory_alloc	syntax	1650/10 ---XXXX	1673/11 -----XXXXX	1698/2 X-X-XXX-XX	至少一格 X
+905	getvar zbi.state	syntax	1650/11 XXXXXXX	1673/12 XXXXXXXXXX	1698/3 XXX-XXX-XX	至少一格 X
+906	getvar zpl.caret	syntax	无	无	无	无同名行
+907	getvar zpl.control_character	syntax	无	无	无	无同名行
+908	getvar zpl.delimiter	syntax	无	无	无	无同名行
+909	getvar zpl.format_prefix	syntax	1650/14 ---XXXX	1673/15 -----XXXXX	1698/6 X-X-XXX-XX	至少一格 X
+910	getvar zpl.label_length	syntax	1650/15 XX-XXXX	1673/16 XXX-XXXXXX	1698/7 XXX-XXX-XX	至少一格 X
+911	getvar zpl.label_length_always	syntax	无	无	无	无同名行
+912	getvar zpl.label_orientation	syntax	1650/16 -------	1673/17 ------X-X-	1698/8 ----XXX---	至少一格 X
+913	getvar zpl.left_position	syntax	1650/17 ---XXXX	1673/18 -----XXXXX	1698/9 X-X-XXX-XX	至少一格 X
+914	getvar zpl.system_error	syntax	1650/19 ---XXXX	1673/20 -----XXXXX	1698/11 X-X-XXX-XX	至少一格 X
+915	getvar zpl.system_status	syntax	1650/20 ---XXXX	1673/21 -----XXXXX	1698/12 X-X-XXX-XX	至少一格 X
+916	getvar zpl.zpl_mode	syntax	1650/21 ---XXXX	1673/22 -----XXXXX	1698/13 X-X-XXX-XX	至少一格 X
+917	setvar alerts.add	syntax	1626/1 ---XXXX	1650/23 -----XXXXX	1674/1 X-X-XXX-X-	至少一格 X
+918	setvar alerts.configured	syntax	1626/3 ---XXXX	1651/1 -----XXXXX	1674/3 X-X-XXX-XX	至少一格 X
+919	setvar alerts.http.authentication.add	syntax	1626/5 ---XXXX	1651/3 -----XXXXX	1674/5 X-X-XXX-XX	至少一格 X
+920	setvar alerts.http.authentication.remove	syntax	1626/7 ---XXXX	1651/5 -----XXXXX	1674/7 X-X-XXX-XX	至少一格 X
+921	setvar alerts.http.logging.clear	syntax	1626/8 ---XXXX	1651/6 -----XXXXX	1674/8 X-X-XXX-XX	至少一格 X
+922	setvar alerts.http.logging.max_entries	review	1626/10 ---XXXX	1651/8 -----XXXXX	1674/10 X-X-XXX-XX	至少一格 X
+923	setvar alerts.http.proxy	syntax	1626/11 ---XXXX	1651/9 -----XXXXX	1674/11 X-X-XXX-XX	至少一格 X
+924	setvar alerts.send_current_status_alerts	syntax	无	无	无	无同名行
+925	setvar alerts.tracked_settings.clear_log	syntax	1626/12 ---XXXX	1651/10 -----XXXXX	1674/12 X-X-XXX-XX	至少一格 X
+926	setvar alerts.tracked_settings.log_tracked	syntax	1626/13 ---XXXX	1651/11 -----XXXXX	1674/13 X-X-XXX-XX	至少一格 X
+927	setvar alerts.tracked_settings.max_log_entries	syntax	1626/14 ---XXXX	1651/12 -----XXXXX	1674/14 X-X-XXX-XX	至少一格 X
+928	setvar alerts.tracked_settings.zbi_notified	review	1626/15 ---XXXX	1651/13 -----XXXXX	1674/15 X-X-XXX-XX	至少一格 X
+929	setvar alerts.tracked_sgds.max_log_entries	review	无	无	无	无同名行
+930	setvar apl.enable	syntax	1626/16 ---XXXX	1651/14 -----XXXXX	1674/16 X-X-XXX-XX	至少一格 X
+931	setvar apl.settings	syntax	无	无	无	无同名行
+932	setvar bluetooth.afh_map	syntax	无	无	无	无同名行
+933	setvar bluetooth.afh_mode	syntax	无	无	无	无同名行
+934	setvar bluetooth.authentication	syntax	1627/6 -------	1651/22 ---X------	1674/24 ----------	至少一格 X
+935	setvar bluetooth.bluetooth_pin	syntax	1627/7 ----XXX	1651/23 -----XXXXX	1674/25 X-XXXXXXXX	至少一格 X
+936	setvar bluetooth.discoverable	syntax	1627/9 ---XXXX	1651/25 ---X-XXXXX	1674/27 X-XXXXXXXX	至少一格 X
+937	setvar bluetooth.enable	syntax	1627/10 ----XXX	1651/26 ---X-XXXXX	1674/28 X-XXXXXXXX	至少一格 X
+938	setvar bluetooth.enable_reconnect	syntax	1627/11 ----XXX	1651/27 -----XXXXX	1674/29 X-XXXXXXXX	至少一格 X
+939	setvar bluetooth.friendly_name	syntax	1627/12 ---XXXX	1651/28 ---X-XXXXX	1674/30 X-XXXXXXXX	至少一格 X
+940	setvar bluetooth.json_config_channel_enable	syntax	1627/13 ----XXX	1651/29 -----XXXXX	1675/1 X-X-XXX-XX	至少一格 X
+941	setvar bluetooth.le.controller_mode	syntax	1627/14 -----XX	1651/30 -----XX-XX	1675/2 -----XX-XX	至少一格 X
+942	setvar bluetooth.le.minimum_security	syntax	1627/15 -----XX	1651/31 -----XX-XX	1675/3 -----X----	至少一格 X
+943	setvar bluetooth.le.power_class	syntax	1627/16 -----XX	1651/32 ----------	无	至少一格 X
+944	setvar bluetooth.minimum_security_mode	syntax	1627/18 ----XXX	1651/34 -----XXXXX	1675/6 X-XXXXXXXX	至少一格 X
+945	setvar bluetooth.page_scan_window	syntax	1627/19 ----XXX	1652/1 -----XXXXX	1675/7 X-XXXXXXXX	至少一格 X
+946	setvar bluetooth.power_class	syntax	无	无	无	无同名行
+947	setvar capture.channel1.delimiter	syntax	1627/26 ---XXXX	1652/8 -----XXXXX	1675/14 X-X-XXX-XX	至少一格 X
+948	setvar capture.channel1.max_length	syntax	1627/27 ---XXXX	1652/9 -----XXXXX	1675/15 X-X-XXX-XX	至少一格 X
+949	setvar capture.channel1.port	syntax	1627/28 ---XXXX	1652/10 -----XXXXX	1675/16 X-X-XXX-XX	至少一格 X
+950	setvar comm.baud	syntax	1627/29 XXXXXXX	1652/11 XXXXXXXXXX	1675/17 -XX---X--X	至少一格 X
+951	setvar comm.halt	syntax	1627/30 -------	1652/12 ----------	1675/18 --X---X--X	至少一格 X
+952	setvar comm.mode	syntax	无	无	无	无同名行
+953	setvar comm.parity	syntax	1627/31 XXXXXXX	1652/13 XXXXXXXXXX	1675/19 -XX---X--X	至少一格 X
+954	setvar comm.pnp_option	syntax	无	无	无	无同名行
+955	setvar comm.stop_bits	syntax	1627/32 XX-XXXX	1652/14 XXX-XXXXXX	1675/20 -XX---X--X	至少一格 X
+956	setvar comm.type	syntax	1628/1 -------	1652/15 -----XXXXX	1675/21 ----------	至少一格 X
+957	setvar cradle.comm.baud	syntax	1628/2 -------	1652/16 ----------	1675/22 -----X----	至少一格 X
+958	setvar cradle.comm.handshake	syntax	1628/3 -------	1652/17 ----------	1675/23 -----X----	至少一格 X
+959	setvar cutter.clean_cutter	syntax	1628/4 XXXXXXX	1652/18 XXXXXXXXXX	1675/24 -X--------	至少一格 X
+960	setvar cutter.clean_reminder_enable	syntax	无	无	无	无同名行
+961	setvar cutter.clean_reminder_threshold	syntax	无	无	无	无同名行
+962	setvar device.allow_firmware_downloads	syntax	1628/5 ---XXXX	1652/19 -----XXXXX	1675/25 X-XXXXXX--	至少一格 X
+963	setvar device.allow_non_display_numeric_comparison	syntax	无	无	无	无同名行
+964	setvar device.applicator.data_ready	syntax	1628/6 ------X	1652/20 ----------	1675/26 ----------	至少一格 X
+965	setvar device.applicator.data_ready_activation	syntax	1628/7 ------X	1652/21 ----------	1675/27 ----------	至少一格 X
+966	setvar device.applicator.end_print	syntax	1628/8 ------X	1652/22 ----------	1675/28 ----------	至少一格 X
+967	setvar device.applicator.error_on_pause	review	1628/9 ------X	1652/23 ----------	1675/29 ----------	至少一格 X
+968	setvar device.applicator.feed	syntax	1628/10 ------X	1652/24 ----------	1675/30 ----------	至少一格 X
+969	setvar device.applicator.media_out	syntax	1628/11 -----XX	1652/25 ----------	1675/31 ----------	至少一格 X
+970	setvar device.applicator.pause	syntax	1628/12 -----XX	1652/26 ----------	1675/32 ----------	至少一格 X
+971	setvar device.applicator.reprint	syntax	1628/13 -----XX	1652/27 ----------	1676/1 ----------	至少一格 X
+972	setvar device.applicator.rfid_void	syntax	1628/14 -----XX	1652/28 ----------	1676/2 ----------	至少一格 X
+973	setvar device.applicator.ribbon_low	syntax	1628/15 -----XX	1652/29 ----------	1676/3 ----------	至少一格 X
+974	setvar device.applicator.ribbon_out	syntax	1628/16 -----XX	1652/30 ----------	1676/4 ----------	至少一格 X
+975	setvar device.applicator.service_required	syntax	1628/17 -----XX	1652/31 ----------	1676/5 ----------	至少一格 X
+976	setvar device.applicator.start_print	syntax	1628/18 ------X	1652/32 ----------	1676/6 ----------	至少一格 X
+977	setvar device.applicator.start_print_mode	syntax	1628/19 ------X	1652/33 ----------	1676/7 ----------	至少一格 X
+978	setvar device.applicator.voltage	syntax	1628/20 ------X	1652/34 ----------	1676/9 ----------	至少一格 X
+979	setvar device.command_override.active	syntax	1628/22 ---XXXX	1653/2 -----XXXXX	1676/11 X-X-XXX-XX	至少一格 X
+980	setvar device.command_override.add	syntax	1628/23 ---XXXX	1653/3 -----XXXXX	1676/12 X-X-XXX-XX	至少一格 X
+981	setvar device.command_override.clear	syntax	1628/24 ---XXXX	1653/4 -----XXXXX	1676/13 X-X-XXX-XX	至少一格 X
+982	setvar device.company_contact	syntax	1628/26 ---XXXX	1653/6 -----XXXXX	1676/15 X-X-XXX-XX	至少一格 X
+983	setvar device.cpcl_synchronous_mode	syntax	1628/28 ---XXXX	1653/8 -----XXXXX	1676/17 X-X-XXX-XX	至少一格 X
+984	setvar device.diagnostic_print	supplement	无	无	无	无同名行
+985	setvar device.download_connection_timeout	syntax	1628/30 XXXXXXX	1653/10 XXXXXXXXXX	1676/19 XXX-XXX-XX	至少一格 X
+986	setvar device.download_interactive_mode	syntax	1628/31 -------	1653/11 -----X----	1676/20 ----------	至少一格 X
+987	setvar device.epl_legacy_mode	syntax	1628/32 ---XXXX	1653/12 -----XXXXX	无	至少一格 X
+988	setvar device.friendly_name	syntax	1629/8 XXXXXXX	1653/20 XXXXXXXXXX	1676/29 XXXXXXXXXX	至少一格 X
+989	setvar device.frontpanel.feedenabled	syntax	无	无	无	无同名行
+990	setvar device.frontpanel.key_press	syntax	1629/9 ---XXXX	1653/21 -----XXXXX	1676/30 --X--XX--X	至少一格 X
+991	setvar device.frontpanel.line1	syntax	1629/10 XXXXXXX	1653/22 XX-X-XXXXX	1676/31 -XX---X--X	至少一格 X
+992	setvar device.frontpanel.line2	syntax	1629/11 XXXXXXX	1653/23 XX-X-XXXXX	1676/32 -XX---X--X	至少一格 X
+993	setvar device.idle_display_format	syntax	1629/16 ---XXXX	1653/27 -----XXXXX	1677/4 --X--XX--X	至少一格 X
+994	setvar device.internal_wired_setting_location	syntax	1629/18 ---XXXX	1653/29 -----XXXXX	1677/6 --X---X--X	至少一格 X
+995	setvar device.languages	syntax	1629/21 XXXXXXX	1653/32 XXXXXXXXXX	1677/9 XXXXXXXXXX	至少一格 X
+996	setvar device.light.cover_open_brightness	syntax	1629/22 ----XXX	1653/33 ----------	1677/10 ----------	至少一格 X
+997	setvar device.light.head_open_brightness	syntax	1629/23 ----X--	1653/34 ----------	1677/11 ----------	至少一格 X
+998	setvar device.light.media_path_brightness	syntax	1629/24 -----XX	1654/1 ----------	1677/12 ----------	至少一格 X
+999	setvar device.light.ribbon_path_brightness	syntax	1629/25 -----XX	1654/2 ----------	1677/13 ----------	至少一格 X
+1000	setvar device.location	syntax	无	无	无	无同名行
+1001	setvar device.orientation	syntax	无	无	无	无同名行
+1002	setvar device.pause	syntax	1629/27 ---XXXX	1654/5 -----XXXXX	1677/16 X-X-XXX-XX	至少一格 X
+1003	setvar device.pnp_option	syntax	1629/29 XXXXXXX	1654/7 XXXXXXXXXX	1677/18 XXX-XXX-XX	至少一格 X
+1004	setvar device.position.accuracy	syntax	1629/30 ---XXXX	1654/8 -----XXXXX	1677/19 X-X-XXX-XX	至少一格 X
+1005	setvar device.position.altitude	syntax	1629/31 ---XXXX	1654/9 -----XXXXX	1677/20 X-X-XXX-XX	至少一格 X
+1006	setvar device.position.latitude	syntax	1629/32 ---XXXX	1654/10 -----XXXXX	1677/21 X-X-XXX-XX	至少一格 X
+1007	setvar device.position.longitude	syntax	1630/1 ---XXXX	1654/11 -----XXXXX	1677/22 X-X-XXX-XX	至少一格 X
+1008	setvar device.print_2key	syntax	1630/2 -------	1654/12 ----------	1677/23 X-X-XXX-XX	至少一格 X
+1009	setvar device.print_reprogram_2key	syntax	1630/3 ---XXXX	1654/13 -----XXXXX	1677/24 X-X-XXX-XX	至少一格 X
+1010	setvar device.prompted_default_network	syntax	无	无	无	无同名行
+1011	setvar device.prompted_network_reset	syntax	无	无	无	无同名行
+1012	setvar device.prompted_reset	syntax	无	无	无	无同名行
+1013	setvar device.reset	syntax	1630/8 ---XXXX	1654/18 -----XXXXX	1677/29 X-XXXXXXXX	至少一格 X
+1014	setvar device.reset_button_enable	syntax	无	无	无	无同名行
+1015	setvar device.restore_defaults	syntax	1630/9 ---XXXX	1654/19 -----XXXXX	1677/30 X-XXXXXXXX	至少一格 X
+1016	setvar device.save_2key	syntax	1630/11 -------	1654/21 ----------	1677/32 X-XXXXXXXX	至少一格 X
+1017	setvar device.sensor_profile	syntax	1630/12 ---XXXX	1654/22 ------XXX-	1678/1 X-X-XXX-XX	至少一格 X
+1018	setvar device.sensor_profile_select	syntax	无	无	无	无同名行
+1019	setvar device.sensor_select	syntax	1630/13 ---XXXX	1654/23 -----XXXXX	无	至少一格 X
+1020	setvar device.set_clock_to_build_date	syntax	1630/28 ---XX-X	1655/4 -----XXXXX	无	至少一格 X
+1021	setvar device.syslog.clear_log	syntax	1630/32 ---XXXX	1655/8 -----XXXXX	1678/23 X-X-XXX-XX	至少一格 X
+1022	setvar device.syslog.configuration	syntax	1631/1 ---XXXX	1655/9 -----XXXXX	1678/24 X-X-XXX-XX	至少一格 X
+1023	setvar device.syslog.enable	syntax	1631/2 ---XXXX	1655/10 -----XXXXX	1678/25 X-X-XXX-XX	至少一格 X
+1024	setvar device.syslog.log_max_file_size	syntax	1631/4 ---XXXX	1655/12 -----XXXXX	1678/27 X-X-XXX-XX	至少一格 X
+1025	setvar device.syslog.save_local_file	syntax	1631/5 ---XXXX	1655/13 -----XXXXX	1678/28 X-X-XXX-XX	至少一格 X
+1026	setvar device.unpause	conflict	1631/7 ---XXXX	1655/15 -----XXXXX	1678/30 X-X-XXX-XX	至少一格 X
+1027	setvar device.user_p1	syntax	1631/9 XXXXXXX	1655/17 XXXXXXXXXX	1678/32 XXXXXXXXXX	至少一格 X
+1028	setvar device.user_p2	syntax	1631/10 XXXXXXX	1655/18 XXXXXXXXXX	1679/1 XXXXXXXXXX	至少一格 X
+1029	setvar device.user_vars.*	supplement	无	无	无	无同名行
+1030	setvar device.user_vars.create	syntax	1631/11 ---XXXX	1655/19 -----XXXXX	1679/2 X-X-XXX-XX	至少一格 X
+1031	setvar device.user_vars.set_range	syntax	1631/12 ---XXXX	1655/20 -----XXXXX	1679/3 X-X-XXX-XX	至少一格 X
+1032	setvar device.xml.enable	syntax	1631/13 XXXXXXX	1655/21 XXXXXXXXXX	1679/4 XXX-XXX-XX	至少一格 X
+1033	setvar display.backlight	syntax	1631/14 ---XXXX	1655/22 -----XXXXX	1679/5 --X--XX--X	至少一格 X
+1034	setvar display.backlight_on_time	syntax	1631/15 ---XXXX	1655/23 -----XXXXX	1679/6 --X--XX--X	至少一格 X
+1035	setvar display.batch_counter	syntax	1631/16 ---XXXX	1655/24 -------X--	无	至少一格 X
+1036	setvar display.bluetooth.mac	syntax	1631/17 -------	1655/25 ----------	1679/8 ---X---X--	至少一格 X
+1037	setvar display.calibrate	syntax	无	无	无	无同名行
+1038	setvar display.language	syntax	1631/18 ---XXXX	1655/26 -----XXXXX	1679/9 --XX-XXX-X	至少一格 X
+1039	setvar display.load_card	syntax	1631/19 ---XXXX	1655/27 -------X--	无	至少一格 X
+1040	setvar display.password.current	syntax	无	无	无	无同名行
+1041	setvar display.password.level	syntax	1631/20 ---XXXX	1655/28 -------X--	无	至少一格 X
+1042	setvar display.root_wml	syntax	1631/21 ---XXXX	1655/29 -------X--	1679/12 --X---X--X	至少一格 X
+1043	setvar external_wired.check	syntax	1631/25 XXX----	1655/31 XXXXX-----	1679/14 -X--------	至少一格 X
+1044	setvar external_wired.ip.addr	syntax	1631/26 XXX----	1655/32 XXXXX-----	1679/15 -X--------	至少一格 X
+1045	setvar external_wired.ip.arp_interval	syntax	1631/27 XXX----	1655/33 XXXXX-----	1679/16 -X--------	至少一格 X
+1046	setvar external_wired.ip.default_addr_enable	syntax	1631/28 XXX----	1656/1 XXXXX-----	1679/17 -X--------	至少一格 X
+1047	setvar external_wired.ip.dhcp.cid_all	syntax	无	无	无	无同名行
+1048	setvar external_wired.ip.dhcp.cid_enable	syntax	无	无	无	无同名行
+1049	setvar external_wired.ip.dhcp.cid_prefix	syntax	无	无	无	无同名行
+1050	setvar external_wired.ip.dhcp.cid_suffix	syntax	无	无	无	无同名行
+1051	setvar external_wired.ip.dhcp.cid_type	syntax	无	无	无	无同名行
+1052	setvar external_wired.ip.gateway	syntax	1631/29 XXX----	1656/2 XXXXX-----	1679/18 -X--------	至少一格 X
+1053	setvar external_wired.ip.netmask	syntax	1631/30 XXX----	1656/3 XXXXX-----	1679/19 -X--------	至少一格 X
+1054	setvar external_wired.ip.port	syntax	1631/31 XXX----	1656/4 XXXXX-----	1679/20 -X--------	至少一格 X
+1055	setvar external_wired.ip.protocol	syntax	1631/32 XXX----	1656/5 XXXXX-----	1679/21 -X--------	至少一格 X
+1056	setvar external_wired.ip.timeout.enable	syntax	1632/1 XXX----	1656/6 XXXXX-----	1679/22 -X--------	至少一格 X
+1057	setvar external_wired.ip.timeout.value	syntax	1632/2 XXX----	1656/7 XXXXX-----	1679/23 -X--------	至少一格 X
+1058	setvar ezpl.head_close_action	syntax	1632/8 ---XXXX	1656/13 -----XXXXX	1679/29 X-XXXXXXXX	至少一格 X
+1059	setvar ezpl.label_length_max	syntax	1632/9 ---XXXX	1656/14 -----XXXXX	1679/30 X-X-XXX-XX	至少一格 X
+1060	setvar ezpl.label_sensor	syntax	1632/10 ---XXXX	1656/15 -----XXXXX	1679/31 X-X-XXX-XX	至少一格 X
+1061	setvar ezpl.manual_calibration	syntax	1632/11 ---XXXX	1656/16 -----XXXXX	1679/32 X-X-XXX-XX	至少一格 X
+1062	setvar ezpl.media_type	syntax	1632/12 ---XXXX	1656/17 -----XXXXX	1680/1 X-X-XXX-XX	至少一格 X
+1063	setvar ezpl.power_up_action	syntax	1632/13 ---XXXX	1656/18 -----XXXXX	1680/2 X-XXXXXXXX	至少一格 X
+1064	setvar ezpl.print_method	syntax	1632/14 ---XXXX	1656/19 -----XXXXX	1680/3 X-X-XXX-XX	至少一格 X
+1065	setvar ezpl.print_width	syntax	1632/15 ---XXXX	1656/20 -----XXXXX	1680/4 X-X-XXX-XX	至少一格 X
+1066	setvar ezpl.reprint_mode	syntax	1632/16 ---XXXX	1656/21 -----XXXXX	1680/5 X-X-XXX-XX	至少一格 X
+1067	setvar ezpl.take_label	review	1632/18 ---XXXX	1656/23 -----XXXXX	1680/7 X-X-XXX-XX	至少一格 X
+1068	setvar ezpl.take_label_calibration	syntax	1632/19 ----X--	1656/24 ----------	1680/8 ----------	至少一格 X
+1069	setvar ezpl.tear_off	syntax	1632/20 ---XXXX	1656/25 -----XXXXX	1680/9 X-X-XXX-XX	至少一格 X
+1070	setvar file.capture_response.destination	syntax	1632/21 ---XXXX	1656/26 -----XXXXX	无	至少一格 X
+1071	setvar file.dir	syntax	1632/25 XXXXXXX	1656/30 XXX-XXXXXX	1680/15 X-XXXXXXXX	至少一格 X
+1072	setvar file.dir_format	syntax	1632/26 ---XXXX	1656/31 -----XXXXX	1680/16 X-X-XXX-XX	至少一格 X
+1073	setvar file.run	syntax	1632/27 ---XXXX	1656/32 -----XXXXX	1680/17 X-XXXXXXXX	至少一格 X
+1074	setvar file.type	syntax	1632/28 ---XXXX	1656/33 -----XXXXX	1680/18 X-XXXXXXXX	至少一格 X
+1075	setvar formats.cancel_all	syntax	1632/29 ---XXXX	1656/34 -----XXXXX	1680/19 X-X-XXX-XX	至少一格 X
+1076	setvar head.darkness_switch_enable	syntax	1632/32 -------	1657/3 -----XX-XX	1680/22 ----------	至少一格 X
+1077	setvar input.capture	syntax	1633/4 ---XXXX	1657/7 -----XXXXX	1680/26 X-XXXXXXXX	至少一格 X
+1078	setvar interface.network.active.arp_interval	review	1633/5 ---XXXX	1657/8 -----XXXXX	1680/27 X-X-XXX-XX	至少一格 X
+1079	setvar interface.network.active.wins_addr	syntax	1633/22 ---XXXX	1657/25 -----XXXXX	1681/12 X-X-XXX-XX	至少一格 X
+1080	setvar internal_wired.8021x.password	syntax	1633/24 ---XX-X	1657/27 -----XXXXX	无	至少一格 X
+1081	setvar internal_wired.8021x.peap.anonymous_identity	syntax	1633/25 ---XXXX	1657/28 -----XXXXX	无	至少一格 X
+1082	setvar internal_wired.8021x.peap.validate_server_certificate	syntax	1633/26 ---XXXX	1657/29 -----XXXXX	无	至少一格 X
+1083	setvar internal_wired.8021x.private_key_password	syntax	无	无	无	无同名行
+1084	setvar internal_wired.8021x.security	syntax	1633/27 ---XX-X	1657/30 -------X--	无	至少一格 X
+1085	setvar internal_wired.8021x.ttls_tunnel	syntax	1633/28 ---XXXX	1657/31 -----XXXXX	无	至少一格 X
+1086	setvar internal_wired.8021x.username	syntax	1633/29 ---XX-X	1657/32 -----XXXXX	无	至少一格 X
+1087	setvar internal_wired.activity_led	syntax	1633/30 ---XXXX	1657/33 -----XXXXX	1681/20 --X---X--X	至少一格 X
+1088	setvar internal_wired.auto_switchover	syntax	1633/31 XXXXXXX	1657/34 XXXXXXXXXX	1681/21 XXX-XXX-XX	至少一格 X
+1089	setvar internal_wired.enable	syntax	1633/32 ---XX-X	1658/1 -------X--	无	至少一格 X
+1090	setvar internal_wired.ip.addr	syntax	1634/2 XXXXXXX	1658/3 XXXXXXXXXX	1681/24 XXX-XXX-XX	至少一格 X
+1091	setvar internal_wired.ip.arp_interval	syntax	1634/3 XXXXXXX	1658/4 XXXXXXXXXX	1681/25 XXX-XXX-XX	至少一格 X
+1092	setvar internal_wired.ip.default_addr_enable	syntax	1634/4 XXXXXXX	1658/5 XXXXXXXXXX	1681/26 XXX-XXX-XX	至少一格 X
+1093	setvar internal_wired.ip.dhcp.arp_verify	syntax	1634/5 ---XXXX	1658/6 -----XXXXX	1681/27 X-X-XXX-XX	至少一格 X
+1094	setvar internal_wired.ip.dhcp.cache_ip	syntax	1634/6 XXXXXXX	1658/7 XXXXXXXXXX	1681/28 XXX-XXX-XX	至少一格 X
+1095	setvar internal_wired.ip.dhcp.cid_all	syntax	1634/7 XXXXXXX	1658/8 XXXXXXXXXX	1681/29 -XX---X--X	至少一格 X
+1096	setvar internal_wired.ip.dhcp.cid_enable	syntax	1634/8 XXXXXXX	1658/9 XXXXXXXXXX	1681/30 XXX-XXX-XX	至少一格 X
+1097	setvar internal_wired.ip.dhcp.cid_prefix	syntax	1634/9 XXXXXXX	1658/10 XXXXXXXXXX	1681/31 -XX---X--X	至少一格 X
+1098	setvar internal_wired.ip.dhcp.cid_suffix	syntax	1634/10 XXXXXXX	1658/11 XXXXXXXXXX	1681/32 -XX---X--X	至少一格 X
+1099	setvar internal_wired.ip.dhcp.cid_type	syntax	1634/11 XXXXXXX	1658/12 XXXXXXXXXX	1682/1 XXX-XXX-XX	至少一格 X
+1100	setvar internal_wired.ip.dhcp.option12	syntax	1634/16 XXXXXXX	1658/17 XXXXXXXXXX	1682/6 XXX-XXX-XX	至少一格 X
+1101	setvar internal_wired.ip.dhcp.option12_format	syntax	1634/17 XXXXXXX	1658/18 XXXXXXXXXX	1682/7 XXX-XXX-XX	至少一格 X
+1102	setvar internal_wired.ip.dhcp.requests_per_session	syntax	1634/19 XXXXXXX	1658/20 XXXXXXXXXX	1682/9 XXX-XXX-XX	至少一格 X
+1103	setvar internal_wired.ip.dns.domain	syntax	无	无	无	无同名行
+1104	setvar internal_wired.ip.dns.servers	syntax	1634/20 ---XXXX	1658/21 -----XXXXX	1682/10 --X---X--X	至少一格 X
+1105	setvar internal_wired.ip.gateway	syntax	1634/21 XXXXXXX	1658/22 XXXXXXXXXX	1682/11 XXX-XXX-XX	至少一格 X
+1106	setvar internal_wired.ip.netmask	syntax	1634/22 XXXXXXX	1658/23 XXXXXXXXXX	1682/12 XXX-XXX-XX	至少一格 X
+1107	setvar internal_wired.ip.port	syntax	1634/23 XXXXXXX	1658/24 XXXXXXXXXX	1682/13 XXX-XXX-XX	至少一格 X
+1108	setvar internal_wired.ip.port_alternate	review	1634/24 ---XXXX	1658/25 -----XXXXX	1682/14 X-X-XXX-XX	至少一格 X
+1109	setvar internal_wired.ip.port_json_config	syntax	1634/25 ---XXXX	1658/26 -----XXXXX	1682/15 --X---X--X	至少一格 X
+1110	setvar internal_wired.ip.protocol	syntax	1634/26 XXXXXXX	1658/27 XXXXXXXXXX	1682/16 XXX-XXX-XX	至少一格 X
+1111	setvar internal_wired.ip.timeout.enable	syntax	1634/27 XXXXXXX	1658/28 XXXXXXXXXX	1682/17 XXX-XXX-XX	至少一格 X
+1112	setvar internal_wired.ip.timeout.value	syntax	1634/28 XXXXXXX	1658/29 XXXXXXXXXX	1682/18 XXX-XXX-XX	至少一格 X
+1113	setvar internal_wired.ip.wins.addr	syntax	1634/29 XXXXXXX	1658/30 XXXXXXXXXX	1682/19 XXX-XXX-XX	至少一格 X
+1114	setvar internal_wired.ip.wins.permanent_source	syntax	1634/30 XXXXXXX	1658/31 XXXXXXXXXX	1682/20 XXX-XXX-XX	至少一格 X
+1115	setvar internal_wired.ipv6.address_type	syntax	无	无	无	无同名行
+1116	setvar internal_wired.ipv6.dhcp.option39_enable	syntax	无	无	无	无同名行
+1117	setvar internal_wired.ipv6.dhcp.option39_format	syntax	无	无	无	无同名行
+1118	setvar internal_wired.ipv6.static.addresses	syntax	无	无	无	无同名行
+1119	setvar internal_wired.ipv6.static.gateways	syntax	无	无	无	无同名行
+1120	setvar ip.addr	syntax	1635/2 XXXXXXX	1659/1 XXXXXXXXXX	1682/22 X-X-XXX-XX	至少一格 X
+1121	setvar ip.address_mode	syntax	无	无	无	无同名行
+1122	setvar ip.arp_interval	syntax	1635/3 XXXXXXX	1659/2 XXXXXXXXXX	1682/23 X-X-XXX-XX	至少一格 X
+1123	setvar ip.bootp.enable	syntax	1635/4 XXXXXXX	1659/3 XXXXXXXXXX	1682/24 X-X-XXX-XX	至少一格 X
+1124	setvar ip.dhcp.arp_verify	syntax	1635/5 ---XXXX	1659/4 -----XXXXX	1682/25 X-X-XXX-XX	至少一格 X
+1125	setvar ip.dhcp.auto_provision_enable	syntax	1635/6 ---XXXX	1659/5 -----XXXXX	1682/26 X-X-XXX-XX	至少一格 X
+1126	setvar ip.dhcp.cache_ip	syntax	1635/7 XXXXXXX	1659/6 XXXXXXXXXX	1682/27 X-X-XXX-XX	至少一格 X
+1127	setvar ip.dhcp.cid_all	syntax	1635/8 XXXXXXX	1659/7 XXXXXXXXXX	1682/28 X-X-XXX-XX	至少一格 X
+1128	setvar ip.dhcp.cid_enable	syntax	1635/9 XXXXXXX	1659/8 XXXXXXXXXX	1682/29 X-X-XXX-XX	至少一格 X
+1129	setvar ip.dhcp.cid_prefix	syntax	1635/10 XXXXXXX	1659/9 XXXXXXXXXX	1682/30 X-X-XXX-XX	至少一格 X
+1130	setvar ip.dhcp.cid_suffix	syntax	1635/11 XXXXXXX	1659/10 XXXXXXXXXX	1682/31 X-X-XXX-XX	至少一格 X
+1131	setvar ip.dhcp.cid_type	syntax	1635/12 XXXXXXX	1659/11 XXXXXXXXXX	1682/32 X-X-XXX-XX	至少一格 X
+1132	setvar ip.dhcp.cid_value	syntax	1635/13 XXXXXXX	1659/12 XXXXXXXXXX	1683/1 X-X-XXX-XX	至少一格 X
+1133	setvar ip.dhcp.enable	syntax	1635/14 XXXXXXX	1659/13 XXXXXXXXXX	1683/2 X-X-XXX-XX	至少一格 X
+1134	setvar ip.dhcp.ntp.enable	syntax	1635/18 ---XXXX	1659/17 -----XXXXX	1683/6 X-X-XXX-XX	至少一格 X
+1135	setvar ip.dhcp.option12	syntax	1635/20 XXXXXXX	1659/19 XXXXXXXXXX	1683/8 X-X-XXX-XX	至少一格 X
+1136	setvar ip.dhcp.option12_format	syntax	1635/21 XXXXXXX	1659/20 XXXXXXXXXX	1683/9 X-X-XXX-XX	至少一格 X
+1137	setvar ip.dhcp.request_timeout	syntax	1635/23 XXXXXXX	1659/22 XXXXXXXXXX	1683/11 X-X-XXX-XX	至少一格 X
+1138	setvar ip.dhcp.requests_per_session	syntax	1635/24 XXXXXXX	1659/23 XXXXXXXXXX	1683/12 X-X-XXX-XX	至少一格 X
+1139	setvar ip.dhcp.session_interval	syntax	1635/25 XXXXXXX	1659/24 XXXXXXXXXX	1683/13 X-X-XXX-XX	至少一格 X
+1140	setvar ip.dhcp.user_class_id	syntax	1635/26 ---XXXX	1659/25 -----XXXXX	1683/14 X-X-XXX-XX	至少一格 X
+1141	setvar ip.dhcp.vendor_class_id	syntax	1635/27 ---XXXX	1659/26 -----XXXXX	1683/15 X-X-XXX-XX	至少一格 X
+1142	setvar ip.firewall.authentication.add	syntax	无	无	无	无同名行
+1143	setvar ip.firewall.authentication.remove	syntax	无	无	无	无同名行
+1144	setvar ip.firewall.proxy	review	无	无	无	无同名行
+1145	setvar ip.firewall.whitelist_in	syntax	1635/29 ---XXXX	1659/28 -----XXXXX	无	至少一格 X
+1146	setvar ip.ftp.enable	syntax	1635/30 XXXXXXX	1659/29 XXXXXXXXXX	1683/18 XXX-XXX-XX	至少一格 X
+1147	setvar ip.ftp.execute_file	syntax	1635/31 XXXXXXX	1659/30 XXXXXXXXXX	1683/19 XXX-XXX-XX	至少一格 X
+1148	setvar ip.ftp.request_password	syntax	1635/32 ---XXXX	1659/31 -----XXXXX	1683/20 X-X-XXX-XX	至少一格 X
+1149	setvar ip.gateway	syntax	1636/1 XXXXXXX	1659/32 XXXXXXXXXX	1683/21 X-X-XXX-XX	至少一格 X
+1150	setvar ip.hostname	syntax	无	无	无	无同名行
+1151	setvar ip.http.admin_name	syntax	1636/2 ---XXXX	1659/33 -----XXXXX	1683/22 X-X-XXX-XX	至少一格 X
+1152	setvar ip.http.admin_password	syntax	1636/3 ---XXXX	1659/34 -----XXXXX	1683/23 X-X-XXX-XX	至少一格 X
+1153	setvar ip.http.custom_link_name	syntax	1636/4 ---XXXX	1660/1 -----XXXXX	1683/24 X-X-XXX-XX	至少一格 X
+1154	setvar ip.http.custom_link_url	syntax	1636/5 ---XXXX	1660/2 -----XXXXX	1683/25 X-X-XXX-XX	至少一格 X
+1155	setvar ip.http.enable	syntax	1636/6 XXXXXXX	1660/3 XXXXXXXXXX	1683/26 XXX-XXX-XX	至少一格 X
+1156	setvar ip.http.faq_url	syntax	1636/7 ---XXXX	1660/4 -----XXXXX	1683/27 X-X-XXX-XX	至少一格 X
+1157	setvar ip.http.port	syntax	1636/8 ---XXXX	1660/5 -----XXXXX	1683/28 X-X-XXX-XX	至少一格 X
+1158	setvar ip.https.enable	syntax	1636/9 ---XXXX	1660/6 -----XXXXX	无	至少一格 X
+1159	setvar ip.https.port	syntax	1636/10 ---XXXX	1660/7 -----XXXXX	无	至少一格 X
+1160	setvar ip.ipp.enable	syntax	无	无	无	无同名行
+1161	setvar ip.ipp.mode	syntax	无	无	无	无同名行
+1162	setvar ip.lpd.enable	syntax	1636/11 XXXXXXX	1660/8 XXXXXXXXXX	1683/31 XXX-XXX-XX	至少一格 X
+1163	setvar ip.mirror.appl_path	syntax	1636/12 ---XXXX	1660/9 -----XXXXX	1683/32 X-X-XXX-XX	至少一格 X
+1164	setvar ip.mirror.auto	syntax	1636/13 XXXXXXX	1660/10 XXXXXXXXXX	1684/1 XXX-XXX-XX	至少一格 X
+1165	setvar ip.mirror.error_retry	syntax	1636/14 XXXXXXX	1660/11 XXXXXXXXXX	1684/2 XXX-XXX-XX	至少一格 X
+1166	setvar ip.mirror.feedback.auto	syntax	1636/15 XXXXXXX	1660/12 XXXXXXXXXX	1684/3 XXX-XXX-XX	至少一格 X
+1167	setvar ip.mirror.feedback.freq	syntax	1636/16 XXXXXXX	1660/13 XXXXXXXXXX	1684/4 XXX-XXX-XX	至少一格 X
+1168	setvar ip.mirror.feedback.odometer	syntax	1636/17 XXXXXXX	1660/14 XXXXXXXXXX	1684/5 XXX-XXX-XX	至少一格 X
+1169	setvar ip.mirror.feedback.path	syntax	1636/18 XXXXXXX	1660/15 XXXXXXXXXX	1684/6 XXX-XXX-XX	至少一格 X
+1170	setvar ip.mirror.fetch	syntax	1636/19 ---XXXX	1660/16 -----XXXXX	1684/7 X-X-XXX-XX	至少一格 X
+1171	setvar ip.mirror.freq	syntax	1636/20 XXXXXXX	1660/17 XXXXXXXXXX	1684/8 XXX-XXX-XX	至少一格 X
+1172	setvar ip.mirror.freq_hours	syntax	1636/21 XXXXXXX	1660/18 XXXXXXXXXX	1684/9 XXX-XXX-XX	至少一格 X
+1173	setvar ip.mirror.interface	syntax	1636/22 ---XXXX	1660/19 -----XXXXX	1684/10 X-X-XXX-XX	至少一格 X
+1174	setvar ip.mirror.mode	syntax	1636/25 ---XXXX	1660/22 -----XXXXX	1684/13 X-X-XXX-XX	至少一格 X
+1175	setvar ip.mirror.password	syntax	1636/26 XXXXXXX	1660/23 XXXX-XXXXX	1684/14 X-X-XXX-XX	至少一格 X
+1176	setvar ip.mirror.path	syntax	1636/27 XXXXXXX	1660/24 XXXXXXXXXX	1684/15 XXX-XXX-XX	至少一格 X
+1177	setvar ip.mirror.reset_delay	syntax	1636/28 ---XXXX	1660/25 -----XXXXX	1684/16 X-X-XXX-XX	至少一格 X
+1178	setvar ip.mirror.server	syntax	1636/29 XXXXXXX	1660/26 XXXXXXXXXX	1684/17 XXX-XXX-XX	至少一格 X
+1179	setvar ip.mirror.username	syntax	1636/32 XXXXXXX	1660/29 XXXXXXXXXX	1684/20 XXX-XXX-XX	至少一格 X
+1180	setvar ip.netmask	syntax	1637/2 XXXXXXX	1660/31 XXXXXXXXXX	1684/22 X-X-XXX-XX	至少一格 X
+1181	setvar ip.ntp.enable	syntax	1637/3 ---XXXX	1660/32 -----XXXXX	1684/23 X-X-XXX-XX	至少一格 X
+1182	setvar ip.ntp.servers	syntax	1637/5 ---XXXX	1660/34 -----XXXXX	1684/25 X-X-XXX-XX	至少一格 X
+1183	setvar ip.ping_gateway_interval	syntax	1637/6 ---XXXX	1661/1 -----XXXXX	1684/26 X-X-XXX-XX	至少一格 X
+1184	setvar ip.pop3.enable	syntax	1637/8 XXXXXXX	1661/3 XXXXXXXXXX	1684/28 XXX-XXX-XX	至少一格 X
+1185	setvar ip.pop3.password	syntax	1637/9 XXXXXXX	1661/4 XXXX-XXXXX	1684/29 X-X-XXX-XX	至少一格 X
+1186	setvar ip.pop3.poll	syntax	1637/10 XXXXXXX	1661/5 XXXXXXXXXX	1684/30 XXX-XXX-XX	至少一格 X
+1187	setvar ip.pop3.print_body	syntax	1637/11 ---XXXX	1661/6 -----XXXXX	1684/31 X-X-XXX-XX	至少一格 X
+1188	setvar ip.pop3.print_headers	syntax	1637/12 ---XXXX	1661/7 -----XXXXX	1684/32 X-X-XXX-XX	至少一格 X
+1189	setvar ip.pop3.save_attachments	syntax	1637/13 ---XXXX	1661/8 -----XXXXX	1685/1 X-X-XXX-XX	至少一格 X
+1190	setvar ip.pop3.server_addr	syntax	1637/14 XXXXXXX	1661/9 XXXXXXXXXX	1685/2 XXX-XXX-XX	至少一格 X
+1191	setvar ip.pop3.username	syntax	1637/15 XXXXXXX	1661/10 XXXXXXXXXX	1685/3 XXX-XXX-XX	至少一格 X
+1192	setvar ip.pop3.verbose_headers	syntax	1637/16 ---XXXX	1661/11 -----XXXXX	1685/4 X-X-XXX-XX	至少一格 X
+1193	setvar ip.port	syntax	1637/17 XXXXXXX	1661/12 XXXXXXXXXX	1685/5 X-X-XXX-XX	至少一格 X
+1194	setvar ip.port_alternate	syntax	1637/18 ---XXXX	1661/13 -----XXXXX	1685/6 X-X-XXX-XX	至少一格 X
+1195	setvar ip.port_json_config	syntax	1637/19 ---XXXX	1661/14 -----XXXXX	1685/7 X-X-XXX-XX	至少一格 X
+1196	setvar ip.port_single_conn	syntax	1637/20 ---XXXX	1661/15 -----XXXXX	1685/8 X-X-XXX-XX	至少一格 X
+1197	setvar ip.port_single_conn_idle_timeout	syntax	1637/21 ---XXXX	1661/16 -----XXXXX	1685/9 X-X-XXX-XX	至少一格 X
+1198	setvar ip.primary_network	syntax	1637/22 XXXXXXX	1661/17 XXXXXXXXXX	1685/10 XXX-XXX-XX	至少一格 X
+1199	setvar ip.smtp.domain	syntax	1637/23 XXXXXXX	1661/18 XXXXXXXXXX	1685/11 XXX-XXX-XX	至少一格 X
+1200	setvar ip.smtp.enable	syntax	1637/24 XXXXXXX	1661/19 XXXXXXXXXX	1685/12 XXX-XXX-XX	至少一格 X
+1201	setvar ip.smtp.server_addr	syntax	1637/25 XXXXXXX	1661/20 XXXXXXXXXX	1685/13 XXX-XXX-XX	至少一格 X
+1202	setvar ip.snmp.enable	syntax	1637/26 XXXXXXX	1661/21 XXXXXXXXXX	1685/14 XXX-XXX-XX	至少一格 X
+1203	setvar ip.snmp.get_community_name	syntax	1637/27 ---XXXX	1661/22 -----XXXXX	1685/15 X-X-XXX-XX	至少一格 X
+1204	setvar ip.snmp.set_community_name	syntax	1637/28 ---XXXX	1661/23 -----XXXXX	1685/16 X-X-XXX-XX	至少一格 X
+1205	setvar ip.snmp.trap_community_name	syntax	1637/29 ---XXXX	1661/24 -----XXXXX	1685/17 X-X-XXX-XX	至少一格 X
+1206	setvar ip.tcp.enable	syntax	1637/30 XXXXXXX	1661/25 XXXXXXXXXX	1685/18 XXX-XXX-XX	至少一格 X
+1207	setvar ip.tcp.nagle_algorithm	syntax	1637/31 ---XXXX	1661/26 -----XXXXX	1685/19 X-X-XXX-XX	至少一格 X
+1208	setvar ip.tls.enable	syntax	1638/1 ---XXXX	1661/28 -----XXXXX	无	至少一格 X
+1209	setvar ip.tls.port	syntax	1638/2 ---XXXX	1661/29 -----XXXXX	无	至少一格 X
+1210	setvar ip.tls.port_json_config	syntax	1638/3 ---XXXX	1661/30 -----XXXXX	无	至少一格 X
+1211	setvar ip.udp.enable	syntax	1638/4 XXXXXXX	1661/31 XXXXXXXXXX	1685/24 XXX-XXX-XX	至少一格 X
+1212	setvar mcr.cancel	syntax	1638/9 -------	1662/2 ----------	1685/29 -----X----	至少一格 X
+1213	setvar mcr.out	syntax	1638/13 -------	1662/6 ----------	1686/1 -----X----	至少一格 X
+1214	setvar media.bar_location	syntax	1638/16 ---XXXX	1662/9 -----XXXXX	无	至少一格 X
+1215	setvar media.cut_now	syntax	1638/26 ---XXXX	1662/19 -----XXXXX	1686/14 ----------	至少一格 X
+1216	setvar media.darkness_mode	syntax	1638/27 XXX----	1662/20 XXXXX-----	1686/15 -X--------	至少一格 X
+1217	setvar media.draft_mode	syntax	1638/28 -------	1662/21 ----------	无	同名全空
+1218	setvar media.dynamic_length_calibration	syntax	1638/29 ---XXXX	1662/22 -----XXXXX	1686/17 ----------	至少一格 X
+1219	setvar media.extended_presentation	syntax	1638/30 ----X--	1662/23 ----------	1686/18 ----------	至少一格 X
+1220	setvar media.feed_skip	syntax	1638/31 -------	1662/24 ----------	1686/19 X-X-XXX-XX	至少一格 X
+1221	setvar media.linerless_offset	syntax	1638/32 ---XXXX	无	1686/20 ----------	至少一格 X
+1222	setvar media.media_low.warning	syntax	1639/2 XXX----	1662/26 XX-XX-----	1686/22 -X--------	至少一格 X
+1223	setvar media.part_number	syntax	1639/3 ---XXXX	1662/27 -----XXXXX	无	至少一格 X
+1224	setvar media.present.cut_amount	syntax	1639/4 -------	1662/28 ----------	1686/24 -X--------	至少一格 X
+1225	setvar media.present.cut_margin	syntax	1639/5 -------	1662/29 ----------	1686/25 -X--------	至少一格 X
+1226	setvar media.present.eject	syntax	1639/6 -------	1662/30 ----------	1686/26 -X--------	至少一格 X
+1227	setvar media.present.length_addition	syntax	1639/7 -------	1662/31 ----------	1686/27 -X--------	至少一格 X
+1228	setvar media.present.loop_length	syntax	1639/8 -------	1662/32 ----------	1686/28 -X--------	至少一格 X
+1229	setvar media.present.loop_length_max	syntax	1639/9 -------	1662/33 ----------	1686/29 -X--------	至少一格 X
+1230	setvar media.present.present_timeout	syntax	1639/10 -------	1662/34 ----------	1686/30 -X--------	至少一格 X
+1231	setvar media.present.present_type	syntax	1639/11 -------	1663/1 ----------	1686/31 -X--------	至少一格 X
+1232	setvar media.printmode	syntax	1639/12 XXXXXXX	1663/2 XXXXXXXXXX	1686/32 XXX-XXX-XX	至少一格 X
+1233	setvar media.serial_number	syntax	1639/13 ---XXXX	1663/3 -----XXXXX	无	至少一格 X
+1234	setvar media.small_label.enhanced_length_calibration	syntax	无	无	无	无同名行
+1235	setvar media.speed	syntax	1639/14 XXXXXXX	1663/4 XXXXXXXXXX	1687/2 XXX-XXX-XX	至少一格 X
+1236	setvar media.tof	syntax	无	无	无	无同名行
+1237	setvar mqtt.conn1.clean_session_flag	syntax	无	无	无	无同名行
+1238	setvar mqtt.conn1.password	syntax	无	无	无	无同名行
+1239	setvar mqtt.conn1.ping_interval	syntax	无	无	无	无同名行
+1240	setvar mqtt.conn1.reset_now	syntax	无	无	无	无同名行
+1241	setvar mqtt.conn1.retry_intreval_random_max	syntax	无	无	无	无同名行
+1242	setvar mqtt.conn1.server_address	review	无	无	无	无同名行
+1243	setvar mqtt.conn1.tenant_id	syntax	无	无	无	无同名行
+1244	setvar mqtt.conn1.username	syntax	无	无	无	无同名行
+1245	setvar mqtt.conn2.clean_session_flag	syntax	无	无	无	无同名行
+1246	setvar mqtt.conn2.password	syntax	无	无	无	无同名行
+1247	setvar mqtt.conn2.ping_interval	syntax	无	无	无	无同名行
+1248	setvar mqtt.conn2.reset_now	syntax	无	无	无	无同名行
+1249	setvar mqtt.conn2.retry_intreval_random_max	syntax	无	无	无	无同名行
+1250	setvar mqtt.conn2.server_address	review	无	无	无	无同名行
+1251	setvar mqtt.conn2.tenant_id	syntax	无	无	无	无同名行
+1252	setvar mqtt.conn2.username	syntax	无	无	无	无同名行
+1253	setvar mqtt.enable	syntax	无	无	无	无同名行
+1254	setvar mqtt.logging.max_entries	syntax	无	无	无	无同名行
+1255	setvar mqtt.restore_defaults	syntax	无	无	无	无同名行
+1256	setvar netmanage.avalanche.agent_addr	syntax	1639/20 ---XXXX	1663/10 -----XXXXX	1687/8 X-X-XXX-XX	至少一格 X
+1257	setvar netmanage.avalanche.available_port	syntax	1639/22 ---XXXX	1663/12 -----XXXXX	1687/10 X-X-XXX-XX	至少一格 X
+1258	setvar netmanage.avalanche.encryption_type	syntax	1639/23 ---XXXX	1663/13 -----XXXXX	1687/11 X-X-XXX-XX	至少一格 X
+1259	setvar netmanage.avalanche.interval	syntax	1639/24 ---XXXX	1663/14 -----XXXXX	1687/12 X-X-XXX-XX	至少一格 X
+1260	setvar netmanage.avalanche.interval_update	syntax	1639/25 ---XXXX	1663/15 -----XXXXX	1687/13 X-X-XXX-XX	至少一格 X
+1261	setvar netmanage.avalanche.model_name	syntax	1639/26 ---XXXX	1663/16 -----XXXXX	1687/14 X-X-XXX-XX	至少一格 X
+1262	setvar netmanage.avalanche.set_property	syntax	1639/27 ---XXXX	1663/17 -----XXXXX	1687/15 X-X-XXX-XX	至少一格 X
+1263	setvar netmanage.avalanche.startup_update	syntax	1639/28 ---XXXX	1663/18 -----XXXXX	1687/16 X-X-XXX-XX	至少一格 X
+1264	setvar netmanage.avalanche.tcp_connection_timeout	syntax	1639/29 ---XXXX	1663/19 -----XXXXX	1687/17 X-X-XXX-XX	至少一格 X
+1265	setvar netmanage.avalanche.terminal_id	syntax	1639/30 ---XXXX	1663/20 -----XXXXX	1687/18 X-X-XXX-XX	至少一格 X
+1266	setvar netmanage.avalanche.text_msg.beep	syntax	1639/31 ---XXXX	1663/21 -----XXXXX	1687/19 X-X-XXX-XX	至少一格 X
+1267	setvar netmanage.avalanche.text_msg.display	syntax	1639/32 ---XXXX	1663/22 -----XXXXX	1687/20 X-X-XXX-XX	至少一格 X
+1268	setvar netmanage.avalanche.text_msg.print	syntax	1640/1 ---XXXX	1663/23 -----XXXXX	1687/21 X-X-XXX-XX	至少一格 X
+1269	setvar netmanage.avalanche.udp_timeout	syntax	1640/2 ---XXXX	1663/24 -----XXXXX	1687/22 X-X-XXX-XX	至少一格 X
+1270	setvar odometer.cut_marker_count	syntax	无	无	无	无同名行
+1271	setvar odometer.headclean	syntax	1640/6 ---XXXX	1663/28 -----XXXXX	1687/26 X-X-XXX-XX	至少一格 X
+1272	setvar odometer.headnew	syntax	1640/7 ---XXXX	1663/29 -----XXXXX	1687/27 X-X-XXX-XX	至少一格 X
+1273	setvar odometer.latch_open_count	syntax	1640/9 ---XXXX	1663/31 -----XXXXX	1687/29 X-XXXXXXXX	至少一格 X
+1274	setvar odometer.media_marker_count	syntax	1640/10 XXXXXXX	1663/32 XXXXXXXXXX	1687/30 XXXXXXXXXX	至少一格 X
+1275	setvar odometer.media_marker_count1	syntax	1640/11 XXXXXXX	1663/33 XXXXXXXXXX	1687/31 XXX-XXX-XX	至少一格 X
+1276	setvar odometer.media_marker_count2	syntax	1640/12 XXXXXXX	1663/34 XXXXXXXXXX	1687/32 XXX-XXX-XX	至少一格 X
+1277	setvar odometer.retracts_count	syntax	1640/13 -------	1664/1 ----------	1688/1 -X--------	至少一格 X
+1278	setvar odometer.rfid.valid_resettable	syntax	1640/14 ----XXX	1664/2 -------X--	1688/2 ----------	至少一格 X
+1279	setvar odometer.rfid.void_resettable	syntax	1640/15 ----XXX	1664/3 -------X--	1688/3 ----------	至少一格 X
+1280	setvar odometer.user_label_count	syntax	1640/19 ---XXXX	1664/7 -----XXXXX	1688/7 X-XXXXXXXX	至少一格 X
+1281	setvar odometer.user_label_count1	syntax	1640/20 ---XXXX	1664/8 -----XXXXX	1688/8 X-X-XXX-XX	至少一格 X
+1282	setvar odometer.user_label_count2	syntax	1640/21 ---XXXX	1664/9 -----XXXXX	1688/9 X-X-XXX-XX	至少一格 X
+1283	setvar odometer.user_total_cuts	syntax	1640/22 ---XXXX	1664/10 -----XXXXX	1688/10 ----------	至少一格 X
+1284	setvar parallel_port.mode	syntax	无	无	无	无同名行
+1285	setvar power.battery_led_blink_rate	syntax	1640/24 -------	1664/12 ----------	无	同名全空
+1286	setvar power.battery_led_enable	syntax	1640/25 -------	1664/13 ----------	无	同名全空
+1287	setvar power.battery_led_off_duration	syntax	1640/26 -------	1664/14 ----------	无	同名全空
+1288	setvar power.battery_led_on_duration	syntax	1640/27 -------	1664/15 ----------	无	同名全空
+1289	setvar power.dtr_power_off	syntax	1640/32 ---XXXX	1664/20 ----------	1688/21 X-X-XXX-XX	至少一格 X
+1290	setvar power.energy_star.enable	syntax	1641/1 -----XX	1664/21 ----------	1688/22 ----------	至少一格 X
+1291	setvar power.energy_star.timeout	syntax	1641/2 -----XX	1664/22 ----------	1688/23 ----------	至少一格 X
+1292	setvar power.hold_cur	syntax	无	无	无	无同名行
+1293	setvar power.label_queue.shutdown	syntax	1641/3 -------	1664/23 ----------	1688/24 X-X-XXX-XX	至少一格 X
+1294	setvar power.sleep.cradle	syntax	1641/8 -------	1664/28 ----------	1688/30 -----XX--X	至少一格 X
+1295	setvar power.wake.radio	syntax	1641/11 -------	1664/31 -----XX-XX	1689/1 -----XX-XX	至少一格 X
+1296	setvar print.front_sensor	syntax	无	无	无	无同名行
+1297	setvar print.legacy_compatibility	syntax	1641/12 ------X	1664/32 ----------	无	至少一格 X
+1298	setvar print.tone	syntax	1641/13 XXXXXXX	1664/33 XXXXXXXXXX	1689/3 XXXXXXXXXX	至少一格 X
+1299	setvar print.troubleshooting_label_print	syntax	1641/14 -----XX	1664/34 ----------	无	至少一格 X
+1300	setvar rfid.antenna_sweep	syntax	1641/16 ----XXX	1665/2 -------X--	1689/6 ----------	至少一格 X
+1301	setvar rfid.country_code	syntax	1641/17 ----XXX	1665/3 -------X--	1689/7 ----------	至少一格 X
+1302	setvar rfid.enable	syntax	1641/18 ----XXX	1665/4 -------X--	1689/8 ----------	至少一格 X
+1303	setvar rfid.log.clear	syntax	1641/21 ----X--	1665/7 -------X--	1689/11 ----------	至少一格 X
+1304	setvar rfid.log.enabled	syntax	1641/22 ----X--	1665/8 -------X--	1689/12 ----------	至少一格 X
+1305	setvar rfid.position.program	syntax	1641/24 ----XXX	1665/10 -------X--	1689/14 ----------	至少一格 X
+1306	setvar rfid.profile_save	syntax	无	无	无	无同名行
+1307	setvar rfid.reader_1.antenna_port	syntax	1641/25 ----XXX	1665/11 -------X--	1689/15 ----------	至少一格 X
+1308	setvar rfid.reader_1.power.read	syntax	1641/29 ----XXX	1665/15 -------X--	1689/19 ----------	至少一格 X
+1309	setvar rfid.reader_1.power.single_power	syntax	无	无	无	无同名行
+1310	setvar rfid.reader_1.power.write	syntax	1641/30 ----XXX	1665/16 -------X--	1689/20 ----------	至少一格 X
+1311	setvar rfid.tag.calibrate	syntax	1642/1 ----XXX	1665/19 -------X--	1689/23 ----------	至少一格 X
+1312	setvar rfid.tag.read.content	syntax	1642/2 ----XXX	1665/20 -------X--	1689/24 ----------	至少一格 X
+1313	setvar rfid.tag.read.execute	syntax	1642/3 ----XXX	1665/21 -------X--	1689/25 ----------	至少一格 X
+1314	setvar rfid.tag.test	syntax	无	无	无	无同名行
+1315	setvar rfid.tag.test.content	syntax	1642/9 ----XXX	1665/27 -------X--	1689/31 ----------	至少一格 X
+1316	setvar rfid.tag.test.execute	syntax	1642/10 ----XXX	1665/28 -------X--	1689/32 ----------	至少一格 X
+1317	setvar rfid.tag.type	syntax	无	无	无	无同名行
+1318	setvar ribbon.coating	syntax	无	无	无	无同名行
+1319	setvar ribbon.part_number	syntax	无	无	无	无同名行
+1320	setvar ribbon.serial_number	syntax	无	无	无	无同名行
+1321	setvar ribbon.tension	syntax	无	无	无	无同名行
+1322	setvar rtc.date	syntax	无	无	无	无同名行
+1323	setvar rtc.time	syntax	无	无	无	无同名行
+1324	setvar rtc.timezone	syntax	1642/18 ---XXXX	1666/3 -----XXXXX	1690/8 X-X-XXX-XX	至少一格 X
+1325	setvar rtc.unix_timestamp	syntax	1642/19 ---X---	1666/4 ----------	1690/9 ----------	至少一格 X
+1326	setvar sensor.self_adjusting_enable	syntax	无	无	无	无同名行
+1327	setvar usb.device.device_unique_id	syntax	1643/18 ---XXXX	1667/1 -----XXXXX	1691/11 X-XXXXXXXX	至少一格 X
+1328	setvar usb.device.mode	syntax	无	无	无	无同名行
+1329	setvar usb.halt	syntax	1643/25 -------	1667/8 ------X---	1691/18 X-X-----XX	至少一格 X
+1330	setvar usb.host.config_info_to_usb	syntax	1643/26 -----XX	1667/9 --------X-	1691/19 ----------	至少一格 X
+1331	setvar usb.host.fn_field_data	syntax	1643/27 ----XXX	1667/10 ----------	1691/20 ----------	至少一格 X
+1332	setvar usb.host.keyboard_input	syntax	1643/30 ----XXX	1667/13 ----------	1691/23 ----------	至少一格 X
+1333	setvar usb.host.lock_out	syntax	1643/31 ----XXX	1667/14 -----XX-XX	1691/24 -----X----	至少一格 X
+1334	setvar usb.host.read_list	syntax	1644/1 ----XXX	1667/16 -----XX-XX	1691/26 ----------	至少一格 X
+1335	setvar usb.host.read_list_print_delay	syntax	1644/2 ----XXX	1667/17 -----XX-XX	1691/27 ----------	至少一格 X
+1336	setvar usb.host.template_list	review	1644/3 ----XXX	1667/18 ----------	1691/28 ----------	至少一格 X
+1337	setvar usb.host.template_print_amount	syntax	1644/4 ----XXX	1667/19 ----------	1691/29 ----------	至少一格 X
+1338	setvar usb.host.write_list	syntax	1644/5 ----XXX	1667/20 -----XX-XX	1691/30 ----------	至少一格 X
+1339	setvar usb.mirror.appl_path	syntax	1644/6 ----XXX	1667/21 -----XX-XX	1691/31 -----X----	至少一格 X
+1340	setvar usb.mirror.auto	syntax	1644/7 ----XXX	1667/22 -----XX-XX	1691/32 -----X----	至少一格 X
+1341	setvar usb.mirror.enable	syntax	1644/8 ----XXX	1667/23 -----XX-XX	1692/1 -----X----	至少一格 X
+1342	setvar usb.mirror.error_retry	syntax	1644/9 ----XXX	1667/24 -----XX-XX	1692/2 -----X----	至少一格 X
+1343	setvar usb.mirror.feedback.auto	syntax	1644/10 ----XXX	1667/25 -----XX-XX	1692/3 -----X----	至少一格 X
+1344	setvar usb.mirror.feedback.odometer	syntax	1644/11 ----XXX	1667/26 -----XX-XX	1692/4 -----X----	至少一格 X
+1345	setvar usb.mirror.feedback.path	syntax	1644/12 ----XXX	1667/27 -----XX-XX	1692/5 -----X----	至少一格 X
+1346	setvar usb.mirror.path	conflict	1644/16 ----XXX	1667/31 -----XX-XX	1692/9 -----X----	至少一格 X
+1347	setvar usb.mirror.reset_delay	syntax	1644/17 ----XXX	1667/32 -----XX-XX	1692/10 -----X----	至少一格 X
+1348	setvar weblink.cloud_connect.enable	syntax	1644/20 ---XXXX	1668/1 -----XXXXX	1692/13 X-X-XXX-XX	至少一格 X
+1349	setvar weblink.ip.conn1.authentication.add	syntax	1644/22 ---XXXX	1668/3 -----XXXXX	1692/15 X-X-XXX-XX	至少一格 X
+1350	setvar weblink.ip.conn1.authentication.remove	syntax	1644/24 ---XXXX	1668/5 -----XXXXX	1692/17 X-X-XXX-XX	至少一格 X
+1351	setvar weblink.ip.conn1.location	syntax	1644/25 ---XXXX	1668/6 -----XXXXX	1692/18 X-X-XXX-XX	至少一格 X
+1352	setvar weblink.ip.conn1.maximum_simultaneous_connections	syntax	1644/26 ---XXXX	1668/7 -----XXXXX	1692/19 X-X-XXX-XX	至少一格 X
+1353	setvar weblink.ip.conn1.proxy	syntax	1644/28 ---XXXX	1668/9 -----XXXXX	1692/21 X-X-XXX-XX	至少一格 X
+1354	setvar weblink.ip.conn1.retry_interval	syntax	1644/29 ---XXXX	1668/10 -----XXXXX	1692/22 X-X-XXX-XX	至少一格 X
+1355	setvar weblink.ip.conn1.retry_interval_random_max	syntax	1644/30 ----X-X	1668/11 -------X--	无	至少一格 X
+1356	setvar weblink.ip.conn1.test.location	syntax	1644/31 ---XXXX	1668/12 -----XXXXX	1692/24 X-X-XXX-XX	至少一格 X
+1357	setvar weblink.ip.conn1.test.retry_interval	syntax	1644/32 ---XXXX	1668/13 -----XXXXX	1692/25 X-X-XXX-XX	至少一格 X
+1358	setvar weblink.ip.conn1.test.test_on	syntax	1645/1 ---XXXX	1668/14 -----XXXXX	1692/26 X-X-XXX-XX	至少一格 X
+1359	setvar weblink.ip.conn2.authentication.add	syntax	1645/2 ---XXXX	1668/15 -----XXXXX	1692/27 X-X-XXX-XX	至少一格 X
+1360	setvar weblink.ip.conn2.authentication.remove	syntax	1645/4 ---XXXX	1668/17 -----XXXXX	1692/29 X-X-XXX-XX	至少一格 X
+1361	setvar weblink.ip.conn2.location	syntax	1645/5 ---XXXX	1668/18 -----XXXXX	1692/30 X-X-XXX-XX	至少一格 X
+1362	setvar weblink.ip.conn2.maximum_simultaneous_connections	syntax	1645/6 ---XXXX	1668/19 -----XXXXX	1692/31 X-X-XXX-XX	至少一格 X
+1363	setvar weblink.ip.conn2.proxy	syntax	1645/8 ---XXXX	1668/21 -----XXXXX	1693/1 X-X-XXX-XX	至少一格 X
+1364	setvar weblink.ip.conn2.retry_interval	syntax	1645/9 ---XXXX	1668/22 -----XXXXX	1693/2 X-X-XXX-XX	至少一格 X
+1365	setvar weblink.ip.conn2.retry_interval_random_max	syntax	1645/10 ----X-X	1668/23 -------X--	无	至少一格 X
+1366	setvar weblink.ip.conn2.test.location	syntax	1645/11 ---XXXX	1668/24 -----XXXXX	1693/4 X-X-XXX-XX	至少一格 X
+1367	setvar weblink.ip.conn2.test.retry_interval	syntax	1645/12 ---XXXX	1668/25 -----XXXXX	1693/5 X-X-XXX-XX	至少一格 X
+1368	setvar weblink.ip.conn2.test.test_on	syntax	1645/13 ---XXXX	1668/26 -----XXXXX	1693/6 X-X-XXX-XX	至少一格 X
+1369	setvar weblink.logging.clear	syntax	1645/14 ---XXXX	1668/27 -----XXXXX	1693/7 X-X-XXX-XX	至少一格 X
+1370	setvar weblink.logging.max_entries	review	1645/16 ---XXXX	1668/29 -----XXXXX	1693/9 X-X-XXX-XX	至少一格 X
+1371	setvar weblink.restore_defaults	syntax	1645/18 ---XXXX	1668/31 -----XXXXX	1693/11 X-X-XXX-XX	至少一格 X
+1372	setvar weblink.zebra_connector.authentication.add	syntax	1645/19 ---XXXX	1668/32 -----XXXXX	1693/12 X-X-XXX-XX	至少一格 X
+1373	setvar weblink.zebra_connector.authentication.remove	syntax	1645/21 ---XXXX	1668/34 -----XXXXX	1693/14 X-X-XXX-XX	至少一格 X
+1374	setvar weblink.zebra_connector.enable	syntax	1645/22 ---XXXX	1669/1 -----XXXXX	1693/15 X-X-XXX-XX	至少一格 X
+1375	setvar weblink.zebra_connector.proxy	syntax	1645/23 ---XXXX	1669/2 -----XXXXX	1693/16 X-X-XXX-XX	至少一格 X
+1376	setvar wlan.11ac.80mhz_enable	syntax	1645/25 ------X	1669/4 -----XX-XX	无	至少一格 X
+1377	setvar wlan.11d.enable	syntax	1645/26 ---XXXX	1669/5 -----XXXXX	1693/19 X-X-XXX-XX	至少一格 X
+1378	setvar wlan.11n.20mhz_only	syntax	1645/27 ---XXXX	1669/6 -----XXXXX	1693/20 X-X-XXX-XX	至少一格 X
+1379	setvar wlan.11n.aggregation	syntax	无	无	无	无同名行
+1380	setvar wlan.11n.greenfield	syntax	1645/28 ---XXXX	1669/7 -----XXXXX	1693/21 X-X-XXX-XX	至少一格 X
+1381	setvar wlan.11n.rifs	syntax	1645/29 ---XXXX	1669/8 -----XXXXX	1693/22 X-X-XXX-XX	至少一格 X
+1382	setvar wlan.11n.short_gi_20mhz	syntax	1645/30 ---XXXX	1669/9 -----XXXXX	1693/23 X-X-XXX-XX	至少一格 X
+1383	setvar wlan.11n.short_gi_40mhz	syntax	1645/31 ---XXXX	1669/10 -----XXXXX	1693/24 X-X-XXX-XX	至少一格 X
+1384	setvar wlan.8021x.authentication	syntax	1645/32 XXXXXXX	1669/11 XXXXXXXXXX	1693/25 XXX-XXX-XX	至少一格 X
+1385	setvar wlan.8021x.eap.password	syntax	1646/1 ---XXXX	1669/12 -----XXXXX	1693/26 X-X-XXX-XX	至少一格 X
+1386	setvar wlan.8021x.eap.privkey_password	syntax	1646/2 ---XXXX	1669/13 -----XXXXX	1693/27 X-X-XXX-XX	至少一格 X
+1387	setvar wlan.8021x.eap.username	syntax	1646/3 XXXXXXX	1669/14 XXXXXXXXXX	1693/28 XXX-XXX-XX	至少一格 X
+1388	setvar wlan.8021x.enable	syntax	1646/4 XXXXXXX	1669/15 XXXXXXXXXX	1693/29 XXX-XXX-XX	至少一格 X
+1389	setvar wlan.8021x.peap.anonymous_identity	syntax	1646/5 ---XX-X	1669/16 -----X-X-X	无	至少一格 X
+1390	setvar wlan.8021x.peap.peap_password	review	1646/6 ---XXXX	1669/17 -----XXXXX	1693/31 X-X-XXX-XX	至少一格 X
+1391	setvar wlan.8021x.peap.peap_username	review	1646/7 XXXXXXX	1669/18 XXXXXXXXXX	1693/32 XXX-XXX-XX	至少一格 X
+1392	setvar wlan.8021x.peap.privkey_password	syntax	1646/8 ---XXXX	1669/19 -----XXXXX	1694/1 X-X-XXX-XX	至少一格 X
+1393	setvar wlan.8021x.validate_peap_server_certificate	syntax	无	无	无	无同名行
+1394	setvar wlan.adhocautomode	syntax	1646/12 XXXXXXX	1669/22 XXXXXXXXXX	1694/4 XXX-XXX-XX	至少一格 X
+1395	setvar wlan.adhocchannel	syntax	1646/13 XXXXXXX	1669/23 XXXXXXXXXX	1694/5 XXX-XXX-XX	至少一格 X
+1396	setvar wlan.allowed_band	syntax	1646/14 ---XXXX	1669/24 -----XXXXX	1694/6 X-X-XXX-XX	至少一格 X
+1397	setvar wlan.auth_type	syntax	1646/16 XXXXXXX	1669/26 XXXXXXXXXX	1694/8 XXX-XX--XX	至少一格 X
+1398	setvar wlan.band_preference	review	1646/20 ---XXXX	1669/30 -----XXXXX	1694/12 --X-XXX---	至少一格 X
+1399	setvar wlan.channel_mask	syntax	1646/23 ---XXXX	1669/33 -----XXXXX	1694/15 X-X-XXX-XX	至少一格 X
+1400	setvar wlan.country_code	syntax	1646/24 ---XXXX	1669/34 -----XXXXX	1694/16 X-X-XXX-XX	至少一格 X
+1401	setvar wlan.enable	syntax	1646/26 ---XXXX	1670/2 -----XXXXX	1694/18 X-X-XXX-XX	至少一格 X
+1402	setvar wlan.encryption_index	syntax	1646/27 XXX----	1670/3 XXXXX-X---	1694/19 -X------XX	至少一格 X
+1403	setvar wlan.encryption_key1	syntax	1646/28 -------	1670/4 ------X---	1694/20 --------XX	至少一格 X
+1404	setvar wlan.encryption_key2	syntax	1646/29 -------	1670/5 ------X---	1694/21 --------XX	至少一格 X
+1405	setvar wlan.encryption_key3	syntax	1646/30 -------	1670/6 ------X---	1694/22 --------XX	至少一格 X
+1406	setvar wlan.encryption_key4	syntax	1646/31 -------	1670/7 ------X---	1694/23 --------XX	至少一格 X
+1407	setvar wlan.encryption_mode	syntax	1646/32 XXX----	1670/8 XXXXX-X---	1694/24 -X------XX	至少一格 X
+1408	setvar wlan.essid	syntax	1647/1 XXXXXXX	1670/9 XXXXXXXXXX	1694/25 XXX-XXX-XX	至少一格 X
+1409	setvar wlan.ip.addr	syntax	1647/3 XXXXXXX	1670/11 XXXXXXXXXX	1694/27 XXX-XXX-XX	至少一格 X
+1410	setvar wlan.ip.arp_interval	syntax	1647/4 XXXXXXX	1670/12 XXXXXXXXXX	1694/28 XXX-XXX-XX	至少一格 X
+1411	setvar wlan.ip.default_addr_enable	syntax	1647/5 XXXXXXX	1670/13 XXXXXXXXXX	1694/29 XXX-XXX-XX	至少一格 X
+1412	setvar wlan.ip.dhcp.arp_verify	syntax	1647/6 ---XXXX	1670/14 -----XXXXX	1694/30 X-X-XXX-XX	至少一格 X
+1413	setvar wlan.ip.dhcp.cache_ip	syntax	1647/7 XXXXXXX	1670/15 XXXXXXXXXX	1694/31 XXX-XXX-XX	至少一格 X
+1414	setvar wlan.ip.dhcp.cid_all	syntax	1647/8 ---XXXX	1670/16 -----XXXXX	1694/32 X-X-XXX-XX	至少一格 X
+1415	setvar wlan.ip.dhcp.cid_enable	syntax	1647/9 XXXXXXX	1670/17 XXXXXXXXXX	1695/1 XXX-XXX-XX	至少一格 X
+1416	setvar wlan.ip.dhcp.cid_prefix	syntax	1647/10 ---XXXX	1670/18 -----XXXXX	1695/2 X-X-XXX-XX	至少一格 X
+1417	setvar wlan.ip.dhcp.cid_suffix	syntax	1647/11 ---XXXX	1670/19 -----XXXXX	1695/3 X-X-XXX-XX	至少一格 X
+1418	setvar wlan.ip.dhcp.cid_type	syntax	1647/12 XXXXXXX	1670/20 XXXXXXXXXX	1695/4 XXX-XXX-XX	至少一格 X
+1419	setvar wlan.ip.dhcp.option12	syntax	1647/17 XXXXXXX	1670/25 XXXXXXXXXX	1695/9 XXX-XXX-XX	至少一格 X
+1420	setvar wlan.ip.dhcp.option12_format	syntax	1647/18 XXXXXXX	1670/26 XXXXXXXXXX	1695/10 XXX-XXX-XX	至少一格 X
+1421	setvar wlan.ip.dhcp.request_timeout	syntax	1647/20 XXXXXXX	1670/28 XXXXXXXXXX	1695/12 XXX-XXX-XX	至少一格 X
+1422	setvar wlan.ip.dhcp.requests_per_session	syntax	1647/21 XXXXXXX	1670/29 XXXXXXXXXX	1695/13 XXX-XXX-XX	至少一格 X
+1423	setvar wlan.ip.dhcp.session_interval	syntax	1647/22 XXXXXXX	1670/30 XXXXXXXXXX	1695/14 XXX-XXX-XX	至少一格 X
+1424	setvar wlan.ip.dns.domain	syntax	1647/23 ---XXXX	1670/31 -----XXXXX	1695/15 X-X-XXX-XX	至少一格 X
+1425	setvar wlan.ip.dns.servers	syntax	1647/24 ---XXXX	1670/32 -----XXXXX	1695/16 X-X-XXX-XX	至少一格 X
+1426	setvar wlan.ip.gateway	syntax	1647/25 XXXXXXX	1670/33 XXXXXXXXXX	1695/17 XXX-XXX-XX	至少一格 X
+1427	setvar wlan.ip.netmask	syntax	1647/26 XXXXXXX	1670/34 XXXXXXXXXX	1695/18 XXX-XXX-XX	至少一格 X
+1428	setvar wlan.ip.port	syntax	1647/27 XXXXXXX	1671/1 XXXXXXXXXX	1695/19 XXX-XXX-XX	至少一格 X
+1429	setvar wlan.ip.port_alternate	syntax	1647/28 ---XXXX	1671/2 -----XXXXX	1695/20 X-X-XXX-XX	至少一格 X
+1430	setvar wlan.ip.port_json_config	syntax	1647/29 ---XXXX	1671/3 -----XXXXX	1695/21 X-X-XXX-XX	至少一格 X
+1431	setvar wlan.ip.protocol	syntax	1647/30 XXXXXXX	1671/4 XXXXXXXXXX	1695/22 XXX-XXX-XX	至少一格 X
+1432	setvar wlan.ip.timeout.enable	syntax	1647/31 XXXXXXX	1671/5 XXXXXXXXXX	1695/23 XXX-XXX-XX	至少一格 X
+1433	setvar wlan.ip.timeout.value	syntax	1647/32 XXXXXXX	1671/6 XXXXXXXXXX	1695/24 XXX-XXX-XX	至少一格 X
+1434	setvar wlan.ip.wins.addr	syntax	1648/1 XXXXXXX	1671/7 XXXXXXXXXX	1695/25 XXX-XXX-XX	至少一格 X
+1435	setvar wlan.ip.wins.permanent_source	syntax	1648/2 XXXXXXX	1671/8 XXXXXXXXXX	1695/26 XXX-XXX-XX	至少一格 X
+1436	setvar wlan.ipv6.address_type	syntax	无	无	无	无同名行
+1437	setvar wlan.ipv6.dhcp.option39_enable	syntax	无	无	无	无同名行
+1438	setvar wlan.ipv6.dhcp.option39_format	syntax	无	无	无	无同名行
+1439	setvar wlan.ipv6.static.addresses	syntax	无	无	无	无同名行
+1440	setvar wlan.ipv6.static.gateways	syntax	无	无	无	无同名行
+1441	setvar wlan.keep_alive.enable	syntax	1648/3 XXXXXXX	1671/9 XXXXXXXXXX	1695/27 XXX-XXX-XX	至少一格 X
+1442	setvar wlan.keep_alive.timeout	syntax	1648/4 XXXXXXX	1671/10 XXXXXXXXXX	1695/28 XXX-XXX-XX	至少一格 X
+1443	setvar wlan.kerberos.kdc	syntax	1648/5 XXX----	1671/11 XXXXX-----	1695/29 -X--------	至少一格 X
+1444	setvar wlan.kerberos.mode	syntax	1648/6 XXX----	1671/12 XXXXX-----	1695/30 -X--------	至少一格 X
+1445	setvar wlan.kerberos.password	syntax	1648/7 XXX----	1671/13 XXX-X-----	1695/31 ----------	至少一格 X
+1446	setvar wlan.kerberos.realm	syntax	1648/8 XXX----	1671/14 XXXXX-----	1695/32 -X--------	至少一格 X
+1447	setvar wlan.kerberos.username	syntax	1648/9 XXX----	1671/15 XXXXX-----	1696/1 -X--------	至少一格 X
+1448	setvar wlan.leap_mode	syntax	1648/10 XXXXXXX	1671/16 XXXXXXXXXX	1696/2 XXX-XXX-XX	至少一格 X
+1449	setvar wlan.leap_password	syntax	1648/11 ---XXXX	1671/17 -----XXXXX	1696/3 X-X-XXX-XX	至少一格 X
+1450	setvar wlan.leap_username	syntax	1648/12 XXXXXXX	1671/18 XXXXXXXXXX	1696/4 XXX-XXX-XX	至少一格 X
+1451	setvar wlan.operating_mode	syntax	1648/15 XXXXXXX	1671/21 XXXXXXXXXX	1696/7 XXX-XXX-XX	至少一格 X
+1452	setvar wlan.password	syntax	1648/16 ---XXXX	1671/22 -----XXXXX	1696/8 X-X-XXX-XX	至少一格 X
+1453	setvar wlan.pmf	syntax	1648/18 ---XXXX	1671/24 -----XXXXX	无	至少一格 X
+1454	setvar wlan.poor_signal_threshold	syntax	1648/19 ---XXXX	1671/25 -----XXXXX	无	至少一格 X
+1455	setvar wlan.preamble	syntax	1648/20 XXXXXXX	1671/26 XXXXXXXXXX	1696/13 XXX-XXX-XX	至少一格 X
+1456	setvar wlan.private_key_password	syntax	1648/21 ---XXXX	1671/27 -----XXXXX	1696/14 X-X-XXX-XX	至少一格 X
+1457	setvar wlan.region_code	syntax	1648/22 ---XXXX	1671/28 -----XXXXX	1696/15 X-X-XXX-XX	至少一格 X
+1458	setvar wlan.roam.interchannel_delay	syntax	1648/23 ---XXXX	1671/29 -----XXXXX	1696/16 X-X-XXX-XX	至少一格 X
+1459	setvar wlan.roam.interval	syntax	1648/24 XXXXXXX	1671/30 XXXXXXXXXX	1696/17 XXX-XXX-XX	至少一格 X
+1460	setvar wlan.roam.max_chan_scan_time	syntax	1648/25 ---XXXX	1671/31 -----XXXXX	1696/18 X-X-XXX-XX	至少一格 X
+1461	setvar wlan.roam.max_fail	syntax	1648/26 ---XXXX	1671/32 -----XXXXX	1696/19 X-X-XXX-XX	至少一格 X
+1462	setvar wlan.roam.monitor	syntax	1648/27 ---XXXX	1671/33 -----XXXXX	1696/20 X-X-XXX-XX	至少一格 X
+1463	setvar wlan.roam.neighbor_assist	syntax	无	无	无	无同名行
+1464	setvar wlan.roam.rssi	syntax	1648/28 ---XXXX	1671/34 -----XXXXX	1696/21 X-X-XXX-XX	至少一格 X
+1465	setvar wlan.roam.signal	syntax	1648/29 XXXXXXX	1672/1 XXXXXXXXXX	1696/22 XXX-XXX-XX	至少一格 X
+1466	setvar wlan.rts_cts_enabled	syntax	1648/30 ---XX--	1672/2 -----XXXXX	1696/23 X-X-XXX-XX	至少一格 X
+1467	setvar wlan.security	syntax	1649/1 ---XXXX	1672/4 -----XXXXX	1696/25 X-X-XXX-XX	至少一格 X
+1468	setvar wlan.station_name	syntax	1649/5 XXXXXXX	1672/8 XXXXXXXXXX	1696/29 XXX-XXX-XX	至少一格 X
+1469	setvar wlan.transition_disable_clear	syntax	无	无	无	无同名行
+1470	setvar wlan.tx_power	syntax	1649/6 XXX----	1672/9 XXXXX-----	1696/30 -X--------	至少一格 X
+1471	setvar wlan.tx_rate	syntax	1649/7 XXX----	1672/10 XXXXX-----	1696/31 -X--------	至少一格 X
+1472	setvar wlan.user_channel_list	syntax	1649/8 ---XXXX	1672/11 -----XXXXX	1696/32 X-X-XXX-XX	至少一格 X
+1473	setvar wlan.username	syntax	1649/9 XXXXXXX	1672/12 XXXXXXXXXX	1697/1 XXX-XXX-XX	至少一格 X
+1474	setvar wlan.wep.auth_type	syntax	1649/10 XXX----	1672/13 XXXXX-X---	无	至少一格 X
+1475	setvar wlan.wep.index	syntax	1649/11 XXX----	1672/14 XXXXX-X---	无	至少一格 X
+1476	setvar wlan.wep.key1	syntax	1649/13 -------	1672/16 ------X---	无	至少一格 X
+1477	setvar wlan.wep.key2	syntax	1649/14 -------	1672/17 ------X---	无	至少一格 X
+1478	setvar wlan.wep.key3	syntax	1649/15 -------	1672/18 ------X---	无	至少一格 X
+1479	setvar wlan.wep.key4	syntax	1649/16 -------	1672/19 ------X---	无	至少一格 X
+1480	setvar wlan.wep.key_format	syntax	1649/12 XXX----	1672/15 XXXXX-X---	无	至少一格 X
+1481	setvar wlan.wpa.psk	syntax	1649/19 ---XXXX	1672/22 -----XXXXX	1697/11 X-X-XXX-XX	至少一格 X
+1482	setvar wlan.wpa.timecheck	syntax	1649/20 ---XXXX	1672/23 -----XXXXX	无	至少一格 X
+1483	setvar zbi.control.add_breakpoint	syntax	1649/22 ---XXXX	1672/25 -----XXXXX	1697/14 X-X-XXX-XX	至少一格 X
+1484	setvar zbi.control.break	syntax	1649/23 ---XXXX	1672/26 -----XXXXX	1697/15 X-X-XXX-XX	至少一格 X
+1485	setvar zbi.control.clear_breakpoints	syntax	1649/24 ---XXXX	1672/27 -----XXXXX	1697/16 X-X-XXX-XX	至少一格 X
+1486	setvar zbi.control.delete_breakpoint	syntax	1649/25 ---XXXX	1672/28 -----XXXXX	1697/17 X-X-XXX-XX	至少一格 X
+1487	setvar zbi.control.line_number	syntax	1649/26 ---XXXX	1672/29 -----XXXXX	1697/18 X-X-XXX-XX	至少一格 X
+1488	setvar zbi.control.restart	syntax	1649/27 ---XXXX	1672/30 -----XXXXX	1697/19 X-X-XXX-XX	至少一格 X
+1489	setvar zbi.control.run	syntax	1649/28 ---XXXX	1672/31 -----XXXXX	1697/20 X-X-XXX-XX	至少一格 X
+1490	setvar zbi.control.step	syntax	1649/29 ---XXXX	1672/32 -----XXXXX	1697/21 X-X-XXX-XX	至少一格 X
+1491	setvar zbi.control.terminate	syntax	1649/30 ---XXXX	1672/33 -----XXXXX	1697/22 X-X-XXX-XX	至少一格 X
+1492	setvar zbi.control.variable_name	syntax	1649/31 ---XXXX	1672/34 -----XXXXX	1697/23 X-X-XXX-XX	至少一格 X
+1493	setvar zbi.control.variable_value	syntax	1649/32 ---XXXX	1673/1 -----XXXXX	1697/24 X-X-XXX-XX	至少一格 X
+1494	setvar zbi.enable	syntax	1650/1 ---XXXX	1673/2 -----XXXXX	无	至少一格 X
+1495	setvar zbi.program_list	syntax	1650/4 ---XXXX	1673/5 -----XXXXX	1697/28 X-X-XXX-XX	至少一格 X
+1496	setvar zbi.reseller_key	syntax	1650/5 ---XXXX	1673/6 -----XXXXX	1697/29 X-X-XXX-XX	至少一格 X
+1497	setvar zbi.start_info.execute	syntax	1650/8 ---XXXX	1673/9 -----XXXXX	1697/32 X-X-XXX-XX	至少一格 X
+1498	setvar zbi.start_info.file_name	syntax	1650/9 ---XXXX	1673/10 -----XXXXX	1698/1 X-X-XXX-XX	至少一格 X
+1499	setvar zpl.caret	syntax	无	无	无	无同名行
+1500	setvar zpl.control_character	syntax	无	无	无	无同名行
+1501	setvar zpl.delimiter	syntax	无	无	无	无同名行
+1502	setvar zpl.format_prefix	syntax	1650/14 ---XXXX	1673/15 -----XXXXX	1698/6 X-X-XXX-XX	至少一格 X
+1503	setvar zpl.label_length	syntax	1650/15 XX-XXXX	1673/16 XXX-XXXXXX	1698/7 XXX-XXX-XX	至少一格 X
+1504	setvar zpl.label_length_always	syntax	无	无	无	无同名行
+1505	setvar zpl.label_orientation	syntax	1650/16 -------	1673/17 ------X-X-	1698/8 ----XXX---	至少一格 X
+1506	setvar zpl.left_position	syntax	1650/17 ---XXXX	1673/18 -----XXXXX	1698/9 X-X-XXX-XX	至少一格 X
+1507	setvar zpl.relative_darkness	syntax	1650/18 ---XXXX	1673/19 -----XXXXX	无	至少一格 X
+1508	setvar zpl.zpl_mode	syntax	1650/21 ---XXXX	1673/22 -----XXXXX	1698/13 X-X-XXX-XX	至少一格 X
+1509	setvar zpl.zpl_override	syntax	1650/22 -------	1673/23 ----------	1698/14 ----------	同名全空

@@ -171,13 +171,26 @@ KoiNativeCommand _cpclMultilineForm(String verb, _CpclTextKind kind) =>
           'First line\nSecond line',
           null,
         ),
+        const KoiNativeArgument._choice(
+          '文字指令换行与结束标记',
+          [
+            'ENDMULTILINE',
+            'ENDML',
+            'NEWLINE + ENDMULTILINE',
+            'NEWLINE + ENDML',
+          ],
+          'ENDMULTILINE',
+        ),
       ],
       const [],
+      allowTrailingExample: true,
       encodeCpclValues: (values, syntax) {
-        if (values.last.split('\n').any((line) => line.length > 8191)) {
+        final option = values.last;
+        final content = values[values.length - 2];
+        if (content.split('\n').any((line) => line.length > 8191)) {
           throw const FormatException('每行文字最多 8191 字节');
         }
-        final data = _cpclMultilineBytes(values.last, syntax);
+        final data = _cpclMultilineBytes(content, syntax);
         _checkCpclSymbolData(data, 'ENDML', allowEmpty: true, syntax: syntax);
         _checkCpclSymbolData(
           data,
@@ -188,12 +201,15 @@ KoiNativeCommand _cpclMultilineForm(String verb, _CpclTextKind kind) =>
         final text = _cpclTextHeader(
           values[1],
           kind,
-          values.sublist(2, values.length - 1),
+          values.sublist(2, values.length - 2),
         );
+        final separator = option.startsWith('NEWLINE + ')
+            ? syntax._lineEnding
+            : ' ';
         return _cpclSymbolBlock(
-          '$verb ${values.first} $text',
+          '$verb ${values.first}$separator$text',
           data,
-          'ENDMULTILINE',
+          option.endsWith('ENDML') ? 'ENDML' : 'ENDMULTILINE',
           syntax,
           fixedEnd: false,
         );

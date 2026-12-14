@@ -59,30 +59,39 @@ void main() {
 
   test('C02 write timeout bounds a blocked writer', () async {
     final input = StreamController<List<int>>.broadcast();
-    final router = KoiByteStreamRouter(
-      writeTimeout: const Duration(milliseconds: 2),
-    )..attach(input.stream);
+    const deadline = Duration(milliseconds: 2);
+    final router = KoiByteStreamRouter(writeTimeout: deadline)
+      ..attach(input.stream);
     final release = Completer<void>();
-    var finished = false;
-    final request = router.request(
-      [1],
-      (_) => release.future,
-      timeout: const Duration(milliseconds: 2),
-    );
-    final handled = request.then<void>(
-      (_) {
-        finished = true;
-      },
-      onError: (Object _) {
-        finished = true;
-      },
-    );
-    await Future<void>.delayed(const Duration(milliseconds: 30));
-    expect(finished, isTrue);
-    release.complete();
-    await handled;
-    await router.dispose();
-    await input.close();
+    final writing = Completer<void>();
+    try {
+      final request = router.request(
+        [1],
+        (_) {
+          writing.complete();
+          return release.future;
+        },
+        timeout: const Duration(seconds: 10),
+      );
+      // Wait for the queued write, and distinguish its deadline from the
+      // reply deadline and the test's own watchdog.
+      final result = expectLater(
+        request,
+        throwsA(
+          isA<TimeoutException>().having(
+            (e) => e.duration,
+            'write timeout',
+            deadline,
+          ),
+        ),
+      );
+      await writing.future.timeout(const Duration(seconds: 2));
+      await result.timeout(const Duration(seconds: 2));
+    } finally {
+      release.complete();
+      await router.dispose();
+      await input.close();
+    }
   });
 
   test('C03 device errors are not ready', () async {

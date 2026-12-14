@@ -600,6 +600,8 @@ List<int>? _zplVerificationMarker(String value, String? indicator) {
   return decoded;
 }
 
+final _zbiProgram = RegExp(r'^[REBA]:[A-Za-z0-9_]{1,8}\.(BAS|BAE)$');
+
 KoiReplyFraming? _zplReply(String request, KoiZplSyntax syntax) {
   if (request.codeUnitAt(0) == syntax.controlPrefix) {
     final mnemonic = request.substring(1);
@@ -607,7 +609,7 @@ KoiReplyFraming? _zplReply(String request, KoiZplSyntax syntax) {
       'HS' => _zplHostStatus,
       'HB' => _zplBatteryStatus,
       'HQES' => _zplStatus,
-      'HD' || 'HU' => _unframedDeviceData,
+      'HD' || 'HU' || 'JI' => _unframedDeviceData,
       'HL' => _zplRfidLog,
       'HM' => _zplRamStatus,
       'HI' => _zplIdentification,
@@ -621,6 +623,21 @@ KoiReplyFraming? _zplReply(String request, KoiZplSyntax syntax) {
   final mnemonic = command.substring(1, 3);
   final parameters = command.substring(3);
   final delimiter = String.fromCharCode(syntax.delimiter);
+  if (mnemonic == 'JI') {
+    // The console defaults to on. A separate echo flag only affects input.
+    final fields = parameters.split(delimiter);
+    if (fields.length > 4 ||
+        !_zbiProgram.hasMatch(fields.first) ||
+        (fields.length > 1 && !const ['', 'Y'].contains(fields[1])) ||
+        (fields.length > 2 && !const ['', 'Y', 'N'].contains(fields[2]))) {
+      return null;
+    }
+    if (fields.length == 4 && fields.last.isNotEmpty) {
+      final kb = int.tryParse(fields.last, radix: 10);
+      if (kb == null || kb < 20 || kb > 1024) return null;
+    }
+    return _unframedDeviceData;
+  }
   if (mnemonic == 'HR') {
     if (parameters.codeUnits.any(
       (byte) =>

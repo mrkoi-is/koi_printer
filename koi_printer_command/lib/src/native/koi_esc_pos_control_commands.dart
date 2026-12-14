@@ -188,14 +188,10 @@ void _validateEscLogoEvents(List<String> values) {
     throw const FormatException('每个标志事件须有事件与开关两个字节');
   }
   for (var index = 0; index < data.length; index += 2) {
-    final setting = data[index + 1];
-    final allowed = switch (data[index]) {
-      48 => setting == 48 || setting == 49,
-      64 || 67 => setting == 48,
-      65 || 66 => setting == 49,
-      _ => false,
-    };
-    if (!allowed) {
+    // FS ( E fn 64 lists per-event defaults separately from the two
+    // permitted switches. Both enable and disable are valid for each event.
+    if (!const {48, 64, 65, 66, 67}.contains(data[index]) ||
+        !const {48, 49}.contains(data[index + 1])) {
       throw const FormatException('所选事件与标志开关组合无效');
     }
   }

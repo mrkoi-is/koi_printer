@@ -39,7 +39,9 @@ List<KoiNativeArgument> _zplWepArguments(int keyBytes, {bool legacy = false}) =>
         KoiNativeArgument._text(
           '密钥 $i（空值保留原密钥）',
           i == 1 ? 'A1' * keyBytes : '',
-          _ArgumentWire.text,
+          // ^WE permits selecting a stored key by index only (p. 395).
+          // ^WX02/03 retain all four transmitted slots (p. 408).
+          legacy ? _ArgumentWire.zplOptionalText : _ArgumentWire.text,
           keyBytes * 2,
         ),
     ];
@@ -55,7 +57,12 @@ void _validateZplWep(
   }
   final format = values[2];
   for (final key in keys) {
-    final textKey = key.length == keyBytes && format != 'H';
+    // The examples use 5/13-byte strings. The parameter tables on pp. 395
+    // and 406 also allow 10/26 alphanumeric characters in string mode.
+    final textKey =
+        format != 'H' &&
+        (key.length == keyBytes ||
+            (key.length == keyBytes * 2 && _zplAlphanumeric.hasMatch(key)));
     final hexKey =
         key.length == keyBytes * 2 &&
         format != 'S' &&
@@ -72,8 +79,8 @@ final _zplWirelessCommands = <KoiNativeCommand>[
     '设置无线收发天线',
     device: true,
     arguments: [
-      _zplSelect('接收天线', ['D', 'L', 'R']),
-      _zplSelect('发射天线', ['D', 'L', 'R']),
+      _zplOptionalSelect('接收天线', ['D', 'L', 'R']),
+      _zplOptionalSelect('发射天线', ['D', 'L', 'R']),
     ],
   ),
   _zplForm('^WE', '关闭旧版 WEP', wire: '^WEOFF', device: true),

@@ -1,0 +1,971 @@
+入口	目录页或行	指令	绑定数	正文页或行	同定位正例数	对应样本	样本页或行	判据	说明	定位核对
+escPos	1	HT	1	1	1	escPos/HT/f84ebd80153e1fae6b66	1	控制字节及上下文别名	正文	相交
+escPos	2	LF	1	2	1	escPos/LF/6ae73495a2c0cebdeeb1	2	控制字节及上下文别名	正文	相交
+escPos	3	FF (in Page mode)	1	3	1	escPos/FF (in Page mode)/091d63f7ed09c9a9e388	3	控制字节及上下文别名	正文	相交
+escPos	4	FF (in Standard mode)	1	4	1	escPos/FF (in Standard mode)/39b6b512b49413b1285b	4	控制字节及上下文别名	正文	相交
+escPos	5	CR	1	5	1	escPos/CR/5d6b96aa15bfd5755a0e	5	控制字节及上下文别名	正文	相交
+escPos	6	DLE EOT	4	6	9	escPos/DLE EOT/1f04e1a83e5ad32a8857	6	四种实时状态选择器	正文	相交
+escPos	7	DLE ENQ	1	7	3	escPos/DLE ENQ/0188d606675c8bb97c47	7	功能选择值、数字别名及保留值	正文	相交
+escPos	8	DLE DC4 (fn=1)	1	8	6	escPos/DLE DC4 <fn=1>/41eec74a0d373372d7cb	8	抽屉脉冲引脚和间隔	正文	相交
+escPos	9	DLE DC4 (fn=2)	1	9	1	escPos/DLE DC4 <fn=2>/e2b50d2e54394ee6aed1	9	固定功能号及保留字节	正文	相交
+escPos	10	DLE DC4 (fn=3)	1	10	1	escPos/DLE DC4 (fn=3)/2d276d4e647ad2da1e68	10	固定功能号及保留字节	正文	相交
+escPos	11	DLE DC4 (fn=7)	1	11	4	escPos/DLE DC4 <fn=7>/16849005fa415b3430b1	11	实时查询选择对应回包	正文	相交
+escPos	12	DLE DC4 (fn=8)	1	12	1	escPos/DLE DC4 <fn=8>/26f607cbd5579e3a736b	12	固定功能号及保留字节	正文	相交
+escPos	13	CAN	1	13	1	escPos/CAN/265fdc2f9c9f4db178e4	13	控制字节及上下文别名	正文	相交
+escPos	14	ESC FF	1	14	1	escPos/ESC FF/2e85b30aefcd1ce19e79	14	控制字节及上下文别名	正文	相交
+escPos	15	ESC SP	1	15	256	escPos/ESC SP/024645c85ba92ad19daf	15	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	16	ESC !	1	16	256	escPos/ESC !/00e1d2efc45770a8cbbd	16	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	17	ESC $	1	17	6	escPos/ESC $/0d0d49f3c050f6d31aed	17	无符号十六位小端与越界	正文	相交
+escPos	18	ESC %	1	18	256	escPos/ESC %/022bb52409cebce814f8	18	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	19	ESC &	1	19	2	escPos/ESC &/4a48ee2aa4985d000a98	19	末尾单字符，两列各三字节	正文	相交
+escPos	20	ESC ( A	4	21,22,23,24	8	escPos/ESC ( A <fn=48>/4d714fd09c132f45bff6	21	静音模式仍附周期与次数	命令组的子功能行	相交
+escPos	21	ESC ( A <fn=48>	1	21	2	escPos/ESC ( A <fn=48>/4d714fd09c132f45bff6	21	静音模式仍附周期与次数	正文	相交
+escPos	22	ESC ( A <fn=97>	1	22	2	escPos/ESC ( A <fn=97>/542945cca1516f06f349	22	多字节字段、固定选择器及记录长度	正文	相交
+escPos	23	ESC ( A <fn=98>	1	23	2	escPos/ESC ( A <fn=98>/2cd53ba6a98dbe161f80	23	更换事件并取消蜂鸣	正文	相交
+escPos	24	ESC ( A <fn=99>	1	24	2	escPos/ESC ( A <fn=99>/07f93fe6e6524ec4fe04	24	多字节字段、固定选择器及记录长度	正文	相交
+escPos	25	ESC ( Y	1	25	16	escPos/ESC ( Y/1f00113194b1b0c593fa	25	批量与方向可分别使用数字别名	正文	相交
+escPos	26	ESC *	1	26	4	escPos/ESC */0e3dc66578fc994f6c35	26	位图数据按列，每列一或三字节	正文	相交
+escPos	27	ESC -	1	27	6	escPos/ESC -/0750ac7c00080cb3352b	27	基础排版和条码参数，枚举另由第一批核验	正文	相交
+escPos	28	ESC 2	1	28	1	escPos/ESC 2/45430b635c50d19bcba4	28	控制字节及上下文别名	正文	相交
+escPos	29	ESC 3	1	29	4	escPos/ESC 3/55b2c892399e9c12fe27	29	零行距、最小正行距和字节上界	正文	相交
+escPos	30	ESC <	1	30	1	escPos/ESC </99fa7dd6eead4b0e8c9d	30	控制字节及上下文别名	正文	相交
+escPos	31	ESC =	1	31	256	escPos/ESC =/00892d969e827e1327b3	31	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	32	ESC ?	1	32	95	escPos/ESC ?/05df660765b9fa3a9981	32	功能选择值、数字别名及保留值	正文	相交
+escPos	33	ESC @	1	33	1	escPos/ESC @/f8846282d10828d61c7c	33	控制字节及上下文别名	正文	相交
+escPos	34	ESC D	1	34	3	escPos/ESC D/722e81627736429f957d	34	制表位仅末尾附 NUL	正文	相交
+escPos	35	ESC E	1	35	4	escPos/ESC E/6753f9c3ae2f03adf4b1	35	基础排版和条码参数，枚举另由第一批核验	正文	相交
+escPos	36	ESC G	1	36	4	escPos/ESC G/729dc2427148d3479dd6	36	基础排版和条码参数，枚举另由第一批核验	正文	相交
+escPos	37	ESC J	1	37	4	escPos/ESC J/324fcf6bc480748f3d4c	37	按移动单位进纸的零值和边界	正文	相交
+escPos	38	ESC K	1	38	256	escPos/ESC K/0039d0827787c5aa186b	38	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	39	ESC L	1	39	1	escPos/ESC L/113f98345f0abdffe2d8	39	控制字节及上下文别名	正文	相交
+escPos	40	ESC M	1	40	6	escPos/ESC M/1f39cff408fea6f25f72	40	字体 B、数字别名及机型小字库	正文	相交
+escPos	41	ESC R	1	41	6	escPos/ESC R/43d8062b0d5c93fbfd08	41	基础排版和条码参数，枚举另由第一批核验	正文	相交
+escPos	42	ESC S	1	42	1	escPos/ESC S/b4da99622e0bfb263858	42	控制字节及上下文别名	正文	相交
+escPos	43	ESC T	1	43	8	escPos/ESC T/6b149dc6a8a7a361536b	43	四个页模式方向含 ASCII 别名	正文	相交
+escPos	44	ESC U	1	44	256	escPos/ESC U/0016624e8f53004a1615	44	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	45	ESC V	1	45	6	escPos/ESC V/078d6c6661fb5fbdea53	45	取消及两种顺时针旋转设置	正文	相交
+escPos	46	ESC W	1	46	3	escPos/ESC W/5132dd18dd1a8bb9f6f5	46	区域几何小端次序	正文	相交
+escPos	47	ESC \	1	47	7	escPos/ESC \/144b951fac0795c32eb7	47	相对偏移按二进制补码小端发送	正文	相交
+escPos	48	ESC a	1	48	6	escPos/ESC a/123661dec89f7ea8db14	48	左中右对齐及数字别名	正文	相交
+escPos	49	ESC c 3	1	49	256	escPos/ESC c 3/020828c6f33236456f9a	49	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	50	ESC c 4	1	50	256	escPos/ESC c 4/00e1926a99e2cf51ad32	50	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	51	ESC c 5	1	51	256	escPos/ESC c 5/013a51523641e4375d99	51	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	52	ESC d	1	52	4	escPos/ESC d/25e629f64ae51fdbd966	52	按行进纸的零值和边界	正文	相交
+escPos	53	ESC e	1	53	256	escPos/ESC e/00553f5bc352923bed39	53	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	54	ESC i	1	54	1	escPos/ESC i/869afafec8f26792fc1a	54	控制字节及上下文别名	正文	相交
+escPos	55	ESC m	1	55	1	escPos/ESC m/9afbc406bab5dbbf413e	55	控制字节及上下文别名	正文	相交
+escPos	56	ESC p	1	56	4	escPos/ESC p/14c807c71d5dd589fcdc	56	脉冲开关周期独立字段	正文	相交
+escPos	57	ESC r	1	57	4	escPos/ESC r/018fb7ccdf780a5b930f	57	功能选择值、数字别名及保留值	正文	相交
+escPos	58	ESC t	1	58	6	escPos/ESC t/05ec7aa8a07245573cc6	58	代码页标准、区域及用户区选择	正文	相交
+escPos	59	ESC u	1	59	2	escPos/ESC u/06932ca42bf5ecf474da	59	功能选择值、数字别名及保留值	正文	相交
+escPos	60	ESC v	1	60	1	escPos/ESC v/a39dc261f923a15a4283	60	固定功能号及保留字节	正文	相交
+escPos	61	ESC {	1	61	256	escPos/ESC {/00807bf4f624a319a235	61	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	62	FS !	1	62	256	escPos/FS !/01f672ed9542faa65a95	62	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	63	FS &	1	63	1	escPos/FS &/8664dc35208752959535	63	固定功能号及保留字节	正文	相交
+escPos	64	FS ( A	1	65	4	escPos/FS ( A <fn=48>/25262f90653dcc2a4cfa	65	选择汉字字体	命令组的子功能行	相交
+escPos	65	FS ( A <fn=48>	1	65	4	escPos/FS ( A <fn=48>/25262f90653dcc2a4cfa	65	选择汉字字体	正文	相交
+escPos	66	FS ( C	2	67,68	14	escPos/FS ( C <fn=48>/1f12e10acf8245fbbdab	67	切换多字节编码	命令组的子功能行	相交
+escPos	67	FS ( C <fn=48>	1	67	4	escPos/FS ( C <fn=48>/1f12e10acf8245fbbdab	67	切换多字节编码	正文	相交
+escPos	68	FS ( C <fn=60>	1	68	10	escPos/FS ( C <fn=60>/0715c3a1e202130094d2	68	字体优先顺序与编号	正文	相交
+escPos	69	FS ( E	6	70,71,72,73,74,75	18	escPos/FS ( E <fn=60>/03ffa5f2c5fa66acb7df	70	清除页顶或页底标志	命令组的子功能行	相交
+escPos	70	FS ( E <fn=60>	1	70	2	escPos/FS ( E <fn=60>/03ffa5f2c5fa66acb7df	70	清除页顶或页底标志	正文	相交
+escPos	71	FS ( E <fn=61>	1	71	3	escPos/FS ( E <fn=61>/05d9ca8aa63a9e9510b9	71	读取标志设置	正文	相交
+escPos	72	FS ( E <fn=62>	1	72	3	escPos/FS ( E <fn=62>/3f54bb3ac8d79177dba5	72	页顶标志对齐和走纸	正文	相交
+escPos	73	FS ( E <fn=63>	1	73	3	escPos/FS ( E <fn=63>/42ec08a9e5dbffeadc3b	73	页底标志对齐	正文	相交
+escPos	74	FS ( E <fn=64>	1	74	3	escPos/FS ( E <fn=64>/4ebc905a9f66a0795773	74	两项事件开关	正文	相交
+escPos	75	FS ( E <fn=65>	1	75	4	escPos/FS ( E <fn=65>/2455ad9ec450c4deed4d	75	标志临时开关	正文	相交
+escPos	76	FS ( L	7	77,78,79,80,81,82,83	14	escPos/FS ( L <fn=33>/1e31f0e8d30991c2fd62	77	小票布局与十分之一毫米纸宽	命令组的子功能行	相交
+escPos	77	FS ( L <fn=33>	1	77	2	escPos/FS ( L <fn=33>/1e31f0e8d30991c2fd62	77	小票布局与十分之一毫米纸宽	正文	相交
+escPos	78	FS ( L <fn=34>	1	78	2	escPos/FS ( L <fn=34>/5b51a3fbad88c43694f3	78	读取布局单位	正文	相交
+escPos	79	FS ( L <fn=48>	1	79	1	escPos/FS ( L <fn=48>/9e698589d668c69972e6	79	定位信息	正文	相交
+escPos	80	FS ( L <fn=65>	1	80	2	escPos/FS ( L <fn=65>/33aa38fee1c8211fbea6	80	剥离、切纸、下页起印位置	正文	相交
+escPos	81	FS ( L <fn=66>	1	81	2	escPos/FS ( L <fn=66>/4b0d58d4748b30a6c9ec	81	剥离、切纸、下页起印位置	正文	相交
+escPos	82	FS ( L <fn=67>	1	82	3	escPos/FS ( L <fn=67>/1920e582e5d34d17bdba	82	剥离、切纸、下页起印位置	正文	相交
+escPos	83	FS ( L <fn=80>	1	83	2	escPos/FS ( L <fn=80>/216471658e3b2f0182c6	83	十进制容差文本	正文	相交
+escPos	84	FS ( e	1	84	4	escPos/FS ( e/0366be55b200ea59b8a0	84	扩展自动状态位掩码	正文	相交
+escPos	85	FS -	1	85	6	escPos/FS -/1d4a72cf673653d13661	85	功能选择值、数字别名及保留值	正文	相交
+escPos	86	FS .	1	86	1	escPos/FS ./57fa3aff8175ab977cbd	86	固定功能号及保留字节	正文	相交
+escPos	87	FS 2	1	87	3	escPos/FS 2/40bd31e2049262e279ac	87	JIS 自定义字形	正文	相交
+escPos	88	FS ?	1	88	3	escPos/FS ?/3e43e822b340e10f2161	88	取消自定义字形	正文	相交
+escPos	89	FS C	1	89	6	escPos/FS C/06eb8a6ed7c418d45140	89	功能选择值、数字别名及保留值	正文	相交
+escPos	90	FS S	1	90	16	escPos/FS S/04bff4dbaa3a6b7e8e29	90	双字节字段顺序和边界	正文	相交
+escPos	91	FS W	1	91	256	escPos/FS W/0000926ab8f689fa0f03	91	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	92	FS g 1	1	92	4	escPos/FS g 1/0341859afb0e504c1186	92	四字节地址及两字节长度	正文	相交
+escPos	93	FS g 2	1	93	4	escPos/FS g 2/2706d6e4354a04caf2d9	93	读取指定地址及长度	正文	相交
+escPos	94	FS p	1	94	8	escPos/FS p/203aae24479f0cc90162	94	存储图形缩放及数字别名	正文	相交
+escPos	95	FS q	1	95	6	escPos/FS q/1897bb57986c72fcf29b	95	图形记录含宽高，自动统计记录数	正文	相交
+escPos	96	GS !	1	96	5	escPos/GS !/0ac844eeae92b9a7142b	96	宽高分别减一再装入高低半字节	正文	相交
+escPos	97	GS $	1	97	6	escPos/GS $/1e7cc9c73fe8080714e2	97	无符号十六位小端与越界	正文	相交
+escPos	98	GS ( A	1	98	36	escPos/GS ( A/01b5616cbdb44151d85a	98	测试纸与自检类型	正文	相交
+escPos	99	GS ( C	7	100,101,102,103,104,105,106	14	escPos/GS ( C <fn=0>/3d0756d99a61e3313086	100	NV 用户区二进制与十进制数字别名	命令组的子功能行	相交
+escPos	100	GS ( C <fn=0>	1	100	2	escPos/GS ( C <fn=0>/3d0756d99a61e3313086	100	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	101	GS ( C <fn=1>	1	101	2	escPos/GS ( C <fn=1>/2bfeea6d72ddbe483b2c	101	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	102	GS ( C <fn=2>	1	102	2	escPos/GS ( C <fn=2>/127e713352132c177d9d	102	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	103	GS ( C <fn=3>	1	103	2	escPos/GS ( C <fn=3>/8d233af67c2fb40f0b8b	103	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	104	GS ( C <fn=4>	1	104	2	escPos/GS ( C <fn=4>/e0fbe1f96d30c364231f	104	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	105	GS ( C <fn=5>	1	105	2	escPos/GS ( C <fn=5>/a9e2728f0e71080f9ae4	105	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	106	GS ( C <fn=6>	1	106	2	escPos/GS ( C <fn=6>/20c8239dd38b8c76f8af	106	NV 用户区二进制与十进制数字别名	正文	相交
+escPos	107	GS ( D	1	107	3	escPos/GS ( D/5d124da05bc1b96a9db4	107	实时指令开关对	正文	相交
+escPos	108	GS ( E	23	109,110,111,112,113,114,115,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131	83	escPos/GS ( E <fn=1>/cc49d8eb9f4ea925642b	109	设置模式固定确认码	命令组的子功能行	相交
+escPos	109	GS ( E <fn=1>	1	109	1	escPos/GS ( E <fn=1>/cc49d8eb9f4ea925642b	109	设置模式固定确认码	正文	相交
+escPos	110	GS ( E <fn=2>	1	110	1	escPos/GS ( E <fn=2>/e355b215b6f036c3c623	110	设置模式固定确认码	正文	相交
+escPos	111	GS ( E <fn=3>	1	111	2	escPos/GS ( E <fn=3>/f4c9a154e45a245c5a0d	111	八位开关从高到低	正文	相交
+escPos	112	GS ( E <fn=4>	1	112	2	escPos/GS ( E <fn=4>/42b89795818711d8d1c1	112	读取内存开关	正文	相交
+escPos	113	GS ( E <fn=5>	1	113	3	escPos/GS ( E <fn=5>/a7b684cb7f5477dbf5b1	113	自定义值低位在前	正文	相交
+escPos	114	GS ( E <fn=6>	1	114	2	escPos/GS ( E <fn=6>/1568082cc79b6229061c	114	按编号读取另一种设置	正文	相交
+escPos	115	GS ( E <fn=7>	1	115	16	escPos/GS ( E <fn=7>/074b32bde7eb7b2bec7d	115	编辑区与存储区必须不同，手册十进制 30/31 与历史 48/49 分开成对	正文	相交
+escPos	116	GS ( E <fn=8>	1	116	4	escPos/GS ( E <fn=8>/0ac658752bea0ddf45af	116	每个字模携带点宽与纵向字节数	正文	相交
+escPos	117	GS ( E <fn=9>	1	117	4	escPos/GS ( E <fn=9>/440ce8ec78603d5db04f	117	每个字模携带点宽与纵向字节数	正文	相交
+escPos	118	GS ( E <fn=10>	1	118	3	escPos/GS ( E <fn=10>/5c80bb9eb24a0c72044f	118	只删除单字符，区间端点相同	正文	相交
+escPos	119	GS ( E <fn=11>	4	119	10	escPos/GS ( E <fn=11>/2a757c61048499cc265d	119	波特率使用十进制文本，其他参数为单字节	正文	相交
+escPos	120	GS ( E <fn=12>	1	120	4	escPos/GS ( E <fn=12>/174ae668ca4b2ce8fd27	120	串口参数查询	正文	相交
+escPos	121	GS ( E <fn=13>	6	121	13	escPos/GS ( E <fn=13>/0b43c2e290cfdf3ef0db	121	16 位 PIN 含十六进制字符	正文	相交
+escPos	122	GS ( E <fn=14>	1	122	5	escPos/GS ( E <fn=14>/0287093679b9a957b526	122	按选择器查询蓝牙参数	正文	相交
+escPos	123	GS ( E <fn=15>	1	123	4	escPos/GS ( E <fn=15>/650fe007f43b5bf3c9c0	123	USB 类与 IEEE1284 设备标识	正文	相交
+escPos	124	GS ( E <fn=16>	1	124	2	escPos/GS ( E <fn=16>/5ef27c7b1be1d480cb53	124	USB 查询	正文	相交
+escPos	125	GS ( E <fn=48>	1	125	1	escPos/GS ( E <fn=48>/9e63139809b34f72acf7	125	设置模式固定确认码	正文	相交
+escPos	126	GS ( E <fn=49>	1	126	2	escPos/GS ( E <fn=49>/6ecbed72745a27d35503	126	纸型 48 及八个分号终止的十进制字段	正文	相交
+escPos	127	GS ( E <fn=50>	1	127	2	escPos/GS ( E <fn=50>/656fa758530e287551fc	127	纸张布局单位	正文	相交
+escPos	128	GS ( E <fn=51>	1	128	12	escPos/GS ( E <fn=51>/0d701de0acca25b064e2	128	无底纸标签六种浓度与两种停纸方式	正文	相交
+escPos	129	GS ( E <fn=52>	1	129	1	escPos/GS ( E <fn=52>/6c46fb20a4cd86350fab	129	无底纸标签参数查询	正文	相交
+escPos	130	GS ( E <fn=99>	1	130	2	escPos/GS ( E <fn=99>/5337e1ada15148b9e49a	130	蜂鸣模式编号与六对音调和时长	正文	相交
+escPos	131	GS ( E <fn=100>	1	131	5	escPos/GS ( E <fn=100>/36f70e070f7083297780	131	按编号读取蜂鸣模式	正文	相交
+escPos	132	GS ( H	2	133,134	8	escPos/GS ( H <fn=48>/7956eb7bf8114b6dbd40	133	四字节处理标识	命令组的子功能行	相交
+escPos	133	GS ( H <fn=48>	1	133	2	escPos/GS ( H <fn=48>/7956eb7bf8114b6dbd40	133	四字节处理标识	正文	相交
+escPos	134	GS ( H <fn=49>	1	134	6	escPos/GS ( H <fn=49>/3eb991e1074d3fcafc36	134	离线事件通知	正文	相交
+escPos	135	GS ( K	4	136,137,138,139	305	escPos/GS ( K <fn=48>/00898f43d34fb5628df5	136	通用功能表中另列的机型相关选项	命令组的子功能行	相交
+escPos	136	GS ( K <fn=48>	1	136	10	escPos/GS ( K <fn=48>/00898f43d34fb5628df5	136	通用功能表中另列的机型相关选项	正文	相交
+escPos	137	GS ( K <fn=49>	1	137	256	escPos/GS ( K <fn=49>/0194f80b110c85cf6b80	137	模式、浓度、速度及颜色单字节枚举	正文	相交
+escPos	138	GS ( K <fn=50>	1	138	28	escPos/GS ( K <fn=50>/0097fde83be1ba2b09fe	138	通用功能表中另列的机型相关选项	正文	相交
+escPos	139	GS ( K <fn=97>	1	139	11	escPos/GS ( K <fn=97>/11522de770941a9d03c2	139	模式、浓度、速度及颜色单字节枚举	正文	相交
+escPos	140	GS ( L / GS 8 L	12	141,142,143,144,145,146,147,148,149,150,151,152,153,154,155,156,157,158,159	24	escPos/GS ( L <fn=67>/4f5096ff505a49398c2a	149	列与行式位图、两字节和四字节长度	命令组的子功能行	相交
+escPos	141	GS ( L <fn=48>	1	141	1	escPos/GS ( L <fn=48>/6ec19b0e714962b8b6f7	141	图形功能号数字与二进制别名	正文	相交
+escPos	142	GS ( L <fn=49>	1	142	2	escPos/GS ( L <fn=49>/6a67cd20aacb931b758d	142	360 dpi，横纵分辨率必须一致	正文	相交
+escPos	143	GS ( L <fn=50>	1	143	1	escPos/GS ( L <fn=50>/7169e9765c1b7b0c4b43	143	图形功能号数字与二进制别名	正文	相交
+escPos	144	GS ( L <fn=51>	1	144	1	escPos/GS ( L <fn=51>/06547f3e41e145bc9eaf	144	图形功能号数字与二进制别名	正文	相交
+escPos	145	GS ( L <fn=52>	1	145	1	escPos/GS ( L <fn=52>/808b424dca5d016b07de	145	图形功能号数字与二进制别名	正文	相交
+escPos	146	GS ( L <fn=64>	1	146	1	escPos/GS ( L <fn=64>/b50afbc36f0a0ce3ba2b	146	图形键码分块握手	正文	相交
+escPos	147	GS ( L <fn=65>	1	147	1	escPos/GS ( L <fn=65>/3e7a64f31b89bb787798	147	图形目录的清除、按键删除与缩放打印	正文	相交
+escPos	148	GS ( L <fn=66>	1	148	3	escPos/GS ( L <fn=66>/4244b6a12e943cb96b33	148	键码两端按序发送，打印时仅横向加倍	正文	相交
+escPos	149	GS ( L / GS 8 L <fn=67>	2	149	4	escPos/GS ( L <fn=67>/4f5096ff505a49398c2a	149	列与行式位图、两字节和四字节长度	正文	相交
+escPos	150	GS ( L / GS 8 L <fn=68>	2	150	4	escPos/GS ( L <fn=68>/0353f1d411cbe414d680	150	列与行式位图、两字节和四字节长度	正文	相交
+escPos	151	GS ( L <fn=69>	1	151	3	escPos/GS ( L <fn=69>/2379f5df15b629ec5211	151	图形目录的清除、按键删除与缩放打印	正文	相交
+escPos	152	GS ( L <fn=80>	1	152	1	escPos/GS ( L <fn=80>/305201dd6abb8a8c3d2d	152	查询下载键码列表	正文	相交
+escPos	153	GS ( L <fn=81>	1	153	1	escPos/GS ( L <fn=81>/6c1ddb415181542f096e	153	图形目录的清除、按键删除与缩放打印	正文	相交
+escPos	154	GS ( L <fn=82>	1	154	3	escPos/GS ( L <fn=82>/361d4ab0ff486f02a045	154	图形目录的清除、按键删除与缩放打印	正文	相交
+escPos	155	GS ( L / GS 8 L <fn=83>	2	155	4	escPos/GS ( L <fn=83>/685363f298e771f98d3d	155	列与行式位图、两字节和四字节长度	正文	相交
+escPos	156	GS ( L / GS 8 L <fn=84>	2	156	4	escPos/GS ( L <fn=84>/794de901dbcf418f104f	156	列与行式位图、两字节和四字节长度	正文	相交
+escPos	157	GS ( L <fn=85>	1	157	3	escPos/GS ( L <fn=85>/487c0a84322417e4129e	157	图形目录的清除、按键删除与缩放打印	正文	相交
+escPos	158	GS ( L / GS 8 L <fn=112>	2	158	4	escPos/GS ( L <fn=112>/2d30b58969a344a80d0f	158	列与行式位图、两字节和四字节长度	正文	相交
+escPos	159	GS ( L / GS 8 L <fn=113>	2	159	4	escPos/GS ( L <fn=113>/322660c582ccacb97836	159	列与行式位图、两字节和四字节长度	正文	相交
+escPos	160	GS ( M	3	161,162,163	10	escPos/GS ( M <fn=1>/614ba46c46c6f507f19f	161	设置存取功能号两种别名	命令组的子功能行	相交
+escPos	161	GS ( M <fn=1>	1	161	2	escPos/GS ( M <fn=1>/614ba46c46c6f507f19f	161	设置存取功能号两种别名	正文	相交
+escPos	162	GS ( M <fn=2>	1	162	4	escPos/GS ( M <fn=2>/1749b08b5147cc8e1870	162	Epson SB-m30 第 77 页，存储区 49 或恢复默认值 0/48	正文	相交
+escPos	163	GS ( M <fn=3>	1	163	4	escPos/GS ( M <fn=3>/cb450fd43e503f053ee3	163	Epson SB-m30 第 77 页，存储区 49 或恢复默认值 0/48	正文	相交
+escPos	164	GS ( N	3	165,166,167	24	escPos/GS ( N <fn=48>/5292411d07ff77e30652	165	通用功能表中另列的机型相关选项	命令组的子功能行	相交
+escPos	165	GS ( N <fn=48>	1	165	4	escPos/GS ( N <fn=48>/5292411d07ff77e30652	165	通用功能表中另列的机型相关选项	正文	相交
+escPos	166	GS ( N <fn=49>	1	166	4	escPos/GS ( N <fn=49>/271ca5d005883dda9e69	166	模式、浓度、速度及颜色单字节枚举	正文	相交
+escPos	167	GS ( N <fn=50>	1	167	16	escPos/GS ( N <fn=50>/1387fe133f20cff4336b	167	阴影开关与颜色	正文	相交
+escPos	168	GS ( P	1	169	3	escPos/GS ( P <fn=48>/536259d089a6d167a80a	169	低字节上界或示例机型的默认垂直范围	命令组的子功能行	相交
+escPos	169	GS ( P <fn=48>	1	169	3	escPos/GS ( P <fn=48>/536259d089a6d167a80a	169	低字节上界或示例机型的默认垂直范围	正文	相交
+escPos	170	GS ( Q	2	171,172	6	escPos/GS ( Q <fn=48>/2da425e7721c7ddd69fe	171	起止坐标与线宽，矩形含两个额外参数	命令组的子功能行	相交
+escPos	171	GS ( Q <fn=48>	1	171	3	escPos/GS ( Q <fn=48>/2da425e7721c7ddd69fe	171	起止坐标与线宽，矩形含两个额外参数	正文	相交
+escPos	172	GS ( Q <fn=49>	1	172	3	escPos/GS ( Q <fn=49>/2ad3aecf21b4ff1c3ce4	172	起止坐标与线宽，矩形含两个额外参数	正文	相交
+escPos	173	GS ( V	3	174,175,176	6	escPos/GS ( V <fn=48>/451b646589799e773c19	174	切纸、进纸后切纸、预设切纸	命令组的子功能行	相交
+escPos	174	GS ( V <fn=48>	1	174	2	escPos/GS ( V <fn=48>/451b646589799e773c19	174	切纸、进纸后切纸、预设切纸	正文	相交
+escPos	175	GS ( V <fn=49>	1	175	2	escPos/GS ( V <fn=49>/9bcc654c72eb894666cd	175	切纸、进纸后切纸、预设切纸	正文	相交
+escPos	176	GS ( V <fn=51>	1	176	2	escPos/GS ( V <fn=51>/6b8b2f74a81f453a3684	176	切纸、进纸后切纸、预设切纸	正文	相交
+escPos	177	GS ( k	41	178,179,180,181,182,183,184,185,186,187,188,189,190,191,192,193,194,195,196,197,198,199,200,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218	528	escPos/GS ( k <fn=065>/132b6392fbc2ee6322a1	178	符号尺寸、模式或纠错字段	命令组的子功能行	相交
+escPos	178	GS ( k <fn=065>	1	178	31	escPos/GS ( k <fn=065>/132b6392fbc2ee6322a1	178	符号尺寸、模式或纠错字段	正文	相交
+escPos	179	GS ( k <fn=066>	1	179	89	escPos/GS ( k <fn=066>/00c32e25da023adff349	179	符号尺寸、模式或纠错字段	正文	相交
+escPos	180	GS ( k <fn=067>	1	180	3	escPos/GS ( k <fn=067>/0249b4ef1771fdece1d0	180	符号尺寸、模式或纠错字段	正文	相交
+escPos	181	GS ( k <fn=068>	1	181	3	escPos/GS ( k <fn=068>/554b88b99e4b9511f5d9	181	符号尺寸、模式或纠错字段	正文	相交
+escPos	182	GS ( k <fn=069>	1	182	49	escPos/GS ( k <fn=069>/016962185ec4b54720e2	182	PDF417 级别与比例分别限值	正文	相交
+escPos	183	GS ( k <fn=070>	1	183	2	escPos/GS ( k <fn=070>/119d8ff7e8747c3c6571	183	符号尺寸、模式或纠错字段	正文	相交
+escPos	184	GS ( k <fn=080>	1	184	4	escPos/GS ( k <fn=080>/65574a42fc1a37786577	184	二进制符号存储长度边界，含控制字节	正文	相交
+escPos	185	GS ( k <fn=081>	1	185	1	escPos/GS ( k <fn=081>/5203e651e39071e999cc	185	打印符号时不发起尺寸查询	正文	相交
+escPos	186	GS ( k <fn=082>	1	186	1	escPos/GS ( k <fn=082>/95a5f3a39aaf7849fe1e	186	尺寸查询返回对应符号族	正文	相交
+escPos	187	GS ( k <fn=165>	1	187	3	escPos/GS ( k <fn=165>/39ba43a4c253bec35002	187	符号尺寸、模式或纠错字段	正文	相交
+escPos	188	GS ( k <fn=167>	1	188	16	escPos/GS ( k <fn=167>/114393270979466c5737	188	符号尺寸、模式或纠错字段	正文	相交
+escPos	189	GS ( k <fn=169>	1	189	4	escPos/GS ( k <fn=169>/4fb5c7d688661f1a911d	189	符号尺寸、模式或纠错字段	正文	相交
+escPos	190	GS ( k <fn=180>	1	190	8	escPos/GS ( k <fn=180>/1d26d491b2010bd479f6	190	存储符号时标注类型和精确长度	正文	相交
+escPos	191	GS ( k <fn=181>	1	191	1	escPos/GS ( k <fn=181>/2b676e50d67766997012	191	打印符号时不发起尺寸查询	正文	相交
+escPos	192	GS ( k <fn=182>	1	192	1	escPos/GS ( k <fn=182>/39c36e9e3bf429a0947f	192	尺寸查询返回对应符号族	正文	相交
+escPos	193	GS ( k <fn=265>	1	193	5	escPos/GS ( k <fn=265>/0f623416bae61f9fddcf	193	符号尺寸、模式或纠错字段	正文	相交
+escPos	194	GS ( k <fn=280>	1	194	3	escPos/GS ( k <fn=280>/4aa228e01839d8822abe	194	存储符号时标注类型和精确长度	正文	相交
+escPos	195	GS ( k <fn=281>	1	195	1	escPos/GS ( k <fn=281>/f54715beb3614d629dd6	195	打印符号时不发起尺寸查询	正文	相交
+escPos	196	GS ( k <fn=282>	1	196	1	escPos/GS ( k <fn=282>/684c9a7a690eef8a5f03	196	尺寸查询返回对应符号族	正文	相交
+escPos	197	GS ( k <fn=367>	1	197	3	escPos/GS ( k <fn=367>/83d62c10b918e494dfef	197	符号尺寸、模式或纠错字段	正文	相交
+escPos	198	GS ( k <fn=371>	1	198	2	escPos/GS ( k <fn=371>/02d545c1b96c86ad34c0	198	符号最大宽度小端数	正文	相交
+escPos	199	GS ( k <fn=380>	1	199	2	escPos/GS ( k <fn=380>/6af1f521bf9a4fcc44b1	199	全向堆叠码，首位取 1	正文	相交
+escPos	200	GS ( k <fn=381>	1	200	1	escPos/GS ( k <fn=381>/fe81eabdb3816186017b	200	打印符号时不发起尺寸查询	正文	相交
+escPos	201	GS ( k <fn=382>	1	201	1	escPos/GS ( k <fn=382>/67e24297b3d9e96d8568	201	尺寸查询返回对应符号族	正文	相交
+escPos	202	GS ( k <fn=467>	1	202	3	escPos/GS ( k <fn=467>/32e42887ed37a299aede	202	符号尺寸、模式或纠错字段	正文	相交
+escPos	203	GS ( k <fn=471>	1	203	2	escPos/GS ( k <fn=471>/34b7f2652a3aa8b25be8	203	符号最大宽度小端数	正文	相交
+escPos	204	GS ( k <fn=472>	1	204	10	escPos/GS ( k <fn=472>/08c7ebec82d479da3b63	204	符号尺寸、模式或纠错字段	正文	相交
+escPos	205	GS ( k <fn=480>	1	205	5	escPos/GS ( k <fn=480>/59b10549ba60a18df2fc	205	复合码线性部分，按类型省略校验位	正文	相交
+escPos	206	GS ( k <fn=481>	1	206	1	escPos/GS ( k <fn=481>/dd1b25e4d4418e4c0c07	206	打印符号时不发起尺寸查询	正文	相交
+escPos	207	GS ( k <fn=482>	1	207	1	escPos/GS ( k <fn=482>/4608a592057722c91d98	207	尺寸查询返回对应符号族	正文	相交
+escPos	208	GS ( k <fn=566>	1	208	70	escPos/GS ( k <fn=566>/02d36aae56ac6474e35a	208	Aztec 全模式和紧凑模式层数	正文	相交
+escPos	209	GS ( k <fn=567>	1	209	15	escPos/GS ( k <fn=567>/01e6c339e48c4e86c5f8	209	符号尺寸、模式或纠错字段	正文	相交
+escPos	210	GS ( k <fn=569>	1	210	91	escPos/GS ( k <fn=569>/02b9412d41274e24f868	210	符号尺寸、模式或纠错字段	正文	相交
+escPos	211	GS ( k <fn=580>	1	211	4	escPos/GS ( k <fn=580>/2855da593cc0cb6f7335	211	存储符号时标注类型和精确长度	正文	相交
+escPos	212	GS ( k <fn=581>	1	212	1	escPos/GS ( k <fn=581>/1072259f01fef66038e9	212	打印符号时不发起尺寸查询	正文	相交
+escPos	213	GS ( k <fn=582>	1	213	1	escPos/GS ( k <fn=582>/aa45c04ee956f0d0bceb	213	尺寸查询返回对应符号族	正文	相交
+escPos	214	GS ( k <fn=666>	1	214	68	escPos/GS ( k <fn=666>/03693f6a5fafe34beeaf	214	Data Matrix 方形与矩形尺寸	正文	相交
+escPos	215	GS ( k <fn=667>	1	215	15	escPos/GS ( k <fn=667>/004e4b1783630212b2c1	215	符号尺寸、模式或纠错字段	正文	相交
+escPos	216	GS ( k <fn=680>	1	216	4	escPos/GS ( k <fn=680>/223c1ce713197fc91f46	216	存储符号时标注类型和精确长度	正文	相交
+escPos	217	GS ( k <fn=681>	1	217	1	escPos/GS ( k <fn=681>/a64f84614a0fb022b423	217	打印符号时不发起尺寸查询	正文	相交
+escPos	218	GS ( k <fn=682>	1	218	1	escPos/GS ( k <fn=682>/7909984da9d4a72fd278	218	尺寸查询返回对应符号族	正文	相交
+escPos	219	GS *	1	219	3	escPos/GS */51756ff60652ddc10d3b	219	下载点阵按列排列	正文	相交
+escPos	220	GS /	1	220	8	escPos/GS //10c38fe69b0464aa4b1b	220	功能选择值、数字别名及保留值	正文	相交
+escPos	221	GS :	1	221	1	escPos/GS :/426e2d8d7498ceca4b26	221	固定功能号及保留字节	正文	相交
+escPos	222	GS B	1	222	256	escPos/GS B/006c4ec3c8f3e6dcdfc1	222	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	223	GS C 0	1	223	3	escPos/GS C 0/02931edebc6b776d90fe	223	实际位数及五位补零	正文	相交
+escPos	224	GS C 1	1	224	3	escPos/GS C 1/10642ee82ce440975dfa	224	二进制计数器递减与停止	正文	相交
+escPos	225	GS C 2	1	225	6	escPos/GS C 2/26d746b0ca3d48a2d15d	225	无符号十六位小端与越界	正文	相交
+escPos	226	GS C ;	1	226	3	escPos/GS C ;/c8df7a54331ee18d05c0	226	文本计数器递减与停止	正文	相交
+escPos	227	GS D	2	228,229	4	escPos/GS D <fn=67>/00f4bc389fb22c62e94d	228	完整 BMP 文件头、调色板、行填充	命令组的子功能行	相交
+escPos	228	GS D <fn=67>	1	228	2	escPos/GS D <fn=67>/00f4bc389fb22c62e94d	228	完整 BMP 文件头、调色板、行填充	正文	相交
+escPos	229	GS D <fn=83>	1	229	2	escPos/GS D <fn=83>/2503ecfdc1325dc0899d	229	完整 BMP 文件头、调色板、行填充	正文	相交
+escPos	230	GS H	1	230	8	escPos/GS H/1c1184959c6797a65d6a	230	条码文字四种位置及数字别名	正文	相交
+escPos	231	GS I	1	231	2	escPos/GS I/120ad444f94aec89da0d	231	查询机型标识	正文	相交
+escPos	232	GS L	1	232	6	escPos/GS L/27b2472de2d75ac370ab	232	无符号十六位小端与越界	正文	相交
+escPos	233	GS P	1	233	16	escPos/GS P/140a1df3d60b7085be04	233	双字节字段顺序和边界	正文	相交
+escPos	234	GS Q 0	1	234	16	escPos/GS Q 0/0c5a17d7f2bec9650779	234	行宽以字节计，保留图形中的控制字节	正文	相交
+escPos	235	GS T	1	235	4	escPos/GS T/17509396258457a59c37	235	功能选择值、数字别名及保留值	正文	相交
+escPos	236	GS V	1	236	4	escPos/GS V/17f73b37a72715fa0826	236	功能选择值、数字别名及保留值	正文	相交
+escPos	237	GS W	1	237	6	escPos/GS W/26bbc00c415456bb03c5	237	无符号十六位小端与越界	正文	相交
+escPos	238	GS \	1	238	7	escPos/GS \/1c7bbb5f22f668d95d04	238	相对偏移按二进制补码小端发送	正文	相交
+escPos	239	GS ^	1	239	2	escPos/GS ^/d5ee6c8b4214e9075d02	239	宏执行次数、间隔与方式	正文	相交
+escPos	240	GS a	1	240	256	escPos/GS a/001e87a73c7a8bc536e0	240	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	241	GS b	1	241	256	escPos/GS b/0041101677da47978ac2	241	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	242	GS c	1	242	1	escPos/GS c/77cc5cb65d3fb319cc1e	242	固定功能号及保留字节	正文	相交
+escPos	243	GS f	1	243	6	escPos/GS f/0950c2fa707bb352a915	243	条码文字字体和机型小字库	正文	相交
+escPos	244	GS g 0	1	244	5	escPos/GS g 0/6ce9f381a7588266e1ec	244	可复位维护计数器	正文	相交
+escPos	245	GS g 2	1	245	8	escPos/GS g 2/1c6675e03e53157295f3	245	读取维护计数器	正文	相交
+escPos	246	GS h	1	246	3	escPos/GS h/9890ba0d6ac926a70124	246	基础排版和条码参数，枚举另由第一批核验	正文	相交
+escPos	247	GS j	1	247	256	escPos/GS j/00012747b47a081bcaf9	247	单字节参数保留各位，拒绝边界外值	正文	相交
+escPos	248	GS k	1	248	22	escPos/GS k/000517e5ae16fc4bfc2f	248	原始字节和有类型的条码入口分别核对	正文	相交
+escPos	249	GS r	1	249	6	escPos/GS r/060b3d48376eb87a871b	249	功能选择值、数字别名及保留值	正文	相交
+escPos	250	GS v 0	1	250	24	escPos/GS v 0/0cdfa1b935e7baa5b2d6	250	行宽以字节计，保留图形中的控制字节	正文	相交
+escPos	251	GS w	1	251	5	escPos/GS w/11277919b0696511531c	251	窄条点数和不同打印密度下的扩展档	正文	相交
+escPos	252	GS z 0	1	252	16	escPos/GS z 0/05c1e39177b313198879	252	双字节字段顺序和边界	正文	相交
+tspl	1	SIZE	1	1	3	tspl/SIZE/1caa8d4804de99e13f5f	1	mm 单位，2 个长度参数	正文	相交
+tspl	3	GAP	1	3	7	tspl/GAP/1cb6ec6435ade7808495	3	V6.21 EZ 起 inch 标记长度 0..5，取 5	正文	相交
+tspl	6	GAPDETECT	1	6	1	tspl/GAPDETECT/16142a77420c681b3747	6	无尺寸参数，自动测量	正文	相交
+tspl	7	BLINEDETECT	1	7	1	tspl/BLINEDETECT/e4d6ae60d02ff254240a	7	无尺寸参数，自动测量	正文	相交
+tspl	8	AUTODETECT	1	8	1	tspl/AUTODETECT/62f190cb29738d2ef9b1	8	无尺寸参数，自动测量	正文	相交
+tspl	9	BLINE	1	9	7	tspl/BLINE/4055c2506628eb68c238	9	V6.21 EZ 起 inch 标记长度 0..5，取 5	正文	相交
+tspl	11	OFFSET	1	11	3	tspl/OFFSET/1915c1c93c0e787a25fd	11	mm 单位，1 个长度参数	正文	相交
+tspl	13	SPEED	1	13	21	tspl/SPEED/00bd7c3a848974696e4c	13	机型表速度值 5	正文	相交
+tspl	16	DENSITY	1	16	2	tspl/DENSITY/d402dfd79c9f81e9d778	16	整数闭区间 0..15，输入 0	正文	相交
+tspl	17	DIRECTION AND MIRROR IMAGE	2	17	6	tspl/DIRECTION/4b14e7954c1a422f5576	17	方向，不带镜像 1	正文	相交
+tspl	18	REFERENCE	1	18	2	tspl/REFERENCE/5e3e817794f85ea52f54	18	点坐标，先横后纵	正文	相交
+tspl	20	SHIFT	1	20	5	tspl/SHIFT/565389803cb12fca20e9	20	省略横向值，零与一英寸端点	正文	相交
+tspl	22	COUNTRY	1	22	22	tspl/COUNTRY/0a3b7834964001873d81	22	三位地区编号 041	正文	相交
+tspl	24	CODEPAGE	1	24	49	tspl/CODEPAGE/03851f2e25c88c562c19	24	字符集代号 BRI	正文	相交
+tspl	26	CLS	1	26	1	tspl/CLS/e0b3ec8d7c6560972284	26	无参命令，词间空格和 CR LF	正文	相交
+tspl	27	FEED	1	27	2	tspl/FEED/1e403dc113ea2a1bb614	27	整数闭区间 1..9999，输入 9999	正文	相交
+tspl	28	BACKFEED & BACKUP	2	28	4	tspl/BACKFEED/d810d5ff075201a98abe	28	整数闭区间 1..9999，输入 1	正文	相交
+tspl	29	FORMFEED	1	29	1	tspl/FORMFEED/c14ec02289e80342cd3a	29	无参命令，词间空格和 CR LF	正文	相交
+tspl	30	HOME	1	30	1	tspl/HOME/5ef09b55392f467628fd	30	无参命令，词间空格和 CR LF	正文	相交
+tspl	31	PRINT	1	31	4	tspl/PRINT/1441b2466b8fe8af8fcf	31	组数 1 与每组份数 1 的组合边界	正文	相交
+tspl	33	SOUND	1	33	20	tspl/SOUND/0158fad123b7d45f0e77	33	音级 7 与时长 1 的组合边界	正文	相交
+tspl	34	CUT	1	34	1	tspl/CUT/d03eb1dc9d99fd8151dc	34	无参命令，词间空格和 CR LF	正文	相交
+tspl	35	LIMITFEED	1	35	3	tspl/LIMITFEED/a51db1a8450a57cd165a	35	mm 单位，1 个长度参数	正文	相交
+tspl	36	SELFTEST	1	36	1	tspl/SELFTEST/95a1d1df577a2c9e5f2b	36	完整自检页	正文	相交
+tspl	39	EOJ	1	39	1	tspl/EOJ/e335b0ede98d06f81cdc	39	无参命令，词间空格和 CR LF	正文	相交
+tspl	41	DELAY	1	41	2	tspl/DELAY/1938fbf0e140da08563c	41	等待毫秒数	正文	相交
+tspl	43	DISPLAY	13	43	43	tspl/DISPLAY IMAGE/3a57c744895b82f501f9	43	LCD IMAGE	正文	相交
+tspl	45	INITIALPRINTER	1	45	1	tspl/INITIALPRINTER/6be0b750de888ca3a4f7	45	无参命令，词间空格和 CR LF	正文	相交
+tspl	46	MENU	1	46	2	tspl/MENU/40e2db9e08b960842b89	46	以列表变量和结果变量构建菜单	正文	相交
+tspl	49	VERTICAL	1	49	2	tspl/VERTICAL/15f22b0f70852b8099d1	49	垂直调整 90..105 百分比，取 105	正文	相交
+tspl	50	EXPORT	4	50	10	tspl/EXPORT FIRMWARE/1d8eb3a4a1bb1c9af755	50	备份保留大小写及后缀，文件名不要求 AUTO	正文	相交
+tspl	52	BAR	1	52	2	tspl/BAR/6c57ba34b60a3520f634	52	点坐标、尺寸与可选字段 BAR	正文	相交
+tspl	54	BARCODE	1	54	28	tspl/BARCODE/12f893c6767a0bab68bd	54–63	通用条码入口选择 TELEPENN	正文	相交
+tspl	65	TLC39	1	65	4	tspl/TLC39/295e65367a38e23f6103	65	六位 ECI 与序号，旋转 0	正文	相交
+tspl	67	BITMAP	1	67	3	tspl/BITMAP/13dd3a3dd885984f866c	67	模式 1 载荷 2 字节乘 3 行，可含换行	正文	相交
+tspl	70	BOX	1	70	2	tspl/BOX/711fd5b4f71beeeacebd	70	原点方框，省略半径	正文	相交
+tspl	72	CIRCLE	1	72	2	tspl/CIRCLE/2fd68b4c53c8a187c8b5	72	手册以直径表达，不改为半径	正文	相交
+tspl	73	ELLIPSE	1	73	3	tspl/ELLIPSE/03d38211097675704026	73	纵向椭圆使用宽高	正文	相交
+tspl	74	CODABLOCK F MODE	1	74	4	tspl/CODABLOCK/297315117e4880e158e5	74	显式行高及模块宽，旋转 90	正文	相交
+tspl	76	DMATRIX	1	76	120	tspl/DMATRIX/0140b819c8f38e753ee6	76–78	ECC200 尺寸 132×132，旋转 270	正文	相交
+tspl	80	ERASE	1	80	2	tspl/ERASE/172f074c106329b37d82	80	点坐标、尺寸与可选字段 ERASE	正文	相交
+tspl	81	MAXICODE	1	81	3	tspl/MAXICODE/c2f6e6b0b215a7f11b95	81	旧 TSPL 引号模式 6，手册明确排除 TSPL2 固件	正文	相交
+tspl	83	PDF417	1	83	4	tspl/PDF417/24a2bfcc4515680db3c8	83–84	纠错 2，居中与可读文字，逆时针 0	正文	相交
+tspl	88	AZTEC	1	88	4	tspl/AZTEC/59c29d2eb95102934f63	88	模块宽 4，默认纠错，旋转 180	正文	相交
+tspl	90	MPDF417	1	90	20	tspl/MPDF417/01ec42de6ae38ee139c2	90	列数 3，旋转 0	正文	相交
+tspl	92	PUTBMP	1	92	2	tspl/PUTBMP/18b2aee3ea111cf5ff36	92	省略灰阶参数	正文	相交
+tspl	94	PUTPCX	1	94	2	tspl/PUTPCX/9f97287a28ae5fb4aaee	94	依语法行使用 PCX 动词	正文	相交
+tspl	95	PUTPNG	1	95	2	tspl/PUTPNG/4743dd475332db73ae9a	95	保留文件名大小写	正文	相交
+tspl	96	QRCODE	1	96	32	tspl/QRCODE/0ce6d59c5e7cdd84733a	96	纠错 M 点宽 10 旋转 0	正文	相交
+tspl	103	RMQR	1	103	78	tspl/RMQR/01fbccb5b059981bad09	103	rMQR 纠错 H 尺寸编号 36	正文	相交
+tspl	106	RSS	1	106	15	tspl/RSS/0657feb86479cc4910bb	106–110	通用入口，复合码 UPCE 001234500005	正文	相交
+tspl	112	REVERSE	1	112	2	tspl/REVERSE/2dae6a2d48364cc747c6	112	点坐标、尺寸与可选字段 REVERSE	正文	相交
+tspl	113	DIAGONAL	1	113	2	tspl/DIAGONAL/89e282815ceec6ec421e	113	终点纵坐标小于起点	正文	相交
+tspl	114	TEXT	1	114	52	tspl/TEXT/0706c3bd109392b9e0ca	114–115	点阵字体 3 横向倍率 1	正文	相交
+tspl	118	BLOCK	1	118	32	tspl/BLOCK/04db1c3663b6e5b58b9f	118–119	段落旋转 180 对齐 3 收缩 0	正文	相交
+tspl	122	<ESC>!?	1	122	1	tspl/<ESC>!?/26853e999f56cb72c82c	122	无行尾控制命令，应答 singleByteStatus	正文	相交
+tspl	123	<ESC>!C	1	123	1	tspl/<ESC>!C/ad93327f13965710b098	123	无行尾控制命令，应答 无	正文	相交
+tspl	124	<ESC>!D	1	124	1	tspl/<ESC>!D/40e6275b46d69718afbe	124	无行尾控制命令，应答 无	正文	相交
+tspl	125	<ESC>!O	1	125	1	tspl/<ESC>!O/fb3c9022d5fb7d30edc4	125	无行尾控制命令，应答 无	正文	相交
+tspl	126	<ESC>!P	1	126	1	tspl/<ESC>!P/7aef13163ab6d8c24584	126	无行尾控制命令，应答 无	正文	相交
+tspl	127	<ESC>!Q	1	127	1	tspl/<ESC>!Q/69f1b19fc5cd93ddd514	127	无行尾控制命令，应答 无	正文	相交
+tspl	128	<ESC>!R	1	128	1	tspl/<ESC>!R/b2c2f14d7aa61b1a8d18	128	无行尾控制命令，应答 无	正文	相交
+tspl	129	<ESC>!S	1	129	1	tspl/<ESC>!S/279ad59a8d50c3427df2	129	无行尾控制命令，应答 tsplExtendedStatus	正文	相交
+tspl	133	<ESC>!F	1	133	1	tspl/<ESC>!F/acefd7c1a9aaad067e22	133	无行尾控制命令，应答 无	正文	相交
+tspl	134	<ESC>!.	1	134	1	tspl/<ESC>!./cf33e1047585ee30968b	134	无行尾控制命令，应答 无	正文	相交
+tspl	135	~!@	1	135	1	tspl/~!@/041148dbce35e04e00d0	135	无行尾控制命令，应答 tsplDecimal	正文	相交
+tspl	136	~!A	1	136	1	tspl/~!A/44511957254fd51cec88	136	无行尾控制命令，应答 tsplDecimal	正文	相交
+tspl	137	~!C	1	137	1	tspl/~!C/df984f58e8aa7b1a47b9	137	无行尾控制命令，应答 tsplRtc	正文	相交
+tspl	138	~!D	1	138	1	tspl/~!D/4ec294b08a1f7d09b679	138	无行尾控制命令，应答 无	正文	相交
+tspl	139	~!E	1	139	1	tspl/~!E/2c88f01a689459a8c96c	139	无行尾控制命令，应答 无	正文	相交
+tspl	140	~!F	1	140	1	tspl/~!F/aa6eb08fddaabb55aa45	140	无行尾控制命令，应答 tsplFiles	正文	相交
+tspl	141	~!I	1	141	1	tspl/~!I/773d649b80cedc8c412a	141	无行尾控制命令，应答 tsplCodePage	正文	相交
+tspl	142	~!T	1	142	1	tspl/~!T/bb52c681cf1075efe8f0	142	无行尾控制命令，应答 responseWindow	正文	相交
+tspl	143	<ESC> Y	1	143	1	tspl/<ESC> Y/9c6329b86fd22a941057	143	无行尾控制命令，应答 无	正文	相交
+tspl	144	<ESC> Z	1	144	1	tspl/<ESC> Z/32583dede8e6289ab378	144	无行尾控制命令，应答 无	正文	相交
+tspl	145	~#	1	145	2	tspl/~#/7a32cc545b4adaf19dbc	145	液晶提示行 @0	正文	相交
+tspl	146	!B	1	146	3	tspl/!B/3d0e222005410bb711a1	146	三位十进制长度 999，无行尾	正文	相交
+tspl	147	!J	1	147	2	tspl/!J/77b3ff8c2e02d4266030	147	定长 4 位，取 1	正文	相交
+tspl	148	!N	1	148	2	tspl/!N/22cbd35d3e823eb3bd33	148	定长 3 位，取 1	正文	相交
+tspl	149	DOWNLOAD	1	149,150	2	tspl/DOWNLOAD/4c0ca65355b478e93aaa	150	程序名需大写 .BAS 后缀	下载语法续表	相交
+tspl	152	EOP	1	152	1	tspl/EOP/14a4716e17418c535051	152	无参命令，词间空格和 CR LF	正文	相交
+tspl	153	FILES	1	153	1	tspl/FILES/f21d24aa44f73d6d6c75	153	普通查询行与应答 responseWindow	正文	相交
+tspl	154	KILL	1	154	2	tspl/KILL/39968fc5c769cc13e3a9	154	指定存储区和删除目标 Data.bin	正文	相交
+tspl	156	MOVE	1	156	1	tspl/MOVE/397bd8df46cb919610f7	156	无参命令，词间空格和 CR LF	正文	相交
+tspl	157	RUN	1	157	2	tspl/RUN/2c19d9fcc47b8995651c	157	TSPL2 驻留程序名	正文	相交
+tspl	159	ABS( )	1	159	2	tspl/ABS( )/615fb3c1862af8db69e6	159	赋值与函数调用 ABS(-47.5)	正文	相交
+tspl	160	ASC( )	1	160	2	tspl/ASC( )/1fdba2ae1716ad942934	160	"赋值与函数调用 ASC(""Q"")"	正文	相交
+tspl	161	CHR$( )	1	161	2	tspl/CHR$( )/1050afc59287b2f6ca14	161	字符码由变量提供	正文	相交
+tspl	162	XOR$( )	1	162	2	tspl/XOR$( )/626c9a664dd063da5f8d	162	赋值与函数调用 XOR$(A$,K$)	正文	相交
+tspl	163	END	1	163	1	tspl/END/c927bdd321126406635e	163	无参命令，词间空格和 CR LF	正文	相交
+tspl	165	EOF( )	1	165	2	tspl/EOF( )/c6b64309083b0ad5a9cb	165	赋值与函数调用 EOF(1)	正文	相交
+tspl	167	OPEN	1	167	6	tspl/OPEN/2d1a7a6334e5c12424e4	167	存储区 E 句柄 0	正文	相交
+tspl	169	CLOSE	1	169	2	tspl/CLOSE/3e046594a545f1cc640a	169	关闭句柄 0	正文	相交
+tspl	170	WRITE	1	170	2	tspl/WRITE/23d7c7463c917dba4033	170	句柄 0 多字段，保留引号内逗号	正文	相交
+tspl	171	READ	1	171	2	tspl/READ/43b52e20e82a86b80531	171	句柄 0 多字段，保留引号内逗号	正文	相交
+tspl	173	SEEK	1	173	2	tspl/SEEK/b75ba2fe3af9c1f5e13f	173	句柄 0 偏移 4	正文	相交
+tspl	175	LOF( )	1	175	2	tspl/LOF( )/38f036d774205789915e	175	"赋值与函数调用 LOF(""Log.dat"")"	正文	相交
+tspl	177	LOC( )	1	177	2	tspl/LOC( )/8685be3e28ba54680cf7	177	文件句柄一	正文	相交
+tspl	179	FREAD$( )	1	179	2	tspl/FREAD$( )/0a2cde9abb79d577106b	179	赋值与函数调用 FREAD$(1,4)	正文	相交
+tspl	181	PUT	1	181	2	tspl/PUT/9056cf14d64f5ba6df85	181	句柄 0 多字段，保留引号内逗号	正文	相交
+tspl	183	GET	1	183	2	tspl/GET/51025a30a3ec05321ab1	183	句柄 1 多字段，保留引号内逗号	正文	相交
+tspl	185	COPY	1	185	8	tspl/COPY/0197ac83b3433a1cc2da	185	源 DRAM，目标 DRAM	正文	相交
+tspl	187	FOR…NEXT LOOP	2	187	3	tspl/FOR/787645305846e424ab18	187	BASIC 语句 FOR I=1 TO 10 STEP 0.5	正文	相交
+tspl	189	WHILE…WEND	2	189	7	tspl/WHILE/57b9b197049d0cd28278	189	循环条件关系 =	正文	相交
+tspl	191	DO…LOOP	6	191	26	tspl/DO/3c09f109a247bb1320ca	191	无参数语句，保留单词间空格	正文	相交
+tspl	195	IF…THEN…ELSE…ENDIF LOOP	4	195	10	tspl/IF/b44ba9640057f89066cb	195	BASIC 语句 IF I=1 THEN N=N+1	正文	相交
+tspl	199	GOSUB…RETURN	2	199	4	tspl/GOSUB/5cd90c9b01916e768ee9	199	调用一或八字符子过程	正文	相交
+tspl	201	GOTO	1	201	3	tspl/GOTO/379dbfe6aa4809834b55	201	BASIC 语句 GOTO START	正文	相交
+tspl	203	INP$( )	1	203	2	tspl/INP$( )/e6a377f21be08e60f380	203	COM1 读字符至字符串变量	正文	相交
+tspl	204	INP( )	1	204	2	tspl/INP( )/821fb999e7603f6a400d	204	赋值与函数调用 INP(1)	正文	相交
+tspl	206	LOB( )	1	206	2	tspl/LOB( )/18c398502d912ef2040b	206	赋值与函数调用 LOB()	正文	相交
+tspl	208	INPUT	1	208	2	tspl/INPUT/b489e24ee088d3299341	208	提示与输入位数分隔符 ;	正文	相交
+tspl	210	PREINPUT	1	210	2	tspl/PREINPUT/4137f0ff76e7c3b69fa2	210	起始符为带引号的字面量	正文	相交
+tspl	211	POSTINPUT	1	211	2	tspl/POSTINPUT/4d56648f537aa660a44f	211	输入标记变量	正文	相交
+tspl	212	SET FILTER ON/OFF	1	212	2	tspl/SET FILTER ON/OFF/367bd586d18e5b57eba0	212	输入过滤 OFF	正文	相交
+tspl	214	REM	1	214	2	tspl/REM/7ff825afa01c2b3ab9fe	214	BASIC 语句 REM loop here	正文	相交
+tspl	215	OUT	1	215	8	tspl/OUT/3c25e5fdb2a1e309316d	215	输出 NET 分隔符 ;	正文	相交
+tspl	217	OUTR	1	217	2	tspl/OUTR/3d62a385f3c240257eb0	217	串口输出分隔符 ,	正文	相交
+tspl	219	GETKEY( )	1	219	2	tspl/GETKEY( )/0f2c16941fb004b1b212	219	含数字的赋值目标，无参数括号	正文	相交
+tspl	221	INT( )	1	221	2	tspl/INT( )/4517f29ad127f083c9ae	221	负小数	正文	相交
+tspl	223	LEFT$( )	1	223	2	tspl/LEFT$( )/229edee8dd21b2581d5c	223	赋值与函数调用 LEFT$(A$,2)	正文	相交
+tspl	224	LEN( )	1	224	2	tspl/LEN( )/36be0bc0f6064f3e1296	224	赋值与函数调用 LEN(A$)	正文	相交
+tspl	225	MID$( )	1	225	2	tspl/MID$( )/a1bb5e87de9b9342a6fb	225	赋值与函数调用 MID$(A$,1,2)	正文	相交
+tspl	226	RIGHT$( )	1	226	2	tspl/RIGHT$( )/7d89ea1ae33804b0d248	226	末字符	正文	相交
+tspl	227	STR$( )	1	227	2	tspl/STR$( )/48f90e15fc08039e50e5	227	赋值与函数调用 STR$(I*2)	正文	相交
+tspl	229	STRCOMP( )	1	229	3	tspl/STRCOMP( )/1e9d19782e560cca9fd1	229	赋值与函数调用 STRCOMP(A$,B$,0)	正文	相交
+tspl	231	INSTR( )	1	231	2	tspl/INSTR( )/9b6e2fd62faef7e1c760	231	赋值与函数调用 INSTR(A$,B$)	正文	相交
+tspl	233	TRIM$( )	1	233	2	tspl/TRIM$( )/111f3838ca004f7b8681	233	可选字符列表 省略	正文	相交
+tspl	235	LTRIM$( )	1	235	2	tspl/LTRIM$( )/9e7a281eceb3e93b6cec	235	可选字符列表 省略	正文	相交
+tspl	237	RTRIM$( )	1	237	2	tspl/RTRIM$( )/8c2137d6818a393cfa2f	237	"可选字符列表 ""x"""	正文	相交
+tspl	239	TEXTPIXEL( )	1	239	2	tspl/TEXTPIXEL( )/2fca0ea82e912062787f	239	三号字体原倍率	正文	相交
+tspl	241	BARCODEPIXEL( )	1	241	2	tspl/BARCODEPIXEL( )/24dbf213d2c68cc3780c	241	Code 128 等宽比例	正文	相交
+tspl	243	VAL( )	1	243	2	tspl/VAL( )/303d290109514dc6afc0	243	含前导零和小数点	正文	相交
+tspl	245	BEEP	1	245	1	tspl/BEEP/aa04e9f2e84641eb53dd	245	无参命令，词间空格和 CR LF	正文	相交
+tspl	246	NOW$( )	1	246	2	tspl/NOW$( )/01296ec1d33b9a684568	246	赋值与函数调用 NOW$()	正文	相交
+tspl	247	NOW	1	247	2	tspl/NOW/237736e4f9417e5484a9	247	BASIC 读取 NOW	正文	相交
+tspl	248	FORMAT$( )	1	248	2	tspl/FORMAT$( )/6e49a4dfb6b7e1c3d714	248	"赋值与函数调用 FORMAT$(NOW,""Short Date"")"	正文	相交
+tspl	254	DATEADD()	1	254	10	tspl/DATEADD()/070f9b9bd182e18fb23a	254	日期单位 n，负间隔	正文	相交
+tspl	257	FSEARCH()	1	257	2	tspl/FSEARCH()/6328c042be09cf772363	257	"赋值与函数调用 FSEARCH(1,""ROW"")"	正文	相交
+tspl	259	TOUCHPRESS()	1	259	2	tspl/TOUCHPRESS()/12737098785843487533	259	赋值与函数调用 TOUCHPRESS(1,2,14,26)	正文	相交
+tspl	261	MULTIKEY()	1	261	6	tspl/MULTIKEY()/1398106cc6987af21a6b	261–263	按键表扫描码 F11	正文	相交
+tspl	264	RECORDSET$ ( )	1	264	2	tspl/RECORDSET$ ( )/4744e553427ae6b331d7	264	"赋值与函数调用 RECORDSET$(""A.TXT"",2,1)"	正文	相交
+tspl	267	LABELRATIO	1	267	1	tspl/LABELRATIO/5372c60a477b05aced05	267	无参数语句，保留单词间空格	正文	相交
+tspl	268	REPLACE$()	1	268	2	tspl/REPLACE$()/0d53e2dcfc5cc61be9e7	268	"赋值与函数调用 REPLACE$(A$,""X"",""Y"")"	正文	相交
+tspl	269	SET COUNTER	1	269	122	tspl/SET COUNTER/0108a3e7d1ba6c0932b4	269	计数器 47 步长 2	正文	相交
+tspl	271	SET CUTTER	1	271	2	tspl/SET CUTTER/c40e12eed6148a990ff1	271	切纸模式 BATCH	正文	相交
+tspl	273	SET PARTIAL_CUTTER	1	273	2	tspl/SET PARTIAL_CUTTER/622d9f330c8c263c4993	273	切纸模式 OFF	正文	相交
+tspl	275	SET BACK	1	275	3	tspl/SET BACK/122ed9c2b10489c848b9	275	BACK 模式 SUPRESS	正文	相交
+tspl	276	SET KEYN	21	276	91	tspl/SET KEY0/070233fc745811816785	276	第 0 键通用功能 CUT	正文	相交
+tspl	279	SET LEDN	3	279	6	tspl/SET LED1/08509fe422622b4efb1d	279	指示灯默认功能 OFF	正文	相交
+tspl	281	SET PEEL	1	281	2	tspl/SET PEEL/9f97b478b664d943073e	281	PEEL 开关 OFF	正文	相交
+tspl	282	SET REWIND	1	282	3	tspl/SET REWIND/22ed89b23e2521d27011	282	REWIND 模式 OFF	正文	相交
+tspl	284	SET TEAR & SET STRIPER	2	284	4	tspl/SET TEAR/1501a4aa688fe0286702	284	TEAR 开关 OFF	正文	相交
+tspl	286	SET GAP	1	286	5	tspl/SET GAP/2695525bc00f9c71e7f3	286	GAP 模式 0,	正文	相交
+tspl	288	SET BLINE	1	288	2	tspl/SET BLINE/5d3ffca0c35d6db56c26	288	BLINE 模式 REVERSE	正文	相交
+tspl	289	SET BLINE PRINTSIDE & SET BLINE BACKSIDE	1	289	2	tspl/SET BLINE/7f4e9ecde64b534e2dfb	289	BLINE 模式 PRINTSIDE	正文	相交
+tspl	290	SET HEAD	1	290	2	tspl/SET HEAD/0d9355d1e8c998c52d77	290	HEAD 开关 ON	正文	相交
+tspl	291	SET RIBBON	1	291	4	tspl/SET RIBBON/06905e1fe4d321822998	291	RIBBON 模式 OFF	正文	相交
+tspl	293	SET ENCODER	1	293	2	tspl/SET ENCODER/509c17e971429268d03d	293	ENCODER 开关 OFF	正文	相交
+tspl	294	SET RIBBONEND	1	294	2	tspl/SET RIBBONEND/79b451554dd802a29581	294	RIBBONEND 开关 ON	正文	相交
+tspl	295	SET COM1	1	295	84	tspl/SET COM1/029e3a1fb9127da760b0	295	波特率代号 38，数据 7 校验 O 停止 2	正文	相交
+tspl	297	SET PRINTKEY	1	297	3	tspl/SET PRINTKEY/02f526c0f9cbf473ee53	297	PRINTKEY 模式 OFF	正文	相交
+tspl	299	SET REPRINT	1	299	2	tspl/SET REPRINT/0c98765ac75415a08d8f	299	REPRINT 开关 ON	正文	相交
+tspl	300	SET FEED_LEN	1	300	2	tspl/SET FEED_LEN/86f606715c9de40d1663	300	FEED 键走纸点数	正文	相交
+tspl	301	GETSENSOR()	1	301	13	tspl/GETSENSOR()/14db09e6bcd78314faf9	301	传感器 PEEL 不指定强度	正文	相交
+tspl	305	GETSETTING$()	1	305	2	tspl/GETSETTING$()/3d897d6af0dfa5458406	305	"赋值与函数调用 GETSETTING$(""SYSTEM"",""INFORMATION"",""MODEL"")"	正文	相交
+tspl	310	SET USBHOST	1	310	2	tspl/SET USBHOST/9c43849bfe059e831c66	310	USBHOST 模式 SCANNER	正文	相交
+tspl	311	SET AUTORUN	1	311	2	tspl/SET AUTORUN/15c28c1add794cad72a0	311	保留程序名大小写	正文	相交
+tspl	313	SET RESPONSE	1	313	3	tspl/SET RESPONSE/8e78e8c75ee2ab583d2c	313	RESPONSE 模式 ON	正文	相交
+tspl	316	SET DAYLIGHT_SAVE	1	316	2	tspl/SET DAYLIGHT_SAVE/e8d1b2e67d1ac8da5355	316	DAYLIGHT_SAVE 开关 ON	正文	相交
+tspl	318	SET REGISTRATION	1	318	2	tspl/SET REGISTRATION/92ad78bd61047838bdf0	318	REGISTRATION 模式 BYSIZE	正文	相交
+tspl	320	SET APPLICATOR	1	320	2	tspl/SET APPLICATOR/cfe39c53dcad22bb171d	320	APPLICATOR 开关 OFF	正文	相交
+tspl	321	SET MENULOCK	1	321	2	tspl/SET MENULOCK/17c9f6d23663f02dacaf	321	MENULOCK 开关 ON	正文	相交
+tspl	322	PEEL	1	322	2	tspl/PEEL/0204964ec01c3a9e2586	322	带数字后缀的目标变量，保留系统变量前缀和类型标记	正文	相交
+tspl	324	LED1, LED2, LED3	3	324	6	tspl/LED1/8972da541800e2324011	324	指示灯 1 电平 0	正文	相交
+tspl	326	KEY1, KEY2, KEY3	3	326	6	tspl/KEY1/20ca73868ef5a3ec75fa	326	BASIC 读取 KEY1	正文	相交
+tspl	328	SET SENSOR_REF	1	328	2	tspl/SET SENSOR_REF/517c12e7d9a00f340215	328	SENSOR_REF 模式 AUTO	正文	相交
+tspl	329	SET RIBBON_SAVER	1	329	2	tspl/SET RIBBON_SAVER/33424236d6c9378d6bdd	329	RIBBON_SAVER 开关 ON	正文	相交
+tspl	330	SET SBPLIMCMD	1	330	2	tspl/SET SBPLIMCMD/0662df12107602dcbaf2	330	SBPLIMCMD 开关 OFF	正文	相交
+tspl	331	SET DPLIMCMD	1	331	2	tspl/SET DPLIMCMD/56b45418e2bf1d4d711c	331	DPLIMCMD 开关 ON	正文	相交
+tspl	332	SET ZPLIMCMD	1	332	2	tspl/SET ZPLIMCMD/bbdeacb8ffbed1ac53b2	332	ZPLIMCMD 开关 OFF	正文	相交
+tspl	333	SET COVER	1	333	2	tspl/SET COVER/7ba6d7c753023d3a8204	333	COVER 开关 OFF	正文	相交
+tspl	334	@LABEL	4	334	8	tspl/@LABEL/098894e4e7992ffdbe8d	334	累计张数写入  0	正文	相交
+tspl	336	YEAR	1	336	100	tspl/YEAR/014a10543b45a2468a36	336	YEAR 两位值 19，范围 0..99	正文	相交
+tspl	338	MONTH	1	338	12	tspl/MONTH/01e907ede8a88a115c22	338	MONTH 两位值 1，范围 1..12	正文	相交
+tspl	340	DATE	1	340	31	tspl/DATE/17c757767fff1cb1630e	340	DATE 两位值 2，范围 1..31	正文	相交
+tspl	342	WEEK	1	342	2	tspl/WEEK/75072d1a570c4b3f6f79	342	带数字后缀的目标变量，保留系统变量前缀和类型标记	正文	相交
+tspl	343	HOUR	1	343	24	tspl/HOUR/063c8bdc6c054b58286a	343	HOUR 两位值 17，范围 0..23	正文	相交
+tspl	345	MINUTE	1	345	60	tspl/MINUTE/053911b7beda52a5e931	345	MINUTE 两位值 58，范围 0..59	正文	相交
+tspl	347	SECOND	1	347	60	tspl/SECOND/0517bc7c5b43595f358c	347	SECOND 两位值 42，范围 0..59	正文	相交
+tspl	349	@YEAR	1	349	100	tspl/@YEAR/01d26fba95cb22dd3d8a	349	@YEAR 两位值 64，范围 0..99	正文	相交
+tspl	350	@MONTH	1	350	12	tspl/@MONTH/4e79fc6664c24bb21d1e	350	@MONTH 两位值 12，范围 1..12	正文	相交
+tspl	351	@DATE	1	351	31	tspl/@DATE/06742523759ac4c138a7	351	@DATE 两位值 14，范围 1..31	正文	相交
+tspl	352	@DAY	1	352	2	tspl/@DAY/3325970297648380e3e9	352	BASIC 读取 @DAY	正文	相交
+tspl	353	@HOUR	1	353	24	tspl/@HOUR/0931121178ee79d2b893	353	@HOUR 两位值 0，范围 0..23	正文	相交
+tspl	354	@MINUTE	1	354	60	tspl/@MINUTE/022567af5a3093489b93	354	@MINUTE 两位值 19，范围 0..59	正文	相交
+tspl	355	@SECOND	1	355	60	tspl/@SECOND/055976fe58206ee80a16	355	@SECOND 两位值 51，范围 0..59	正文	相交
+tspl	356	_MODEL$	1	356	2	tspl/_MODEL$/56a6b7adbe499705ebce	356	带数字后缀的目标变量，保留系统变量前缀和类型标记	正文	相交
+tspl	357	_SERIAL$	1	357	2	tspl/_SERIAL$/5e53d55438bf86ddc85f	357	带数字后缀的目标变量，保留系统变量前缀和类型标记	正文	相交
+tspl	358	_VERSION$	1	358	2	tspl/_VERSION$/2fce4f365d6d03aa1391	358	BASIC 读取 _VERSION$	正文	相交
+tspl	359	BT NAME	1	359	2	tspl/BT NAME/d9c1021f48e52df7ff54	359	引号包裹的 7 字节 ASCII 参数	正文	相交
+tspl	360	BT PINCODE	1	360	2	tspl/BT PINCODE/269da1d63059a74a6ce2	360	纯 ASCII 恰好 15 字节	正文	相交
+tspl	361	BT PAIRMODE	2	361	6	tspl/BT PAIRMODE/211c67aabeea04b0eb80	361	语法表带引号 LEGACY	正文	相交
+tspl	362	BT MODE	3	362	5	tspl/BT MODE/43710f9a5df90550a8b2	362	MFi 模块 BT4.0	正文	相交
+tspl	364	WLAN SSID	1	364	2	tspl/WLAN SSID/9e7e2e0e0a73f2af5d7b	364	引号包裹的 32 字节 ASCII 参数	正文	相交
+tspl	365	WLAN WPA	1	365	3	tspl/WLAN WPA/19dfe6421c748e7979ed	365	引号包裹的 63 字节 ASCII 参数	正文	相交
+tspl	366	WLAN WEP	1	366	16	tspl/WLAN WEP/154a43faa091ec920704	366	索引 3，长度 10	正文	相交
+tspl	367	WLAN DHCP	1	367	1	tspl/WLAN DHCP/0f0b4cd84738d60ffe36	367	无参命令，词间空格和 CR LF	正文	相交
+tspl	368	WLAN IP	1	368	2	tspl/WLAN IP/ac7da026da525b992280	368	使用非整字节子网掩码	正文	相交
+tspl	369	WLAN PORT	1	369	2	tspl/WLAN PORT/544fbcc08ca5de3167bf	369	显式非默认端口	正文	相交
+tspl	370	NET DHCP	1	370	1	tspl/NET DHCP/ac026e9a1424b36f203d	370	无参命令，词间空格和 CR LF	正文	相交
+tspl	371	NET IP	1	371	2	tspl/NET IP/875245a6c2e0e76e82b9	371	地址、掩码、网关顺序	正文	相交
+tspl	372	NET PORT	1	372	2	tspl/NET PORT/d01cbde9d303933776af	372	显式非默认端口	正文	相交
+tspl	373	NET NAME	1	373	2	tspl/NET NAME/8c39bb250fdc6cac6f07	373	引号包裹的 7 字节 ASCII 参数	正文	相交
+tspl	374	NET DNS	1	374	2	tspl/NET DNS/82621ad0f803914a1c26	374	分属两个子网的主次地址	正文	相交
+tspl	375	NET SNMP	1	375	4	tspl/NET SNMP/30bb540949c42c7e2264	375	仅 USB 设置 SNMP OFF	正文	相交
+tspl	376	RFID ON/OFF	1	376	2	tspl/RFID ON/OFF/0e2e3d00fe68e7cbff41	376,393	模块选项 ON	正文	相交
+tspl	377	RFID ERROR	1	377	3	tspl/RFID ERROR/1032e5f097f79cfd5f90	377,394	两类标签失败时的操作 STOP	正文	相交
+tspl	378	RFID RETRY	1	378	2	tspl/RFID RETRY/9d33b07d487dbbf061e7	378	整数闭区间 1..10，输入 10	正文	相交
+tspl	379	RFID RETRYERROR ON/OFF	1	379	2	tspl/RFID RETRYERROR ON/OFF/6a518c68417a26256b74	379	模块选项 OFF	正文	相交
+tspl	380	RFID POSITION	1	380	3	tspl/RFID POSITION/6ecbe23893cd17c4465b	380,395	天线位置单位 dot	正文	相交
+tspl	381	RFID POWER	1	381	9	tspl/RFID POWER/a5ee57a3b948c8bcbdd7	381	PEX-2000 读 27 写 27	正文	相交
+tspl	382	RFID COUNTRESET	1	382	1	tspl/RFID COUNTRESET/daf27f7fd51038eb40e8	382	无参命令，词间空格和 CR LF	正文	相交
+tspl	383	RFID READ/WRITE	3	383	8	tspl/RFID READ <UHF>/2740e91abdf64f9076a8	383–384	"EPC 偏移与可选提示 ,""Tag """	正文	相交
+tspl	389	RFID RFLOCK	1	389	60	tspl/RFID RFLOCK/080b78b3405d37e1b08b	389–390	锁定操作 LOCK 按存储区保留空位 EPC,,ACS,	正文	相交
+tspl	392	RFIDDETECT	1	392	1	tspl/RFIDDETECT/4d7e1040706dcfa003e3	392	无参命令，词间空格和 CR LF	正文	相交
+tspl	393	RFID ON/OFF	1	393	2	tspl/RFID ON/OFF/0e2e3d00fe68e7cbff41	376,393	模块选项 ON	正文	相交
+tspl	394	RFID ERROR	1	394	3	tspl/RFID ERROR/1032e5f097f79cfd5f90	377,394	两类标签失败时的操作 STOP	正文	相交
+tspl	395	RFID POSITION	1	395	3	tspl/RFID POSITION/6ecbe23893cd17c4465b	380,395	天线位置单位 dot	正文	相交
+tspl	396	RFID READ/WRITE	3	396	9	tspl/RFID READ <HF>/a1537b1d2875a6a786ca	396	标签 15693 UID 固定偏移和长度为零	正文	相交
+tspl	398	NFC FEATURE	1	398	1	tspl/NFC FEATURE/bf5730bdc9e9803be47f	398	普通查询行与应答 tsplNfcFeature	正文	相交
+tspl	399	NFC STATUS	1	399	1	tspl/NFC STATUS/f0c022c12e5ec67a3ad4	399	普通查询行与应答 tsplNfcStatus	正文	相交
+tspl	400	NFC TIMEOUT	1	400	2	tspl/NFC TIMEOUT/64a887068c2fa26244d9	400	整数闭区间 0..3600，输入 0	正文	相交
+tspl	401	NFC READ	1	401	1	tspl/NFC READ/b52dc84213839cc87647	401	普通查询行与应答 responseWindow	正文	相交
+tspl	402	NFC WRITE	1	402	2	tspl/NFC WRITE/6badda40d1d230f3e86d	402	NFC 写入带引号内容	正文	相交
+tspl	403	NFC MODE	1	403	3	tspl/NFC MODE/235be859076673f0d555	403	NFC 操作模式 WRITE	正文	相交
+tspl	404	SET PRINTQUALITY	1	404	3	tspl/SET PRINTQUALITY/217efc12da2116203f54	404	PRINTQUALITY 模式 STANDARD	正文	相交
+tspl	405	SET STANDBYTIME	1	405	2	tspl/SET STANDBYTIME/3632a3ee71468f3cc7f6	405	整数闭区间 0..65534，输入 0	正文	相交
+tspl	406	SET SLEEPTIME	1	406	2	tspl/SET SLEEPTIME/15eabafca27d221ec6ba	406	整数闭区间 0..65534，输入 0	正文	相交
+tspl	407	SET GPO	1	407	28	tspl/SET GPO/0521ccf2d67dbe5d6964	407–408	输出口 6 空闲状态与信号 HIGH	正文	相交
+tspl	409	SET GPI	1	409	102	tspl/SET GPI/0844b3331ec9d0394014	409–410	输入口 1 信号 POS 动作 FORMFEED	正文	相交
+tspl	412	GPM	1	412	14	tspl/GPM/018e6acb14ab94237a5e	407,412	输出口 5 设置电平 1	正文	相交
+cpcl	29	ABORT	1	255	4	cpcl/ABORT/56e1a92a355754f90dda	255,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，放弃当前标签	字母索引目的页	相交
+cpcl	29	AUTOCAL	1	209	4	cpcl/AUTOCAL/7130ca7f993e0a47bf9b	209,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，AUTOCAL 无参数形式及回包声明	字母索引目的页	相交
+cpcl	29	AUTO-PACE	1	210	4	cpcl/AUTO-PACE/02d87eed4f9c1a1399f8	210	会话正文，自动节奏等待时间	字母索引目的页	相交
+cpcl	29	BARCODE-TEXT	1	85	4	cpcl/BARCODE-TEXT/1c9fcf901f472b5e3fb2	85,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，条码说明文字使用预缩放字体、字号、偏移量	字母索引目的页	相交
+cpcl	29	B	1	40	61	cpcl/B/087d2babd6119e61a505	40–41	合法宽窄比 29	目录指标签会话，条码语法在 6.2	相交
+cpcl	29	BARCODE	1	40	61	cpcl/BARCODE/020107fdf21ac9f846b3	40–42	一维条码 UPCA5 文本入口，含必需宽窄比参数	目录指标签会话，条码语法在 6.2	相交
+cpcl	29	BAR-SENSE	1	212	4	cpcl/BAR-SENSE/87909f4beb645023ed78	212	BAR-SENSE 无参数形式及回包声明	字母索引目的页	相交
+cpcl	29	BAT-INDICATOR	1	87	4	cpcl/BAT-INDICATOR/3ce13ae14a8d1ebbf5f2	87,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，小型电量图标附百分比	字母索引目的页	相交
+cpcl	29	BAUD	1	256	4	cpcl/BAUD/178f60f81ffdf91eac4f	256,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，多指令工具会话中的串口速率	字母索引目的页	相交
+cpcl	29	BEEP	1	257	6	cpcl/BEEP/2db5f7f96715b40ea23f	257	允许端点 0	字母索引目的页	相交
+cpcl	29	BI	1	87	4	cpcl/BI/84da189ffa2065c43210	87,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，小型电量图标附百分比	字母索引目的页	相交
+cpcl	29	BOX	1	89	4	cpcl/BOX/1d201cae4e17870d3f87	89,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	29	BT	1	85	4	cpcl/BT/08ed5e72d66899682131	85,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，条码说明文字使用预缩放字体、字号、偏移量	字母索引目的页	相交
+cpcl	29	CAPTURE	1	258	4	cpcl/CAPTURE/1316ad9083f8ea63936f	258,272,293	起始键替换，crXLf 下使用当前行终止规则，单指令工具会话，开始记录输入	字母索引目的页	相交
+cpcl	29	CC	1	260	4	cpcl/CC/70816f2ea01a89b915ff	260,272,293	起始键替换，crXLf 下使用当前行终止规则，单行工具会话 CC 与应答约定	字母索引目的页	相交
+cpcl	29	CENTER	1	92	6	cpcl/CENTER/04c3f1fd92bd64be2647	92,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，文字围绕指定范围居中	字母索引目的页	相交
+cpcl	29	CG	1	94	8	cpcl/CG/22029909498ac889ffda	94,272,293	位图内的会话键和换行保留，只有外部终止符变化	字母索引目的页	相交
+cpcl	29	CHAR-COUNT	1	260	4	cpcl/CHAR-COUNT/500c770b3d4963883e4c	260	单行工具会话 CHAR-COUNT 与应答约定	字母索引目的页	相交
+cpcl	29	CHAR-SET	1	205	4	cpcl/CHAR-SET/937b13794cd9300203dc	205,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，代码页映射名称	字母索引目的页	相交
+cpcl	29	CHECKSUM	1	259	4	cpcl/CHECKSUM/07725807c0760c091745	259	单行工具会话 CHECKSUM 与应答约定	字母索引目的页	相交
+cpcl	29	COMPRESSED-GRAPHICS	1	94	4	cpcl/COMPRESSED-GRAPHICS/4fd431fdf1312d6db63d	94,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两字节宽、两行，图像以二进制表示	字母索引目的页	相交
+cpcl	29	CONCAT	1	96	4	cpcl/CONCAT/214350fdfd907a04a9c0	96–99,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，两段使用不同字体和偏移，独立行终止串接	字母索引目的页	相交
+cpcl	29	CONTRAST	1	213	6	cpcl/CONTRAST/230d847c9b871561b142	213,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，浓度等级	字母索引目的页	相交
+cpcl	29	COUNT	1	101	4	cpcl/COUNT/498468a9abf4fb98455d	101,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，递减计数保留负号	字母索引目的页	相交
+cpcl	29	COUNTRY	1	205	4	cpcl/COUNTRY/080e4f9f6d604693d5db	205,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，代码页映射名称	字母索引目的页	相交
+cpcl	29	DEL	1	318	4	cpcl/DEL/74607a369419844312c8	318,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，删除文件别名	字母索引目的页	相交
+cpcl	29	DELAYED-ACTIONS	1	261	4	cpcl/DELAYED-ACTIONS/1fac632b7c5462686df5	261,272,293	起始键替换，crXLf 下使用当前行终止规则，单指令工具会话，延迟执行存储文件	字母索引目的页	相交
+cpcl	29	DELETE	1	318	4	cpcl/DELETE/1a0b05b1da195a278df5	318,272,293	起始键替换，crXLf 下使用当前行终止规则，单指令工具会话，删除文件全名	字母索引目的页	相交
+cpcl	29	DIR	1	320	4	cpcl/DIR/14af83ffc7923c0dca32	320,272,293	起始键替换，crXLf 下使用当前行终止规则，单行工具会话 DIR 与应答约定	字母索引目的页	相交
+cpcl	29	DISPLAY	3	262	12	cpcl/DISPLAY/9aaaae55cf8125168dc9	262,272,293	起始键替换，lf 下使用当前行终止规则，单行工具会话 DISPLAY LCD-DBG INFO 与应答约定	字母索引目的页	相交
+cpcl	29	DO	1	284	4	cpcl/DO/570e9918624b05b78736	284–285,272,293	起始键替换，crXLf 下保留固定格式，执行空字符串参数保留双引号	字母索引目的页	相交
+cpcl	29	do	1	284	4	cpcl/do/4d01cddb544b0dac8ea8	284–285	执行空字符串参数保留双引号	字母索引目的页	相交
+cpcl	29	DUMP	2	264	8	cpcl/DUMP/129eb3d573cd4b7651e4	264,272,293	起始键替换，crXLf 下使用当前行终止规则，单行工具会话 DUMP 与应答约定	字母索引目的页	相交
+cpcl	29	DUMP-IMAGE	2	265	8	cpcl/DUMP-IMAGE/4801ac60433512ec6332	265	按字节输出，起始行在行数之后	字母索引目的页	相交
+cpcl	29	EG	1	104	4	cpcl/EG/3c61b7757fc4c960c347	104,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两字节宽、两行，图像以十六进制 ASCII表示	字母索引目的页	相交
+cpcl	29	END	1	104	4	cpcl/END/024ceccd80f7d2a3f2ea	104	结束标签	字母索引目的页	相交
+cpcl	29	END (File Session Command)	1	321	4	cpcl/END (File Session Command)/3c5944f690eae93b06ab	321,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，结束文件定义	字母索引目的页	相交
+cpcl	30	EXPANDED-GRAPHICS	1	104	4	cpcl/EXPANDED-GRAPHICS/1c8b4ffec928fd98371c	104,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，两字节宽、两行，图像以十六进制 ASCII表示	字母索引目的页	相交
+cpcl	30	FEED	1	214	4	cpcl/FEED/1eca3473b4b9fd171673	214	单指令工具会话，工具会话立即走纸	字母索引目的页	相交
+cpcl	30	FG	1	107	4	cpcl/FG/9d876e34a3a05e12cf5f	107,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两组字体字号平铺在同一行	字母索引目的页	相交
+cpcl	30	FILE	4	322	16	cpcl/FILE <crc16>/1c3ed6af4e1228c345ca	322–323,272,293	起始键替换，crXLf 下使用当前行终止规则，文件操作次序 crc16	字母索引目的页	相交
+cpcl	30	FONT-GROUP	1	107	4	cpcl/FONT-GROUP/27b21805c06f83592144	107	两组字体字号平铺在同一行	字母索引目的页	相交
+cpcl	30	GAP-SENSE	1	216	4	cpcl/GAP-SENSE/19c4689b3ea993074df3	216,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，GAP-SENSE 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	GET-DATE	1	267	4	cpcl/GET-DATE/4263b9bbc882086ebe9d	267,272,293	起始键替换，cr 下使用当前行终止规则，单行工具会话 GET-DATE 与应答约定	字母索引目的页	相交
+cpcl	30	GET-TIME	1	268	4	cpcl/GET-TIME/4fae1f56c6ec1b3eec19	268,272,293	起始键替换，lf 下使用当前行终止规则，单行工具会话 GET-TIME 与应答约定	字母索引目的页	相交
+cpcl	30	FORM	1	215	4	cpcl/FORM/30789d1b9deaee33650d	215,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，标签会话走纸到下一张	字母索引目的页	相交
+cpcl	30	FORM (Utilities Command)	1	215	4	cpcl/FORM (Utilities Command)/010b20260324d57b1051	215,272,293	起始键替换，cr 下使用当前行终止规则，单行工具会话 FORM 与应答约定	字母索引目的页	相交
+cpcl	30	GETVAR	1	269	4	cpcl/GETVAR/73710d5be90cecf61d47	269–270,272,293	起始键替换，lf 下保留固定格式，读取名称带引号，保留动词大小写	字母索引目的页	相交
+cpcl	30	getvar	1	269	4	cpcl/getvar/03106cd3cde88bf211d9	269–270,272,293	起始键替换，cr 下保留固定格式，读取名称带引号，保留动词大小写	字母索引目的页	相交
+cpcl	30	IN-CENTIMETERS	1	112	4	cpcl/IN-CENTIMETERS/0b9109127acbb9e089b6	112,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，设为厘米	字母索引目的页	相交
+cpcl	30	IL	1	114	4	cpcl/IL/2f635fb38386894c0857	114,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	30	IMAGE	1	110	4	cpcl/IMAGE/6c8740fab6abc91fba3e	110,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，混合方式选择异或	目录误指 FONT-GROUP，正文 6.13	相交
+cpcl	30	IN-DOTS	1	112	4	cpcl/IN-DOTS/5bbe8a4ec02806f448b8	112	设为点单位	字母索引目的页	相交
+cpcl	30	IN-INCHES	1	112	4	cpcl/IN-INCHES/171066277dcc24cf93c2	112,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，设为英寸	字母索引目的页	相交
+cpcl	30	IN-MILLIMETERS	1	112	4	cpcl/IN-MILLIMETERS/54aeebd96d85707d4ed7	112,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，设为毫米	字母索引目的页	相交
+cpcl	30	INVERSE-LINE	1	114	4	cpcl/INVERSE-LINE/91d6734b428b50ddbd7f	114	两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	30	JOURNAL	1	217	4	cpcl/JOURNAL/536038689223539da864	217	JOURNAL 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	L	1	118	4	cpcl/L/5e861e43d072e584bb3d	118,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	30	LABEL	1	218	4	cpcl/LABEL/4fd4f8085e2ec00637fe	218,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，LABEL 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	LEFT	1	117	6	cpcl/LEFT/34f8ad144642381b75d4	117	允许端点 65535	字母索引目的页	相交
+cpcl	30	LINE	1	118	4	cpcl/LINE/511ed8843eff1f0e8b86	118,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两个端点在前，最后一项为线宽	目录误指展开图形参数，正文 6.17	相交
+cpcl	30	LMARGIN	1	166	6	cpcl/LMARGIN/1da57f1817118aa49632	166	单行工具会话允许端点 0	目录指章节概述，命令在 7.2	相交
+cpcl	30	LP-LF-EQUALS-CRLF	1	168	4	cpcl/LP-LF-EQUALS-CRLF/0a3077b216c7b8f1e4f4	168,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，换行同时回车	字母索引目的页	相交
+cpcl	30	LP-ORIENT	1	170	4	cpcl/LP-ORIENT/2a6a6807258bde52283c	170,272,293	起始键替换，crXLf 下使用当前行终止规则，单指令工具会话，行打印旋转	字母索引目的页	相交
+cpcl	30	LT	1	272	23	cpcl/LT/02b081d6574054b4ed6b	272	使用旧终止符发送 LT，后续切换到 LF	字母索引目的页	相交
+cpcl	30	MAX-LABEL-HEIGHT	1	274	4	cpcl/MAX-LABEL-HEIGHT/5d50c44256384c119708	274,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，MAX-LABEL-HEIGHT 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	MCR	1	299	5	cpcl/MCR/1c2467d7d89a90b45795	299–301,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，三磁道查询，分隔符、成败前缀、后缀、接口顺序，QUERY 推迟回包	字母索引目的页	相交
+cpcl	30	MCR-CAN	1	303	4	cpcl/MCR-CAN/293f751d69f1ed9738eb	303,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，MCR-CAN 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	MCR-QUERY	1	304	4	cpcl/MCR-QUERY/38ac05c5128163548909	304,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，MCR-QUERY 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	ML	1	124	11	cpcl/ML/33388b35a2516f29d741	124–126,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，T 采用空格分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	30	MOVE	1	120	4	cpcl/MOVE/02197fd3267b83a5fd48	120,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，持续偏移量，向右在前、向上在后	字母索引目的页	相交
+cpcl	30	MULTI	1	219	5	cpcl/MULTI/00a1ebeefbd2c7d287d8	219,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，每行打印数量	字母索引目的页	相交
+cpcl	30	MULTILINE	1	124	11	cpcl/MULTILINE/166dccc62a2f9f4aa593	124–126	T 采用换行分隔，两行独立数据后以 ENDML 结束	字母索引目的页	相交
+cpcl	30	NAME	1	241	4	cpcl/NAME/43f197048a09c2375ce8	241,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，NAME 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	NO-PACE	1	220	4	cpcl/NO-PACE/594acbc4a2a3adde6644	220,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，NO-PACE 无参数形式及回包声明	字母索引目的页	相交
+cpcl	30	OLB	1	276	4	cpcl/OLB/0cffce69c82e91476f60	276–277,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，先设警报持续时间，再发带空格的通知	字母索引目的页	相交
+cpcl	30	ON-FEED	1	275	4	cpcl/ON-FEED/0b241ec65d843d2bec93	275	会话正文，进纸键打印最近标签	字母索引目的页	相交
+cpcl	30	ON-OUT-OF-PAPER	1	221	4	cpcl/ON-OUT-OF-PAPER/0a268d843de81596e8ea	221–222,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，缺纸等待，四次重试	字母索引目的页	相交
+cpcl	30	ON-INDEX-MARK-ERROR	1	225	4	cpcl/ON-INDEX-MARK-ERROR/2640ba53ee6213964a3f	225–226,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，卡纸检测模式与保留参数 INDEX	字母索引目的页	相交
+cpcl	30	ON-LOW-BATTERY	1	276	4	cpcl/ON-LOW-BATTERY/195750472f3d8ca45932	276–277,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，先设警报持续时间，再发带空格的通知	字母索引目的页	相交
+cpcl	30	PA	1	229	4	cpcl/PA/391fab71dfac0a4eb9a3	229,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，会话正文，出纸量与延迟短别名	字母索引目的页	相交
+cpcl	31	PACE	1	224	4	cpcl/PACE/2b716a0e5c36deff54d7	224,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，PACE 无参数形式及回包声明	字母索引目的页	相交
+cpcl	31	PAGE-WIDTH	1	127	6	cpcl/PAGE-WIDTH/044e07b07da34ac1488c	127	允许端点 65535	字母索引目的页	相交
+cpcl	31	PAPER-JAM	1	225	4	cpcl/PAPER-JAM/402cb9fff9f73763e6f9	225–226,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，卡纸检测模式与保留参数 INDEX	字母索引目的页	相交
+cpcl	31	PATTERN	1	130	6	cpcl/PATTERN/187d759629f3b4452862	130	允许端点 0	字母索引目的页	相交
+cpcl	31	PCX	1	134	4	cpcl/PCX/294c6ff295359d88647c	134	位置后发送整份 PCX 文件，末尾 CR/LF	字母索引目的页	相交
+cpcl	31	PCX180	1	134	4	cpcl/PCX180/1486e33f2eee2f0c89ea	134	位置后发送整份 PCX 文件，末尾 CR/LF	字母索引目的页	相交
+cpcl	31	PCX270	1	134	4	cpcl/PCX270/9a0d1a38f942aaeedc4d	134,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，位置后发送整份 PCX 文件，末尾 CR/LF	字母索引目的页	相交
+cpcl	31	PCX90	1	134	4	cpcl/PCX90/062dca0c9287a721ab20	134,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，位置后发送整份 PCX 文件，末尾 CR/LF	字母索引目的页	相交
+cpcl	31	PCXMAG	1	136	4	cpcl/PCXMAG/15db49eb4776864a3d37	136,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，位置和倍率后发送整份 PCX 文件	字母索引目的页	相交
+cpcl	31	PERSIST	1	138	4	cpcl/PERSIST/234469d3558c9fcf91f2	138,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，保留标签缓冲区	字母索引目的页	相交
+cpcl	31	PJ	1	225	4	cpcl/PJ/4f07328adf5c28069010	225–226	卡纸检测模式与保留参数 INDEX	字母索引目的页	相交
+cpcl	31	POSTFEED	1	227	6	cpcl/POSTFEED/628832bf2cefcdc37484	227	允许端点 -4000	字母索引目的页	相交
+cpcl	31	PRINT (File Session Command)	1	324	4	cpcl/PRINT (File Session Command)/8502c82eeabc329bd779	324,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，结束文件定义并打印	字母索引目的页	相交
+cpcl	31	PW	1	127	6	cpcl/PW/03f5128bc54def4eb034	127,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，标签宽度使用当前单位	字母索引目的页	相交
+cpcl	31	RE-RUN	1	277	4	cpcl/RE-RUN/047f66722d25238f34e3	277,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，再次执行当前文件	字母索引目的页	相交
+cpcl	31	PREFEED	1	228	6	cpcl/PREFEED/31f07df80940297efcd5	228	允许端点 4000	字母索引目的页	相交
+cpcl	31	PRESENT-AT	1	229	4	cpcl/PRESENT-AT/234802dae50777ce3694	229	会话正文，出纸量与延迟	字母索引目的页	相交
+cpcl	31	PRINT	1	104	4	cpcl/PRINT/13458677895dc8976896	104,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，打印并结束标签	第 139 页同列 PRINT 和 END，第 104 页给出相同别名	相交
+cpcl	31	R	1	142	6	cpcl/R/0d1ca38d28b3957455bf	142,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，逆时针旋转角度	字母索引目的页	相交
+cpcl	31	REVERSE-LINE	1	114	4	cpcl/REVERSE-LINE/4bf53c441692c2153528	114	两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	31	REVERSE	1	230	6	cpcl/REVERSE/04d937cbadab7289caaf	230,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，会话正文，标签会话下张标签前反向走纸	字母索引目的页	相交
+cpcl	31	REVERSE (Utilities Command)	1	231	4	cpcl/REVERSE (Utilities Command)/3f7c644beee38253f892	231	单指令工具会话，工具会话立即反向走纸	字母索引目的页	相交
+cpcl	31	RIGHT	1	140	6	cpcl/RIGHT/232396c6c60e9ac20b69	140	允许端点 65535	字母索引目的页	相交
+cpcl	31	RL	1	114	4	cpcl/RL/3e9d02879fe0fe2f5c61	114,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	31	ROTATE	1	142	6	cpcl/ROTATE/230eb2326e56ff29322f	142,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，逆时针旋转角度	字母索引目的页	相交
+cpcl	31	RX	1	173	6	cpcl/RX/08a436581b79261f0ff3	173,272,293	起始键替换，lf 下使用当前行终止规则，行打印相对移动使用工具会话	字母索引目的页	相交
+cpcl	31	RXY	1	173	4	cpcl/RXY/31e2f0a5c7270ff5d17b	173,272,293	起始键替换，cr 下使用当前行终止规则，行打印相对移动使用工具会话	字母索引目的页	相交
+cpcl	31	RY	1	173	6	cpcl/RY/0a3e7ce1f9dc922c5437	173	单行工具会话允许端点 -32767	字母索引目的页	相交
+cpcl	31	SCALE-TEXT	1	144	4	cpcl/SCALE-TEXT/5bf9dca5d03660cfacfa	144,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，缩放字号以磅指定，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	31	SCALE-TO-FIT	1	146	4	cpcl/SCALE-TO-FIT/398c2790d79e89e49413	146,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，适配矩形宽度与高度，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	31	SET	1	278	4	cpcl/SET/76c34cd8af6e271e00d9	278–280	替换宏以结束引号终止，无行尾	字母索引目的页	相交
+cpcl	31	SETBOLD	1	148	6	cpcl/SETBOLD/017d3fe1224c3dd49cc6	148	加粗次数	字母索引目的页	相交
+cpcl	31	SET-DATE	1	281	7	cpcl/SET-DATE/06b73a7de9668c02b5c2	281	有效日期或时刻 02-29-2000	字母索引目的页	相交
+cpcl	31	SET-VERSION	1	283	4	cpcl/SET-VERSION/6b49478f61d0f3f5ab5a	283,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，版本字符串	字母索引目的页	相交
+cpcl	31	SETFF	1	232	8	cpcl/SETFF/130c1accc180b9ec7dcd	232,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，最大走纸与额外距离	字母索引目的页	相交
+cpcl	31	SETLF	1	175	7	cpcl/SETLF/03d93764bab35238d4ce	20,175	行间距允许用当前单位指定小数值	字母索引目的页	相交
+cpcl	31	SETLP	1	176	4	cpcl/SETLP/2a2e7642a4650c640946	176,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，预缩放字体与行高	字母索引目的页	相交
+cpcl	31	SETLP-BUFFER	1	179	5	cpcl/SETLP-BUFFER/05576d90966a5b376372	179	单指令工具会话，行打印缓冲区高度	字母索引目的页	相交
+cpcl	31	SETLP-TIMEOUT	1	180	6	cpcl/SETLP-TIMEOUT/01fff431d805cb184ee2	180,272,293	起始键替换，lf 下使用当前行终止规则，单指令工具会话，行打印超时，八分之一秒单位	字母索引目的页	相交
+cpcl	31	SETMAG	1	151	4	cpcl/SETMAG/25d6bdee77b82fd27e25	151,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，横纵倍率分开	字母索引目的页	相交
+cpcl	31	SETSP	1	154	4	cpcl/SETSP/a22d5812af47f3eb1457	154	字符额外间距	字母索引目的页	相交
+cpcl	31	SET-TIME	1	282	6	cpcl/SET-TIME/10ae5fecb71dade50ebd	282,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，24 小时制最后一秒	字母索引目的页	相交
+cpcl	31	SET-TOF	1	233	6	cpcl/SET-TOF/61b11bf172f2a2430281	233,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，页首偏移量	字母索引目的页	相交
+cpcl	31	SETVAR	1	284	4	cpcl/SETVAR/48bf45b8fcc1f800ce96	284–285,272,293	起始键替换，lf 下保留固定格式，设置独立的带引号参数值	字母索引目的页	相交
+cpcl	32	setvar	1	284	5	cpcl/setvar/114b817c82dd104fbc8f	284–285,272,293	起始键替换，cr 下保留固定格式，设置独立的带引号参数值	字母索引目的页	相交
+cpcl	32	SPEED	1	234	5	cpcl/SPEED/1e45465778b95bd0e017	234,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，会话正文，打印速度等级	字母索引目的页	相交
+cpcl	32	ST	1	144	4	cpcl/ST/355b486e69a3b9bc2452	144	缩放字号以磅指定，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	STF	1	146	4	cpcl/STF/001e98103005c62111a5	146	适配矩形宽度与高度，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	T	1	158	4	cpcl/T/20c3ffbff8adca86edb8	158,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	T180	1	158	4	cpcl/T180/934273cd07a695b142b0	158,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	T270	1	158	4	cpcl/T270/0d2792619db3c9138e13	158,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	T90	1	158	4	cpcl/T90/0d554890c07f9c5e53ef	158,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	TEMP-MOVE	1	156	4	cpcl/TEMP-MOVE/284b9697a57e5b28b983	156,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，临时右移与上移	字母索引目的页	相交
+cpcl	32	TEXT	1	158	4	cpcl/TEXT/15f3926666801be55541	158,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	TEXT180	1	158	4	cpcl/TEXT180/0724d711cbce5bf04124	158,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	TEXT270	1	158	4	cpcl/TEXT270/67d6eb959596800043b3	158	预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	TEXT90	1	158	4	cpcl/TEXT90/2e7a1555db7b4e74b4cd	158,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	TIMEOUT	1	286	6	cpcl/TIMEOUT/0e64577aded3fde63cc2	286	单指令工具会话，不活动超时	字母索引目的页	相交
+cpcl	32	TONE	1	235	6	cpcl/TONE/08ee019c1484f50af68e	235	允许端点 -100	字母索引目的页	相交
+cpcl	32	TURN	1	236	4	cpcl/TURN/1665060b190085b20050	236,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，会话正文，标签倒置	字母索引目的页	相交
+cpcl	32	TYPE	1	325	4	cpcl/TYPE/5dcb6f1e538c6b618e87	325,272,293	起始键替换，cr 下使用当前行终止规则，单指令工具会话，读取文件内容	字母索引目的页	相交
+cpcl	32	VB	1	40	61	cpcl/VB/04a923563301d87dd961	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，一维条码 128 文本入口，含必需宽窄比参数	目录指标签会话，条码语法在 6.2	相交
+cpcl	32	VBARCODE	1	40	61	cpcl/VBARCODE/0424231a2a1ab34c8802	40–42	一维条码 128C 文本入口，含必需宽窄比参数	目录指标签会话，条码语法在 6.2	相交
+cpcl	32	VBOX	1	89	4	cpcl/VBOX/06713ff90b55cb39b8ca	89,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，两个端点在前，最后一项为线宽	字母索引目的页	相交
+cpcl	32	VCG	1	94	4	cpcl/VCG/98950ea20f20f699c4ba	94	两字节宽、两行，图像以二进制表示	字母索引目的页	相交
+cpcl	32	VCHECKSUM	1	288	4	cpcl/VCHECKSUM/4d493587eacff4a204a5	288,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，VCHECKSUM 无参数形式及回包声明	字母索引目的页	相交
+cpcl	32	VCOMPRESSED-GRAPHICS	1	94	4	cpcl/VCOMPRESSED-GRAPHICS/2f25a56c80a4c5710bac	94,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两字节宽、两行，图像以二进制表示	字母索引目的页	相交
+cpcl	32	VCONCAT	1	96	4	cpcl/VCONCAT/432660bc570d7b3e587a	96–99,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，两段使用不同字体和偏移，独立行终止串接	字母索引目的页	相交
+cpcl	32	VEG	1	104	4	cpcl/VEG/ae128d25a02f34150f80	104,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两字节宽、两行，图像以十六进制 ASCII表示	字母索引目的页	相交
+cpcl	32	VERSION	1	241	4	cpcl/VERSION/37d8080fd2b6500e471b	241,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，VERSION 无参数形式及回包声明	字母索引目的页	相交
+cpcl	32	VEXPANDED-GRAPHICS	1	104	4	cpcl/VEXPANDED-GRAPHICS/0c9643d904adc747af13	104,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，两字节宽、两行，图像以十六进制 ASCII表示	字母索引目的页	相交
+cpcl	32	VSCALE-TEXT	1	144	4	cpcl/VSCALE-TEXT/7ceb97f17b48f0eadf25	144,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，缩放字号以磅指定，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	VSCALE-TO-FIT	1	146	4	cpcl/VSCALE-TO-FIT/3bb634f91e527e0906e8	146,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，适配矩形宽度与高度，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	VST	1	144	4	cpcl/VST/1fabad5ee638748c862f	144,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，缩放字号以磅指定，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	VSTF	1	146	4	cpcl/VSTF/167d90a6ac761fff8752	146	适配矩形宽度与高度，正文按 ASCII 发送	字母索引目的页	相交
+cpcl	32	VT	1	158	4	cpcl/VT/07a43afc0b016c991a55	158,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	VTEXT	1	158	4	cpcl/VTEXT/23068b8dd99c911ad28e	158	预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格	字母索引目的页	相交
+cpcl	32	WAIT	1	287	6	cpcl/WAIT/209c15bb768286561d5d	287,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，会话正文，标签打印等待时长	字母索引目的页	相交
+cpcl	32	X (Line Print)	1	181	6	cpcl/X (Line Print)/218ca2ccdd4aa34e75b7	181	单行工具会话允许端点 -32767	字母索引目的页	相交
+cpcl	32	X	1	289	7	cpcl/X/32221439f7ff4d21b97a	289	后续标签指令可省略相应坐标	字母索引目的页	相交
+cpcl	32	XY	1	289	11	cpcl/XY/0eb050900b0e54d2c4ca	289	Y标签会话预设坐标	字母索引目的页	相交
+cpcl	32	XY (Line Print)	1	181	4	cpcl/XY (Line Print)/16c222949a8548f2d678	181,272,293	起始键替换，cr 下使用当前行终止规则，行打印绝对坐标使用工具会话	字母索引目的页	相交
+cpcl	32	Y	1	289	7	cpcl/Y/0f207ffb1925e91d2885	289,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，后续标签指令可省略相应坐标	字母索引目的页	相交
+cpcl	32	Y (Line Print)	1	181	6	cpcl/Y (Line Print)/21c0c2301585487eaa18	181	单行工具会话允许端点 32767	字母索引目的页	相交
+cpcl	33	<ESC>}	2	293	44	cpcl/<ESC>}R1/4ac238d7d51a98a57bd4	293	当前会话键，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>g	1	185	4	cpcl/<ESC>g/8faeb2574ac4f7b3484d	185–186,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，单行位图长度为双字节大端，后续打印换行另发	字母索引目的页	相交
+cpcl	33	<ESC>h	1	242	4	cpcl/<ESC>h/2447953d4997677335e0	242,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，状态位，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>I	1	294	4	cpcl/<ESC>I/754b5f5e0cf544d04dcb	294,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，主机诊断报告，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>i	1	243	4	cpcl/<ESC>i/304850c40083c4f9c1d8	243	扩展状态，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>JRU	1	294	4	cpcl/<ESC>JRU/08d33303798063d47ef5	294,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，用户标签计数，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>N	1	295	4	cpcl/<ESC>N/010ba2734a464043cf87	295,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，确认复位，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>p	1	295	4	cpcl/<ESC>p/6978ca334e0b9e6a46a7	295,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，设备关机，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>V	1	296	4	cpcl/<ESC>V/5bf07c64b89f321b5e42	296,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，打印诊断报告，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	33	<ESC>v	1	244	4	cpcl/<ESC>v/2ca113b78919a8b05da1	244	产品和版本信息，裸控制字节不附加换行	字母索引目的页	相交
+cpcl	38	!	1	38	8	cpcl/!/06c72cf0e7d090119d5d	38,272,293	起始键替换，crXLf 下使用当前行终止规则，标签会话以横向偏移、两个分辨率、长度、份数开启	正文	相交
+cpcl	22	! U	1	22	4	cpcl/! U/536a653d4464df4bdc7e	22	工具会话短前缀	正文	相交
+cpcl	22	! UTILITIES	1	22	4	cpcl/! UTILITIES/0367ef6656c608fd0121	22,272,293	起始键替换，crXLf 下使用当前行终止规则，工具会话长前缀	正文	相交
+cpcl	22	! U1	1	22	4	cpcl/! U1/822f8691e288646db8b0	22	带尾随空格的单项工具会话前缀，与后续正文同行	正文	相交
+cpcl	23	! DEFINE-FORMAT	1	23	4	cpcl/! DEFINE-FORMAT/04454e52d8ad54ea2884	23,272,293	起始键替换，crXLf 下使用当前行终止规则，文件名与会话关键字同行，文件内容或替换字段另发	正文	相交
+cpcl	23	! DF	1	23	4	cpcl/! DF/09afd2fe22425f3a8abc	23	文件名与会话关键字同行，文件内容或替换字段另发	正文	相交
+cpcl	23	! USE-FORMAT	2	23	4	cpcl/! USE-FORMAT/46ed05c618f0184cf42a	23,272,293	起始键替换，cr 下使用当前行终止规则，文件名与会话关键字同行，文件内容或替换字段另发	正文	相交
+cpcl	23	! UF	2	23	4	cpcl/! UF/1d8248743cd1b469c36d	23,272,293	起始键替换，crXLf 下使用当前行终止规则，文件名与会话关键字同行，文件内容或替换字段另发	正文	相交
+cpcl	24	! CISDF	1	312	12	cpcl/! CISDF/06ed24b5b96fb335ef99	312–315	1 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行	文件会话详述	相交
+cpcl	24	! CISDFCRC16	1	312	21	cpcl/! CISDFCRC16/01f4a112bb3023c57de6	312–315	5 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行	文件会话详述	相交
+cpcl	24	! CISDFRCRC16	1	312	21	cpcl/! CISDFRCRC16/003d6c9651aa179d622f	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行	文件会话详述	相交
+cpcl	44	BARCODE AZTEC	1	44	5	cpcl/BARCODE AZTEC/044b487940235047d4f6	44–50	单个 Rune 的十进制上界，省略追加字段，文本形式	正文	相交
+cpcl	51	BARCODE DATAMATRIX	1	51	5	cpcl/BARCODE DATAMATRIX/04b55a2a1a162ce3abab	51–56,272,293	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 指定方形尺寸和自定义转义字符，文本形式	正文	相交
+cpcl	58	BARCODE RSS	1	58	5	cpcl/BARCODE RSS/695db149a797cb7a0a57	58–63	一维符号，省略分隔符	正文	相交
+cpcl	69	BARCODE MAXICODE	1	69	4	cpcl/BARCODE MAXICODE/06befda8b7c35587ab19	69–72,272,293	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，MaxiCode 主消息邮编、国家、服务级别及次消息分行	正文	相交
+cpcl	73	BARCODE PDF-417	1	73	5	cpcl/BARCODE PDF-417/1515bc53e0ad30eb94ee	73–75,272,293	不改写会话内正文或控制字节，lf 下标题采用 LT 终止符，符号结束标记保留 CR/LF，强制字节压缩，B1 连写，ENDPDF 独立成行	正文	相交
+cpcl	73	VBARCODE PDF-417	1	73	5	cpcl/VBARCODE PDF-417/15eef42dbbe99c1de7d2	73–75	强制字节压缩，B1 连写，ENDPDF 独立成行	正文	相交
+cpcl	78	BARCODE QR	1	78	5	cpcl/BARCODE QR/6c7f426ed48f3f0658a3	78–81	结构化追加的当前片为 z，单字节异或是 7A，序号和总数补零	正文	相交
+cpcl	78	VBARCODE QR	1	78	5	cpcl/VBARCODE QR/424e0231eca48f78369b	78–82	指定掩码与自动编码标记	正文	相交
+cpcl	78	ENDQR	1	81	4	cpcl/ENDQR/864341055a50881184db	81	QR 终止行	QR 语法及样例	相交
+cpcl	44	VBARCODE AZTEC	1	44	5	cpcl/VBARCODE AZTEC/2574d2def58d0ffcd3df	44–50	单个 Rune 的十进制上界，省略追加字段，文本形式	正文	相交
+cpcl	44	ENDQR	1	44	0	cpcl/ENDQR/864341055a50881184db	81	QR 终止行	Aztec 语法误列 ENDQR，示例使用 ENDAZTEC，不能以 QR 的同名字节验收	冲突
+cpcl	51	VBARCODE DATAMATRIX	1	51	5	cpcl/VBARCODE DATAMATRIX/232bc841752216504401	51–56,272,293	不改写会话内正文或控制字节，cr 下标题采用 LT 终止符，符号结束标记保留 CR/LF，ECC 200 指定方形尺寸和自定义转义字符，文本形式	正文	相交
+cpcl	51	ENDDATAMATRIX	1	55	4	cpcl/ENDDATAMATRIX/2e40215f3f3f1b7b7b58	55,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，Data Matrix 终止行	Data Matrix 语法及终止行示例	相交
+cpcl	58	VBARCODE RSS	1	58	5	cpcl/VBARCODE RSS/22ce4a4ff1c7f2d83a71	58–63	复合符号，竖线分隔两部分	正文	相交
+cpcl	69	VBARCODE MAXICODE	1	69	4	cpcl/VBARCODE MAXICODE/66765d1049834a5d31a2	69–72	MaxiCode 主消息邮编、国家、服务级别及次消息分行	正文	相交
+cpcl	69	ENDMAXICODE	1	71	4	cpcl/ENDMAXICODE/21e0ea7cd117475119d4	71,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，MaxiCode 终止行	MaxiCode 语法及终止行示例	相交
+cpcl	73	ENDPDF	1	75	4	cpcl/ENDPDF/28b30ddc1032054ebd31	75,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，PDF417 终止行	PDF417 语法及终止行示例	相交
+cpcl	40	BARCODE type 128	1	40	4	cpcl/BARCODE type 128/3ebb8cd994461b03d082	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 128，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 128A	1	40	4	cpcl/BARCODE type 128A/296d99e2f620deb6d314	40–42	固定码制 128A，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 128B	1	40	4	cpcl/BARCODE type 128B/06c88be10855ef77629e	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 128B，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 128C	1	40	4	cpcl/BARCODE type 128C/404b7b563a5c406534bc	40–42	固定码制 128C，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 128E	1	40	4	cpcl/BARCODE type 128E/7c2866d8216f4bbd9d2b	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 128E，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 39	1	40	4	cpcl/BARCODE type 39/187d3fb508dd6f05b772	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 39，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 39C	1	40	4	cpcl/BARCODE type 39C/3655ace10ff158020f1f	40–42	固定码制 39C，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type 93	1	40	4	cpcl/BARCODE type 93/764076b725640c5cb9ba	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 93，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type CODABAR	1	40	4	cpcl/BARCODE type CODABAR/5f80cb0cfd38a1be00c2	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 CODABAR，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type CODABAR16	1	40	4	cpcl/BARCODE type CODABAR16/531dfa8a5bb9934f6418	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 CODABAR16，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type EAN13	1	40	4	cpcl/BARCODE type EAN13/50296462890bbcb48d09	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 EAN13，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	40	BARCODE type EAN132	1	40	4	cpcl/BARCODE type EAN132/472bc50645c7c6b738c1	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 EAN132，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type EAN135	1	41	4	cpcl/BARCODE type EAN135/2032f79a3c4ff7589d0d	40–42	固定码制 EAN135，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type EAN8	1	41	4	cpcl/BARCODE type EAN8/5f99c71a3b99c133bfb3	40–42	固定码制 EAN8，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type EAN82	1	41	4	cpcl/BARCODE type EAN82/256375e0aa853e9706cd	40–42	固定码制 EAN82，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type EAN85	1	41	4	cpcl/BARCODE type EAN85/15b178b51a6799153ab1	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 EAN85，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type F39	1	41	4	cpcl/BARCODE type F39/17587a4dbe47d36d0379	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 F39，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type F39C	1	41	4	cpcl/BARCODE type F39C/0b7b2459434b83348881	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 F39C，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type FIM	1	41	4	cpcl/BARCODE type FIM/4488647cf53c880f0692	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 FIM，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type I2OF5	1	41	4	cpcl/BARCODE type I2OF5/3f4acda813defe16af38	40–42	固定码制 I2OF5，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type I2OF5C	1	41	4	cpcl/BARCODE type I2OF5C/43e6e1c87c8904f22470	40–42	固定码制 I2OF5C，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type I2OF5G	1	41	4	cpcl/BARCODE type I2OF5G/01abe6e878081e19ba85	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 I2OF5G，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type INDUST2OF5	1	41	4	cpcl/BARCODE type INDUST2OF5/902b094f9bbb06f2a58e	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 INDUST2OF5，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type INDUST2OF5C	1	41	4	cpcl/BARCODE type INDUST2OF5C/11bbc0dcd15c4b54afd5	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 INDUST2OF5C，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type MSI	1	41	4	cpcl/BARCODE type MSI/104e806a1fdb83ef3e2e	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 MSI，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type MSI10	1	41	4	cpcl/BARCODE type MSI10/70f3374a809428a617dd	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 MSI10，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type MSI1010	1	41	4	cpcl/BARCODE type MSI1010/12dd421dda24d60cea42	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 MSI1010，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type MSI1110	1	41	4	cpcl/BARCODE type MSI1110/651b106001ef26e5f0f3	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 MSI1110，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type NW7	1	41	4	cpcl/BARCODE type NW7/6e20b9a8f5df2a2b86f5	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 NW7，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type NW7HEX	1	41	4	cpcl/BARCODE type NW7HEX/49d8f89b8e95807d6137	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 NW7HEX，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type PLESSEY	1	41	4	cpcl/BARCODE type PLESSEY/354681bcca9ab0473958	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 PLESSEY，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type PLUS2	1	41	4	cpcl/BARCODE type PLUS2/8bc5c631ab31c98ec421	40–42,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，固定码制 PLUS2，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type PLUS5	1	41	4	cpcl/BARCODE type PLUS5/36d0d2a6487e1f3f08b4	40–42	固定码制 PLUS5，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type POSTNET	1	41	4	cpcl/BARCODE type POSTNET/1e0c78aaf79a8d55f30d	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 POSTNET，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UCCEAN128	1	41	4	cpcl/BARCODE type UCCEAN128/1ea2a7be7dac5bcfc31e	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UCCEAN128，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UCCEAN128E	1	41	4	cpcl/BARCODE type UCCEAN128E/44df4d9ebba988e2a7a4	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UCCEAN128E，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCA	1	41	4	cpcl/BARCODE type UPCA/3cf5104a2db64d3b9107	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UPCA，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCA2	1	41	4	cpcl/BARCODE type UPCA2/2fccba955bccddd5f51c	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UPCA2，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCA5	1	41	4	cpcl/BARCODE type UPCA5/3f5df7d7da83beb19bb5	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 UPCA5，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCE	1	41	4	cpcl/BARCODE type UPCE/3cca8e3562aa008bd3e1	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UPCE，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCE2	1	41	4	cpcl/BARCODE type UPCE2/485718a91211fb322889	40–42,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，固定码制 UPCE2，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	41	BARCODE type UPCE5	1	41	4	cpcl/BARCODE type UPCE5/33754bd8c279bf64b48e	40–42,272,293	不改写会话内正文或控制字节，cr 下使用当前行终止规则，固定码制 UPCE5，按类型表核对数据、字段和分隔符	正文	相交
+cpcl	125	ENDML	1	124	4	cpcl/ENDML/1f10fe9a6501ed669726	124,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，多行短终止行	第 124 页给出语法，第 125 页举例	相交
+cpcl	125	ENDMULTILINE	1	124	4	cpcl/ENDMULTILINE/8baec162b3be41fddc1a	124	多行长终止行	第 124 页给出语法，第 125 页举例	相交
+cpcl	183	<LF>	1	183	4	cpcl/<LF>/3172182c19d427db7b3b	183	换行，裸控制字节不附加换行	正文	相交
+cpcl	184	<CR>	1	184	4	cpcl/<CR>/3704ccfe6addb4bbabbc	184	回车，裸控制字节不附加换行	正文	相交
+cpcl	237	<FF>	1	237	4	cpcl/<FF>/5a1882dab3f128ca299e	237,272,293	不改写会话内正文或控制字节，crXLf 下使用当前行终止规则，换页，裸控制字节不附加换行	正文	相交
+cpcl	291	<BEL>	1	291	4	cpcl/<BEL>/1ec166df7af0e65b9cf4	291	发声，裸控制字节不附加换行	正文	相交
+cpcl	292	<BS>	1	292	4	cpcl/<BS>/05b0078ffe58ed4be635	292,272,293	不改写会话内正文或控制字节，lf 下使用当前行终止规则，退格，裸控制字节不附加换行	正文	相交
+zpl	3	^A	1	60	3	zpl/^A/b116a5a33f228ab56737	60	使用 ^FW 方向并只指定宽度	正文起始页	相交
+zpl	3	^A@	1	62	24	zpl/^A@/1876fad9637782d83fbe	62	按文件选择字体，省略文件沿用上次选择，省略位置 1,2,3,4	正文起始页	相交
+zpl	3	^B0	1	64	333	zpl/^B0/0057daba1f6864771eba	64	Aztec 纠错或层级代号 226	正文起始页	相交
+zpl	3	^B1	1	66	50	zpl/^B1/018650aea8ecce8bcf0f	66	Code 11 双校验，省略位置 5，省略末尾形参	正文起始页	相交
+zpl	3	^B2	1	68	48	zpl/^B2/04f17b7f40199f314aed	68	交插二五码，参数表至 e，省略位置 1,2,4,5，省略末尾形参	正文起始页	相交
+zpl	3	^B3	1	70	48	zpl/^B3/10c60eb015499b56ced6	70	Code 39 模 43 校验，省略位置 1,2,4,5	正文起始页	相交
+zpl	3	^B4	1	74	24	zpl/^B4/02c94ef20cda12d842a9	74	Code 49 解释行与起始模式，省略位置 1,2,3,4	正文起始页	相交
+zpl	3	^B5	1	78	26	zpl/^B5/249d702caf6a9bad42f5	78	PLANET 解释行，省略位置 无	正文起始页	相交
+zpl	3	^B7	1	79	102	zpl/^B7/035b1be3049bc78e3902	79–80	安全等级，第 3 位 0，范围 0–8	正文起始页	相交
+zpl	4	^B8	1	83	24	zpl/^B8/0dc4669554671887fb22	83	EAN 8 解释行，省略位置 2,4	正文起始页	相交
+zpl	4	^B9	1	85	48	zpl/^B9/0ddbfe4b1e660b2f1014	85	UPC-E 参数表含方向，省略位置 1,2,4	正文起始页	相交
+zpl	4	^BA	2	87	50	zpl/^BA/04bd18249254c854a7b0	87	Code 93 解释行与校验，省略位置 1,4,5	正文起始页	相交
+zpl	4	^BB	1	90	100	zpl/^BB/05bb10576f0a85cedc13	90–91	CODABLOCK 校验及行列模式，省略位置 1,2,3,4	正文起始页	相交
+zpl	4	^BC	1	94	96	zpl/^BC/02f905a4508b793ed4a2	94–95	Code 128 高度继承与自动模式，省略位置 1,5,6，省略末尾形参	正文起始页	相交
+zpl	4	^BD	1	106	18	zpl/^BD/06895c725d0b58b8c286	106	分段序号，第 2 位 8，范围 1–8	正文起始页	相交
+zpl	4	^BE	1	109	24	zpl/^BE/10a54e66d3bf63730b94	109	EAN 13 解释行，省略位置 1,3	正文起始页	相交
+zpl	4	^BF	1	111	16	zpl/^BF/04aaf1aa99600997bb9f	111	模式，第 3 位 33，范围 0–33	正文起始页	相交
+zpl	4	^BI	1	114	24	zpl/^BI/04fbb8735f19c9dd90a7	114	工业二五码，省略位置 1,2,4	正文起始页	相交
+zpl	4	^BJ	1	116	24	zpl/^BJ/36c4e07b05d5099d0b79	116	标准二五码，省略位置 1,2,4	正文起始页	相交
+zpl	4	^BK	1	118	192	zpl/^BK/02b167dfb88452203cc6	118	Codabar 起始终止字符，省略位置 2,4,6	正文起始页	相交
+zpl	4	^BL	1	120	12	zpl/^BL/056064624cdcaaed650a	120	LOGMARS 解释行位置，省略位置 1,2,3，省略末尾形参	正文起始页	相交
+zpl	4	^BM	1	122	96	zpl/^BM/00b9f917242601bdefb5	122	MSI 校验组合与显示，省略位置 2,4,6，省略末尾形参	正文起始页	相交
+zpl	4	^BO	1	124	333	zpl/^BO/005716225e43014f9c55	124	Aztec 纠错或层级代号 52	正文起始页	相交
+zpl	4	^BP	1	126	48	zpl/^BP/014b93ab36e78758c8e9	126	Plessey 高度取数值点数，省略位置 5，省略末尾形参	正文起始页	相交
+zpl	4	^BQ	1	128	52	zpl/^BQ/016e2897a54b0c2f46cb	128	QR 模型、模块与掩码，省略位置 1,2,4	正文起始页	相交
+zpl	4	^BR	1	135	102	zpl/^BR/09c1618da7a9256ec2f4	135	GS1 DataBar 线性部分与偶数分段，省略位置 1,2,3	正文起始页	相交
+zpl	4	^BS	1	137	24	zpl/^BS/0b6df34587e5e8ac4655	137	UPC/EAN 附加码，省略位置 1,2,4	正文起始页	相交
+zpl	4	^BT	1	140	98	zpl/^BT/01306fbc4bd58ac13014	140	TLC39 主码及 MicroPDF417 副码，省略位置 2,3,4,5,6	正文起始页	相交
+zpl	4	^BU	1	142	50	zpl/^BU/0f476599793f3daad1cb	142	UPC-A 解释行及校验，省略位置 4	正文起始页	相交
+zpl	4	^BX	1	144	16	zpl/^BX/03e3f448df8cb92a9a4e	144–146	ECC 200 自动尺寸，省略转义符	正文起始页	相交
+zpl	4	^BY	1	148	12	zpl/^BY/0361ef39033d1d92f2d6	148	条码宽度、宽窄比例及默认高度，省略位置 无	正文起始页	相交
+zpl	4	^BZ	1	150	50	zpl/^BZ/08cf74bf0b3580758791	150	USPS Intelligent Mail，省略位置 1,3	正文起始页	相交
+zpl	4	^CC	1	152	5	zpl/^CC/6a903efde87253ccdec6	152	按 ASCII 字节 127 更新 formatPrefix	正文起始页	相交
+zpl	4	~CC	1	152	5	zpl/~CC/32b4835bd2a3f305238d	152	按 ASCII 字节 127 更新 formatPrefix	正文起始页	相交
+zpl	4	^CD	1	153	5	zpl/^CD/120347ea76efc441fbf6	153	按 ASCII 字节 0 更新 delimiter	正文起始页	相交
+zpl	4	~CD	1	153	5	zpl/~CD/1ec38be425b4248c474e	153	按 ASCII 字节 127 更新 delimiter	正文起始页	相交
+zpl	4	^CF	1	154	2	zpl/^CF/8deedf84a0e0f43203f7	154	字体尺寸上下界	正文起始页	相交
+zpl	4	^CI	1	155,156,157	29	zpl/^CI/0062debe9fbbde1d6f38	156–157	选择手册列出的字符集，取值 0	字符集参数续表	相交
+zpl	4	^CM	1	160	4	zpl/^CM/4aff5e7e5771dc269516	160–161	普通盘符交换和手册列明的三种多别名	正文起始页	相交
+zpl	4	^CN	1	162	2	zpl/^CN/69d3dece0a6cb785283f	162	立即切纸覆盖配置，取值 1	正文起始页	相交
+zpl	4	^CO	1	163	12	zpl/^CO/0cf56cdd1f26f3b473d6	163	字体缓存与内置缓存，省略位置 3	正文起始页	相交
+zpl	4	^CP	1	165	3	zpl/^CP/2d2d10530ef3504a8b7b	165	移出、回收或使用 ^KV，取值 2	正文起始页	相交
+zpl	4	^CT	1	166	5	zpl/^CT/20251d419bdd2b823a77	166	按 ASCII 字节 31 更新 controlPrefix	正文起始页	相交
+zpl	4	~CT	1	166	5	zpl/~CT/2f769595b7d9d00e0350	166	按已有语法修改 controlPrefix，其他状态不变	正文起始页	相交
+zpl	4	^CV	1	167	2	zpl/^CV/60325e65026e420d3e4a	167	条码内容校验，取值 N	正文起始页	相交
+zpl	4	^CW	1	168	3	zpl/^CW/1cd4d21fbb357dc127c6	168	字母标识绑定 TTE	正文起始页	相交
+zpl	5	~DB	1	170	2	zpl/~DB/480b321e722fe254513d	170–171	两字模独立尺寸，计数 2	正文起始页	相交
+zpl	5	~DE	1	172	3	zpl/~DE/2026cc8260ed4a258f7e	172,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装	正文起始页	相交
+zpl	5	^DF	1	174	5	zpl/^DF/1daf857dfcf6d6f2f9dc	174	允许 16 字符名	正文起始页	相交
+zpl	5	~DG	1	175	3	zpl/~DG/0d36bb0d4647cf377719	175,1602–1604	四行二字节图像 B64	正文起始页	相交
+zpl	5	~DN	1	177	2	zpl/~DN/657dc3caa891bcf013cf	177	终止下载，仅校验请求	正文起始页	相交
+zpl	5	~DS	1	178	3	zpl/~DS/74f3d2cb726a3ef04625	178,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装	正文起始页	相交
+zpl	5	~DT	1	179	3	zpl/~DT/41b7e1d739277a43544f	179,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装	正文起始页	相交
+zpl	5	~DU	1	180	3	zpl/~DU/414b213cf2bced095966	180,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装	正文起始页	相交
+zpl	5	~DY	1	181	27	zpl/~DY/0190535e8d5bd7a719f2	181–183,1602–1604	NRD 类型 Z64，行宽留空，限传输封装	正文起始页	相交
+zpl	5	~EG	1	185	1	zpl/~EG/0ffc22f1c5660c74725c	185	清除图形	正文起始页	相交
+zpl	5	^FB	1	186	50	zpl/^FB/05cd6a799c6c8b24bfe9	186	文本块带负行距、两端对齐与悬挂缩进，省略位置 1,2,3,5，省略末尾形参	正文起始页	相交
+zpl	5	^FC	1	189	12	zpl/^FC/1671707242ca432ce50c	189	实时时钟三种指示符，省略位置 2,3	正文起始页	相交
+zpl	5	^FD	1	190	5	zpl/^FD/14d064999016e80e94e4	190,193	字段长度 3072 字节	正文起始页	相交
+zpl	5	^FE	1	191	3	zpl/^FE/5e008c29c05814d639b0	191	拼接符或默认值，取值 	正文起始页	相交
+zpl	5	^FH	1	193	3	zpl/^FH/5c05ab55c7c7ca81b9b7	193	十六进制标识或默认值，取值 %	正文起始页	相交
+zpl	5	^FL	1	195	2	zpl/^FL/685e4ccc4e29ee3d07a8	195	解除或启用字体链接 1	正文起始页	相交
+zpl	5	^FM	1	197	2	zpl/^FM/380a186c6b2a0a9862c2	197	中间排除一个条码位置	正文起始页	相交
+zpl	5	^FN	1	200	2	zpl/^FN/11c48647e5efb98fa9dc	200	字段号边界，取值 9999	正文起始页	相交
+zpl	5	^FO	1	201	14	zpl/^FO/05d2517bb54f083860ff	201,312–313	millimeters 下保留小数坐标	正文起始页	相交
+zpl	5	^FP	1	202	2	zpl/^FP/559b6b4725a5b1ddfe42	202	反向书写及额外字符间距	正文起始页	相交
+zpl	5	^FR	1	203	2	zpl/^FR/4dbcc9164a8dfa78e6eb	203,152,166	自定义双前缀，字段反色	正文起始页	相交
+zpl	5	^FS	1	204	2	zpl/^FS/114c653016e6c5eccba2	204	结束字段，仅校验请求	正文起始页	相交
+zpl	5	^FT	1	205	11	zpl/^FT/0203f3441bd56ced652e	205	位置坐标，第 1 位 0，范围 0–32000	正文起始页	相交
+zpl	5	^FV	1	207	4	zpl/^FV/11ee525a3a08f8cfda25	207,193	字段长度 3072 字节	正文起始页	相交
+zpl	5	^FW	1	208	6	zpl/^FW/3450460915079f5b7b3d	208	默认方向与脚本自动对齐，省略位置 2	正文起始页	相交
+zpl	5	^FX	1	209	2	zpl/^FX/76b7e41a1ff06c03dbbf	209	注释内多个空格，显式终止字段	正文起始页	相交
+zpl	5	^GB	1	210	3	zpl/^GB/343c6ccca62470709d3d	210	圆角等级，第 5 位 8，范围 0–8	正文起始页	相交
+zpl	5	^GC	1	212	14	zpl/^GC/11fec84158ce48460527	212	圆形和线条颜色，省略位置 无	正文起始页	相交
+zpl	5	^GD	1	213	49	zpl/^GD/0007b38d2ca314cc1858	213	斜线方向与粗细，省略位置 1,5，省略末尾形参	正文起始页	相交
+zpl	5	^GE	1	214	24	zpl/^GE/22146626cf6d2d6b2cba	214	椭圆，省略位置 1,4	正文起始页	相交
+zpl	5	^GF	1	215	3	zpl/^GF/212d4dc378e76223ee40	215,1602–1604	每行四字节 Z64	正文起始页	相交
+zpl	5	^GS	1	217	13	zpl/^GS/1330635a2fed10933ea3	217	图形符号采用默认方向和尺寸，省略位置 2,3，省略末尾形参	正文起始页	相交
+zpl	5	~HB	1	218	1	zpl/~HB/875fd49c4e6822830ced	218	电池状态应答类型	正文起始页	相交
+zpl	5	~HD	1	219	1	zpl/~HD/4c64e942a3df578f2e0c	219	打印头诊断应答类型	正文起始页	相交
+zpl	6	^HF	1	220	4	zpl/^HF/4e14990dc50817975312	220	按手册实例读取标签格式，驱动器 R 和文件类型 ZPL	正文起始页	相交
+zpl	6	^HG	1	221	4	zpl/^HG/4776d6270045f52e19d4	221	上传图形，驱动器 A 和文件类型 GRF	正文起始页	相交
+zpl	6	^HH	1	222	1	zpl/^HH/7e5d5036bbd477587b19	222	回传打印机配置应答类型	正文起始页	相交
+zpl	6	~HI	1	224	1	zpl/~HI/8fc6dd9023700307e133	224	主机标识应答类型	正文起始页	相交
+zpl	6	~HM	1	225	1	zpl/~HM/8f1675145083afd0f170	225	内存状态应答类型	正文起始页	相交
+zpl	6	~HQ	1	226	10	zpl/~HQ/48098dafab8008efdf4b	226	查询类别 MA 字段	正文起始页	相交
+zpl	6	~HS	1	233	2	zpl/~HS/bfb7b27222a959a86e2c	166,233	自定义控制前缀后请求状态	正文起始页	相交
+zpl	6	^HT	1	237	1	zpl/^HT/3d8fa0bea2fa89d0457a	237	链接字体清单	正文起始页	相交
+zpl	6	~HU	1	238	1	zpl/~HU/b24d4a897a0ed0ef2301	238	告警配置表应答类型	正文起始页	相交
+zpl	6	^HV	1	239	50	zpl/^HV/041101afd8086dff195f	239	字段回传标记和长度的默认值，省略位置 1,4	正文起始页	相交
+zpl	6	^HW	1	240	3	zpl/^HW/2f4548e22e8e827285c1	240	目录通配符与返回格式 默认	正文起始页	相交
+zpl	6	^HY	1	242	8	zpl/^HY/1c725f2de189f98a631d	242	上传压缩或未压缩图形，驱动器 R 和文件类型 PNG	正文起始页	相交
+zpl	6	^HZ	1	243	4	zpl/^HZ/329f19e6d9582875ad81	243	XML 设置或状态，取值 R	正文起始页	相交
+zpl	6	^ID	1	245	12	zpl/^ID/010b360295ae0aa42e13	245	删除指定对象，驱动器 B 和文件类型 GRF	正文起始页	相交
+zpl	6	^IL	1	247	8	zpl/^IL/0c353d99b6166d749e6c	247	加载已存图形，驱动器 A 和文件类型 PNG	正文起始页	相交
+zpl	6	^IM	1	248	8	zpl/^IM/2bc5a17ebe095704aa02	248	移动图形到字段原点，驱动器 E 和文件类型 GRF	正文起始页	相交
+zpl	6	^IS	1	249	6	zpl/^IS/02efcb8ccd6d5f6f08c9	249	保存图像后打印选项 默认	正文起始页	相交
+zpl	6	~JA	1	251	2	zpl/~JA/31225ac33bd1a939c587	251	取消缓冲区格式，仅校验请求	正文起始页	相交
+zpl	6	^JB	1	252	3	zpl/^JB/524d78a65ac679c5bcf6	252	存储盘标识，取值 E	正文起始页	相交
+zpl	6	~JB	1	253	2	zpl/~JB/53872a340b69e8f26ce5	253	可选存储复位，仅校验请求	正文起始页	相交
+zpl	6	~JC	1	254	2	zpl/~JC/4b1a1aa85cfd5b8aac48	254,152,166	自定义双前缀，介质校准	正文起始页	相交
+zpl	6	~JD	1	255	2	zpl/~JD/18466cbe2e4bfee5729f	255	启用诊断，仅校验请求	正文起始页	相交
+zpl	6	~JE	1	256	2	zpl/~JE/6e2f54b55a06ccf1712b	256	结束诊断，仅校验请求	正文起始页	相交
+zpl	6	~JF	1	257	2	zpl/~JF/a41e4bd1e8cd4507c1b0	257	低电量暂停，取值 Y	正文起始页	相交
+zpl	6	~JG	1	258	2	zpl/~JG/4edd29f6fe3d1e3219ac	258	介质传感器曲线，仅校验请求	正文起始页	相交
+zpl	6	^JH	1	259	2	zpl/^JH/31620d8032217b596ed6	259–262	关闭预警，最低标签卷数量和维护开关	正文起始页	相交
+zpl	6	^JI	1	263	3	zpl/^JI/6005f1c033df0423ce1f	263	启动 ZBI，关回显	正文起始页	相交
+zpl	6	~JI	1	265	2	zpl/~JI/47b86bee9e7368d79d91	265,152,166	自定义双前缀，立即启动解释器	正文起始页	相交
+zpl	6	^JJ	1	266	2	zpl/^JJ/017e8aa4bbee0dbd7405	266–267	贴标接口、脉冲和重印设置	正文起始页	相交
+zpl	6	~JL	1	268	2	zpl/~JL/5a8e96ad71ff243ca785	268,152,166	自定义双前缀，测量标签长度	正文起始页	相交
+zpl	6	^JM	1	269	2	zpl/^JM/25e899cc6e74a3c90fec	269	本机或半分辨率，取值 A	正文起始页	相交
+zpl	6	~JN	1	270	2	zpl/~JN/3087793bd51f35d92fc5	270	打印头检测失败后停止，仅校验请求	正文起始页	相交
+zpl	6	~JO	1	271	2	zpl/~JO/08821140f675636378b7	271,152,166	自定义双前缀，检测失败后继续	正文起始页	相交
+zpl	6	~JP	1	272	2	zpl/~JP/405898702090e8b5c59b	272	清当前格式并暂停，仅校验请求	正文起始页	相交
+zpl	7	~JQ	1	273	2	zpl/~JQ/3e7a5f821bc8565de1d6	273	退出解释器，仅校验请求	正文起始页	相交
+zpl	7	~JR	1	274	2	zpl/~JR/9fd08b3fc4f429b915c8	274,152,166	自定义双前缀，软件复位	正文起始页	相交
+zpl	7	^JS	1	275	3	zpl/^JS/79851a07922b754483e0	275	传感器类型，取值 R	正文起始页	相交
+zpl	7	~JS	1	276	85	zpl/~JS/00b32c2f86c027f9455e	276	回送比例，非整十由固件舍入，取值 57	正文起始页	相交
+zpl	7	^JT	1	277	2	zpl/^JT/1535d8e99cde73899518	277	打印头测试周期，范围 0–9999	正文起始页	相交
+zpl	7	^JU	1	278	4	zpl/^JU/2f5bf4c8d31bfaa0818a	278	配置加载与保存，取值 S	正文起始页	相交
+zpl	7	^JW	1	279	3	zpl/^JW/2182c20cfa65a1297892	279	碳带张力，取值 H	正文起始页	相交
+zpl	7	~JX	1	280	2	zpl/~JX/380edf72b96c5e28c39b	280,152,166	自定义双前缀，取消正在接收的格式	正文起始页	相交
+zpl	7	^JZ	1	281	2	zpl/^JZ/8629add03c544a53fb6b	281	错误后再印，取值 Y	正文起始页	相交
+zpl	7	~KB	1	282	2	zpl/~KB/3272c18a561bbdae4698	282	电池放电，仅校验请求	正文起始页	相交
+zpl	7	^KD	1	283	5	zpl/^KD/2013a6c564a6ed95b527	283	日期时钟格式，取值 1	正文起始页	相交
+zpl	7	^KL	1	284	20	zpl/^KL/1e1600a8c35a51615ca7	284	显示语言，取值 19	正文起始页	相交
+zpl	7	^KN	1	285	2	zpl/^KN/2e09fc20bb5825acc313	285	名称与地点的保留长度	正文起始页	相交
+zpl	7	^KP	1	287	2	zpl/^KP/b933b2ce911b14f22d30	287	四位面板代码，范围 0–9999	正文起始页	相交
+zpl	7	^KV	1	288	3	zpl/^KV/77ac1336d224c2c66a37	288	超时秒数，第 4 位 300，范围 0–300	正文起始页	相交
+zpl	7	^LF	1	292	1	zpl/^LF/51b00bbd4bbc75b0f39c	292	打印字体链接	正文起始页	相交
+zpl	7	^LH	1	293	2	zpl/^LH/63d7cf4e29902a0cab4b	293	标签原点偏移	正文起始页	相交
+zpl	7	^LL	1	294	7	zpl/^LL/2cc119ec587c83fc708b	294	介质开关保留大小写 y	正文起始页	相交
+zpl	7	^LR	1	295	2	zpl/^LR/79f3d19548acd8867df4	295	反色，取值 Y	正文起始页	相交
+zpl	7	^LS	1	296	2	zpl/^LS/9e3416f2f5e267938b2f	296	水平偏移，第 1 位 -9999，范围 -9999–9999	正文起始页	相交
+zpl	7	^LT	1	297	2	zpl/^LT/51be51c454b24f626102	297	600 dpi XiIIIPlus 的顶部偏移，第 1 位 -240，范围 -240–240	正文起始页	相交
+zpl	7	^MA	1	298	2	zpl/^MA/350c342a45d1c9d6448b	298–299	更换提醒，禁用打印	正文起始页	相交
+zpl	7	^MC	1	300	2	zpl/^MC/c1de8b250e589e95ef35	300	清除位图，取值 N	正文起始页	相交
+zpl	7	^MD	1	301	6	zpl/^MD/126d83bf7f14dbd569b5	301	相对浓度，第 1 位 30，范围 -30–30	正文起始页	相交
+zpl	7	^MF	1	302	6	zpl/^MF/2e516405244b1aa91cc8	302	开机和关盖送纸，省略位置 1,2	正文起始页	相交
+zpl	7	^MI	1	303	2	zpl/^MI/7c4f61b0b064f6333ca9	303	清洁提示文案	正文起始页	相交
+zpl	7	^ML	1	304	3	zpl/^ML/bd4c7044dba12c4da362	304	最大标签长度，203/300/600 dpi 的两倍，取值 406	正文起始页	相交
+zpl	7	^MM	1	305	10	zpl/^MM/0290e5748023a15eb308	305	指定打印模式 F	正文起始页	相交
+zpl	7	^MN	1	307	6	zpl/^MN/3d552dc1cf09363fbd14	307	介质传感模式，V 仅 KR403，取值 A	正文起始页	相交
+zpl	7	^MP	1	309	9	zpl/^MP/4f2c34f923bb3a31d9fe	309	面板保护模式，取值 P	正文起始页	相交
+zpl	7	^MT	1	311	2	zpl/^MT/133d47c051c8233fcc8b	311	热转印或热敏，取值 T	正文起始页	相交
+zpl	7	^MU	1	312	9	zpl/^MU/02c43613506321b952ea	312	从 dots 切换至 millimeters	正文起始页	相交
+zpl	7	^MW	1	314	2	zpl/^MW/0679f015aacbe037f867	314	打印头低温提示，取值 Y	正文起始页	相交
+zpl	7	^PA	1	315	24	zpl/^PA/023dee0c8c752f9550b8	315	默认字形、双向布局、整形和 OpenType，省略位置 4	正文起始页	相交
+zpl	8	^PF	1	316	2	zpl/^PF/4cfc920da0299e22417d	316	跳过行数，第 1 位 0，范围 0–32000	正文起始页	相交
+zpl	8	^PH	1	317	1	zpl/^PH/b18f3671d57516e306e2	317	格式末送纸	正文起始页	相交
+zpl	8	~PH	1	317	1	zpl/~PH/05f1e741ef898ec545d0	317	立即送纸	正文起始页	相交
+zpl	8	~PL	1	318	2	zpl/~PL/3d3421722afdc34e9f81	318	按标题与正文采用波浪号，送出长度三位，范围 0–255	正文起始页	相交
+zpl	8	^PM	1	319	2	zpl/^PM/a2f546ba217b29eb70a3	319	镜像，取值 Y	正文起始页	相交
+zpl	8	~PM	1	320	4	zpl/~PM/2955ddd1c503964a397c	320	序列号和次数，仅构造字节	正文起始页	相交
+zpl	8	^PN	1	321	2	zpl/^PN/6815c083471b49372c14	321	KR403 送出长度，第 1 位 0，范围 0–255	正文起始页	相交
+zpl	8	^PO	1	322	2	zpl/^PO/706fdd477e352881a3e6	322	标签方向，取值 I	正文起始页	相交
+zpl	8	^PP	1	323	1	zpl/^PP/5077dd4f5504fa011a38	323	标签后暂停	正文起始页	相交
+zpl	8	~PP	1	323	1	zpl/~PP/b7888c158fb32b21bf30	323	立即暂停	正文起始页	相交
+zpl	8	^PQ	1	324	50	zpl/^PQ/009e30b45f4906da1e74	324	总量、暂停、重复及错误切纸，省略位置 无	正文起始页	相交
+zpl	8	~PR	1	325	2	zpl/~PR/5c59c4310cc12e649aaa	325,152,166	自定义双前缀，重印一张	正文起始页	相交
+zpl	8	^PR	1	326	7220	zpl/^PR/0008e44daf1d85aea899	326–327	打印、走纸、回退各自省略或采用有效数字/字母代号	正文起始页	相交
+zpl	8	~PS	1	328	1	zpl/~PS/fa45c9f860469c955a82	328	恢复打印	正文起始页	相交
+zpl	8	^PW	1	329	2	zpl/^PW/52f3e0ed7e4261b2d3a8	329	最小标签宽度为 2 点	正文起始页	相交
+zpl	8	~RO	1	330	6	zpl/~RO/0483410ff6c2eaf1da4a	330	计数器选择，取值 2	正文起始页	相交
+zpl	8	^SC	1	332	157	zpl/^SC/017ff2c49246222d5afd	332	数据位、奇偶校验、停止位、流控及 Zebra 协议组合	正文起始页	相交
+zpl	8	~SD	1	333	3	zpl/~SD/8325c0dfb6acb9dbd0fc	333	两位绝对浓度	正文起始页	相交
+zpl	8	^SE	1	334	4	zpl/^SE/2458c7037e63eb91c37b	334	选择编码映射表，驱动器 E 和文件类型 DAT	正文起始页	相交
+zpl	8	^SF	1	335	2	zpl/^SF/543a9f506cf824ac4ebe	335	单数字掩码	正文起始页	相交
+zpl	8	^SI	1	338	4	zpl/^SI/23d55158a90a709390d1	338	透射传感器基准，第 2 位 0，范围 0–196	正文起始页	相交
+zpl	8	^SL	1	339	38	zpl/^SL/06a0e67645cc6d93c1c3	339	取时 T，语言 3	正文起始页	相交
+zpl	8	^SN	1	341	2	zpl/^SN/85e419d95912f957ddc5	341	十二位上界，递增且不补零	正文起始页	相交
+zpl	8	^SO	1	343	2	zpl/^SO/64d3ff03c71262487c53	343	第三时钟与负偏移	正文起始页	相交
+zpl	8	^SP	1	344	2	zpl/^SP/3bf2276a2ba133c3251e	344	起始点行，第 1 位 32000，范围 0–32000	正文起始页	相交
+zpl	8	^SQ	1	346	323	zpl/^SQ/00bfcd7c2cfa5b6d0d36	346–347	告警 T，目的 *，暂停开关 Y	正文起始页	相交
+zpl	8	^SR	1	348	2	zpl/^SR/5a0288ff4d642b37fc51	348	打印头阻值，范围 488–1175	正文起始页	相交
+zpl	8	^SS	1	349	2	zpl/^SS/0930a43e25ec1b744caa	349	传感器三位读数及四位点行	正文起始页	相交
+zpl	8	^ST	1	351	3	zpl/^ST/1a43131e52013429fcb6	351	下界年份及上午时制	正文起始页	相交
+zpl	8	^SX	1	352	139	zpl/^SX/02bd3f02fa8e914e103e	352–353	告警 U 采用 D 目的地的可选字段	正文起始页	相交
+zpl	8	^SZ	1	354	2	zpl/^SZ/07015e3c2bd411efa98d	354	ZPL 版本，取值 2	正文起始页	相交
+zpl	8	~TA	1	355	5	zpl/~TA/24c9915f52710e506a3d	355	撕纸位置至少三字符，含负号	正文起始页	相交
+zpl	8	^TB	1	356	12	zpl/^TB/0304bf195a4e4af43b7e	356	文字块旋转及宽高，省略位置 无	正文起始页	相交
+zpl	8	^TO	1	357	2	zpl/^TO/6bf4016b1227438d12a4	357	跨设备复制并更名	正文起始页	相交
+zpl	8	~WC	1	359	2	zpl/~WC/2b6ebd304dd1da2e86db	359,152,166	自定义双前缀，打印配置信息	正文起始页	相交
+zpl	8	^WD	1	361	8	zpl/^WD/0c4c740ffd747816b86f	361	按设备与类型输出目录，驱动器 E 和文件类型 ZPL	正文起始页	相交
+zpl	9	~WQ	1	363	10	zpl/~WQ/0548d79dbbc6bbe85f93	363	打印信息标签，取值 HA	正文起始页	相交
+zpl	9	^XA	1	370	2	zpl/^XA/50baf300b9bed508584f	370	开始标签，仅校验请求	正文起始页	相交
+zpl	9	^XB	1	371	2	zpl/^XB/666b1a57b228eb45645b	371,152,166	自定义双前缀，抑制进退纸	正文起始页	相交
+zpl	9	^XF	1	372	4	zpl/^XF/2e71abea4619fc66c2fa	372	调用已存格式，驱动器 B 和文件类型 ZPL	正文起始页	相交
+zpl	9	^XG	1	373	5	zpl/^XG/2c5361f62243144fc769	373	图形放大，第 3 位 1，范围 1–10	正文起始页	相交
+zpl	9	^XS	1	374	6	zpl/^XS/162a11505408985f76c0	374	动态长度和阈值，增益为未来功能，省略位置 2	正文起始页	相交
+zpl	9	^XZ	1	375	2	zpl/^XZ/3f5ff9ee6574eab00fe6	375,152,166	自定义双前缀，结束标签	正文起始页	相交
+zpl	9	^ZZ	1	376	2	zpl/^ZZ/346071dd7b1c4768646a	376	自动关机秒数，第 1 位 0，范围 0–999999	正文起始页	相交
+zpl	9	^KC	1	378	20	zpl/^KC/03083cfa23ec28f61312	378	客户端标识来源 2，设备 0	正文起始页	相交
+zpl	9	^NB	1	379	2	zpl/^NB/81e356027c30df48bb0b	379	启动时检查或跳过有线服务，取值 S	正文起始页	相交
+zpl	9	^NC	1	380	2	zpl/^NC/17eae5f0aa51dae2815f	380	有线或无线主服务，取值 1	正文起始页	相交
+zpl	9	~NC	1	381	2	zpl/~NC/3819d9b6ad9c7ce25e3a	381	网络唤醒编号，范围 1–999	正文起始页	相交
+zpl	9	^ND	1	382	27	zpl/^ND/02b2bf949519843e67e1	382–383	网络服务 2，解析方式 D	正文起始页	相交
+zpl	9	^NI	1	384	2	zpl/^NI/130df683ca1d99144b09	384	串行网络编号，范围 1–999	正文起始页	相交
+zpl	9	^NN	1	385	7	zpl/^NN/24f80d99e845c56cd33d	385	第 2 项长度上界 50	正文起始页	相交
+zpl	9	^NP	1	386	2	zpl/^NP/005d8020c6485ac78b34	386	地址分配时的标识来源，取值 P	正文起始页	相交
+zpl	9	~NR	1	387	2	zpl/~NR/83976b812048a520a493	387	串行网络全体透明模式，仅校验请求	正文起始页	相交
+zpl	9	^NS	1	388	13	zpl/^NS/29beba08908d48b425d3	388	网络服务 默认，解析方式 C	正文起始页	相交
+zpl	9	^NT	1	390	2	zpl/^NT/3f9d88bb8590d28b607f	390	保留测试地址，二级域名	正文起始页	相交
+zpl	9	~NT	1	391	2	zpl/~NT/49d4554505409d92a457	391	单机透明模式，仅校验请求	正文起始页	相交
+zpl	9	^NW	1	392	2	zpl/^NW/045c3a377950e30f01b1	392	管理页面超时分钟，第 1 位 0，范围 0–255	正文起始页	相交
+zpl	9	^WA	1	393	14	zpl/^WA/22fa5e8f48f1e73c1a48	393	接收天线 L，发射天线 D	正文起始页	相交
+zpl	9	^WE	1	394	1	zpl/^WE/e7bc6724ca5ec415f3f7	394	旧版关闭 WEP	正文起始页	相交
+zpl	9	^WL	1	396	1	zpl/^WL/4d1cfae0c04c9b78b59a	396	旧版关闭 LEAP	正文起始页	相交
+zpl	9	~WL	1	397	2	zpl/~WL/9a7e941d71efeb06daa5	397,152,166	自定义双前缀，网络配置标签	正文起始页	相交
+zpl	9	^WP	1	399	2	zpl/^WP/28c7843aca12b6698635	399	四位数左补零	正文起始页	相交
+zpl	9	^WR	1	400	6	zpl/^WR/1c4de9d011566f728570	400	无线速率与功率 1 mW	正文起始页	相交
+zpl	9	~WR	1	401	2	zpl/~WR/7fdc73746df0fd3fc1ee	401,152,166	自定义双前缀，无线模块复位	正文起始页	相交
+zpl	9	^WS	1	402	18	zpl/^WS/01572b882b4d14d605c4	402–403	网络模式、前导、保持在线及国际模式组合	正文起始页	相交
+zpl	9	^WX	1	404,408	1	zpl/^WX/ee339af984503eed6f0a	408	安全类型 01	无线模式分项	相交
+zpl	10	^HL	1	413	1	zpl/^HL/94f6a40220641d16a252	413	读取标签日志	正文起始页	相交
+zpl	10	~HL	1	413	1	zpl/~HL/d59357e2b2159a107420	413	立即读取标签日志	正文起始页	相交
+zpl	10	^HR	1	415	1	zpl/^HR/abe2ab0518e422c171ae	415	默认标签校准	正文起始页	相交
+zpl	10	^RB	1	424	4	zpl/^RB/0b3084570740cf243061	424	沿用存储的 EPC 分区	正文起始页	相交
+zpl	10	^RF	1	426	54	zpl/^RF/0b85443bca7a12655ea6	426–428	Gen 2 读写字段缺省值，省略位置 3,4,5，省略末尾形参	正文起始页	相交
+zpl	10	^RL	1	431	1	zpl/^RL/262597f30b5dd9ce9fbc	431	整标签锁定请求，限字节构造	正文起始页	相交
+zpl	10	^RS	1	434	16	zpl/^RS/0a32d93542e1dd44eb35	434–437	只设置 Gen 2 标签类型	正文起始页	相交
+zpl	10	^RU	1	439	9	zpl/^RU/050f2d82cbeb1c6702a6	439	二进制前缀 38 位，替换字符 ?	正文起始页	相交
+zpl	10	^RW	1	441	35	zpl/^RW/12ddcd03eb0e046fa209	441–442	读取功率 30 和写入功率 0	正文起始页	相交
+zpl	306	~JK	1	306	2	zpl/~JK/056c4f0e9d1ef24116f8	306,152,166	自定义双前缀，延迟切纸须独立发送	正文起始页	相交

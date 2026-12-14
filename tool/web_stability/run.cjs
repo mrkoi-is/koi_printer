@@ -41,12 +41,15 @@ function editor(page) {
     async setAddress(value) {
       await page.bringToFront();
       await address.click();
-      // Flutter swaps in its editable input on focus. Enter text only after
-      // that transition, so the controller cannot undo a synthetic fill.
-      await address.press('ControlOrMeta+a');
-      await page.keyboard.insertText(value);
-      await page.waitForFunction(expected =>
-        document.querySelector('[aria-label="WebSocket 地址"]')?.value === expected, value);
+      // DOM focus precedes Flutter's semantics update. This build associates
+      // the field with its form when it attaches the editing listeners.
+      const active = address.and(page.locator('input[form]:focus'));
+      await active.fill(value);
+      // Check the dialog field again after Flutter can restore its controller
+      // value. An immediate read can see an unhandled DOM edit.
+      const observed = await active.evaluate(input => new Promise(resolve =>
+        requestAnimationFrame(() => resolve(input.value))));
+      assert.equal(observed, value);
     },
     see: text => dialog.getByText(text, { exact: false }).waitFor(),
     async load(url) {

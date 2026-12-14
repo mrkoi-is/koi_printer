@@ -76,6 +76,70 @@ KoiTemplateManifest _manifest(
   return KoiTemplateManifest.fromJson(legacy);
 }
 
+// Expected byte fragments are from the manuals, independent of either path.
+(KoiPrintDocument, String) _protocolFixture(KoiCommandProtocol protocol) =>
+    switch (protocol) {
+      KoiCommandProtocol.tspl => (
+        const KoiLabelDocument(
+          elements: [
+            KoiLabelSetupElement(widthMm: 50, heightMm: 25),
+            KoiPositionedTextElement(
+              x: 10,
+              y: 10,
+              text: '@1',
+              font: '3',
+              tsplDeviceExpression: true,
+            ),
+            KoiLabelPrintElement(),
+          ],
+        ),
+        'TEXT 10,10,"3",0,1,1,@1\r\n',
+      ),
+      KoiCommandProtocol.zpl => (
+        const KoiLabelDocument(
+          elements: [
+            KoiLabelSetupElement(
+              widthMm: 80,
+              heightMm: 50,
+              zplBarcodeHeight: 193,
+            ),
+            KoiPositionedBarcodeElement(
+              x: 40,
+              y: 40,
+              data: '1234',
+              readable: 0,
+              inheritZplHeight: true,
+            ),
+            KoiLabelPrintElement(),
+          ],
+        ),
+        '^BY2,2.0,193^BCN,,N,N,N,N',
+      ),
+      KoiCommandProtocol.cpcl => (
+        const KoiLabelDocument(
+          elements: [
+            KoiLabelSetupElement(
+              widthMm: 50,
+              heightMm: 25,
+              cpclSensor: KoiCpclSensor.bar,
+              cpclSensorThreshold: 0,
+            ),
+            KoiLabelPrintElement(),
+          ],
+        ),
+        'BAR-SENSE 0\r\n',
+      ),
+      KoiCommandProtocol.escPos => (
+        const KoiTicketDocument(
+          paperSize: _narrowTicket,
+          elements: [
+            KoiBarcodeElement(data: '{C0012'),
+          ],
+        ),
+        '\x1d\x6b\x49\x06{C0012',
+      ),
+    };
+
 void main() {
   testWidgets('explicit 80 mm paper fails preview and SDK on a 384 dot head', (
     tester,
@@ -351,6 +415,42 @@ void main() {
           }
           expect(direct.sendCallCount, sends);
           expect(remote.sendCallCount, sends);
+          final (document, fragment) = _protocolFixture(protocol);
+          final editor = EditorState()
+            ..loadManifest(
+              KoiTemplateManifest(
+                id: 'conformance',
+                name: 'Control',
+                document: document,
+              ),
+            )
+            ..setTargetProtocol(protocol)
+            ..setPreviewProfile(profile);
+          if (protocol == KoiCommandProtocol.tspl) {
+            editor.setTsplPreviewValue('@1', '0007');
+          }
+          final saved = editor.manifest.toJsonString();
+          editor.dispose();
+          expect(saved, isNot(contains('0007')));
+          final restored = KoiTemplateManifest.fromJsonString(saved);
+          final output = await sdk(restored, 1);
+          expect(
+            output,
+            isA<KoiPrintSuccess>(),
+            reason: '${output.diagnostics}',
+          );
+          final receipt = await send(restored, 1, 'conformance');
+          expect(receipt['status'], 'transferred', reason: '$receipt');
+          for (final adapter in [direct, remote]) {
+            expect(adapter.sendCallCount, sends + 1);
+            final wire = latin1.decode(
+              adapter.sentChunks.last.expand((c) => c).toList(),
+            );
+            expect(wire, contains(fragment));
+            if (protocol == KoiCommandProtocol.tspl) {
+              expect(wire, isNot(contains('0007')));
+            }
+          }
         } on Object {
           if (Platform.environment['KOI_PRINTER_EVIDENCE_DIR']
               case final path?) {

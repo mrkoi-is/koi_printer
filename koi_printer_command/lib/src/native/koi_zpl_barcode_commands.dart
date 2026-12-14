@@ -1,11 +1,37 @@
 part of 'koi_native_commands.dart';
 
-const _zplBarHeight = KoiNativeArgument._integer('条码高度（点）', 1, 32000, '60');
-const _zplInterpretation = KoiNativeArgument._choice('打印可读文字', _zplYesNo, 'Y');
-const _zplAbove = KoiNativeArgument._choice('将可读文字放在条码上方', _zplYesNo, 'N');
-const _zplCheck = KoiNativeArgument._choice('打印校验位', _zplYesNo, 'N');
-const _zplRatio = KoiNativeArgument._decimal('宽窄条比例', 2, 3, '3.0', 1);
-const _zplMagnify = KoiNativeArgument._integer('模块宽度（点）', 1, 10, '2');
+const _zplBarHeight = KoiNativeArgument._optionalInteger(
+  '条码高度（点）',
+  1,
+  32000,
+  '60',
+);
+const _zplShortBarHeight = KoiNativeArgument._optionalInteger(
+  '条码高度（点）',
+  1,
+  9999,
+  '60',
+);
+const _zplInterpretation = KoiNativeArgument._choice(
+  '打印可读文字',
+  _zplOptionalYesNo,
+  'Y',
+);
+const _zplAbove = KoiNativeArgument._choice(
+  '将可读文字放在条码上方',
+  _zplOptionalYesNo,
+  'N',
+);
+const _zplCheck = KoiNativeArgument._choice('打印校验位', _zplOptionalYesNo, 'N');
+const _zplRatio = KoiNativeArgument._decimal(
+  '宽窄条比例',
+  2,
+  3,
+  '3.0',
+  1,
+  _ArgumentWire.optionalNumber,
+);
+const _zplMagnify = KoiNativeArgument._optionalInteger('模块宽度（点）', 1, 10, '2');
 
 void _validateZplPdf417Fields(List<String> values) {
   final columns = int.tryParse(values[3]);
@@ -84,19 +110,18 @@ void _validateZplDataMatrixFields(List<String> values) {
 
 Uint8List _encodeZplDataMatrix(List<String> values, KoiZplSyntax syntax) {
   final escape = values[6];
-  if ((values[2] == '200' && escape.isEmpty) ||
-      (escape.isNotEmpty &&
-          (escape.codeUnitAt(0) == syntax.formatPrefix ||
-              escape.codeUnitAt(0) == syntax.delimiter ||
-              (escape.codeUnitAt(0) == syntax.controlPrefix &&
-                  escape != '~')))) {
-    throw const FormatException('Data Matrix 转义符须为一个非字段分隔的 ASCII 字符');
-  }
   final command = '${syntax._format}BX';
+  // The examples on p. 146 use the firmware default, including ECC 200.
   if (escape.isEmpty) {
     return ascii.encode(
       '$command${syntax._parameters(values, trimTrailingEmpty: true)}',
     );
+  }
+  final byte = escape.codeUnitAt(0);
+  if (byte == syntax.formatPrefix ||
+      byte == syntax.delimiter ||
+      (byte == syntax.controlPrefix && escape != '~')) {
+    throw const FormatException('Data Matrix 转义符须为一个非字段分隔的 ASCII 字符');
   }
   final beforeEscape = syntax._parameters(values.sublist(0, 6));
   final aspect = values[7];
@@ -140,7 +165,7 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       '配置 $description',
       arguments: [
         _zplOrientation,
-        _zplBarHeight,
+        if (id == '^B5') _zplShortBarHeight else _zplBarHeight,
         _zplInterpretation,
         _zplAbove,
       ],
@@ -155,7 +180,7 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       '配置 $label',
       arguments: [
         _zplOrientation,
-        _zplBarHeight,
+        if (id == '^BU') _zplShortBarHeight else _zplBarHeight,
         _zplInterpretation,
         _zplAbove,
         _zplCheck,
@@ -166,7 +191,7 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 Code 11',
     arguments: [
       _zplOrientation,
-      _zplSelect('单校验位（N 为双校验位）', _zplYesNo),
+      _zplOptionalSelect('单校验位（N 为双校验位）', _zplYesNo),
       _zplBarHeight,
       _zplInterpretation,
       _zplAbove,
@@ -200,8 +225,8 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     arguments: [
       _zplOrientation,
       _zplBarHeight,
-      _zplSelect('可读文字位置', ['N', 'A', 'B']),
-      _zplSelect('起始模式', ['A', '0', '1', '2', '3', '4', '5']),
+      _zplOptionalSelect('可读文字位置', ['N', 'A', 'B']),
+      _zplOptionalSelect('起始模式', ['A', '0', '1', '2', '3', '4', '5']),
     ],
   ),
   _zplForm(
@@ -209,11 +234,11 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 PDF417',
     arguments: [
       _zplOrientation,
-      _zplInteger('行高（点）', 1, 32000, 6),
-      _zplInteger('纠错等级', 0, 8, 2),
+      _zplOptionalInteger('行高（点）', 1, 32000, 6),
+      _zplOptionalInteger('纠错等级', 0, 8, 2),
       _zplSelect('固定列数（留空自动）', ['', for (var n = 1; n <= 30; n++) '$n']),
       _zplSelect('固定行数（留空自动）', ['', for (var n = 3; n <= 90; n++) '$n']),
-      _zplSelect('截断右侧行指示符', _zplYesNo),
+      _zplOptionalSelect('截断右侧行指示符', _zplYesNo),
     ],
     validate: _validateZplPdf417Fields,
   ),
@@ -222,11 +247,11 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 CODABLOCK',
     arguments: [
       _zplOrientation,
-      _zplInteger('行高倍数', 2, 32000, 8),
-      _zplSelect('校验和', _zplYesNo, 'Y'),
+      _zplOptionalInteger('行高倍数', 2, 32000, 8),
+      _zplOptionalSelect('校验和', _zplYesNo, 'Y'),
       _zplSelect('每行字符数（留空自动）', ['', for (var n = 2; n <= 62; n++) '$n']),
       _zplSelect('固定行数（留空自动）', ['', for (var n = 1; n <= 22; n++) '$n']),
-      _zplSelect('编码模式', ['F', 'A', 'E']),
+      _zplOptionalSelect('编码模式', ['F', 'A', 'E']),
     ],
     validate: _validateZplCodablockFields,
   ),
@@ -238,20 +263,20 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       _zplBarHeight,
       _zplInterpretation,
       _zplAbove,
-      _zplSelect('UCC 校验位', _zplYesNo),
-      _zplSelect('编码模式', ['N', 'U', 'A', 'D']),
+      _zplOptionalSelect('UCC 校验位', _zplYesNo),
+      _zplOptionalSelect('编码模式', ['N', 'U', 'A', 'D']),
     ],
   ),
   _zplForm(
     '^BD',
     '配置 MaxiCode',
     arguments: [
-      _zplInteger('编码模式', 2, 6, 4),
-      _zplInteger('分段编号', 1, 8, 1),
-      _zplInteger('分段总数', 1, 8, 1),
+      _zplOptionalInteger('编码模式', 2, 6, 4),
+      _zplOptionalInteger('分段编号', 1, 8, 1),
+      _zplOptionalInteger('分段总数', 1, 8, 1),
     ],
     validate: (values) {
-      if (int.parse(values[1]) > int.parse(values[2])) {
+      if ((int.tryParse(values[1]) ?? 1) > (int.tryParse(values[2]) ?? 1)) {
         throw const FormatException('分段编号不能超过分段总数');
       }
     },
@@ -261,8 +286,8 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 MicroPDF417',
     arguments: [
       _zplOrientation,
-      _zplInteger('行高（点）', 1, 9999, 10),
-      _zplInteger('编码模式', 0, 33, 0),
+      _zplOptionalInteger('行高（点）', 1, 9999, 10),
+      _zplOptionalInteger('编码模式', 0, 33, 0),
     ],
   ),
   _zplForm(
@@ -270,12 +295,12 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 ANSI Codabar',
     arguments: [
       _zplOrientation,
-      _zplSelect('校验位', ['N']),
+      _zplOptionalSelect('校验位', ['N']),
       _zplBarHeight,
       _zplInterpretation,
       _zplAbove,
-      _zplSelect('起始字符', ['A', 'B', 'C', 'D']),
-      _zplSelect('终止字符', ['A', 'B', 'C', 'D']),
+      _zplOptionalSelect('起始字符', ['A', 'B', 'C', 'D']),
+      _zplOptionalSelect('终止字符', ['A', 'B', 'C', 'D']),
     ],
   ),
   _zplForm(
@@ -288,11 +313,11 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 MSI',
     arguments: [
       _zplOrientation,
-      _zplSelect('校验组合', ['A', 'B', 'C', 'D']),
+      _zplOptionalSelect('校验组合', ['A', 'B', 'C', 'D']),
       _zplBarHeight,
       _zplInterpretation,
       _zplAbove,
-      _zplSelect('显示校验位', _zplYesNo),
+      _zplOptionalSelect('显示校验位', _zplYesNo),
     ],
   ),
   for (final id in const ['^B0', '^BO'])
@@ -302,17 +327,22 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       arguments: [
         _zplOrientation,
         _zplMagnify,
-        _zplSelect('扩展通道 ECIC', _zplYesNo),
-        _zplSelect('纠错率或符号层数', [
+        _zplSelect('扩展通道 ECIC', _zplOptionalYesNo),
+        _zplOptionalSelect('纠错率或符号层数', [
           '0',
           for (var n = 1; n <= 99; n++) n.toString().padLeft(2, '0'),
           for (var n = 101; n <= 104; n++) '$n',
           for (var n = 201; n <= 232; n++) '$n',
           '300',
         ]),
-        _zplSelect('扫码器初始化符号', _zplYesNo),
-        _zplInteger('结构追加符号数', 1, 26, 1),
-        const KoiNativeArgument._text('结构追加标识（可空）', '', _ArgumentWire.text, 24),
+        _zplSelect('扫码器初始化符号', _zplOptionalYesNo),
+        _zplOptionalInteger('结构追加符号数', 1, 26, 1),
+        const KoiNativeArgument._text(
+          '结构追加标识（可空）',
+          '',
+          _ArgumentWire.zplOptionalText,
+          24,
+        ),
       ],
       validate: (values) {
         if (values.last.contains(',') ||
@@ -337,11 +367,11 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '^BQ',
     '配置 QR Code',
     arguments: [
-      _zplSelect('原生方向', ['N']),
-      _zplSelect('QR 模型', ['2', '1']),
-      _zplInteger('模块宽度（点）', 1, 100, 3),
-      _zplSelect('纠错等级', ['Q', 'H', 'M', 'L']),
-      _zplInteger('掩码', 0, 7, 7),
+      _zplOptionalSelect('原生方向', ['N']),
+      _zplOptionalSelect('QR 模型', ['2', '1']),
+      _zplOptionalInteger('模块宽度（点）', 1, 100, 3),
+      _zplOptionalSelect('纠错等级', ['Q', 'H', 'M', 'L']),
+      _zplOptionalInteger('掩码', 0, 7, 7),
     ],
   ),
   _zplForm(
@@ -349,11 +379,13 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 GS1 DataBar 与复合条码',
     arguments: [
       _zplOrientation,
-      _zplInteger('码制编号', 1, 12, 1),
+      _zplOptionalInteger('码制编号', 1, 12, 1),
       _zplMagnify,
-      _zplInteger('分隔条高度（点）', 1, 2, 1),
+      _zplOptionalInteger('分隔条高度（点）', 1, 2, 1),
       _zplBarHeight,
-      _zplSelect('每行分段数', [for (var n = 2; n <= 22; n += 2) '$n'], '22'),
+      _zplOptionalSelect('每行分段数', [
+        for (var n = 2; n <= 22; n += 2) '$n',
+      ], '22'),
     ],
   ),
   _zplForm(
@@ -361,11 +393,11 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
     '配置 TLC39',
     arguments: [
       _zplOrientation,
-      _zplInteger('Code 39 窄条宽度（点）', 1, 10, 2),
+      _zplOptionalInteger('Code 39 窄条宽度（点）', 1, 10, 2),
       _zplRatio,
-      _zplInteger('Code 39 高度（点）', 1, 9999, 40),
-      _zplInteger('MicroPDF417 窄条宽度（点）', 1, 10, 2),
-      _zplInteger('MicroPDF417 行高（点）', 1, 255, 4),
+      _zplOptionalInteger('Code 39 高度（点）', 1, 9999, 40),
+      _zplOptionalInteger('MicroPDF417 窄条宽度（点）', 1, 10, 2),
+      _zplOptionalInteger('MicroPDF417 行高（点）', 1, 255, 4),
     ],
   ),
   _zplForm(
@@ -378,7 +410,12 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       const KoiNativeArgument._optionalInteger('固定列数（0 为自动）', 0, 144, '0'),
       const KoiNativeArgument._optionalInteger('固定行数（0 为自动）', 0, 144, '0'),
       const KoiNativeArgument._optionalInteger('旧式格式编号（留空使用 6）', 0, 6, '6'),
-      const KoiNativeArgument._text('ECC 200 转义字符', '_', _ArgumentWire.text, 1),
+      const KoiNativeArgument._text(
+        'ECC 200 转义字符',
+        '_',
+        _ArgumentWire.zplOptionalText,
+        1,
+      ),
       _zplSelect('符号形状（留空使用正方形）', ['1', '2', '']),
     ],
     validate: _validateZplDataMatrixFields,
@@ -401,7 +438,7 @@ final _zplBarcodeCommands = <KoiNativeCommand>[
       _zplBarHeight,
       _zplInterpretation,
       _zplAbove,
-      _zplSelect('邮政码制', ['0', '1', '3']),
+      _zplOptionalSelect('邮政码制', ['0', '1', '3']),
     ],
   ),
 ];

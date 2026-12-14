@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show TextInputFormatter;
 import 'package:koi_printer/koi_printer.dart';
 import 'package:koi_printer_editor/state/editor_state.dart';
 import 'package:koi_printer_editor/widgets/element_inspector_registry.dart';
@@ -72,6 +73,67 @@ class LabelSetupElementInspector
             element.dpi,
             (value) => change(element.copyWith(dpi: value)),
           ),
+          if (protocol == KoiCommandProtocol.zpl) ...[
+            _zplSpeed(
+              'ZPL 打印速度',
+              element.zplPrintSpeed,
+              koiZplPrintSpeeds,
+              (value) => change(element.copyWith(zplPrintSpeed: value)),
+            ),
+            _zplSpeed(
+              'ZPL 空白走纸速度',
+              element.zplSlewSpeed,
+              koiZplFeedSpeeds,
+              (value) => change(element.copyWith(zplSlewSpeed: value)),
+            ),
+            _zplSpeed(
+              'ZPL 回退速度',
+              element.zplBackfeedSpeed,
+              koiZplFeedSpeeds,
+              (value) => change(element.copyWith(zplBackfeedSpeed: value)),
+            ),
+            if (element.hasZplPrintRate) const Text('^PR 会影响后续标签，支持的速度取决于机型。'),
+            _number(
+              'ZPL 默认条码高度 (点)',
+              element.zplBarcodeHeight?.toString(),
+              (text) {
+                final height = int.tryParse(text);
+                if (text.isEmpty || height != null) {
+                  change(element.copyWith(zplBarcodeHeight: height));
+                }
+              },
+            ),
+          ],
+          if (cpcl) ...[
+            if (element.gapMm != 2 || element.blackMarkMm != 0)
+              const Text('CPCL 不使用 TSPL 的间隙或黑标高度，实际定位取决于设备传感器。'),
+            _select(
+              'CPCL 介质传感器',
+              element.cpclSensor?.name ?? '',
+              const {'': '沿用设备设置', 'gap': '透射式 · 间隙', 'bar': '反射式 · 黑标'},
+              (name) => change(
+                element.copyWith(
+                  cpclSensor: name.isEmpty
+                      ? null
+                      : KoiCpclSensor.values.byName(name),
+                  cpclSensorThreshold: null,
+                ),
+              ),
+            ),
+            if (element.cpclSensor != null) ...[
+              _number(
+                '传感器阈值 (0–255，可留空)',
+                element.cpclSensorThreshold?.toString(),
+                (text) {
+                  final value = int.tryParse(text);
+                  if (text.isEmpty || value != null) {
+                    change(element.copyWith(cpclSensorThreshold: value));
+                  }
+                },
+              ),
+              const Text('发送后会影响后续标签，直到再次设置或设备断电。'),
+            ],
+          ],
           if (tspl)
             _select(
               '纸张类型',
@@ -177,6 +239,18 @@ class LabelSetupElementInspector
     bool signed = false,
   }) => SyncedTextField(
     initialValue: initialValue,
+    // Reject the entire paste. Stripping non-digits would turn 1.5 into 15.
+    inputFormatters: [
+      if (!signed && !decimal)
+        TextInputFormatter.withFunction((previous, next) {
+          final value = next.text;
+          if (value.isEmpty) return next;
+          return RegExp(r'^[0-9]+$').hasMatch(value) &&
+                  int.tryParse(value) != null
+              ? next
+              : previous;
+        }),
+    ],
     keyboardType: TextInputType.numberWithOptions(
       signed: signed,
       decimal: decimal,
@@ -188,6 +262,24 @@ class LabelSetupElementInspector
     ),
     onChanged: onChanged,
   );
+
+  Widget _zplSpeed(
+    String label,
+    String? current,
+    List<String> codes,
+    ValueChanged<String?> change,
+  ) {
+    const aliases = {'A': 2, 'B': 3, 'C': 4, 'D': 6, 'E': 8};
+    return _select(label, current ?? '', {
+      '': '省略',
+      for (final code in codes)
+        code: aliases.containsKey(code)
+            ? '$code（${aliases[code]} 英寸/秒）'
+            : '$code 英寸/秒',
+      if (current != null && current.isNotEmpty && !codes.contains(current))
+        current: '无效代号 $current',
+    }, (value) => change(value.isEmpty ? null : value));
+  }
 
   Widget _select<T>(
     String label,

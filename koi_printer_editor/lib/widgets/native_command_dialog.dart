@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:koi_printer/koi_printer.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,6 +30,9 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
   KoiNativeCommand? _selected;
   final _search = TextEditingController();
   final _programs = <(KoiCommandProtocol, bool), List<_NativeCommandEntry>>{};
+  final _sgdFramingByProtocol = <KoiCommandProtocol, KoiSgdFraming>{};
+  KoiSgdFraming get _sgdFraming =>
+      _sgdFramingByProtocol[_protocol] ?? KoiSgdFraming.crLf;
   final _zplSyntaxFields = ['5E', '7E', '2C'];
   KoiZplMeasurementUnit _initialZplMeasurementUnit = KoiZplMeasurementUnit.dots;
   var _initialZplSyntax = const KoiZplSyntax.standard();
@@ -37,6 +42,7 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
   var _values = <String>[];
   String? _error;
   int _fieldGeneration = 0;
+  int _importGeneration = 0;
 
   List<_NativeCommandEntry> get _program =>
       _programs.putIfAbsent((_protocol, _useSgd), () => []);
@@ -96,12 +102,26 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
     _error = null;
   }
 
+  void _reuse(_NativeCommandEntry entry) {
+    _search.text = entry.command.id;
+    _select(entry.command);
+    _values = entry.command.editableValues(entry.values).toList();
+  }
+
   void _addCommand() {
     final selected = _selected;
     if (selected == null) return;
     try {
       final values = List<String>.unmodifiable(_values);
       final previous = _program.lastOrNull;
+      if (previous != null) {
+        final separate = selected.requiresSeparateTransmission
+            ? selected
+            : previous.command;
+        if (separate.requiresSeparateTransmission) {
+          throw FormatException('${separate.id} 必须单独发送，请另建序列');
+        }
+      }
       final entry = _encodeEntry(
         selected,
         values,
@@ -231,6 +251,73 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
     }
   }
 
+  KoiNativeProgram _snapshot() => KoiNativeProgram(
+    protocol: _protocol,
+    framing: _useSgd ? _sgdFraming : null,
+    instructions: _program.map((e) => (e.command.id, e.values)),
+    zpl: _usesZplSyntax ? _initialZplSyntax : const KoiZplSyntax.standard(),
+    cpcl: _usesCpclSyntax ? _initialCpclSyntax : const KoiCpclSyntax.standard(),
+  );
+
+  Future<void> _copySequence() async {
+    final text = jsonEncode(_snapshot());
+    await Clipboard.setData(ClipboardData(text: text));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('已复制可重新导入的指令序列 JSON')),
+    );
+  }
+
+  Future<void> _pasteSequence() async {
+    final data = await Clipboard.getData(Clipboard.kTextPlain);
+    if (!mounted) return;
+    try {
+      final saved = KoiNativeProgram.fromJson(jsonDecode(data?.text ?? ''));
+      final sgd = saved.framing != null;
+      if (_programs[(saved.protocol, sgd)]?.isNotEmpty ?? false) {
+        throw const FormatException('目标序列已有指令，请先清空或重新打开窗口');
+      }
+      // Validate the entire input before changing the current document.
+      setState(() {
+        _importGeneration++;
+        _protocol = saved.protocol;
+        _setSgdMode(sgd);
+        if (saved.framing case final framing?) {
+          _sgdFramingByProtocol[_protocol] = framing;
+        } else if (_usesZplSyntax) {
+          _initialZplSyntax = saved.zpl;
+          _initialZplMeasurementUnit = saved.zpl.measurementUnit;
+          _zplSyntaxFields.setAll(0, [
+            for (final byte in [
+              saved.zpl.formatPrefix,
+              saved.zpl.controlPrefix,
+              saved.zpl.delimiter,
+            ])
+              _hex([byte]),
+          ]);
+        } else if (_usesCpclSyntax) {
+          _initialCpclSyntax = saved.cpcl;
+          _initialCpclLineMode = saved.cpcl.lineMode;
+          _initialCpclKey = _hex([saved.cpcl.startKey]);
+        }
+        _program.addAll(
+          saved.steps.map(
+            (e) => (
+              command: e.command,
+              values: e.values,
+              bytes: e.request.bytes,
+              syntax: e.request.zplSyntax,
+              cpclSyntax: e.request.cpclSyntax,
+            ),
+          ),
+        );
+        _reuse(_program.first);
+      });
+    } on FormatException catch (e) {
+      setState(() => _error = '导入失败 · ${e.message}');
+    }
+  }
+
   String _hex(Iterable<int> bytes) => bytes
       .map((byte) => byte.toRadixString(16).padLeft(2, '0').toUpperCase())
       .join(' ');
@@ -261,15 +348,37 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
 
   @override
   Widget build(BuildContext context) {
-    final totalBytes = _program.fold(
-      0,
-      (size, entry) => size + entry.bytes.length,
-    );
+    final sgdBytes =
+        _useSgd && _program.isNotEmpty && _sgdFraming != KoiSgdFraming.crLf
+        ? _sgdFraming
+              .encode(_program.map((entry) => (entry.command, entry.values)))
+              .bytes
+        : null;
+    final totalBytes =
+        sgdBytes?.length ??
+        _program.fold<int>(
+          0,
+          (size, entry) => size + entry.bytes.length,
+        );
     final selected = _selected;
     final unit =
         (_program.lastOrNull?.syntax ?? _initialZplSyntax).measurementUnit;
     return AlertDialog(
-      title: const Text('原生指令'),
+      title: Row(
+        children: [
+          const Expanded(child: Text('原生指令')),
+          IconButton(
+            tooltip: '从剪贴板导入序列 JSON',
+            onPressed: _pasteSequence,
+            icon: const Icon(Icons.content_paste),
+          ),
+          IconButton(
+            tooltip: '复制序列 JSON（包含参数）',
+            onPressed: _program.isEmpty ? null : _copySequence,
+            icon: const Icon(Icons.data_object),
+          ),
+        ],
+      ),
       content: SizedBox(
         width: 560,
         child: SingleChildScrollView(
@@ -301,8 +410,32 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                         setState(() => _setSgdMode(enabled)),
                   ),
                 ),
+              if (_useSgd)
+                DropdownButton<KoiSgdFraming>(
+                  isExpanded: true,
+                  value: _sgdFraming,
+                  items: const [
+                    DropdownMenuItem(
+                      value: KoiSgdFraming.crLf,
+                      child: Text('逐条发送 · CR/LF 结束'),
+                    ),
+                    DropdownMenuItem(
+                      value: KoiSgdFraming.space,
+                      child: Text('逐条发送 · 空格结束'),
+                    ),
+                    DropdownMenuItem(
+                      value: KoiSgdFraming.batch,
+                      child: Text('批量发送 · ! U … END'),
+                    ),
+                  ],
+                  onChanged: (framing) {
+                    if (framing == null) return;
+                    setState(() => _sgdFramingByProtocol[_protocol] = framing);
+                  },
+                ),
               if (_usesZplSyntax)
                 ExpansionTile(
+                  key: ValueKey((_protocol, _importGeneration)),
                   title: const Text('起始 ZPL 语法'),
                   subtitle: Text(
                     '${_hex([
@@ -355,6 +488,7 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                 ),
               if (_usesCpclSyntax)
                 ExpansionTile(
+                  key: ValueKey((_protocol, _importGeneration)),
                   title: const Text('起始 CPCL 语法'),
                   subtitle: Text(
                     '${_hex([_initialCpclSyntax.startKey])} · '
@@ -474,7 +608,11 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                             for (final choice in argument.choices)
                               DropdownMenuItem(
                                 value: choice,
-                                child: Text(choice.isEmpty ? '省略' : choice),
+                                child: Text(
+                                  choice.isEmpty
+                                      ? (_useSgd ? '空字符串 ""' : '省略')
+                                      : choice,
+                                ),
                               ),
                           ],
                           onChanged: (value) {
@@ -511,6 +649,7 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: Text(entry.command.id),
+                    onTap: () => setState(() => _reuse(entry)),
                     trailing: IconButton(
                       tooltip: '移除此条指令',
                       icon: const Icon(Icons.close),
@@ -518,7 +657,9 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                     ),
                   ),
                 SelectableText(
-                  _previewHex(),
+                  sgdBytes == null
+                      ? _previewHex()
+                      : _hex(sgdBytes.take(_maxPreviewBytes)),
                   style: const TextStyle(fontFamily: 'monospace'),
                 ),
                 if (totalBytes > _maxPreviewBytes)
@@ -537,9 +678,9 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
           onPressed: totalBytes == 0
               ? null
               : () async {
-                  final wire = _program
-                      .map((entry) => _hex(entry.bytes))
-                      .join('\n');
+                  final wire = sgdBytes == null
+                      ? _program.map((entry) => _hex(entry.bytes)).join('\n')
+                      : _hex(sgdBytes);
                   await Clipboard.setData(ClipboardData(text: wire));
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(

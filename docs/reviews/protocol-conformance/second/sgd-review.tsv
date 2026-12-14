@@ -1,0 +1,40 @@
+page	operation	basis	decision	reason
+624	getvar alerts.http.logging.max_entries	Getvar 说明与单参数语法，607–609 页	本操作有明文	查询上限的动词及变量一致。同页 Setvar 的双参数 getvar 不能作为另一种查询格式。
+624	setvar alerts.http.logging.max_entries	Setvar 说明与范围，608 页，1749 页日志启用例	异页有实例	本页误列带值 getvar。1749 页同名 setvar 写入 100，支持标准写法，原页勘误待确认。
+624	do alerts.http.logging.max_entries	Do 小节、双参数语法与 0–10000 值域，607–608 页	本操作有明文	动作目标和数值均明确。零关闭记录，另一个 Setvar 小节的错误不改变此处语法。
+633	getvar alerts.tracked_sgds.max_log_entries	Getvar 语法，631–632 页近似名称，1626 页支持表	本操作有明文	本页查询明确使用 tracked_sgds。支持表另列 tracked_settings，不能据此证明两名称互换。
+633	setvar alerts.tracked_sgds.max_log_entries	Setvar 语法与写入 50 的例子，631、1626 页	本操作有明文	本页两处指向 tracked_sgds。另一拼写有自己的语法，仍保留两个名称的区分。
+633	do alerts.tracked_sgds.max_log_entries	Do 标题及值域，631 页同功能不同名语法	动作未证实	Do 下重复 setvar。631 页明列 do 的目标含 tracked_settings，不能移作 tracked_sgds 的字节依据。
+634	getvar alerts.tracked_settings.zbi_notified	Getvar 变量、608 页前缀、1626、1651、1674 页支持表	目标与前缀存疑	指令和支持表使用 tracked_settings，标题为 tracked_sgds。查询又缺感叹号，标准单行前缀由通则补足。
+634	setvar alerts.tracked_settings.zbi_notified	Setvar 名称与列表值，1626、1651、1674 页支持表	目标名称存疑	正文及支持表为 tracked_settings，标题用 tracked_sgds。列表写入语法有依据，标题名称能否通用未证实。
+634	do alerts.tracked_settings.zbi_notified	Do 说明、重复的 Setvar 语法、1626 页支持表	动作未证实	Do 下仍写 setvar。支持表仅佐证名称，不能证明动作。标题与正文还存在 sgds 和 settings 差异。
+672	getvar device.applicator.error_on_pause	Getvar 说明，607–609 页，1628 页支持表	动词冲突	查询小节复制了写入 enabled 的 setvar。按取值语义使用 getvar，不能把带值写入当作只读查询。
+672	setvar device.applicator.error_on_pause	Setvar 语法、enabled 实例及 enabled 和 disabled 两值	本操作有明文	实际设置小节与实例相符。Getvar 小节重复该例不构成独立读取证据。
+791	do device.unpause	737、791、1631 页，旧版 703 页及 Zebra 支持文章 000034877	目标与参数冲突	本页标题指恢复，两个样例均指 device.pause，与 737 页暂停动作相同。旧版 do 使用空串，支持文章用 now。保留两种写法，不以本页证明默认参数。
+822	getvar ezpl.take_label	Getvar 说明和变量，608 页命令结构	前缀残缺	原文 U! 缺少规范的起始顺序和单行标识。按 ! U1 构造，保留原页疑点。
+822	setvar ezpl.take_label	Setvar 语法、范围 0–255 与值 175 的例子	本操作有明文	设置语法、示例与传感器亮度含义吻合，查询前缀问题独立。
+903	getvar mqtt.conn1.server_address	Getvar 两条连接语法与 URI 返回说明	本操作有明文	连接 1 有独立完整查询，设置行的前缀遗漏不影响查询。
+903	getvar mqtt.conn2.server_address	Getvar 两条连接语法与 URI 返回说明	本操作有明文	连接 2 直接列出，未把连接 1 的设置实例当作连接 2 的发送证据。
+903	setvar mqtt.conn1.server_address	Setvar 连接 1 语法及端口 65412 的例子，608 页	前缀残缺	两处均漏感叹号。变量和 mqtts URI 明确，按单行通则补足前缀，端口 0 无效。
+903	setvar mqtt.conn2.server_address	Setvar 连接 2 语法、两连接说明，608 页	前缀残缺	连接 2 单独列出但缺感叹号，实例只写连接 1。可据通则构造，不能据实例消除连接 2 的疑点。
+1045	getvar usb.host.template_list	Getvar 语法与结果列表	本操作有明文	返回未初始化、处理中、空目录或当前文件，语法与读取含义一致。
+1045	setvar usb.host.template_list	Setvar 的 fill、up、down 行为，607–610 页	动词冲突	写入小节只有无值 getvar，且默认 on 不在三种动作中。按写入语义构造，实际动词与默认值均待确认。
+1151	getvar interface.network.active.arp_interval	Getvar 语法及以分钟返回间隔的说明	本操作有明文	该查询没有第二个值。带值的 getvar 只出现在矛盾的写入说明和示例中。
+1151	setvar interface.network.active.arp_interval	命令描述、0–30 值域及三分钟例子，607–610 页	动词冲突	写入段描述成网关读取，语法与示例均为带值 getvar。写入意图支持 setvar，未获同名正确原例。
+1210	getvar internal_wired.ip.port_alternate	Getvar 取值语义，607–609、1634 页	动词冲突	取值小节列无值 setvar。支持表确认名称但不区分操作，按通用取值语法保留 getvar。
+1210	setvar internal_wired.ip.port_alternate	Setvar 语法、有效 TCP 端口值域和默认 9100	本操作有明文	双参数设置与备用端口功能吻合，不采纳查询小节的无值写法。
+1265	getvar ip.firewall.proxy	Getvar 说明、凭据遮蔽规则与 608 页前缀	前缀残缺	正文写 U1 getvar，缺少感叹号。通用前缀可补足，涉及凭据时返回值不能假定与写入原文相同。
+1265	setvar ip.firewall.proxy	Setvar URI 模板、协议和主机要求、2048 字符上限	本操作有明文	写入示意跨行排版，字段描述足以明确为单个带引号的 URI。最小实例省略可选字段。
+1367	getvar weblink.logging.max_entries	Getvar 无值语法与上限读取说明	本操作有明文	查询小节明确返回日志条数上限，Do 小节复制该行不证明执行动作。
+1367	setvar weblink.logging.max_entries	Setvar 语法、0–10000 范围，1738 页启用日志实例	本操作有明文	1738 页也使用同名 setvar 写入 100。零用于关闭记录。
+1367	do weblink.logging.max_entries	Do 的设置意图、无值 getvar 行，1738 页实例	动作未证实	Do 下只有查询。1738 页修改上限用 setvar，出现的 do 指向日志清除，不能等同于设置上限。
+1393	getvar wlan.8021x.peap.peap_password	Getvar 说明与单星号结果，607–609 页	动词冲突	原文使用无值 setvar。单星号是查询结果依据，未证明无值 setvar 能读出设置。
+1393	setvar wlan.8021x.peap.peap_password	Setvar 语法及不超过 32 字符的限制	本操作有明文	写入变量与值明确。读取时隐藏原值，不能使用原样回显作为验收标准。
+1395	getvar wlan.8021x.peap.peap_username	Getvar 语法、用户名返回例子	本操作有明文	读取语法只有名称和动词，符合 609 页通则。带值的同名写法属于另一个小节。
+1395	setvar wlan.8021x.peap.peap_username	Setvar 说明、32 字符限制，608、610 页	动词冲突	原文写带值 getvar，通则只允许 setvar 或 do 带值。按设置语义采用 setvar，未见本页正确写入实例。
+1407	getvar wlan.band_preference	Getvar 说明及无值语法	本操作有明文	读取当前频段使用无值查询。另两条带值语句不作为查询依据。
+1407	setvar wlan.band_preference	Setvar 说明、none、5、2.4 值表及设置 5 的实例，608 页	动词冲突	设置语法与例子两处均用带值 getvar。按示例叙述选择 setvar，保留实际动词冲突。
+1552	getvar rfid.tag.read.result_line2	Getvar 说明、1551 页第一行和 1554 页备用第二行、1642 页支持表	动词冲突	本页列无值 setvar。相邻结果查询为 getvar，可佐证读取语义，但没有同一目标的无歧义查询。
+1553	getvar rfid.tag.read.result_line1_alternate	Getvar 说明、1551 页第一行和 1554 页备用第二行、1642 页支持表	动词冲突	本页列无值 setvar。相邻备用第二行用 getvar，仍不能替代备用第一行本身的明确语法。
+1558	getvar rfid.tag.test.result_line1	Getvar 说明、1557 页测试动作、1642 页支持表与 609 页	动词冲突	本页为测试结果读取，却列无值 setvar。执行测试另有操作，按查询语义保留 getvar，未将测试执行作读回证明。
+1559	getvar rfid.tag.test.result_line2	Getvar 说明、1557–1558 页测试及首行结果、1642 页支持表与 609 页	动词冲突	本页与首行均列无值 setvar，两个冲突例不能互证。按结果读取语义构造，实际动词待确认。

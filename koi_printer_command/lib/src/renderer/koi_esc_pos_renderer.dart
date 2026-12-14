@@ -526,16 +526,10 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     required int printWidth,
     required int leftMargin,
   }) {
-    List<int> barcodeData = utf8.encode(element.data);
+    final barcodeData = element.type == KoiBarcodeType.code128
+        ? KoiEscPosCode128.tryParse(element.data)!.wire.codeUnits
+        : utf8.encode(element.data);
     final barcodeType = _barcodeTypeValue(element.type);
-
-    if (element.type == KoiBarcodeType.code128) {
-      // CODE128 needs a starting code set.
-      // '{B' is usually a safe default for standard ASCII.
-      if (barcodeData.isEmpty || barcodeData[0] != 0x7B) {
-        barcodeData = [0x7B, 0x42, ...barcodeData];
-      }
-    }
 
     final bars = capabilities.barcodeWidths[element.width];
     final quiet = KoiLayoutPlanner.barcodeQuietZones(
@@ -900,9 +894,7 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
   /// ESC B 蜂鸣器。
   List<int> _renderBeep(KoiBeepElement element) {
     // ESC B n t  (n=次数, t=持续时间 50ms单位)
-    final count = element.count.clamp(1, 9);
-    final duration = (element.durationMs / 50).round().clamp(1, 9);
-    return [..._cmdBeep, count, duration];
+    return [..._cmdBeep, element.escPosCount, element.escPosDurationUnits];
   }
 
   /// ESC p 钱箱开启。

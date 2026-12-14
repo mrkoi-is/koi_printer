@@ -513,16 +513,19 @@ final _tsplSetupCommands = <KoiNativeCommand>[
   _tsplSetup(
     'SET MENULOCK <password>',
     '设置面板菜单锁的密码',
-    wire: 'SET MENULOCK',
-    arguments: [
-      const KoiNativeArgument._integer(
-        '四位密码',
-        0,
-        9999,
-        '0000',
-        _ArgumentWire.decimal4,
-      ),
+    arguments: const [
+      KoiNativeArgument._text('四位密码（可加双引号）', '0000', _ArgumentWire.text),
     ],
+    encode: (values) {
+      // Page 321 gives a numeric parameter and a quoted four-digit example.
+      // Keep the legacy numeric path, including zero padding for short PINs.
+      final input = values.single;
+      const number = KoiNativeArgument._integer('四位密码', 0, 9999, '0000');
+      final pin = RegExp(r'^"[0-9]{4}"$').hasMatch(input)
+          ? input
+          : number.validate(input).padLeft(4, '0');
+      return ascii.encode('SET MENULOCK $pin\r\n');
+    },
   ),
   _tsplSetup(
     'SET COM1',

@@ -1,0 +1,199 @@
+protocol	locator	form	class	id	args	rule	expected	direct	program	result
+zpl	652	! CISDFCRC16	negative	zpl/! CISDFCRC16/22792689911d23b74e1f	"[""E:TEST"",""0"",""0"",""25623F52""]"	文件名必须指定扩展名	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	652–653	! CISDFCRC16	negative	zpl/! CISDFCRC16/c05c84e3d233bd81d8d3	"[""R:TEST.NRD"",""0"",""0"",""25623F52""]"	下载目标须为 E 盘，SDK 拒绝显式相反的盘符以免歧义	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	60	^A	negative	zpl/^A/0992168447b085c9e4c6	"[""0"",""Q"",""40"",""20""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	62	^A@	negative	zpl/^A@/5dd0e3c22fb7d26d694a	"[""Q"",""40"",""20"",""E:FONT.TTF""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	68	^B2	negative	zpl/^B2/01c0259b15e68c618d73	"[""Q"",""44"",""Y"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	68	^B2	negative	zpl/^B2/55de1bdfe8f127a14ad9	"[""N"",""32001"",""Y"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	70	^B3	negative	zpl/^B3/a34f468a2413a896d926	"[""Q"",""Y"",""44"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	70	^B3	negative	zpl/^B3/ad4da4c46277e8710b87	"[""N"",""Y"",""32001"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	74	^B4	negative	zpl/^B4/e132d70a9dfe78a9f7e3	"[""N"",""0"",""A"",""4""]"	行高倍数至少为 1	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	74	^B4	negative	zpl/^B4/f7065ce4ec0eb72ad9e7	"[""Q"",""44"",""A"",""4""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	83	^B8	negative	zpl/^B8/2200b84f0c0cb05e879f	"[""Q"",""44"",""Y"",""N""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	83	^B8	negative	zpl/^B8/f807d84736a2a62d87ed	"[""N"",""32001"",""Y"",""N""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	85	^B9	negative	zpl/^B9/419314d3e8917f3c9b9f	"[""Q"",""44"",""Y"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	85	^B9	negative	zpl/^B9/8b10e9cc005a0afa2d64	"[""N"",""32001"",""Y"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	87	^BA	negative	zpl/^BA/111b3713224578a4e06f	"[""Q"",""44"",""Y"",""N"",""N""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	87	^BA	negative	zpl/^BA/673eea23cbd87a3790d0	"[""N"",""32001"",""Y"",""N"",""N""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	94–95	^BC	negative	zpl/^BC/2331b4681c947931d8aa	"[""N"",""44"",""Y"",""N"",""N"",""Q""]"	模式限 N/U/A/D	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	94	^BC	negative	zpl/^BC/36dab5d69d3e8eb55056	"[""N"",""32001"",""N"",""Y"",""N"",""A""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	94	^BC	negative	zpl/^BC/f7becb880b14c0c66a85	"[""Q"",""44"",""N"",""Y"",""N"",""A""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	109	^BE	negative	zpl/^BE/198027c74d5448dd8651	"[""Q"",""44"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	109	^BE	negative	zpl/^BE/5ec65fc3f87388ae039d	"[""N"",""32001"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	114	^BI	negative	zpl/^BI/06352b482d3593c1caf7	"[""N"",""32001"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	114	^BI	negative	zpl/^BI/d0b4d83afac24bca4e8b	"[""Q"",""44"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	116	^BJ	negative	zpl/^BJ/4e1279244b2e08cf3023	"[""Q"",""44"",""Y"",""N""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	116	^BJ	negative	zpl/^BJ/f107298e33dd34057974	"[""N"",""32001"",""Y"",""N""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	118	^BK	negative	zpl/^BK/92b0ddd0b1be1769aeb2	"[""N"",""N"",""32001"",""Y"",""N"",""A"",""B""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	118	^BK	negative	zpl/^BK/a3a35e8cd13daf8a65dd	"[""Q"",""N"",""44"",""Y"",""N"",""A"",""B""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	118	^BK	negative	zpl/^BK/a6b06b61af1da5343926	"[""N"",""N"",""44"",""Y"",""N"",""Z"",""B""]"	起始符限 A–D	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	120	^BL	negative	zpl/^BL/37887bfe361fbececc0e	"[""N"",""32001"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	120	^BL	negative	zpl/^BL/893df9e81ee2cdf1e71f	"[""Q"",""44"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	122	^BM	negative	zpl/^BM/168831d0e6c5cde474d8	"[""Q"",""D"",""44"",""Y"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	122	^BM	negative	zpl/^BM/17e7a20f4b2635df447b	"[""N"",""E"",""44"",""Y"",""N"",""Y""]"	校验模式限 A–D	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	122	^BM	negative	zpl/^BM/f7c55f50bedfd3105fd3	"[""N"",""D"",""32001"",""Y"",""N"",""Y""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	126	^BP	negative	zpl/^BP/8505fcb3f3289b1407a4	"[""Q"",""Y"",""44"",""N"",""Y""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	137	^BS	negative	zpl/^BS/f27efe03e08500b9dfdc	"[""N"",""32001"",""Y"",""N""]"	高度超出 32000 点	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	137	^BS	negative	zpl/^BS/f74c1ac4742cb806d68b	"[""Q"",""44"",""Y"",""N""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	148	^BY	negative	zpl/^BY/1d4391e4b9310f90659b	"[""2"",""3.1"",""50""]"	宽窄比上限 3.0	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	148	^BY	negative	zpl/^BY/9200a2b52b3fd999f3cd	"[""11"",""2.5"",""50""]"	模块宽度上限 10	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	154	^CF	negative	zpl/^CF/e3c8df8149f900c82ea4	"[""A"",""32001"",""40""]"	高度上限 32000	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	162	^CN	negative	zpl/^CN/d4da28876254252579db	"[""2""]"	限 0/1	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	163	^CO	negative	zpl/^CO/7da7b116b7ea93c3dfab	"[""Y"",""10000"",""1""]"	缓存上限 9999	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	165	^CP	negative	zpl/^CP/7cbba326b27a1cfb9a75	"[""3""]"	限 0/1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	167	^CV	negative	zpl/^CV/bc04613bb1413d730986	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	168	^CW	negative	zpl/^CW/45d1bc4b40d755f5fef5	"[""?"",""R:VAR.TTF""]"	字体代号限 A–Z 和 0–9	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	189	^FC	negative	zpl/^FC/4267f87a64ff400e1843	"[""$"",""$"",""@""]"	两个时钟指示符相同	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	190,193	^FD <hex>	negative	zpl/^FD <hex>/effb20f507a8e419b8af	"[""ABC""]"	十六进制字节不能只有半字节	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	191	^FE	negative	zpl/^FE/6daa95f9a7a667e1e279	"[""^""]"	当前格式前缀不可用	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	193	^FH	negative	zpl/^FH/bfb139712e4390b59c0c	"[""~""]"	当前控制前缀不可用	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	195	^FL	negative	zpl/^FL/aab921402166caa15278	"[""E:SERIF.TTF"",""E:MAIN.TTF"",""2""]"	链接选项限 0/1	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	200	^FN	negative	zpl/^FN/6bdee937f320ff27e3b8	"[""10000""]"	字段编号上限 9999	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	201	^FO <align>	negative	zpl/^FO <align>/478a48e3124f34c866b7	"[""10"",""10"",""3""]"	对齐方式限 0/1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	202	^FP	negative	zpl/^FP/4c19e6cee458de00084a	"[""X"",""12""]"	路径限 H/V/R	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	203	^FR	fixed-replay	zpl/^FR/d6bb441d0cdd10bec78c	[]	字段反色，仅校验请求	"{""bytes"":[94,70,82],""reply"":null}"	"{""bytes"":[94,70,82],""reply"":null}"	"{""bytes"":[94,70,82],""reply"":null}"	PASS
+zpl	204	^FS	fixed-replay	zpl/^FS/114c653016e6c5eccba2	[]	结束字段，仅校验请求	"{""bytes"":[94,70,83],""reply"":null}"	"{""bytes"":[94,70,83],""reply"":null}"	"{""bytes"":[94,70,83],""reply"":null}"	PASS
+zpl	205	^FT <align>	negative	zpl/^FT <align>/3e5d41cdbd4762eee577	"[""10"",""10"",""3""]"	对齐方式限 0/1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	205	^FT <inline>	fixed-replay	zpl/^FT <inline>/29d0df0d88b6ce22db0e	[]	沿用前一字段结束位置	"{""bytes"":[94,70,84]}"	"{""bytes"":[94,70,84],""reply"":null}"	"{""bytes"":[94,70,84],""reply"":null}"	PASS
+zpl	208	^FW	negative	zpl/^FW/234f9d59ce9be1d841bd	"[""N"",""3""]"	对齐方式限 0/1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	209	^FX	negative	zpl/^FX/0f0abee161728305c1af	"[""note^XZ""]"	格式前缀会提前结束注释	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	213	^GD	negative	zpl/^GD/211ae11095a34ca4ba11	"[""32001"",""20"",""1"",""B"",""/""]"	宽度上限 32000	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	214	^GE	negative	zpl/^GE/80cdeb29c224bd533b3c	"[""4096"",""20"",""2"",""B""]"	宽度上限 4095	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	215	^GF <binary>	negative	zpl/^GF <binary>/81e74bd2a94b7ca730f6	"[""0"",""0000""]"	每行至少 1 字节	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	215	^GF <compressed>	negative	zpl/^GF <compressed>/60be5c70cd8c164c1197	"[""2"",""5"",""00AA""]"	展开长度无法组成完整两字节行	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	217	^GS	negative	zpl/^GS/c144a500403aa0070408	"[""Q"",""40"",""20""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	220	^HF	negative	zpl/^HF/8f13c7728bb6abfe425c	"[""R:TEST.GRF""]"	格式文件扩展名须为 ZPL	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	221	^HG	negative	zpl/^HG/763f420882964466ef81	"[""R:TEST.ZPL""]"	图形扩展名须为 GRF	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	222	^HH	fixed-replay	zpl/^HH/7e5d5036bbd477587b19	[]	回传打印机配置应答类型	"{""bytes"":[94,72,72],""reply"":""responseWindow""}"	"{""bytes"":[94,72,72],""reply"":""responseWindow""}"	"{""bytes"":[94,72,72],""reply"":""responseWindow""}"	PASS
+zpl	413	^HL	fixed-replay	zpl/^HL/94f6a40220641d16a252	[]	读取标签日志	"{""bytes"":[94,72,76],""reply"":""zplRfidLog""}"	"{""bytes"":[94,72,76],""reply"":""zplRfidLog""}"	"{""bytes"":[94,72,76],""reply"":""zplRfidLog""}"	PASS
+zpl	415	^HR	fixed-replay	zpl/^HR/abe2ab0518e422c171ae	[]	默认标签校准	"{""bytes"":[94,72,82],""reply"":""calibration/start/end""}"	"{""bytes"":[94,72,82],""reply"":""calibration/start/end""}"	"{""bytes"":[94,72,82],""reply"":""calibration/start/end""}"	PASS
+zpl	237	^HT	fixed-replay	zpl/^HT/3d8fa0bea2fa89d0457a	[]	链接字体清单	"{""bytes"":[94,72,84],""reply"":""responseWindow""}"	"{""bytes"":[94,72,84],""reply"":""responseWindow""}"	"{""bytes"":[94,72,84],""reply"":""responseWindow""}"	PASS
+zpl	193,239	^HV <binary>	negative	zpl/^HV <binary>/f4db3d2615a1ad91054b	"[""10000"",""20"",""01"",""03"",""F""]"	字段编号上限 9999	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	240	^HW	negative	zpl/^HW/de9955f43b0f927c1711	"[""E:*.GRF"",""z""]"	格式限 c/d	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	242	^HY	negative	zpl/^HY/ec302bdf4ab8d82b13a6	"[""R:TEST.ZPL""]"	图形扩展名限 GRF/PNG	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	243	^HZ	negative	zpl/^HZ/76a78ab782cbe27c56f2	"[""Q""]"	查询选项无 Q	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	245	^ID	negative	zpl/^ID/edbde58c4918ad5d9217	"[""U:TEST.GRF""]"	设备代号无 U	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	247	^IL	negative	zpl/^IL/576b8bef955d14126f26	"[""R:TEST.ZPL""]"	图形扩展名限 GRF/PNG	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	248	^IM	negative	zpl/^IM/2a4a223e61a46bed3b47	"[""R:TEST.ZPL""]"	图形扩展名限 GRF/PNG	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	249	^IS	negative	zpl/^IS/b665c5d57df81216f623	"[""R:TEST.GRF"",""X""]"	打印开关限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	252	^JB	negative	zpl/^JB/121b98bc768a696d1fe6	"[""Z""]"	设备限 A/B/E	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	259–262	^JH	negative	zpl/^JH/0bf27d85c564a3edaa25	"[""E"",""99"",""N"",""7"",""Y"",""E"",""4"",""N"",""500000"",""Y""]"	每卷标签数下限 100	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	266–267	^JJ	negative	zpl/^JJ/6939f5a0b99df38f7edb	"[""2"",""3"",""x"",""f"",""e"",""d""]"	第三参数限 p/l	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	269	^JM	negative	zpl/^JM/c94dc87fd2a868495e01	"[""C""]"	限 A/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	275	^JS	negative	zpl/^JS/94266cba1178485a6891	"[""Z""]"	限 A/R/T	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	278	^JU	negative	zpl/^JU/74b18e9eec1503a739a4	"[""Z""]"	保存与恢复选项无 Z	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	279	^JW	negative	zpl/^JW/79b127fd551ad701a0a4	"[""X""]"	限 L/M/H	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	281	^JZ	negative	zpl/^JZ/ae5a4c3a88958bcc6deb	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	283	^KD	negative	zpl/^KD/ef9d2e3a3e387d2877db	"[""5""]"	限 0–4	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	284	^KL	negative	zpl/^KL/51dddd6510f31286bf52	"[""21""]"	语言代号上限 20	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	285	^KN	negative	zpl/^KN/2b8640e71f85f5959ac0	"[""ABCDEFGHIJKLMNOPQ"",""Lobby""]"	名称最多 16 字符	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	287	^KP <level>	negative	zpl/^KP <level>/52f14dbb9a07994efc49	"[""32"",""5""]"	级别限 1–4	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	292	^LF	fixed-replay	zpl/^LF/51b00bbd4bbc75b0f39c	[]	打印字体链接	"{""bytes"":[94,76,70],""reply"":null}"	"{""bytes"":[94,76,70],""reply"":null}"	"{""bytes"":[94,76,70],""reply"":null}"	PASS
+zpl	293	^LH	negative	zpl/^LH/fa03ce4d9ed47f4132d7	"[""32001"",""1""]"	横坐标上限 32000	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	294	^LL	negative	zpl/^LL/8905f11ab2728256151e	"[""32001"",""Y""]"	长度上限 32000	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	295	^LR	negative	zpl/^LR/b35690cccb3b166a098c	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	298–299	^MA	negative	zpl/^MA/385617d74e68009eeab5	"[""R"",""Y"",""151"",""5"",""C""]"	更换打印头阈值上限 150 公里	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	298–299	^MA	negative	zpl/^MA/88d6bc6f78623c9ce4c1	"[""C"",""Y"",""2001"",""5"",""M""]"	清洁阈值上限 2000 米	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	300	^MC	negative	zpl/^MC/a1d9c6ee739de3e940fb	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	302	^MF	negative	zpl/^MF/4706ec15a9030cf6dfe7	"[""S"",""X""]"	合盖动作限 F/C/L/N/S	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	303	^MI	negative	zpl/^MI/6072e0fff3b15ed13aab	"[""X"",""CLEAN""]"	选项限 R/C	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	304	^ML	negative	zpl/^ML/c3031331470f1d4fd715	"[""0""]"	长度不得低于两英寸	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	307	^MN	negative	zpl/^MN/01d9e246c89744dcd452	"[""X""]"	介质类型无 X	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	309	^MP	negative	zpl/^MP/3d2a48796bc65b6ae289	"[""Q""]"	保护选项无 Q	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	311	^MT	negative	zpl/^MT/d6d8e826302a13c105b3	"[""X""]"	限 T/D	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	312	^MU <dpi>	negative	zpl/^MU <dpi>/00b3f4f434932a7c6caa	"[""D"",""250"",""300""]"	基准分辨率无 250	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	312	^MU	negative	zpl/^MU/5a65f9e1beaa4b510ba8	"[""K""]"	单位限 D/I/M 及其小写	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	314	^MW	negative	zpl/^MW/ebccaf771eda3b4318a1	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	379	^NB	negative	zpl/^NB/1135eb832488603eb506	"[""X""]"	限 C/S	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	380	^NC	negative	zpl/^NC/16414fc12fc72a73fbbf	"[""3""]"	限 1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	386	^NP	negative	zpl/^NP/3121fd23fdfefd0c34c1	"[""X""]"	限 P/M	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	390	^NT	negative	zpl/^NT/58d4bcd43d8a039f7129	"[""256.0.2.1"",""office.example.org""]"	IPv4 首字节大于 255	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	315	^PA	negative	zpl/^PA/cf4f7a0a0dba4ab437ce	"[""0"",""1"",""2"",""0""]"	第三开关限 0/1	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	317	^PH	fixed-replay	zpl/^PH/b18f3671d57516e306e2	[]	格式末送纸	"{""bytes"":[94,80,72],""reply"":null}"	"{""bytes"":[94,80,72],""reply"":null}"	"{""bytes"":[94,80,72],""reply"":null}"	PASS
+zpl	319	^PM	negative	zpl/^PM/bc2ea2ee0f3cad0ae69e	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	322	^PO	negative	zpl/^PO/8ee2915c77a9f1ad71bc	"[""B""]"	方向限 N/I	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	323	^PP	fixed-replay	zpl/^PP/5077dd4f5504fa011a38	[]	标签后暂停	"{""bytes"":[94,80,80],""reply"":null}"	"{""bytes"":[94,80,80],""reply"":null}"	"{""bytes"":[94,80,80],""reply"":null}"	PASS
+zpl	427,429	^RF <write password>	negative	zpl/^RF <write password>/22cb3f882031cdab8f83	"[""AABBCCD"",""""]"	密码须为八个十六进制字符	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	426–429	^RF	negative	zpl/^RF/e4c95135f8636d4ec409	"[""R"",""Q"",""2"",""6"",""E""]"	数据格式无 Q	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	431	^RL	fixed-replay	zpl/^RL/262597f30b5dd9ce9fbc	[]	整标签锁定请求，限字节构造	"{""bytes"":[94,82,76,80]}"	"{""bytes"":[94,82,76,80],""reply"":null}"	"{""bytes"":[94,82,76,80],""reply"":null}"	PASS
+zpl	431–432	^RLB	negative	zpl/^RLB/5829948e81641ea019ca	"[""4"",""-1""]"	分区数不可为负	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	332	^SC	negative	zpl/^SC/7f7c0bd0078cd499e65c	"[""110"",""9"",""O"",""2"",""X"",""A""]"	数据位限 7/8	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	334	^SE	negative	zpl/^SE/2c6021f3297fa4e7dfe3	"[""R:TABLE.GRF""]"	编码表扩展名须为 DAT	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	343	^SO	negative	zpl/^SO/19240d6ce4f4fad13c2b	"[""1"",""0"",""0"",""0"",""0"",""0"",""0""]"	时钟限 2/3	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	346–347	^SQ	negative	zpl/^SQ/281b25255ef21579ee1e	"[""A"",""Z"",""Y""]"	目标设备无 Z	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	349	^SS	negative	zpl/^SS/ec994b89d762e0a95893	"[""101"",""100"",""004"",""0769"",""180"",""010"",""001"",""070"",""200""]"	第一参数上限 100	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	354	^SZ	negative	zpl/^SZ/0bd7fce304d96e8225a9	"[""3""]"	语言版本限 1/2	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	356	^TB	negative	zpl/^TB/46bce4749f56a48d26f2	"[""Q"",""40"",""20""]"	方向限 N/R/I/B	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	357	^TO	negative	zpl/^TO/3afac812cea1f9b00d4b	"[""U:TEST.GRF"",""E:COPY.GRF""]"	源设备无 U	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	393	^WA	negative	zpl/^WA/0c36dc89bf112ebc93e9	"[""D"",""X""]"	第二参数限 D/L/R	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	361	^WD	negative	zpl/^WD/69ab2f4eb35917ef6805	"[""U:TEST.ZPL""]"	设备代号无 U	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	394	^WE	fixed-replay	zpl/^WE/e7bc6724ca5ec415f3f7	[]	旧版关闭 WEP	"{""bytes"":[94,87,69,79,70,70]}"	"{""bytes"":[94,87,69,79,70,70],""reply"":null}"	"{""bytes"":[94,87,69,79,70,70],""reply"":null}"	PASS
+zpl	396	^WL	fixed-replay	zpl/^WL/4d1cfae0c04c9b78b59a	[]	旧版关闭 LEAP	"{""bytes"":[94,87,76,79,70,70]}"	"{""bytes"":[94,87,76,79,70,70],""reply"":null}"	"{""bytes"":[94,87,76,79,70,70],""reply"":null}"	PASS
+zpl	399	^WP	negative	zpl/^WP/5941d80e772e9fa0ecbd	"[""5"",""10000""]"	密码最多四位	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	400	^WR	negative	zpl/^WR/257b7c8e2b3d7c873b88	"[""Y"",""N"",""Y"",""N"",""7""]"	发射功率表无 7	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–408	^WX 04	negative	zpl/^WX 04/c3545723a81eae5fb2ad	"[""Lab^XZ""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–409	^WX 05	negative	zpl/^WX 05/57d1a6b06c11598eabf8	"[""Lab^XZ"",""Demo1""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–409	^WX 06	negative	zpl/^WX 06/65c64c9a8f170259a1b8	"[""Lab^XZ"",""Demo2"",""Key""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–409	^WX 07	negative	zpl/^WX 07/649d8462d245ac5a0871	"[""Lab^XZ"",""Demo3""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–409	^WX 08	negative	zpl/^WX 08/3011b9bbb11ceddafeca	"[""Lab^XZ"",""Demo4""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–410	^WX 10	negative	zpl/^WX 10/35dd7240fff22f1e0f74	"[""Lab^XZ""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–410	^WX 11	negative	zpl/^WX 11/ba69bb4f6e26307d714b	"[""Lab^XZ"",""Demo5""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–410	^WX 12	negative	zpl/^WX 12/9d59457e03fea6dbbff0	"[""Lab^XZ"",""Demo6"",""Key""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–411	^WX 13	negative	zpl/^WX 13/ba3fda3c597c182a8387	"[""Lab^XZ"",""Demo7""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–411	^WX 14	negative	zpl/^WX 14/1f30e381ce0f68bc4a7e	"[""Lab^XZ"",""Demo8""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	406–411	^WX 15	negative	zpl/^WX 15/7dfefdea4ba284d9d4f4	"[""Lab^XZ"",""Demo9"",""DEMO"",""KeyCenter""]"	首字段包含格式前缀，无法作为单个参数原样传输	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	408	^WX	fixed-replay	zpl/^WX/ee339af984503eed6f0a	[]	安全类型 01	"{""bytes"":[94,87,88,48,49]}"	"{""bytes"":[94,87,88,48,49],""reply"":null}"	"{""bytes"":[94,87,88,48,49],""reply"":null}"	PASS
+zpl	370	^XA	fixed-replay	zpl/^XA/50baf300b9bed508584f	[]	开始标签，仅校验请求	"{""bytes"":[94,88,65],""reply"":null}"	"{""bytes"":[94,88,65],""reply"":null}"	"{""bytes"":[94,88,65],""reply"":null}"	PASS
+zpl	371	^XB	fixed-replay	zpl/^XB/ee3ad81751077fdf4ccd	[]	抑制进退纸，仅校验请求	"{""bytes"":[94,88,66],""reply"":null}"	"{""bytes"":[94,88,66],""reply"":null}"	"{""bytes"":[94,88,66],""reply"":null}"	PASS
+zpl	372	^XF	negative	zpl/^XF/f515cb4e0ca2633e48e6	"[""R:TEST.GRF""]"	格式文件扩展名须为 ZPL	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	374	^XS	negative	zpl/^XS/a8d9a7fe2b50bde19979	"[""N"",""X""]"	第二开关限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	375	^XZ	fixed-replay	zpl/^XZ/9d00ca4a8edad5392a52	[]	结束标签，仅校验请求	"{""bytes"":[94,88,90],""reply"":null}"	"{""bytes"":[94,88,90],""reply"":null}"	"{""bytes"":[94,88,90],""reply"":null}"	PASS
+zpl	177	~DN	fixed-replay	zpl/~DN/657dc3caa891bcf013cf	[]	终止下载，仅校验请求	"{""bytes"":[126,68,78],""reply"":null}"	"{""bytes"":[126,68,78],""reply"":null}"	"{""bytes"":[126,68,78],""reply"":null}"	PASS
+zpl	178	~DS	negative	zpl/~DS/f2d344c4a3bfb42efa4d	"[""R:FONT.GRF"",""HEX"",""0001""]"	对象须为 FNT	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	179	~DT	negative	zpl/~DT/9afb3f9a7ae4836c7e50	"[""R:FONT.GRF"",""HEX"",""0001""]"	对象须为 DAT	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	180	~DU	negative	zpl/~DU/31878de7c1e2a14dbb7b	"[""R:FONT.GRF"",""HEX"",""0001""]"	对象须为 FNT	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	181–183	~DY <ar>	negative	zpl/~DY <ar>/450a2412e42e05a50374	"[""R:ANT.GRF"",""2"",""5"",""AA""]"	展开长度无法组成完整两字节行	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	181–183	~DY <binary font>	negative	zpl/~DY <binary font>/01e31c5b95ddb721aa19	"[""E:FACE.TTE"",""G"",""1122""]"	字体种类限 T/E	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	181–183	~DY <raster>	negative	zpl/~DY <raster>/21dd17233064331cf73f	"[""R:TEST.GRF"",""2"",""HEX"",""112233""]"	三字节无法组成完整两字节行	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	181–183	~DY	negative	zpl/~DY/857473ebb9ae62ef57bd	"[""E:TEST.BMP"",""J"",""HEX"",""0011""]"	类型无 J	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	185	~EG	fixed-replay	zpl/~EG/0ffc22f1c5660c74725c	[]	清除图形	"{""bytes"":[126,69,71],""reply"":null}"	"{""bytes"":[126,69,71],""reply"":null}"	"{""bytes"":[126,69,71],""reply"":null}"	PASS
+zpl	218	~HB	fixed-replay	zpl/~HB/875fd49c4e6822830ced	[]	电池状态应答类型	"{""bytes"":[126,72,66],""reply"":""zplBattery""}"	"{""bytes"":[126,72,66],""reply"":""zplBattery""}"	"{""bytes"":[126,72,66],""reply"":""zplBattery""}"	PASS
+zpl	219	~HD	fixed-replay	zpl/~HD/4c64e942a3df578f2e0c	[]	打印头诊断应答类型	"{""bytes"":[126,72,68],""reply"":""responseWindow""}"	"{""bytes"":[126,72,68],""reply"":""responseWindow""}"	"{""bytes"":[126,72,68],""reply"":""responseWindow""}"	PASS
+zpl	224	~HI	fixed-replay	zpl/~HI/8fc6dd9023700307e133	[]	主机标识应答类型	"{""bytes"":[126,72,73],""reply"":""zplIdentification""}"	"{""bytes"":[126,72,73],""reply"":""zplIdentification""}"	"{""bytes"":[126,72,73],""reply"":""zplIdentification""}"	PASS
+zpl	413	~HL	fixed-replay	zpl/~HL/d59357e2b2159a107420	[]	立即读取标签日志	"{""bytes"":[126,72,76],""reply"":""zplRfidLog""}"	"{""bytes"":[126,72,76],""reply"":""zplRfidLog""}"	"{""bytes"":[126,72,76],""reply"":""zplRfidLog""}"	PASS
+zpl	225	~HM	fixed-replay	zpl/~HM/8f1675145083afd0f170	[]	内存状态应答类型	"{""bytes"":[126,72,77],""reply"":""zplRam""}"	"{""bytes"":[126,72,77],""reply"":""zplRam""}"	"{""bytes"":[126,72,77],""reply"":""zplRam""}"	PASS
+zpl	226	~HQ	negative	zpl/~HQ/9aa9f75d1b108b669612	"[""ZZ""]"	查询表无 ZZ	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	233	~HS	fixed-replay	zpl/~HS/ec0fb6bc16be1594670c	[]	三行状态帧	"{""bytes"":[126,72,83],""reply"":""zplHostStatus""}"	"{""bytes"":[126,72,83],""reply"":""zplHostStatus""}"	"{""bytes"":[126,72,83],""reply"":""zplHostStatus""}"	PASS
+zpl	238	~HU	fixed-replay	zpl/~HU/b24d4a897a0ed0ef2301	[]	告警配置表应答类型	"{""bytes"":[126,72,85],""reply"":""responseWindow""}"	"{""bytes"":[126,72,85],""reply"":""responseWindow""}"	"{""bytes"":[126,72,85],""reply"":""responseWindow""}"	PASS
+zpl	251	~JA	fixed-replay	zpl/~JA/31225ac33bd1a939c587	[]	取消缓冲区格式，仅校验请求	"{""bytes"":[126,74,65],""reply"":null}"	"{""bytes"":[126,74,65],""reply"":null}"	"{""bytes"":[126,74,65],""reply"":null}"	PASS
+zpl	253	~JB	fixed-replay	zpl/~JB/53872a340b69e8f26ce5	[]	可选存储复位，仅校验请求	"{""bytes"":[126,74,66],""reply"":null}"	"{""bytes"":[126,74,66],""reply"":null}"	"{""bytes"":[126,74,66],""reply"":null}"	PASS
+zpl	254	~JC	fixed-replay	zpl/~JC/73333bfc632d61e71da7	[]	介质校准，仅校验请求	"{""bytes"":[126,74,67],""reply"":null}"	"{""bytes"":[126,74,67],""reply"":null}"	"{""bytes"":[126,74,67],""reply"":null}"	PASS
+zpl	255	~JD	fixed-replay	zpl/~JD/18466cbe2e4bfee5729f	[]	启用诊断，仅校验请求	"{""bytes"":[126,74,68],""reply"":null}"	"{""bytes"":[126,74,68],""reply"":null}"	"{""bytes"":[126,74,68],""reply"":null}"	PASS
+zpl	256	~JE	fixed-replay	zpl/~JE/6e2f54b55a06ccf1712b	[]	结束诊断，仅校验请求	"{""bytes"":[126,74,69],""reply"":null}"	"{""bytes"":[126,74,69],""reply"":null}"	"{""bytes"":[126,74,69],""reply"":null}"	PASS
+zpl	257	~JF	negative	zpl/~JF/2615dbb5cf59a0fb31b2	"[""X""]"	限 Y/N	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	258	~JG	fixed-replay	zpl/~JG/4edd29f6fe3d1e3219ac	[]	介质传感器曲线，仅校验请求	"{""bytes"":[126,74,71],""reply"":null}"	"{""bytes"":[126,74,71],""reply"":null}"	"{""bytes"":[126,74,71],""reply"":null}"	PASS
+zpl	265	~JI	fixed-replay	zpl/~JI/f1c6befcbc64ac836bd2	[]	立即启动解释器，仅校验请求	"{""bytes"":[126,74,73],""reply"":null}"	"{""bytes"":[126,74,73],""reply"":null}"	"{""bytes"":[126,74,73],""reply"":null}"	PASS
+zpl	306	~JK	fixed-replay	zpl/~JK/f6362476278677c052fb	[]	延迟切纸须独立发送，仅校验请求	"{""bytes"":[126,74,75],""reply"":null}"	"{""bytes"":[126,74,75],""reply"":null}"	"{""bytes"":[126,74,75],""reply"":null}"	PASS
+zpl	268	~JL	fixed-replay	zpl/~JL/82ebe1d04b3b39228953	[]	测量标签长度，仅校验请求	"{""bytes"":[126,74,76],""reply"":null}"	"{""bytes"":[126,74,76],""reply"":null}"	"{""bytes"":[126,74,76],""reply"":null}"	PASS
+zpl	270	~JN	fixed-replay	zpl/~JN/3087793bd51f35d92fc5	[]	打印头检测失败后停止，仅校验请求	"{""bytes"":[126,74,78],""reply"":null}"	"{""bytes"":[126,74,78],""reply"":null}"	"{""bytes"":[126,74,78],""reply"":null}"	PASS
+zpl	271	~JO	fixed-replay	zpl/~JO/cd80140afeebf34a96e0	[]	检测失败后继续，仅校验请求	"{""bytes"":[126,74,79],""reply"":null}"	"{""bytes"":[126,74,79],""reply"":null}"	"{""bytes"":[126,74,79],""reply"":null}"	PASS
+zpl	272	~JP	fixed-replay	zpl/~JP/405898702090e8b5c59b	[]	清当前格式并暂停，仅校验请求	"{""bytes"":[126,74,80],""reply"":null}"	"{""bytes"":[126,74,80],""reply"":null}"	"{""bytes"":[126,74,80],""reply"":null}"	PASS
+zpl	273	~JQ	fixed-replay	zpl/~JQ/3e7a5f821bc8565de1d6	[]	退出解释器，仅校验请求	"{""bytes"":[126,74,81],""reply"":null}"	"{""bytes"":[126,74,81],""reply"":null}"	"{""bytes"":[126,74,81],""reply"":null}"	PASS
+zpl	274	~JR	fixed-replay	zpl/~JR/b2705161dbeb188bbb97	[]	软件复位，仅校验请求	"{""bytes"":[126,74,82],""reply"":null}"	"{""bytes"":[126,74,82],""reply"":null}"	"{""bytes"":[126,74,82],""reply"":null}"	PASS
+zpl	276	~JS	negative	zpl/~JS/c7bb4f2b106814926901	"[""91""]"	百分比上限 90	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	280	~JX	fixed-replay	zpl/~JX/a30b2c480e6988da6034	[]	取消正在接收的格式，仅校验请求	"{""bytes"":[126,74,88],""reply"":null}"	"{""bytes"":[126,74,88],""reply"":null}"	"{""bytes"":[126,74,88],""reply"":null}"	PASS
+zpl	282	~KB	fixed-replay	zpl/~KB/3272c18a561bbdae4698	[]	电池放电，仅校验请求	"{""bytes"":[126,75,66],""reply"":null}"	"{""bytes"":[126,75,66],""reply"":null}"	"{""bytes"":[126,75,66],""reply"":null}"	PASS
+zpl	387	~NR	fixed-replay	zpl/~NR/83976b812048a520a493	[]	串行网络全体透明模式，仅校验请求	"{""bytes"":[126,78,82],""reply"":null}"	"{""bytes"":[126,78,82],""reply"":null}"	"{""bytes"":[126,78,82],""reply"":null}"	PASS
+zpl	391	~NT	fixed-replay	zpl/~NT/49d4554505409d92a457	[]	单机透明模式，仅校验请求	"{""bytes"":[126,78,84],""reply"":null}"	"{""bytes"":[126,78,84],""reply"":null}"	"{""bytes"":[126,78,84],""reply"":null}"	PASS
+zpl	317	~PH	fixed-replay	zpl/~PH/05f1e741ef898ec545d0	[]	立即送纸	"{""bytes"":[126,80,72],""reply"":null}"	"{""bytes"":[126,80,72],""reply"":null}"	"{""bytes"":[126,80,72],""reply"":null}"	PASS
+zpl	323	~PP	fixed-replay	zpl/~PP/b7888c158fb32b21bf30	[]	立即暂停	"{""bytes"":[126,80,80],""reply"":null}"	"{""bytes"":[126,80,80],""reply"":null}"	"{""bytes"":[126,80,80],""reply"":null}"	PASS
+zpl	325	~PR	fixed-replay	zpl/~PR/638e542390acb999af22	[]	重印一张，仅校验请求	"{""bytes"":[126,80,82],""reply"":null}"	"{""bytes"":[126,80,82],""reply"":null}"	"{""bytes"":[126,80,82],""reply"":null}"	PASS
+zpl	328	~PS	fixed-replay	zpl/~PS/fa45c9f860469c955a82	[]	恢复打印	"{""bytes"":[126,80,83],""reply"":null}"	"{""bytes"":[126,80,83],""reply"":null}"	"{""bytes"":[126,80,83],""reply"":null}"	PASS
+zpl	330	~RO	negative	zpl/~RO/a2988ee3f4764af82676	"[""5""]"	计数器无 5	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	333	~SD <decimal>	negative	zpl/~SD <decimal>/bdbcd472426e2fde5fd4	"[""30.1""]"	浓度上限 30.0	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	333	~SD	negative	zpl/~SD/9bf505d49191bb602d66	"[""31""]"	浓度上限 30	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	355	~TA	negative	zpl/~TA/228b49b9db05a889d5ec	"[""121""]"	撕纸位偏移上限 120	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	359	~WC	fixed-replay	zpl/~WC/60f9fbab2c1844e80ecb	[]	打印配置信息，仅校验请求	"{""bytes"":[126,87,67],""reply"":null}"	"{""bytes"":[126,87,67],""reply"":null}"	"{""bytes"":[126,87,67],""reply"":null}"	PASS
+zpl	397	~WL	fixed-replay	zpl/~WL/ca2d3bf7f044211f982c	[]	网络配置标签，仅校验请求	"{""bytes"":[126,87,76],""reply"":null}"	"{""bytes"":[126,87,76],""reply"":null}"	"{""bytes"":[126,87,76],""reply"":null}"	PASS
+zpl	363	~WQ	negative	zpl/~WQ/3eec1f6a4f7e6887c2fa	"[""ZZ""]"	查询表无 ZZ	"{""error"":""argument""}"	"{""error"":""argument""}"	"{""error"":""argument""}"	PASS
+zpl	401	~WR	fixed-replay	zpl/~WR/d079591aeb6062c21b34	[]	无线模块复位，仅校验请求	"{""bytes"":[126,87,82],""reply"":null}"	"{""bytes"":[126,87,82],""reply"":null}"	"{""bytes"":[126,87,82],""reply"":null}"	PASS
