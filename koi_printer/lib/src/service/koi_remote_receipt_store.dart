@@ -1,6 +1,22 @@
 import 'dart:async';
 import 'dart:math';
 
+// A caller may keep the input map or the decoded reply list. Both the
+// persisted version and the compare-and-swap snapshot must remain immutable.
+Map<String, dynamic> _freezeMap(Map<dynamic, dynamic> value) =>
+    Map<String, dynamic>.unmodifiable(
+      {
+        for (final entry in value.entries)
+          entry.key as String: _freeze(entry.value),
+      },
+    );
+
+Object? _freeze(Object? value) => switch (value) {
+  Map() => _freezeMap(value),
+  List() => List<dynamic>.unmodifiable(value.map(_freeze)),
+  _ => value,
+};
+
 /// Persisted request identity and the most recent WebSocket receipt.
 class KoiRemoteReceipt {
   /// Creates a reservation or a saved update of that reservation.
@@ -10,7 +26,8 @@ class KoiRemoteReceipt {
     required this.reservedAt,
     required this.expiresAt,
     required Map<String, dynamic> response,
-  }) : response = Map.unmodifiable(response);
+    this.capacityBytes = 0,
+  }) : response = _freezeMap(response);
 
   /// Decodes a previously saved reservation.
   factory KoiRemoteReceipt.fromJson(Map<String, dynamic> json) =>
@@ -21,6 +38,9 @@ class KoiRemoteReceipt {
         expiresAt: DateTime.parse(json['expiresAt'] as String).toUtc(),
         response: (json['response'] as Map).cast<String, dynamic>(),
       );
+
+  /// Space requested before native transmission for the terminal record.
+  final int capacityBytes;
 
   /// Original request identifier supplied by the caller.
   final String requestId;
@@ -40,8 +60,67 @@ class KoiRemoteReceipt {
   /// True until the original job has saved a terminal result.
   bool get isUnresolved => response['status'] == 'accepted';
 
+  /// Keep an uncertain outcome until the operator checks the paper.
+  bool get needsReview =>
+      response['phase'] == 'unknown' &&
+      response['mayHavePrinted'] == true &&
+      response['reviewed'] != true;
+
+  /// Drop expired diagnostic data without releasing an uncertain job ID.
+  KoiRemoteReceipt compact(DateTime time) {
+    if (!needsReview ||
+        expiresAt.isAfter(time) ||
+        response['replies'] == null) {
+      return this;
+    }
+    return KoiRemoteReceipt(
+      requestId: requestId,
+      fingerprint: fingerprint,
+      reservedAt: reservedAt,
+      expiresAt: expiresAt,
+      response: Map.of(response)
+        ..remove('replies')
+        ..remove('commands')
+        ..remove('replyDigest')
+        ..remove('synced'),
+    );
+  }
+
+  /// Validate an explicit operator decision or verified editor copy.
+  KoiRemoteReceipt acknowledge(bool review, Object? digest, DateTime now) {
+    if (review && response['reviewed'] == true) return this;
+    if (review
+        ? !needsReview && !isUnresolved
+        : digest == null || digest != response['replyDigest']) {
+      throw StateError('Receipt acknowledgement mismatch');
+    }
+    if (!review && response['synced'] == true) return this;
+    final end = review
+        ? expiresAt
+        : DateTime.parse(response['normalExpiry'] as String).toUtc();
+    return KoiRemoteReceipt(
+      requestId: requestId,
+      fingerprint: fingerprint,
+      reservedAt: reservedAt,
+      expiresAt: end,
+      response: {
+        ...response,
+        'expiresAt': end.toIso8601String(),
+        if (review) ...{
+          'status': 'unknown',
+          'phase': 'unknown',
+          'reviewed': true,
+          'mayHavePrinted': true,
+          'reviewedAt': now.toIso8601String(),
+        } else
+          'synced': true,
+      },
+    );
+  }
+
   /// Unresolved jobs remain reserved because their paper output is unknown.
-  bool isRetainedAt(DateTime time) => isUnresolved || expiresAt.isAfter(time);
+  bool isRetainedAt(DateTime time) =>
+      isUnresolved || needsReview || expiresAt.isAfter(time);
 
   /// Encodes the reservation for the receiver's private storage.
   Map<String, dynamic> toJson() => {
@@ -77,8 +156,19 @@ abstract interface class KoiRemoteReceiptStore {
   FutureOr<void> save(KoiRemoteReceipt receipt);
 }
 
+/// Atomic compare-and-set for post-transfer acknowledgements.
+abstract interface class KoiReceiptMaintenance
+    implements KoiRemoteReceiptStore {
+  /// Only update the exact receipt returned by the preceding lookup.
+  FutureOr<void> replaceReceipt(
+    KoiRemoteReceipt before,
+    KoiRemoteReceipt after,
+  );
+}
+
 /// In-memory store for embedded controllers that do not need crash recovery.
-class KoiRemoteMemoryReceiptStore implements KoiRemoteReceiptStore {
+class KoiRemoteMemoryReceiptStore
+    implements KoiRemoteReceiptStore, KoiReceiptMaintenance {
   /// Creates a session-scoped store.
   KoiRemoteMemoryReceiptStore({String? receiverId})
     : receiverId = receiverId ?? koiNewRemoteReceiverId();
@@ -89,7 +179,8 @@ class KoiRemoteMemoryReceiptStore implements KoiRemoteReceiptStore {
 
   @override
   KoiRemoteReceipt? find(String requestId, DateTime now) {
-    final saved = _records[requestId];
+    final saved = _records[requestId]?.compact(now);
+    if (saved != null) _records[requestId] = saved;
     return saved != null && saved.isRetainedAt(now) ? saved : null;
   }
 
@@ -97,6 +188,7 @@ class KoiRemoteMemoryReceiptStore implements KoiRemoteReceiptStore {
   ({KoiRemoteReceipt receipt, bool created}) reserve(
     KoiRemoteReceipt candidate,
   ) {
+    _records.updateAll((_, r) => r.compact(candidate.reservedAt));
     _records.removeWhere(
       (_, receipt) => !receipt.isRetainedAt(candidate.reservedAt),
     );
@@ -104,6 +196,15 @@ class KoiRemoteMemoryReceiptStore implements KoiRemoteReceiptStore {
     if (existing != null) return (receipt: existing, created: false);
     _records[candidate.requestId] = candidate;
     return (receipt: candidate, created: true);
+  }
+
+  @override
+  void replaceReceipt(KoiRemoteReceipt before, KoiRemoteReceipt after) {
+    if (!identical(_records[before.requestId], before) ||
+        !before.isSameReservation(after)) {
+      throw StateError('Stale receipt');
+    }
+    _records[before.requestId] = after;
   }
 
   @override

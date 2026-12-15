@@ -105,7 +105,7 @@ void main() {
         expect(diagnostic.path, 'documents[0].elements[0]');
         final replies = <Map<String, dynamic>>[];
         await receiver.handle({
-          'protocolVersion': 1,
+          'protocolVersion': 2,
           'type': 'print',
           'requestId': protocol.name,
           'manifest': manifest.toJson(),

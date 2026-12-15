@@ -294,7 +294,11 @@ void _validateTsplLinearData(String type, List<int> data) {
 
 KoiNativeCommand _tsplBarcodeForm({String? type, bool binary = false}) {
   final selected = type ?? '128';
-  final narrow = selected == 'CPOST' ? 3 : 2;
+  final narrow = switch (selected) {
+    'POST' => 1,
+    'CPOST' => 3,
+    _ => 2,
+  };
   final wide = koiTsplDefaultBarWidth(selected, narrow);
   return KoiNativeCommand._(
     KoiCommandProtocol.tspl,
@@ -336,6 +340,10 @@ KoiNativeCommand _tsplBarcodeForm({String? type, bool binary = false}) {
       final align = values[start + 5];
       final content = values[start + 6];
       final data = binary ? _decodeHex(content) : ascii.encode(content);
+      final limit = koiTsplNarrowLimit(flavor);
+      if (limit != null && int.parse(narrow) > limit) {
+        throw FormatException('$flavor 的窄条宽度不得超过 $limit 点');
+      }
       if (!koiTsplBarWidthValid(flavor, int.parse(narrow), int.parse(wide))) {
         throw FormatException('窄条和宽条的比例不适用于 $flavor');
       }

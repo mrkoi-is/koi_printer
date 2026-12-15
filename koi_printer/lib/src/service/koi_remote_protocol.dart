@@ -3,10 +3,14 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
+import 'package:koi_printer/koi_native_program.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer/src/service/koi_remote_receipt_store.dart';
 import 'package:koi_printer/src/template/koi_template_manifest.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
+import 'package:koi_printer_connection/koi_printer_connection.dart'
+    show koiReplyFramingForNativeRequest;
 
 /// Sends one receipt to a connected client.
 typedef KoiRemoteReply = void Function(Map<String, dynamic> response);
@@ -19,10 +23,13 @@ class KoiRemotePrintController {
     required this.cancel,
     KoiRemoteReceiptStore? receiptStore,
     this.targetId,
-    this.retention = const Duration(days: 7),
+    this.compatibility = KoiCompatibilityMode.compatible,
+    this.retention = const Duration(days: 30),
+    this.syncGrace = const Duration(days: 7),
     DateTime Function()? clock,
   }) : _store = receiptStore ?? KoiRemoteMemoryReceiptStore(),
        _clock = clock ?? DateTime.now {
+    if (syncGrace.isNegative) throw ArgumentError.value(syncGrace);
     if (retention <= Duration.zero) {
       throw ArgumentError.value(retention, 'retention', 'must be positive');
     }
@@ -34,11 +41,17 @@ class KoiRemotePrintController {
   /// Cancels the matching job and disconnects an active partial transfer.
   final Future<void> Function(String) cancel;
 
+  /// Local minimum policy. Sender settings cannot weaken it.
+  final KoiCompatibilityMode compatibility;
+
   /// Optional identifier of the original printer or printer profile.
   final String? targetId;
 
   /// Time that terminal receipts remain available for lookup and deduplication.
   final Duration retention;
+
+  /// Additional time for unsynchronized reply data, counted exactly once.
+  final Duration syncGrace;
 
   /// Durable stores preserve this identity across server address changes.
   String get receiverId => _store.receiverId;
@@ -70,7 +83,7 @@ class KoiRemotePrintController {
       reply(_state(null, 'failed', 'rejected', error: 'Missing requestId'));
       return;
     }
-    if (message['protocolVersion'] != 1) {
+    if (message['protocolVersion'] != 2) {
       reply(
         _state(id, 'failed', 'rejected', error: 'Unsupported protocolVersion'),
       );
@@ -90,11 +103,61 @@ class KoiRemotePrintController {
       );
       return;
     }
+    if (type == 'capabilities') {
+      reply({
+        'protocolVersion': 2,
+        'receiverId': receiverId,
+        'requestId': id,
+        'type': type,
+        'nativeReplies': true,
+        'strict': compatibility == KoiCompatibilityMode.strict,
+        'targetId': ?targetId,
+      });
+      return;
+    }
+    if (type == 'synced' || type == 'reviewed') {
+      final store = _store;
+      try {
+        if (expectedReceiver != receiverId ||
+            store is! KoiReceiptMaintenance ||
+            _active.containsKey(id) ||
+            _admissions.containsKey(id) ||
+            _unsaved.containsKey(id)) {
+          throw StateError('Receipt is not available for update');
+        }
+        final saved = await _store.find(id, _now);
+        if (saved == null ||
+            saved.response['generation'] != message['generation'] ||
+            message['generation'] == null) {
+          throw StateError('Stale receipt');
+        }
+        final updated = saved.acknowledge(
+          type == 'reviewed',
+          message['replyDigest'],
+          _now,
+        );
+        if (!identical(saved, updated)) {
+          await store.replaceReceipt(saved, updated);
+        }
+        reply(updated.response);
+      } on Object catch (error) {
+        reply(
+          _state(
+            id,
+            'unknown',
+            'unknown',
+            error: error.toString(),
+            mayHavePrinted: true,
+          ),
+        );
+      }
+      return;
+    }
     if (type == 'status' || type == 'cancel') {
       await _query(id, reply, cancelJob: type == 'cancel');
       return;
     }
-    if (type != 'print') {
+    if (type != 'print' && type != 'printStrict') {
       reply(
         _state(id, 'failed', 'rejected', error: 'Unsupported request type'),
       );
@@ -175,13 +238,18 @@ class KoiRemotePrintController {
     // A caller can reuse or edit its map while the SQLite reservation awaits.
     // Decode exactly the snapshot whose digest protects this job from replay.
     final payload = <String, dynamic>{
+      // Older receivers reject unknown operations instead of silently
+      // accepting a strict job with a compatibility option they ignore.
+      if (message['type'] == 'printStrict') 'strict': true,
+      if (message.containsKey('program'))
+        'program': _canonical(message['program']),
       'manifest': _canonical(message['manifest']),
       'options': _canonical(message['options']),
     };
     final fingerprint = sha256
         .convert(utf8.encode(jsonEncode(payload)))
         .toString();
-    final candidate = _newReceipt(id, fingerprint);
+    late final KoiRemoteReceipt candidate;
     if (_admissions[id] case final pending?) {
       if (pending.fingerprint != fingerprint) {
         _replyConflict(id, reply);
@@ -208,11 +276,36 @@ class KoiRemotePrintController {
     _admissions[id] = admission;
     ({KoiRemoteReceipt receipt, bool created}) reservation;
     try {
+      var capacity = 0;
+      if (payload.containsKey('program')) {
+        final program = KoiNativeProgram.fromJson(payload['program']);
+        if (payload['manifest'] != null) throw const FormatException('作业类型冲突');
+        capacity = 8192 + program.steps.length * 2048;
+        // An oversized or malformed frame stops this job immediately.
+        // Reserve the largest possible *single* extra diagnostic prefix.
+        var extra = 0;
+        for (final exchange in program.exchanges) {
+          if (exchange.owners.isEmpty) continue;
+          final request = program.steps[exchange.owners.first].request;
+          final frame = koiReplyFramingForNativeRequest(request);
+          final max = exchange.owners.length > 1
+              ? 2 * 1024 * 1024
+              : frame?.maxBytes ?? 2 * 1024 * 1024;
+          capacity += 4 * ((max + 2) ~/ 3);
+          extra = math.max(extra, 2 * 1024 * 1024 - max);
+        }
+        capacity += 4 * ((extra + 2) ~/ 3);
+      }
+      candidate = _newReceipt(id, fingerprint, capacity);
       final reserve = _store.reserve(candidate);
       reservation =
           reserve is Future<({KoiRemoteReceipt receipt, bool created})>
           ? await reserve
           : reserve;
+    } on FormatException catch (error) {
+      _finishAdmission(id, admission);
+      reply(_state(id, 'failed', 'rejected', error: error.message));
+      return;
     } on Object {
       _finishAdmission(id, admission);
       // A write error can leave a previous receipt unobservable. Require a
@@ -273,7 +366,7 @@ class KoiRemotePrintController {
       if (admission.cancelRequested) {
         terminal = _update(candidate, 'cancelled', 'cancelled', terminal: true);
       } else {
-        final request = _decodeRequest(id, payload, progress);
+        final request = _decodeRequest(id, payload, progress, compatibility);
         accepted = true;
         // Schedule before dispatching the ACK so a reentrant cancel cannot
         // run between acknowledgement and admission to the print queue.
@@ -307,6 +400,8 @@ class KoiRemotePrintController {
               ? (deviceConfirmed ? 'device' : 'transport')
               : 'none',
           diagnostics: result.diagnostics,
+          replies: result.replies,
+          program: request.program,
           terminal: true,
         );
       }
@@ -357,7 +452,7 @@ class KoiRemotePrintController {
     _UnsavedTerminal pending,
   ) async {
     final original = pending.receipt;
-    final expiry = _now.add(retention);
+    final expiry = original.expiresAt;
     final recovered = KoiRemoteReceipt(
       requestId: original.requestId,
       fingerprint: original.fingerprint,
@@ -374,15 +469,19 @@ class KoiRemotePrintController {
     return recovered;
   }
 
-  KoiRemoteReceipt _newReceipt(String id, String fingerprint) {
+  KoiRemoteReceipt _newReceipt(String id, String fingerprint, int capacity) {
     final now = _now;
     final until = now.add(retention);
     return KoiRemoteReceipt(
       requestId: id,
       fingerprint: fingerprint,
       reservedAt: now,
+      capacityBytes: capacity,
       expiresAt: until,
-      response: _state(id, 'accepted', 'accepted', expiresAt: until),
+      response: {
+        'generation': koiNewRemoteReceiverId(),
+        ..._state(id, 'accepted', 'accepted', expiresAt: until),
+      },
     );
   }
 
@@ -395,25 +494,61 @@ class KoiRemotePrintController {
     bool mayHavePrinted = false,
     String confirmation = 'none',
     List<KoiDiagnostic> diagnostics = const [],
+    List<KoiDeviceReply> replies = const [],
+    KoiNativeProgram? program,
     bool terminal = false,
   }) {
-    final expiry = terminal ? _now.add(retention) : original.expiresAt;
+    final normal = terminal ? _now.add(retention) : original.expiresAt;
+    final expiry = replies.isEmpty ? normal : normal.add(syncGrace);
+    final commands = program == null
+        ? null
+        : _commandProgress(program, replies, phase, bytesSent);
+    final context = commands == null || replies.isEmpty
+        ? null
+        : _contextDigest(original.response['generation'], commands);
+    final frames = [
+      for (final r in replies)
+        {
+          'context': ?context,
+          'step': r.step,
+          'batch': r.batch,
+          'session': r.sessionId,
+          'integrity': r.integrity.name,
+          'strict': r.strict,
+          if (r.truncated) 'truncated': true,
+          'rejected': r.rejected,
+          'diagnostic': r.diagnostic,
+          'length': r.rawBytes.length,
+          'sha256': sha256.convert(r.rawBytes).toString(),
+          'bytes': base64Encode(r.rawBytes),
+        },
+    ];
     return KoiRemoteReceipt(
       requestId: original.requestId,
       fingerprint: original.fingerprint,
       reservedAt: original.reservedAt,
       expiresAt: expiry,
-      response: _state(
-        original.requestId,
-        status,
-        phase,
-        error: error,
-        bytesSent: bytesSent,
-        mayHavePrinted: mayHavePrinted,
-        confirmation: confirmation,
-        diagnostics: diagnostics,
-        expiresAt: expiry,
-      ),
+      response: {
+        'generation': original.response['generation'],
+        'commands': ?commands,
+        if (frames.isNotEmpty) ...{
+          'replies': frames,
+          'replyDigest': koiReplyDigest(receiverId, original.requestId, frames),
+          'synced': false,
+          'normalExpiry': normal.toIso8601String(),
+        },
+        ..._state(
+          original.requestId,
+          status,
+          phase,
+          error: error,
+          bytesSent: bytesSent,
+          mayHavePrinted: mayHavePrinted,
+          confirmation: confirmation,
+          diagnostics: diagnostics,
+          expiresAt: expiry,
+        ),
+      },
     );
   }
 
@@ -428,7 +563,7 @@ class KoiRemotePrintController {
     List<KoiDiagnostic> diagnostics = const [],
     DateTime? expiresAt,
   }) => {
-    'protocolVersion': 1,
+    'protocolVersion': 2,
     'requestId': ?id,
     'status': status,
     'phase': phase,
@@ -530,11 +665,20 @@ KoiPrintRequest _decodeRequest(
   String id,
   Map<String, dynamic> message,
   void Function(int bytesSent) progress,
+  KoiCompatibilityMode minimum,
 ) {
-  final manifest = KoiTemplateManifest.fromJson(
-    message['manifest'] as Map<String, dynamic>,
-  );
-  if (manifest.bindingErrors.isNotEmpty) {
+  if (message.containsKey('program') && message['manifest'] != null) {
+    throw const FormatException('Mixed native and template job');
+  }
+  final program = message.containsKey('program')
+      ? KoiNativeProgram.fromJson(message['program'])
+      : null;
+  final manifest = program != null
+      ? null
+      : KoiTemplateManifest.fromJson(
+          message['manifest'] as Map<String, dynamic>,
+        );
+  if (manifest != null && manifest.bindingErrors.isNotEmpty) {
     throw FormatException(manifest.bindingErrors.join('\n'));
   }
   final options = message['options'] as Map<String, dynamic>? ?? {};
@@ -545,11 +689,17 @@ KoiPrintRequest _decodeRequest(
   final cutBehavior = options['cutBehavior'] as String?;
   return KoiPrintRequest(
     jobId: id,
-    documents: [manifest.document],
-    data: manifest.mockData,
+    program: program,
+    documents: [if (manifest != null) manifest.document],
+    data: manifest?.mockData ?? const {},
     expectedProfileId: options['expectedProfileId'] as String?,
     onTransferProgress: progress,
     options: KoiPrintOptions(
+      compatibility: message['strict'] == true
+          ? KoiCompatibilityMode.strict
+          : minimum,
+      previewDifferencesConfirmed:
+          options['previewDifferencesConfirmed'] == true,
       copies: options['copies'] as int? ?? 1,
       rasterizeLabelChinese: options['rasterizeLabelChinese'] as bool?,
       executionTimeout: Duration(
@@ -578,6 +728,65 @@ KoiPrintRequest _decodeRequest(
   );
 }
 
+// A completed transfer is not confirmation that paper was produced.
+// For an in-label query the owner index is not a write boundary.
+List<Map<String, dynamic>> _commandProgress(
+  KoiNativeProgram program,
+  List<KoiDeviceReply> replies,
+  String phase,
+  int bytesSent,
+) {
+  final split =
+      program.framing != null && program.framing != KoiSgdFraming.batch;
+  final ends = <int>[];
+  if (split) {
+    var offset = 0;
+    for (final transfer in program.exchanges) {
+      offset += transfer.bytes.length;
+      ends.add(offset);
+    }
+  }
+  final captures = {for (final r in replies) r.step: r};
+  final stop = split && replies.lastOrNull?.rejected == true
+      ? replies.last.step
+      : null;
+  String status(int i, bool expects) {
+    final frame = captures[i];
+    if (frame != null) {
+      return frame.rejected
+          ? 'diagnostic'
+          : frame.diagnostic == null
+          ? 'received'
+          : 'unverified';
+    }
+    if (expects && captures[null]?.batch == true) return 'batch';
+    if ((stop != null && i > stop) || (bytesSent == 0 && phase == 'rejected')) {
+      return 'notSent';
+    }
+    if (phase == 'deviceConfirmed' ||
+        phase == 'transferred' ||
+        (split && bytesSent >= ends[i]) ||
+        (!split && bytesSent >= program.bytes.length)) {
+      return expects ? 'missing' : 'transferred';
+    }
+    if (split && i > 0 && bytesSent < ends[i - 1]) return 'notSent';
+    return 'unknown';
+  }
+
+  return [
+    for (final (i, step) in program.steps.indexed)
+      {
+        'id': step.command.id,
+        'expectsReply': step.request.reply != null,
+        'execution': status(i, step.request.reply != null),
+      },
+  ];
+}
+
+String _contextDigest(Object? generation, List<dynamic> commands) => sha256
+    .convert(utf8.encode(jsonEncode([generation, _canonical(commands)])))
+    .toString();
+
 Object? _canonical(Object? value) => switch (value) {
   Map() => {
     for (final key in (value.keys.cast<String>().toList()..sort()))
@@ -586,3 +795,144 @@ Object? _canonical(Object? value) => switch (value) {
   List() => value.map(_canonical).toList(),
   _ => value,
 };
+
+/// Digest scoped to the receiver and request, independent of JSON key order.
+String koiReplyDigest(String receiver, String job, List<dynamic> frames) =>
+    sha256
+        .convert(utf8.encode(jsonEncode([receiver, job, _canonical(frames)])))
+        .toString();
+
+/// Checks every byte and its attribution before caching or showing a result.
+List<KoiDeviceReply> koiDecodeReplies(Map<String, dynamic> receipt) {
+  try {
+    return _decodeFrames(receipt);
+  } on Object catch (error) {
+    // Normalize invalid JSON casts and enum names only at the wire boundary.
+    if (error is! TypeError && error is! ArgumentError) rethrow;
+    throw const FormatException('无效回包字段');
+  }
+}
+
+List<KoiDeviceReply> _decodeFrames(Map<String, dynamic> receipt) {
+  final frames = receipt['replies'];
+  final commands = (receipt['commands'] as List?) ?? const [];
+  final expected = <int, String>{};
+  final progress = commands.any((c) => c is Map && c.containsKey('execution'));
+  for (final (index, step) in commands.indexed) {
+    if (step is! Map<String, dynamic> ||
+        step['id'] is! String ||
+        step['expectsReply'] is! bool) {
+      throw const FormatException('回包的指令元数据不完整');
+    }
+    if (!progress) continue;
+    final execution = step['execution'];
+    if (const {
+      'diagnostic',
+      'received',
+      'unverified',
+      'batch',
+    }.contains(execution)) {
+      if (step['expectsReply'] != true) {
+        throw const FormatException('向无回包指令分配了数据');
+      }
+      expected[index] = execution as String;
+    } else if (!const {
+          'missing',
+          'transferred',
+          'notSent',
+          'unknown',
+        }.contains(execution) ||
+        (execution == 'missing' && step['expectsReply'] != true) ||
+        (execution == 'transferred' && step['expectsReply'] == true)) {
+      throw const FormatException('回包执行状态不符');
+    }
+  }
+  if (frames == null &&
+      !receipt.containsKey('replyDigest') &&
+      expected.isEmpty) {
+    return const [];
+  }
+  final id = receipt['requestId'] as String;
+  if (frames is! List ||
+      frames.isEmpty ||
+      receipt['replyDigest'] !=
+          koiReplyDigest(receipt['receiverId'] as String, id, frames)) {
+    throw const FormatException('回包归属或摘要不符');
+  }
+  final context = _contextDigest(receipt['generation'], commands);
+  var last = -1;
+  int? session;
+  final decoded = frames
+      .map((item) {
+        final f = item as Map;
+        final bytes = base64Decode(f['bytes'] as String);
+        final step = f['step'] as int?;
+        final batch = f['batch'] as bool;
+        if (((progress || f.containsKey('context')) &&
+                f['context'] != context) ||
+            (f.containsKey('truncated') && f['truncated'] is! bool) ||
+            bytes.length != f['length'] ||
+            sha256.convert(bytes).toString() != f['sha256'] ||
+            (batch
+                ? step != null ||
+                      frames.length != 1 ||
+                      commands
+                              .where(
+                                (c) => c is Map && c['expectsReply'] == true,
+                              )
+                              .length <
+                          2
+                : step == null ||
+                      step < 0 ||
+                      step >= commands.length ||
+                      step <= last ||
+                      (commands[step] as Map)['expectsReply'] != true)) {
+          throw const FormatException('无效的逐指令回包');
+        }
+        if (step != null) last = step;
+        final reply = KoiDeviceReply(
+          bytes,
+          jobId: id,
+          step: step,
+          batch: batch,
+          sessionId: f['session'] as int,
+          strict: f['strict'] as bool,
+          truncated: f['truncated'] == true,
+          integrity: KoiReplyIntegrity.values.byName(f['integrity'] as String),
+        );
+        session ??= reply.sessionId;
+        if (session != reply.sessionId ||
+            (reply.truncated && reply.integrity != KoiReplyIntegrity.invalid)) {
+          throw const FormatException('回包会话或截断标记不符');
+        }
+        if (progress) {
+          if (batch) {
+            if (expected.length !=
+                    commands
+                        .where((c) => (c as Map)['expectsReply'] == true)
+                        .length ||
+                expected.values.any((v) => v != 'batch')) {
+              throw const FormatException('整批回包归属不符');
+            }
+            expected.clear();
+          } else {
+            final state = reply.rejected
+                ? 'diagnostic'
+                : reply.diagnostic == null
+                ? 'received'
+                : 'unverified';
+            if (expected.remove(step) != state) {
+              throw const FormatException('指令回包与执行状态不符');
+            }
+          }
+        }
+        if (reply.rejected != f['rejected'] ||
+            reply.diagnostic != f['diagnostic']) {
+          throw const FormatException('回包校验结果不一致');
+        }
+        return reply;
+      })
+      .toList(growable: false);
+  if (expected.isNotEmpty) throw const FormatException('缺少已记录的回包');
+  return decoded;
+}

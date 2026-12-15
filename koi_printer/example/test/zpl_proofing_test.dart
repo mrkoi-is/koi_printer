@@ -104,7 +104,7 @@ void main() {
     }) async {
       ws.add(
         jsonEncode({
-          'protocolVersion': 1,
+          'protocolVersion': 2,
           'requestId': id,
           'type': 'print',
           'manifest': (template ?? manifest).toJson(),
@@ -192,7 +192,7 @@ void main() {
     final lookupReply = lookup.first.timeout(timeout);
     lookup.add(
       jsonEncode({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'zpl-proof',
         'type': 'status',
         'receiverId': store.receiverId,

@@ -1,0 +1,19 @@
+Confirmed conflicting examples on page 791. SETVAR device.unpause remains unverified.
+SETVAR unknown for 411 release rows x 6 routes, including 1176 name-only matches
+包	套件	测试	命中行	可测行
+koi_printer_command	48	800	11432	11460
+koi_printer_connection	18	202	1784	1862
+koi_printer	37	522	3935	4219
+koi_printer_editor	30	272	3404	3706
+sdk-example	4	32	-	-
+
+Engineering tests 1828 separate tests 262
+Historical universe and device.unpause SETVAR remain unverified.
+Confirmed conflicting examples on page 791. SETVAR device.unpause remains unverified.
+629 104
+hit 152909 350 99.77%
+progress 223257 1081 99.52%
+terminal 227809 874 99.62%
+Detected deleted reply and after expectations. Missing fields remain open.
+{'inputs': 63849, 'encoded': 53083, 'reviewedNone': 36355, 'missingState': 51358, 'rejected': 10766, 'unchanged': 1614, 'none': 10885, 'descriptor': 5818, 'transition': 111, 'context': 25}
+NOT ACCEPTED: editor, expectations, history, preview, receiver, session, setter, storage, syntax

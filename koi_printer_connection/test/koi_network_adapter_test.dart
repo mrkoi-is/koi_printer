@@ -44,12 +44,49 @@ void main() {
       connection.responses.add([bytes.first + 1]);
     };
 
-    expect(await adapter.sendAndReceive([1]), [2]);
-    expect(await adapter.sendAndReceive([3]), [4]);
+    expect((await adapter.sendAndReceive([1])).rawBytes, [2]);
+    expect((await adapter.sendAndReceive([3])).rawBytes, [4]);
     expect(connection.inputListenCount, 1);
     expect(connection.flushCount, 2);
   });
 
+  for (final strict in [false, true]) {
+    for (final length in [3, 5, 2097153]) {
+      test('partial or oversized response $length (strict=$strict)', () async {
+        await adapter.connect(
+          const KoiNetworkConnectionConfig(
+            deviceName: 'TCP',
+            host: 'printer.local',
+          ),
+        );
+        final session = adapter.sessionId;
+        final link = transport.connections.single;
+        link.onWrite = (_) async {
+          link.responses.add(List<int>.filled(length, 0xff));
+        };
+        try {
+          await adapter.sendAndReceive(
+            [0x41, 0x42],
+            framing: KoiReplyFraming.fixedLength(4),
+            strict: strict,
+            timeout: const Duration(milliseconds: 60),
+          );
+          fail('accepted a broken reply');
+        } on KoiConnectionException catch (error) {
+          expect(error.retryable, isFalse);
+          expect(error.mayHavePrinted, isTrue);
+          expect(error.bytesSent, 2);
+          final reply = error.reply!;
+          expect(reply.sessionId, session);
+          expect(reply.strict, strict);
+          expect(reply.data, isNull);
+          expect(reply.rawBytes.length, length > 2097152 ? 2097152 : length);
+          expect(reply.rawBytes.last, 255);
+          expect(reply.truncated, length > 2097152);
+        }
+      });
+    }
+  }
   test('classifies a response timeout', () async {
     await adapter.connect(
       const KoiNetworkConnectionConfig(
@@ -87,10 +124,10 @@ void main() {
     };
     final KoiFramedPrinterAdapter framed = adapter;
     expect(
-      await framed.sendAndReceive(
+      (await framed.sendAndReceive(
         [0x5e, 0x48, 0x56],
         framing: KoiReplyFraming.fixedLength(4),
-      ),
+      )).rawBytes,
       [0, 1, 2, 3],
     );
     expect(connection.writes, [
@@ -136,7 +173,7 @@ void main() {
       };
       final reading = adapter.sendAndReceive(query);
       final verifyReply = expectLater(
-        reading,
+        reading.then((reply) => reply.data),
         completion([...firstBlock, ...lastBlock]),
       );
       await firstWrite.future;
@@ -179,11 +216,19 @@ void main() {
         }),
       );
     };
-    expect(await adapter.sendAndReceive(query, timeout: window), [0x12, 0x16]);
+    expect((await adapter.sendAndReceive(query, timeout: window)).rawBytes, [
+      0x12,
+      0x16,
+    ]);
     connection.onWrite = (_) async => connection.responses.add([0x12, 0x16]);
-    expect(await adapter.sendAndReceive(query, timeout: window), [0x12, 0x16]);
+    expect((await adapter.sendAndReceive(query, timeout: window)).rawBytes, [
+      0x12,
+      0x16,
+    ]);
     connection.onWrite = (_) async => connection.responses.add([0x16]);
-    expect(await adapter.sendAndReceive(query, timeout: window), [0x16]);
+    expect((await adapter.sendAndReceive(query, timeout: window)).rawBytes, [
+      0x16,
+    ]);
     expect(connection.inputListenCount, 1);
   });
 

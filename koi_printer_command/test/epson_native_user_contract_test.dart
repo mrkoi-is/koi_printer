@@ -111,6 +111,37 @@ void main() {
         isNull,
       );
       const setting = KoiEscPosSettingReplyKind.customized;
+      for (final (kind, tag, key, value) in [
+        (setting, 39, '0', '1'),
+        (setting, 39, '1', '000000'),
+        (KoiEscPosSettingReplyKind.serial, 51, '01', '9600'),
+        (KoiEscPosSettingReplyKind.serial, 51, '2', '115200'),
+        (KoiEscPosSettingReplyKind.usb, 82, '2', '0'),
+        (KoiEscPosSettingReplyKind.usb, 82, '32', '01'),
+      ]) {
+        expect(
+          kind.tryDecode([
+            55,
+            tag,
+            ...ascii.encode(key),
+            31,
+            ...ascii.encode(value),
+            0,
+          ]),
+          isNull,
+        );
+      }
+      expect(
+        KoiEscPosSettingReplyKind.serial.tryDecode([
+          55,
+          51,
+          49,
+          31,
+          ...ascii.encode('115200'),
+          0,
+        ]),
+        (item: 1, value: 115200),
+      );
       expect(setting.tryDecode([0x37, 0x27, 0x31, 0x20, 0x31, 0]), isNull);
       expect(setting.tryDecode([0x37, 0x27, 0x31, 0x1f, 0x41, 0]), isNull);
       expect(

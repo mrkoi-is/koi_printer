@@ -13,7 +13,17 @@ typedef _NativeCommandEntry = ({
 });
 
 class NativeCommandDialog extends StatefulWidget {
-  const NativeCommandDialog({super.key, required this.initialProtocol});
+  const NativeCommandDialog({
+    super.key,
+    required this.initialProtocol,
+    this.profile,
+    this.onProof,
+    this.firmware,
+  });
+
+  final void Function(KoiNativeProgram, bool, KoiFirmwareBinding?)? onProof;
+  final KoiPrinterProfile? profile;
+  final KoiFirmwareBinding? firmware;
 
   final KoiCommandProtocol initialProtocol;
 
@@ -26,6 +36,71 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
 
   late KoiCommandProtocol _protocol;
   bool _useSgd = false;
+  bool _strict = false;
+  KoiFirmwareBinding? _manual;
+  KoiFirmwareBinding? get _firmware => widget.firmware ?? _manual;
+
+  Future<void> _bind() async {
+    final profile = widget.profile;
+    if (profile == null || widget.firmware != null) return;
+    var model = _manual?.model ?? '';
+    var device = _manual?.deviceId ?? '';
+    var version = _manual?.version ?? '';
+    final binding = await showDialog<KoiFirmwareBinding>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text('预检目标 · ${profile.name}'),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text('仅用于当前窗口预检，接收端将按实际设备重新核实。'),
+              TextFormField(
+                initialValue: device,
+                decoration: const InputDecoration(labelText: '设备标识'),
+                onChanged: (value) => device = value.trim(),
+              ),
+              TextFormField(
+                initialValue: model,
+                decoration: const InputDecoration(labelText: '制造商机型'),
+                onChanged: (value) => model = value.trim(),
+              ),
+              TextFormField(
+                initialValue: version,
+                decoration: const InputDecoration(labelText: '固件版本'),
+                onChanged: (value) => version = value.trim(),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx),
+            child: const Text('取消'),
+          ),
+          FilledButton(
+            onPressed: () {
+              if (device.isEmpty || model.isEmpty || version.isEmpty) return;
+              Navigator.pop(
+                ctx,
+                KoiFirmwareBinding(
+                  deviceId: device,
+                  model: model,
+                  profileId: profile.id,
+                  version: version,
+                  source: KoiFirmwareSource.manual,
+                  confirmedAt: DateTime.now().toUtc(),
+                ),
+              );
+            },
+            child: const Text('已人工核实'),
+          ),
+        ],
+      ),
+    );
+    if (mounted && binding != null) setState(() => _manual = binding);
+  }
+
   late List<KoiNativeCommand> _available;
   KoiNativeCommand? _selected;
   final _search = TextEditingController();
@@ -354,6 +429,34 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
               .encode(_program.map((entry) => (entry.command, entry.values)))
               .bytes
         : null;
+    final profile = widget.profile;
+    final issues = _program.isEmpty
+        ? const <KoiDiagnostic>[]
+        : profile != null
+        ? _snapshot().checkTarget(profile, firmware: _firmware)
+        : _protocol == KoiCommandProtocol.cpcl && !_useSgd
+        ? _snapshot().sgdConflicts(KoiCompatibilityMode.compatible).toList()
+        : const <KoiDiagnostic>[];
+    final blocked = issues.any((d) => d.isError);
+    final unknown =
+        _program.isNotEmpty &&
+        (profile == null ||
+            _snapshot().ambiguousReplies ||
+            _snapshot()
+                .checkTarget(
+                  profile,
+                  firmware: _firmware,
+                  mode: KoiCompatibilityMode.strict,
+                )
+                .any((d) => d.isError));
+    final trace = _program.isEmpty
+        ? null
+        : KoiPreviewRenderer.nativeTrace(
+            _snapshot(),
+            firmware: profile != null && _firmware?.profileId == profile.id
+                ? _firmware
+                : null,
+          );
     final totalBytes =
         sgdBytes?.length ??
         _program.fold<int>(
@@ -367,6 +470,20 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
       title: Row(
         children: [
           const Expanded(child: Text('原生指令')),
+          if (widget.onProof != null) ...[
+            IconButton(
+              tooltip:
+                  '预检目标 · ${profile?.name ?? "未选择机型"} · ${_firmware?.version ?? "固件待核实"}',
+              onPressed: profile == null || widget.firmware != null
+                  ? null
+                  : _bind,
+              icon: const Icon(Icons.settings),
+            ),
+            TextButton(
+              onPressed: () => setState(() => _strict = !_strict),
+              child: Text(_strict ? '严格模式' : '兼容模式'),
+            ),
+          ],
           IconButton(
             tooltip: '从剪贴板导入序列 JSON',
             onPressed: _pasteSequence,
@@ -563,6 +680,8 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                   if (command != null) setState(() => _select(command));
                 },
               ),
+              if (_useSgd && selected?.id == 'do device.unpause')
+                const Text('恢复打印使用 do device.unpause。不要改成 device.pause。'),
               if (selected?.deviceOperation == true) const Text('设备管理指令'),
               if (selected?.expectsReplyFor(_values) == true)
                 const Text('设备会返回响应'),
@@ -649,11 +768,23 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
                     dense: true,
                     contentPadding: EdgeInsets.zero,
                     title: Text(entry.command.id),
+                    subtitle: trace == null ? null : Text(trace[index]),
                     onTap: () => setState(() => _reuse(entry)),
                     trailing: IconButton(
                       tooltip: '移除此条指令',
                       icon: const Icon(Icons.close),
                       onPressed: () => _removeCommand(index),
+                    ),
+                  ),
+                if (profile != null && !blocked)
+                  const Text('原生序列仅核对已知限制，设备效果仍需确认'),
+                for (final issue in issues.where(
+                  (d) => d.code != 'unverifiedRaw',
+                ))
+                  Text(
+                    '${issue.path} · ${issue.message}',
+                    style: TextStyle(
+                      color: Theme.of(context).colorScheme.error,
                     ),
                   ),
                 SelectableText(
@@ -670,14 +801,41 @@ class _NativeCommandDialogState extends State<NativeCommandDialog> {
         ),
       ),
       actions: [
+        if (widget.onProof != null)
+          TextButton(
+            onPressed: totalBytes == 0 || blocked || (_strict && unknown)
+                ? null
+                : () => widget.onProof!(_snapshot(), _strict, _firmware),
+            child: const Text('原生打样'),
+          ),
         TextButton(
           onPressed: Navigator.of(context).pop,
           child: const Text('关闭'),
         ),
         FilledButton(
-          onPressed: totalBytes == 0
+          onPressed: totalBytes == 0 || blocked
               ? null
               : () async {
+                  if (_strict && unknown) {
+                    final approved = await showDialog<bool>(
+                      context: context,
+                      builder: (ctx) => AlertDialog(
+                        title: const Text('支持情况未核实'),
+                        content: const Text('本次仅导出原始字节，严格模式仍禁止发送。'),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(ctx, false),
+                            child: const Text('取消'),
+                          ),
+                          FilledButton(
+                            onPressed: () => Navigator.pop(ctx, true),
+                            child: const Text('确认导出'),
+                          ),
+                        ],
+                      ),
+                    );
+                    if (approved != true || !context.mounted) return;
+                  }
                   final wire = sgdBytes == null
                       ? _program.map((entry) => _hex(entry.bytes)).join('\n')
                       : _hex(sgdBytes);

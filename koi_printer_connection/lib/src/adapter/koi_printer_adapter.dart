@@ -1,3 +1,4 @@
+import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_config.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_exception.dart';
 import 'package:koi_printer_connection/src/model/koi_connection_policy.dart';
@@ -81,8 +82,9 @@ abstract interface class KoiPrinterAdapter {
   /// 返回原始响应字节；超时或不支持时抛出 [KoiConnectionException]。
   ///
   /// 内置适配器按 ESC/POS 握手要求确认每个响应块，返回包含块边界的原始字节。
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
   });
 
@@ -103,8 +105,9 @@ abstract interface class KoiFramedPrinterAdapter implements KoiPrinterAdapter {
   /// A framing rule assembles the response within one serialized operation.
   /// This always preserves the required ESC/POS block acknowledgements.
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
     KoiReplyFraming? framing,
   });

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_hardware_status.dart';
 import 'package:koi_printer/src/service/koi_print_job_queue.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
@@ -104,6 +105,7 @@ class KoiPrinterService {
     _pendingConnections++;
     try {
       await _adapter.connect(target);
+      _queue.bindFirmware(null);
       _matchedProfile = resolved;
     } on Object {
       // A rejected configuration can leave the previous session usable.
@@ -150,6 +152,16 @@ class KoiPrinterService {
     ),
   );
 
+  /// Bind evidence for this printer. Clear with null.
+  void bindFirmware(KoiFirmwareBinding? binding) {
+    if (binding != null &&
+        (_pendingConnections != 0 ||
+            binding.profileId != _matchedProfile?.id)) {
+      throw StateError('Firmware does not match the active profile');
+    }
+    _queue.bindFirmware(binding);
+  }
+
   /// Unified, preflighted job entry point.
   Future<KoiPrintResult> submit(KoiPrintRequest request) {
     if (_pendingConnections != 0) {
@@ -164,6 +176,7 @@ class KoiPrinterService {
     return _queue.submit(
       KoiPrintRequest(
         jobId: request.jobId,
+        program: request.program,
         documents: request.documents,
         data: request.data,
         onTransferProgress: request.onTransferProgress,

@@ -21,6 +21,7 @@ final class KoiReplyFraming {
     required this.maxBytes,
     required this.inspect,
     this.waitForDeadline = false,
+    this.verifiesIntegrity = true,
     bool? supportsSingleRead,
   }) : supportsSingleRead = supportsSingleRead ?? !waitForDeadline {
     if (maxBytes < 1) {
@@ -45,11 +46,15 @@ final class KoiReplyFraming {
   factory KoiReplyFraming.responseWindow({required int maxBytes}) =>
       KoiReplyFraming(
         maxBytes: maxBytes,
+        verifiesIntegrity: false,
         waitForDeadline: true,
         inspect: (reply) => reply.isEmpty
             ? KoiReplyProgress.incomplete
             : KoiReplyProgress.complete,
       );
+
+  /// False for a time window or ambiguous binary terminator.
+  final bool verifiesIntegrity;
 
   /// Maximum bytes accepted for one response.
   final int maxBytes;

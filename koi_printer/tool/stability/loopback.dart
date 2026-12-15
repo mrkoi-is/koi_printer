@@ -7,7 +7,7 @@ _Json _message(
   int copies = 1,
 }) => {
   'type': query ? 'status' : 'print',
-  'protocolVersion': 1,
+  'protocolVersion': 2,
   'requestId': id,
   'receiverId': ?receiver,
   if (!query) ...{
@@ -38,7 +38,7 @@ class _Client {
     while (await messages.moveNext().timeout(_limit)) {
       final reply = jsonDecode(messages.current as String) as _Json;
       _check(
-        reply['requestId'] == id && reply['protocolVersion'] == 1,
+        reply['requestId'] == id && reply['protocolVersion'] == 2,
         'Unexpected reply for $id: $reply',
       );
       if (first || reply['status'] != 'accepted') return reply;

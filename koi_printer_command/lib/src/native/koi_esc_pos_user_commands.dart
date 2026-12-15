@@ -513,7 +513,18 @@ enum KoiEscPosSettingReplyKind {
     final value = int.parse(
       String.fromCharCodes(bytes, separator + 1, bytes.length - 1),
     );
-    return item <= _maxItem && value <= _maxValue
+    // GS ( E functions 6, 12 and 16 have different decimal field
+    // widths. Numeric bounds alone would accept an overlong padded value.
+    final width = bytes.length - separator - 2;
+    final valid = switch (this) {
+      customized => item != 0 && width <= 5,
+      // Function 12 describes up to five digits but also references
+      // function 11, which explicitly allows the six-digit rate 115200.
+      serial =>
+        separator == 3 && (width <= 5 || (item == 1 && value == 115200)),
+      usb => separator <= 4 && (item == 1 || item == 32) && width == 1,
+    };
+    return valid && item <= _maxItem && value <= _maxValue
         ? (item: item, value: value)
         : null;
   }

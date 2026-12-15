@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:koi_printer/koi_printer.dart';
 
 Map<String, dynamic> _request(String id) => {
-  'protocolVersion': 1,
+  'protocolVersion': 2,
   'requestId': id,
   'type': 'print',
   'manifest': const KoiTemplateManifest(

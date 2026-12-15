@@ -16,6 +16,9 @@ import 'package:koi_printer_connection/koi_printer_connection.dart'
         KoiNetworkAdapter,
         KoiPrinterAdapter;
 
+export 'package:koi_printer_command/koi_printer_command.dart'
+    show KoiDeviceReply, KoiReplyIntegrity;
+
 // 适配器
 export 'src/adapter/koi_ble_adapter.dart';
 export 'src/adapter/koi_classic_bt_adapter.dart';

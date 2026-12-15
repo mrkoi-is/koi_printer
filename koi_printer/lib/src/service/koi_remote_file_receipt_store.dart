@@ -9,7 +9,8 @@ import 'package:sqlite3/sqlite3.dart';
 
 /// Durable native receipts. Each open store owns one SQLite connection.
 /// Close it after the receiver has stopped and drained its outstanding work.
-class KoiRemoteFileReceiptStore implements KoiRemoteReceiptStore {
+class KoiRemoteFileReceiptStore
+    implements KoiRemoteReceiptStore, KoiReceiptMaintenance {
   KoiRemoteFileReceiptStore._();
 
   /// Opens a receipt database, creating a new identity only for a fresh file.
@@ -88,6 +89,15 @@ class KoiRemoteFileReceiptStore implements KoiRemoteReceiptStore {
     return null;
   });
 
+  @override
+  Future<void> replaceReceipt(
+    KoiRemoteReceipt before,
+    KoiRemoteReceipt after,
+  ) => _run<Null>((db) {
+    db.replaceReceipt(before, after);
+    return null;
+  });
+
   /// Drains earlier calls, closes the handle and releases the worker.
   Future<void> close() {
     if (!_closing && !_stopped.isCompleted) {
@@ -151,8 +161,24 @@ class _Journal {
         ..execute('PRAGMA synchronous = FULL');
       return _write(db, () {
         final version = db.select('PRAGMA user_version').single.values.first;
-        if (version == 0 &&
-            db.select('SELECT 1 FROM sqlite_master LIMIT 1').isEmpty) {
+        final legacy =
+            version == 1 &&
+            db
+                    .select('PRAGMA table_info(receipts)')
+                    .map((r) => r['name'])
+                    .join(',') ==
+                'id,fingerprint,reserved,expires,pending,response' &&
+            db.select('PRAGMA table_info(receiver)').singleOrNull?['name'] ==
+                'id';
+        if (legacy) {
+          // v1 records are isolated. Never resume a prior print on upgrade.
+          db
+            ..execute('ALTER TABLE receipts RENAME TO legacy_receipts')
+            ..execute('ALTER TABLE receiver RENAME TO legacy_receiver');
+        }
+        if (legacy ||
+            version == 0 &&
+                db.select('SELECT 1 FROM sqlite_master LIMIT 1').isEmpty) {
           db
             ..execute('CREATE TABLE receiver (id TEXT PRIMARY KEY NOT NULL)')
             ..execute('INSERT INTO receiver VALUES (?)', [
@@ -164,13 +190,19 @@ class _Journal {
                 fingerprint TEXT NOT NULL,
                 reserved INTEGER NOT NULL,
                 expires INTEGER NOT NULL,
-                pending INTEGER NOT NULL CHECK (pending IN (0, 1)),
+                pending INTEGER NOT NULL CHECK (pending IN (0, 1, 2)),
                 response TEXT NOT NULL
               )
             ''')
-            ..execute('CREATE INDEX retention ON receipts (pending, expires)')
-            ..execute('PRAGMA user_version = 1');
-        } else if (version != 1) {
+            ..execute(
+              'CREATE INDEX retention_v2 ON receipts (pending, expires)',
+            )
+            ..execute(
+              'CREATE TABLE reply_space (id TEXT PRIMARY KEY, '
+              'capacity BLOB NOT NULL)',
+            )
+            ..execute('PRAGMA user_version = 2');
+        } else if (version != 2) {
           throw const FormatException('Unsupported receipt database');
         }
         final identity =
@@ -211,12 +243,12 @@ class _Journal {
 
   KoiRemoteReceipt? find(String id, DateTime now) {
     final rows = db.select(
-      'SELECT * FROM receipts WHERE id = ? AND (pending = 1 OR expires > ?)',
+      'SELECT * FROM receipts WHERE id = ? AND (pending <> 0 OR expires > ?)',
       [id, now.microsecondsSinceEpoch],
     );
     if (rows.isEmpty) return null;
     final row = rows.single;
-    return KoiRemoteReceipt(
+    final saved = KoiRemoteReceipt(
       requestId: id,
       fingerprint: row['fingerprint'] as String,
       reservedAt: DateTime.fromMicrosecondsSinceEpoch(
@@ -229,6 +261,39 @@ class _Journal {
       ),
       response: jsonDecode(row['response'] as String) as Map<String, dynamic>,
     );
+    final compact = saved.compact(now);
+    if (!identical(saved, compact)) replaceReceipt(saved, compact);
+    return compact;
+  }
+
+  void replaceReceipt(KoiRemoteReceipt before, KoiRemoteReceipt after) {
+    // reserve() can also compact a reviewed record inside its transaction.
+    if (db.autocommit) {
+      _write(db, () => _replace(before, after));
+    } else {
+      _replace(before, after);
+    }
+  }
+
+  void _replace(KoiRemoteReceipt before, KoiRemoteReceipt after) {
+    if (!before.isSameReservation(after)) throw StateError('Stale receipt');
+    db.execute(
+      'UPDATE receipts SET expires=?, pending=?, response=? '
+      'WHERE id=? AND fingerprint=? AND reserved=? AND response=?',
+      [
+        after.expiresAt.microsecondsSinceEpoch,
+        if (after.needsReview) 2 else 0,
+        jsonEncode(after.response),
+        before.requestId,
+        before.fingerprint,
+        before.reservedAt.microsecondsSinceEpoch,
+        jsonEncode(before.response),
+      ],
+    );
+    if (db.updatedRows != 1) throw StateError('Stale receipt');
+    if (before.isUnresolved) {
+      db.execute('DELETE FROM reply_space WHERE id=?', [before.requestId]);
+    }
   }
 
   ({KoiRemoteReceipt receipt, bool created}) reserve(
@@ -237,9 +302,17 @@ class _Journal {
     final now = candidate.reservedAt.microsecondsSinceEpoch;
     final existing = find(candidate.requestId, candidate.reservedAt);
     if (existing != null) return (receipt: existing, created: false);
-    db.execute('DELETE FROM receipts WHERE pending = 0 AND expires <= ?', [
-      now,
-    ]);
+    db
+      ..execute(
+        'UPDATE receipts SET response=json_remove(response, '
+        r"'$.replies','$.commands','$.replyDigest','$.synced') "
+        'WHERE pending=2 AND expires<=? '
+        r"AND json_type(response,'$.replies') IS NOT NULL",
+        [now],
+      )
+      ..execute('DELETE FROM receipts WHERE pending = 0 AND expires <= ?', [
+        now,
+      ]);
     final recent =
         db.select(
               'SELECT count(*) AS n FROM receipts '
@@ -264,12 +337,29 @@ class _Journal {
         jsonEncode(candidate.response),
       ],
     );
+    if (candidate.capacityBytes > 0) {
+      db.execute('INSERT INTO reply_space VALUES (?, zeroblob(?))', [
+        candidate.requestId,
+        candidate.capacityBytes,
+      ]);
+    }
     return (receipt: candidate, created: true);
   });
 
   // The generation check and the write are one atomic statement. A delayed
   // progress callback must never resurrect a terminal or recycled request.
   void save(KoiRemoteReceipt receipt) {
+    if (!receipt.isUnresolved && receipt.response.containsKey('generation')) {
+      _write(db, () {
+        db.execute('DELETE FROM reply_space WHERE id=?', [receipt.requestId]);
+        _save(receipt);
+      });
+    } else {
+      _save(receipt);
+    }
+  }
+
+  void _save(KoiRemoteReceipt receipt) {
     db.execute(
       '''
       UPDATE receipts SET expires = ?, pending = ?, response = ?
@@ -277,7 +367,7 @@ class _Journal {
     ''',
       [
         receipt.expiresAt.microsecondsSinceEpoch,
-        if (receipt.isUnresolved) 1 else 0,
+        if (receipt.isUnresolved) 1 else if (receipt.needsReview) 2 else 0,
         jsonEncode(receipt.response),
         receipt.requestId,
         receipt.fingerprint,

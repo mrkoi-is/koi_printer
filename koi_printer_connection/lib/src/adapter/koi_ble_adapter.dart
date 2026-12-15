@@ -333,9 +333,40 @@ class KoiBleAdapter
       characteristic.properties.contains(CharacteristicProperty.read);
 
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
+    KoiReplyFraming? framing,
+  }) async {
+    final session = sessionId;
+    final snapshot = List<int>.of(bytes);
+    final capture = KoiExchangeCapture(session, strict);
+    late List<int> raw;
+    try {
+      raw = await _exchange(
+        snapshot,
+        capture,
+        timeout: timeout,
+        framing: framing,
+      );
+    } on Object catch (error, stack) {
+      throw capture.failure(error, stack);
+    }
+    return koiClassifyReply(
+      snapshot,
+      raw,
+      framing: framing,
+      strict: strict,
+      session: session,
+      currentSession: sessionId,
+    );
+  }
+
+  Future<List<int>> _exchange(
+    List<int> bytes,
+    KoiExchangeCapture capture, {
+    required Duration timeout,
     KoiReplyFraming? framing,
   }) async {
     _ensureReady('sendAndReceive');
@@ -351,7 +382,8 @@ class KoiBleAdapter
       if (router != null && _hasNotifications) {
         return await router.request(
           bytes,
-          writer,
+          (data) => capture.write(data, writer),
+          capture: capture,
           timeout: timeout,
           framing: framing,
         );
@@ -378,7 +410,7 @@ class KoiBleAdapter
       }
       final serviceUuid = _serviceUuid!;
       return await _router!.execute(() async {
-        await writer(snapshot);
+        await capture.write(snapshot, writer);
         final reply =
             (await _transport
                     .read(
@@ -388,6 +420,7 @@ class KoiBleAdapter
                     )
                     .timeout(timeout))
                 .toList();
+        capture.add(reply);
         if (frameRule != null &&
             (reply.length > frameRule.maxBytes ||
                 frameRule.inspect(List.unmodifiable(reply)) !=
@@ -413,7 +446,7 @@ class KoiBleAdapter
       final response = await sendAndReceive(
         KoiEscPosStatusQuery.queryOfflineCause().toList(),
       );
-      final result = koiEscPosOfflineCauseState(response);
+      final result = koiEscPosOfflineCauseState(response.data ?? const []);
       _hardwareController.add(result);
       return result;
     } on Object catch (error) {

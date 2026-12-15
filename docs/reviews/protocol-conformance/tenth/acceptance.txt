@@ -1,0 +1,31 @@
+Rejected 9 mutations. Scoring sentinel passed.
+Rejected 6 corrupted evidence sets
+Confirmed conflicting examples on page 791. SETVAR device.unpause remains unverified.
+SETVAR unknown for 411 release rows x 6 routes, including 1176 name-only matches
+包	套件	测试	命中行	可测行
+koi_printer_command	48	800	11437	11468
+koi_printer_connection	18	208	1826	1898
+koi_printer	37	523	4037	4391
+koi_printer_editor	30	272	3421	3746
+sdk-example	4	32	-	-
+
+Engineering tests 1835 separate tests 262
+Historical universe and device.unpause SETVAR remain unverified.
+Confirmed conflicting examples on page 791. SETVAR device.unpause remains unverified.
+629 104
+hit 152909 364 99.76%
+progress 223257 1361 99.39%
+terminal 227809 1403 99.38%
+Detected deleted reply and after expectations. Missing fields remain open.
+{'inputs': 63849, 'encoded': 53083, 'reviewedNone': 36355, 'missingState': 51358, 'rejected': 10766, 'unchanged': 1614, 'none': 10885, 'descriptor': 5818, 'transition': 111, 'context': 25}
+NOT ACCEPTED: editor, expectations, history, preview, receiver, session, setter, storage, syntax
+targets 80 {'exact': 21, 'option': 2, 'unmatched': 20, 'family?': 2, 'related': 33, 'conflict': 1, 'alias?': 1}
+overlap 9 related SKUs 77
+disputes 330 {'1': 276, '0': 54}
+Additional tests 36
+New syntax IDs 8742 remaining without explicit syntax expectations 42616
+NOT ACCEPTED: editor, expectations, history, preview, receiver, session, setter, storage, syntax
+Observations {('encode', 'open'): 13125, ('reject', 'n/a'): 15293, ('encode', 'explicit'): 1725, ('encode', 'field'): 7897, ('encode', 'ninth'): 8742, ('encode', 'pause'): 24, ('encode', 'query'): 5190, ('encode', 'n/a'): 16386}
+group	total	pass	fail	open	unknown	percent
+total	86745	53063	0	30669	3013	61.17
+NOT ACCEPTED: 未关闭的适用性、历史资料和分支验证缺口

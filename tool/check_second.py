@@ -216,10 +216,34 @@ def record_results(protocol, out, cases, actual, programs):
     return result
 
 
+def historical_queries(protocol):
+    """Independent V68.18.7Z supplement. Preserve the frozen second-round inputs."""
+    if not protocol.endswith(".sgd"):
+        return []
+    cases = []
+    for mode, wire in [
+        ("crLf", '! U1 getvar "wlan.region_code"\r\n'),
+        ("space", '! U1 getvar "wlan.region_code" '),
+        ("batch", '! U getvar "wlan.region_code" END \r\n'),
+    ]:
+        for args in [[], ["extra"]]:
+            entry = protocol.split(".")[0]
+            command = "getvar wlan.region_code"
+            stimulus = dict(protocol=entry, command=command, args=args, sgd=mode)
+            identifier = f"{entry}/sgd/{command}/" + core.manuals.digest(stimulus)[:20]
+            expected = {"error": "argument"} if args else {
+                "bytes": list(wire.encode("ascii")),
+                "reply": "sgd/wlan.region_code",
+            }
+            cases.append(dict(stimulus, id=identifier, source="P1105470-20EN p.113",
+                              rule="V68.18.7Z region vs country", expected=expected))
+    return cases
+
+
 def evaluate(protocol, out):
     out.mkdir(parents=True, exist_ok=True)
     (out / "passed.json").unlink(missing_ok=True)
-    cases = generate(protocol)
+    cases = generate(protocol) + historical_queries(protocol)
     return cases, record_results(protocol, out, cases, *observe(cases))
 
 
@@ -259,6 +283,7 @@ def suite(catalog_file, out, *, editor=False):
         cases = generate(key, extended=True)
         if signature(cases) != lock[key]:
             raise ValueError("Review changed inputs or expectations for " + key)
+        cases.extend(historical_queries(key))
         forms = index(key, cases, catalog[key])
         for name, samples in forms.items():
             if any(r["args"] and "bytes" in r["expected"] for r in samples) and not any(

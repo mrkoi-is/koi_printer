@@ -148,8 +148,10 @@ img.Image koiNormalizeImage(
   final h = source.height;
   final gray = List<double>.generate(w * h, (i) {
     final p = source.getPixel(i % w, i ~/ w);
-    return (p.r * .299 + p.g * .587 + p.b * .114) * p.a / 255 +
-        255 * (1 - p.a / 255);
+    // Keep the numerator integral until the last division. With separate
+    // floating weights even opaque (1,1,1) can fall below threshold 1.
+    final luminance = p.r * 299 + p.g * 587 + p.b * 114;
+    return (luminance * p.a + 255000 * (255 - p.a)) / 255000;
   });
   final output = img.Image(width: w, height: h);
   for (var y = 0; y < h; y++) {
@@ -449,8 +451,10 @@ KoiRenderResult koiCompile(
       if (protocol == KoiCommandProtocol.tspl && e.narrow > 0 && e.wide > 0) {
         final flavor = koiTsplLabelBarcodeType(type);
         final wide = koiTsplLabelBarcodeWide(flavor, e.narrow, e.wide);
-        if (e.narrow > 65535 ||
-            wide > 65535 ||
+        final limit = koiTsplNarrowLimit(flavor) ?? 65535;
+        if (e.narrow > limit) {
+          fail('invalidBarcode', '$flavor 的窄条宽度不得超过 $limit 点', path, 'narrow');
+        } else if (wide > 65535 ||
             !koiTsplBarWidthValid(flavor, e.narrow, wide)) {
           fail(
             'invalidBarcode',
@@ -1068,7 +1072,7 @@ KoiRenderResult koiCompile(
             width - leftMargin,
             requestedDots: e.width,
           );
-          if (escPosCapabilities.imageModes?.contains(e.renderMode) == false) {
+          if (!escPosCapabilities.supportsImageMode(e.renderMode)) {
             fail(
               'unsupported',
               'Image mode is unsupported by this printer',

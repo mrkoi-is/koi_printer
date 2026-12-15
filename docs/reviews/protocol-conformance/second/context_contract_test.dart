@@ -50,7 +50,7 @@ void main() {
               if (++count == 1 && more) link.responses.add(last);
             }
           };
-          expect(await adapter.sendAndReceive(request), [
+          expect((await adapter.sendAndReceive(request)).rawBytes, [
             ...first,
             if (more) ...last,
           ]);
@@ -68,10 +68,10 @@ void main() {
             ..add([75, 13, 10]);
         };
         expect(
-          await adapter.sendAndReceive(
+          (await adapter.sendAndReceive(
             wire,
             framing: KoiReplyFraming.fixedLength(4),
-          ),
+          )).rawBytes,
           [79, 75, 13, 10],
         );
         expect(link.writes, [wire, wire]);

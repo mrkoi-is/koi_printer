@@ -58,6 +58,7 @@ class _RightInspectorState extends State<RightInspector> {
       r.register<KoiLabelReverseElement>(LabelReverseElementInspector());
       r.register<KoiLabelPrintElement>(LabelPrintElementInspector());
       r.register<KoiRawCommandElement>(RawCommandElementInspector());
+      r.register<KoiRawBytesElement>(RawBytesElementInspector());
       r.register<KoiLabelImageElement>(LabelImageElementInspector());
       r.register<KoiLabelForEachElement>(LabelForEachElementInspector());
       r.register<KoiLabelBlockTextElement>(LabelBlockTextElementInspector());

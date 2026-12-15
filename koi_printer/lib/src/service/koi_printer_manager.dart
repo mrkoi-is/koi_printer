@@ -5,6 +5,7 @@ import 'package:koi_printer/src/config/koi_print_config.dart';
 import 'package:koi_printer/src/config/koi_user_preferences.dart';
 import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_hardware_status.dart';
 import 'package:koi_printer/src/service/koi_print_job_queue.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
@@ -407,10 +408,23 @@ class KoiPrinterManager extends ChangeNotifier {
     return _enqueue([document], config, ticket: false, data: templateData);
   }
 
+  /// Attaches firmware evidence only to the selected, stable binding.
+  void bindFirmware(KoiFirmwareBinding? value, {required bool ticket}) {
+    _ensureActive();
+    if (value != null &&
+        (_bindingFor(ticket).transition != null ||
+            value.profileId != _profileFor(ticket)?.id)) {
+      throw StateError('Firmware does not match the active profile');
+    }
+    _queueFor(ticket).bindFirmware(value);
+  }
+
   /// Validates and snapshots the request before scheduling transmission.
   Future<KoiPrintResult> submit(KoiPrintRequest request) {
     _ensureActive();
-    final ticket = request.documents.firstOrNull is KoiTicketDocument;
+    final ticket = request.program == null
+        ? request.documents.firstOrNull is KoiTicketDocument
+        : request.program!.protocol == KoiCommandProtocol.escPos;
     if (_bindingFor(ticket).transition != null) {
       return Future.value(_bindingInProgress(request.jobId));
     }

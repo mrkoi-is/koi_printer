@@ -647,7 +647,16 @@ void main() {
 
     state.setTargetProtocol(KoiCommandProtocol.tspl);
     await tester.pumpAndSettle();
+    expect(find.text('UPCE 窄条宽度范围为 1–8 点'), findsOneWidget);
     await select<String>('定位条码格式', 'Code 39');
+    expect(find.text('39 窄条宽度范围为 1–10 点'), findsOneWidget);
+    final narrow = find.widgetWithText(TextField, '窄条宽度（点）');
+    await tester.ensureVisible(narrow);
+    await tester.enterText(narrow, '11');
+    await tester.pump();
+    final invalid = const KoiTsplRenderer().render(state.document);
+    expect(invalid.isValid, isFalse);
+    expect(invalid.diagnostics.any((d) => d.property == 'narrow'), isTrue);
     await select<int>('定位条码旋转角度', '90°');
     for (final (label, value) in [
       ('窄条宽度（点）', '3'),

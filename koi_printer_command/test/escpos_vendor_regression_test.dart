@@ -10,6 +10,105 @@ const _renderer = KoiEscPosRenderer();
 const _qrPrefix = [0x1d, 0x28, 0x6b, 3, 0, 0x31];
 
 void main() {
+  test('equal gray and alpha-composited luminance stay white at threshold', () {
+    final ramp = img.Image(width: 256, height: 2, numChannels: 4);
+    for (var i = 0; i < 256; i++) {
+      ramp
+        ..setPixelRgba(i, 0, i, i, i, 255)
+        ..setPixelRgba(i, 1, 0, 0, 0, 255 - i);
+    }
+    final png = img.encodePng(ramp);
+    for (var t = 0; t <= 255; t++) {
+      final normalized = koiNormalizeImage(png, threshold: t);
+      for (final pixel in normalized) {
+        if (pixel.r != (pixel.x < t ? 0 : 255)) {
+          fail('threshold $t, pixel ${pixel.x},${pixel.y}');
+        }
+      }
+    }
+  });
+
+  test('Epson 10.13 raster ceilings split exact rows with no lost pixels', () {
+    for (final (model, limit) in [
+      (KoiEpsonApg1013.j2000, 4607),
+      (KoiEpsonApg1013.j2100, 4607),
+      (KoiEpsonApg1013.t90, 4095),
+      (KoiEpsonApg1013.l90, 4095),
+      (KoiEpsonApg1013.t88IV, 2303),
+      (KoiEpsonApg1013.t20, 2303),
+      (KoiEpsonApg1013.t88V, 2303),
+      (KoiEpsonApg1013.t70, 2303),
+    ]) {
+      final image = img.Image(width: 8, height: limit + 1);
+      img.fill(image, color: img.ColorRgb8(255, 255, 255));
+      image
+        ..setPixelRgb(0, limit - 1, 0, 0, 0)
+        ..setPixelRgb(7, limit, 0, 0, 0);
+      final result =
+          KoiEscPosRenderer(capabilities: KoiEscPosCapabilities(apg1013: model))
+              .render(
+                KoiTicketDocument(
+                  elements: [
+                    KoiTicketImageElement(imageBytes: img.encodePng(image)),
+                  ],
+                ),
+              );
+      final bytes = result.chunks.single;
+      final first = _indexOf(bytes, [
+        29,
+        118,
+        48,
+        0,
+        1,
+        0,
+        limit % 256,
+        limit ~/ 256,
+      ]);
+      expect(first, greaterThan(0));
+      expect(bytes.skip(first + 8).take(limit - 1), everyElement(0));
+      expect(bytes.skip(first + 8 + limit - 1).take(10), [
+        128,
+        29,
+        118,
+        48,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+      ]);
+    }
+  });
+  test('APG exclusions also apply to QR image fallback', () {
+    for (final model in [
+      KoiEpsonApg1013.p60,
+      KoiEpsonApg1013.u220,
+      KoiEpsonApg1013.u230,
+    ]) {
+      final caps = KoiEscPosCapabilities(apg1013: model);
+      expect(caps.qrImageMode, isNull);
+      final result = KoiEscPosRenderer(capabilities: caps).render(
+        const KoiTicketDocument(
+          elements: [
+            KoiQrCodeElement(data: 'A', strategy: KoiQrRenderStrategy.img),
+          ],
+        ),
+      );
+      expect(result.chunks, isEmpty);
+      expect(result.diagnostics.first.code, 'unsupported');
+      expect(
+        KoiEscPosCapabilities(
+          apg1013: model,
+          imageModes: const {
+            KoiImageRenderMode.raster,
+            KoiImageRenderMode.graphics,
+          },
+        ).qrImageMode,
+        KoiImageRenderMode.graphics,
+      );
+    }
+  });
   test('FS q checks every image width, even with complete pixel data', () {
     final forms = KoiNativeCommandCatalog.forProtocol(
       KoiCommandProtocol.escPos,

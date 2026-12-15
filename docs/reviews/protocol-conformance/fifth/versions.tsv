@@ -1,0 +1,81 @@
+命令	参数	固件	结论	手册页
+AUTODETECT	[]	V6.85 EZ	unsupportedFirmware	8
+AUTODETECT	[]	V6.86 EZ	ok	8
+AUTODETECT	[]	unknown	unknownFirmware	8
+AUTODETECT <size>	["416","16"]	V6.85 EZ	unsupportedFirmware	8
+AUTODETECT <size>	["416","16"]	V6.86 EZ	ok	8
+AUTODETECT <size>	["416","16"]	unknown	unknownFirmware	8
+BOX RADIUS	["0","0","40","40","1","0"]	V5.27 EZ	unsupportedFirmware	70
+BOX RADIUS	["0","0","40","40","1","0"]	V5.28 EZ	ok	70
+BOX RADIUS	["0","0","40","40","1","0"]	unknown	unknownFirmware	70
+DELAY	["1200"]	V6.33 EZ	unsupportedFirmware	41
+DELAY	["1200"]	V6.34 EZ	ok	41
+DELAY	["1200"]	unknown	unknownFirmware	41
+LIMITFEED	["mm","72"]	V6.33 EZ	unsupportedFirmware	35
+LIMITFEED	["mm","72"]	V6.34 EZ	ok	35
+LIMITFEED	["mm","72"]	unknown	unknownFirmware	35
+LIMITFEED <paper>	["inch","3","2.5","0.125"]	V6.98.6 EZ	unsupportedFirmware	35
+LIMITFEED <paper>	["inch","3","2.5","0.125"]	V6.98.7 EZ	ok	35
+LIMITFEED <paper>	["inch","3","2.5","0.125"]	unknown	unknownFirmware	35
+ELLIPSE	["10","120","100","400","5"]	V6.90 EZ	unsupportedFirmware	73
+ELLIPSE	["10","120","100","400","5"]	V6.91 EZ	ok	73
+ELLIPSE	["10","120","100","400","5"]	unknown	unknownFirmware	73
+EOJ	[]	V6.38 EZ	unsupportedFirmware	39
+EOJ	[]	V6.39 EZ	ok	39
+EOJ	[]	unknown	unknownFirmware	39
+TLC39	["9","18","0","40","2","4","2","4","012345","AB123"]	V6.88 EZ	unsupportedFirmware	65
+TLC39	["9","18","0","40","2","4","2","4","012345","AB123"]	V6.89 EZ	ok	65
+TLC39	["9","18","0","40","2","4","2","4","012345","AB123"]	unknown	unknownFirmware	65
+MPDF417	["9","18","0","2","8","3","AB"]	V6.60 EZ	unsupportedFirmware	90
+MPDF417	["9","18","0","2","8","3","AB"]	V6.61 EZ	ok	90
+MPDF417	["9","18","0","2","8","3","AB"]	unknown	unknownFirmware	90
+BARCODE TELEPEN	["400","160","60","2","270","2","6","3","aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9"]	V6.88 EZ	unsupportedFirmware	55
+BARCODE TELEPEN	["400","160","60","2","270","2","6","3","aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9"]	V6.89 EZ	ok	55
+BARCODE TELEPEN	["400","160","60","2","270","2","6","3","aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9aZ9"]	unknown	unknownFirmware	55
+BARCODE TELEPENN	["400","160","60","2","0","2","6","2","012345678901234567890123456789012345678901234567890123456789"]	V6.88 EZ	unsupportedFirmware	55
+BARCODE TELEPENN	["400","160","60","2","0","2","6","2","012345678901234567890123456789012345678901234567890123456789"]	V6.89 EZ	ok	55
+BARCODE TELEPENN	["400","160","60","2","0","2","6","2","012345678901234567890123456789012345678901234567890123456789"]	unknown	unknownFirmware	55
+BARCODE PLANET	["400","160","60","3","0","2","2","3","1234567890123"]	V6.88 EZ	unsupportedFirmware	55
+BARCODE PLANET	["400","160","60","3","0","2","2","3","1234567890123"]	V6.89 EZ	ok	55
+BARCODE PLANET	["400","160","60","3","0","2","2","3","1234567890123"]	unknown	unknownFirmware	55
+BARCODE CODE49	["400","160","60","2","0","2","2","0","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]	V6.88 EZ	unsupportedFirmware	55
+BARCODE CODE49	["400","160","60","2","0","2","2","0","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]	V6.89 EZ	ok	55
+BARCODE CODE49	["400","160","60","2","0","2","2","0","KKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKKK"]	unknown	unknownFirmware	55
+BARCODE DPI	["400","160","60","3","90","2","6","0","01020304050"]	V6.90 EZ	unsupportedFirmware	55
+BARCODE DPI	["400","160","60","3","90","2","6","0","01020304050"]	V6.91 EZ	ok	55
+BARCODE DPI	["400","160","60","3","90","2","6","0","01020304050"]	unknown	unknownFirmware	55
+BARCODE DPL	["400","160","60","0","90","2","6","","0102030405060"]	V6.90 EZ	unsupportedFirmware	55
+BARCODE DPL	["400","160","60","0","90","2","6","","0102030405060"]	V6.91 EZ	ok	55
+BARCODE DPL	["400","160","60","0","90","2","6","","0102030405060"]	unknown	unknownFirmware	55
+BARCODE LOGMARS	["400","160","60","3","180","2","4","1","A B-7"]	V6.87 EZ	unsupportedFirmware	55
+BARCODE LOGMARS	["400","160","60","3","180","2","4","1","A B-7"]	V6.88 EZ	ok	55
+BARCODE LOGMARS	["400","160","60","3","180","2","4","1","A B-7"]	unknown	unknownFirmware	55
+GAP	["dot","24","0"]	V6.26 EZ	unsupportedFirmware	3
+GAP	["dot","24","0"]	V6.27 EZ	ok	3
+GAP	["dot","24","0"]	unknown	unknownFirmware	3
+GAP	["mm","26","0"]	V6.20 EZ	unsupportedFirmware	3
+GAP	["mm","26","0"]	V6.21 EZ	ok	3
+GAP	["mm","26","0"]	unknown	unknownFirmware	3
+GAP	["inch","2","0"]	V6.20 EZ	unsupportedFirmware	3
+GAP	["inch","2","0"]	V6.21 EZ	ok	3
+GAP	["inch","2","0"]	unknown	unknownFirmware	3
+BLINE	["dot","24","0"]	V6.26 EZ	unsupportedFirmware	9
+BLINE	["dot","24","0"]	V6.27 EZ	ok	9
+BLINE	["dot","24","0"]	unknown	unknownFirmware	9
+BLINE	["mm","26","0"]	V6.20 EZ	unsupportedFirmware	9
+BLINE	["mm","26","0"]	V6.21 EZ	ok	9
+BLINE	["mm","26","0"]	unknown	unknownFirmware	9
+BLINE	["inch","2","0"]	V6.20 EZ	unsupportedFirmware	9
+BLINE	["inch","2","0"]	V6.21 EZ	ok	9
+BLINE	["inch","2","0"]	unknown	unknownFirmware	9
+SIZE	["dot","576","408"]	V6.26 EZ	unsupportedFirmware	1
+SIZE	["dot","576","408"]	V6.27 EZ	ok	1
+SIZE	["dot","576","408"]	unknown	unknownFirmware	1
+OFFSET	["dot","-15"]	V6.26 EZ	unsupportedFirmware	11
+OFFSET	["dot","-15"]	V6.27 EZ	ok	11
+OFFSET	["dot","-15"]	unknown	unknownFirmware	11
+SIZE <width>	["mm","72"]	A2.09	unsupportedFirmware	1
+SIZE <width>	["mm","72"]	A2.10	ok	1
+SIZE <width>	["mm","72"]	unknown	unknownFirmware	1
+SIZE <width>	["mm","72"]	V8.12	unsupportedFirmware	1
+SIZE <width>	["mm","72"]	V8.13	ok	1

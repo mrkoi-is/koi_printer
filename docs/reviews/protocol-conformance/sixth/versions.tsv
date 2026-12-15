@@ -1,0 +1,630 @@
+命令	参数	固件	结论	手册页
+DISPLAY IMAGE	[]	V6.38 EZ	unsupportedFirmware	43
+DISPLAY IMAGE	[]	V6.40 EZ	ok	43
+DISPLAY IMAGE	[]	V6.39 EZ	ok	43
+DISPLAY IMAGE	[]	unknown	unknownFirmware	43
+DISPLAY IMAGE	[]	A9.99 EZ	unknownFirmware	43
+DISPLAY OFF	[]	V6.38 EZ	unsupportedFirmware	43
+DISPLAY OFF	[]	V6.40 EZ	ok	43
+DISPLAY OFF	[]	V6.39 EZ	ok	43
+DISPLAY OFF	[]	unknown	unknownFirmware	43
+DISPLAY OFF	[]	A9.99 EZ	unknownFirmware	43
+DISPLAY CLS	[]	A1.89 EZ	unsupportedFirmware	43
+DISPLAY CLS	[]	A1.91 EZ	ok	43
+DISPLAY CLS	[]	A1.90 EZ	ok	43
+DISPLAY CLS	[]	unknown	unknownFirmware	43
+DISPLAY CLS	[]	V9.99 EZ	unknownFirmware	43
+DISPLAY CLS	[]	A1.90	unknownFirmware	43
+DISPLAY CLS	[]	A1.90 EZD	unknownFirmware	43
+DISPLAY <bar>	["0","0","80","1"]	A1.89 EZ	unsupportedFirmware	43
+DISPLAY <bar>	["0","0","80","1"]	A1.91 EZ	ok	43
+DISPLAY <bar>	["0","0","80","1"]	A1.90 EZ	ok	43
+DISPLAY <bar>	["0","0","80","1"]	unknown	unknownFirmware	43
+DISPLAY <bar>	["0","0","80","1"]	V9.99 EZ	unknownFirmware	43
+DISPLAY <bar>	["0","0","80","1"]	A1.90	unknownFirmware	43
+DISPLAY <bar>	["0","0","80","1"]	A1.90 EZD	unknownFirmware	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	A1.89 EZ	unsupportedFirmware	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	A1.91 EZ	ok	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	A1.90 EZ	ok	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	unknown	unknownFirmware	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	V9.99 EZ	unknownFirmware	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	A1.90	unknownFirmware	43
+DISPLAY <bmp>	["12","19","logo.BMP"]	A1.90 EZD	unknownFirmware	43
+DISPLAY <colors>	["255","16711680"]	A1.89 EZ	unsupportedFirmware	43
+DISPLAY <colors>	["255","16711680"]	A1.91 EZ	ok	43
+DISPLAY <colors>	["255","16711680"]	A1.90 EZ	ok	43
+DISPLAY <colors>	["255","16711680"]	unknown	unknownFirmware	43
+DISPLAY <colors>	["255","16711680"]	V9.99 EZ	unknownFirmware	43
+DISPLAY <colors>	["255","16711680"]	A1.90	unknownFirmware	43
+DISPLAY <colors>	["255","16711680"]	A1.90 EZD	unknownFirmware	43
+DISPLAY <text>	["12","19","2","TS"]	A1.89 EZ	unsupportedFirmware	43
+DISPLAY <text>	["12","19","2","TS"]	A1.91 EZ	ok	43
+DISPLAY <text>	["12","19","2","TS"]	A1.90 EZ	ok	43
+DISPLAY <text>	["12","19","2","TS"]	unknown	unknownFirmware	43
+DISPLAY <text>	["12","19","2","TS"]	V9.99 EZ	unknownFirmware	43
+DISPLAY <text>	["12","19","2","TS"]	A1.90	unknownFirmware	43
+DISPLAY <text>	["12","19","2","TS"]	A1.90 EZD	unknownFirmware	43
+VERTICAL	["105"]	A2.15	unsupportedFirmware	49
+VERTICAL	["105"]	A2.17	ok	49
+VERTICAL	["105"]	A2.16	ok	49
+VERTICAL	["105"]	unknown	unknownFirmware	49
+VERTICAL	["105"]	V9.99 EZ	unknownFirmware	49
+VERTICAL OFF	[]	A2.15	unsupportedFirmware	49
+VERTICAL OFF	[]	A2.17	ok	49
+VERTICAL OFF	[]	A2.16	ok	49
+VERTICAL OFF	[]	unknown	unknownFirmware	49
+VERTICAL OFF	[]	V9.99 EZ	unknownFirmware	49
+EXPORT CONFIG	["Save2026.CFG"]	A2.17	unsupportedFirmware	50
+EXPORT CONFIG	["Save2026.CFG"]	A2.19	ok	50
+EXPORT CONFIG	["Save2026.CFG"]	A2.18	ok	50
+EXPORT CONFIG	["Save2026.CFG"]	unknown	unknownFirmware	50
+EXPORT CONFIG	["Save2026.CFG"]	V9.99 EZ	unknownFirmware	50
+EXPORT CONFIG <device>	["C","AUTO.CFG"]	A2.17	unsupportedFirmware	50
+EXPORT CONFIG <device>	["C","AUTO.CFG"]	A2.19	ok	50
+EXPORT CONFIG <device>	["C","AUTO.CFG"]	A2.18	ok	50
+EXPORT CONFIG <device>	["C","AUTO.CFG"]	unknown	unknownFirmware	50
+EXPORT CONFIG <device>	["C","AUTO.CFG"]	V9.99 EZ	unknownFirmware	50
+EXPORT FIRMWARE	["Save2026.NEW"]	A2.17	unsupportedFirmware	50
+EXPORT FIRMWARE	["Save2026.NEW"]	A2.19	ok	50
+EXPORT FIRMWARE	["Save2026.NEW"]	A2.18	ok	50
+EXPORT FIRMWARE	["Save2026.NEW"]	unknown	unknownFirmware	50
+EXPORT FIRMWARE	["Save2026.NEW"]	V9.99 EZ	unknownFirmware	50
+EXPORT FIRMWARE <device>	["U","AUTO.NEW"]	A2.17	unsupportedFirmware	50
+EXPORT FIRMWARE <device>	["U","AUTO.NEW"]	A2.19	ok	50
+EXPORT FIRMWARE <device>	["U","AUTO.NEW"]	A2.18	ok	50
+EXPORT FIRMWARE <device>	["U","AUTO.NEW"]	unknown	unknownFirmware	50
+EXPORT FIRMWARE <device>	["U","AUTO.NEW"]	V9.99 EZ	unknownFirmware	50
+CODABLOCK	["9","18","90","8","2","AB123"]	V6.88 EZ	unsupportedFirmware	74
+CODABLOCK	["9","18","90","8","2","AB123"]	V6.90 EZ	ok	74
+CODABLOCK	["9","18","90","8","2","AB123"]	V6.89 EZ	ok	74
+CODABLOCK	["9","18","90","8","2","AB123"]	unknown	unknownFirmware	74
+CODABLOCK	["9","18","90","8","2","AB123"]	A9.99 EZ	unknownFirmware	74
+DMATRIX	["22","23","400","400","126","2","270","","132","132","AB"]	V6.88 EZ	unsupportedFirmware	77
+DMATRIX	["22","23","400","400","126","2","270","","132","132","AB"]	V6.90 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","270","","132","132","AB"]	V6.89 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","270","","132","132","AB"]	unknown	unknownFirmware	77
+DMATRIX	["22","23","400","400","126","2","270","","132","132","AB"]	A9.99 EZ	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","","64","64","0041"]	V6.88 EZ	unsupportedFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","","64","64","0041"]	V6.90 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","","64","64","0041"]	V6.89 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","","64","64","0041"]	unknown	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","","64","64","0041"]	A9.99 EZ	unknownFirmware	77
+DMATRIX	["22","23","400","400","126","2","270","0","132","132","AB"]	V8.00 EZ	unsupportedFirmware	77
+DMATRIX	["22","23","400","400","126","2","270","0","132","132","AB"]	V8.02 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","270","0","132","132","AB"]	V8.01 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","270","0","132","132","AB"]	unknown	unknownFirmware	77
+DMATRIX	["22","23","400","400","126","2","270","0","132","132","AB"]	A9.99 EZ	unknownFirmware	77
+DMATRIX	["22","23","400","400","126","2","0","1","8","32","AB"]	V8.00 EZ	unsupportedFirmware	77
+DMATRIX	["22","23","400","400","126","2","0","1","8","32","AB"]	V8.02 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","0","1","8","32","AB"]	V8.01 EZ	ok	77
+DMATRIX	["22","23","400","400","126","2","0","1","8","32","AB"]	unknown	unknownFirmware	77
+DMATRIX	["22","23","400","400","126","2","0","1","8","32","AB"]	A9.99 EZ	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","0","64","64","0041"]	V8.00 EZ	unsupportedFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","0","64","64","0041"]	V8.02 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","0","64","64","0041"]	V8.01 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","0","64","64","0041"]	unknown	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","0","64","64","0041"]	A9.99 EZ	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","1","16","48","0041"]	V8.00 EZ	unsupportedFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","1","16","48","0041"]	V8.02 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","1","16","48","0041"]	V8.01 EZ	ok	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","1","16","48","0041"]	unknown	unknownFirmware	77
+DMATRIX <bytes>	["22","23","400","400","126","2","0","1","16","48","0041"]	A9.99 EZ	unknownFirmware	77
+AZTEC	["9","18","180","4","0","0","0","1","0","ABC"]	V6.59 EZ	unsupportedFirmware	88
+AZTEC	["9","18","180","4","0","0","0","1","0","ABC"]	V6.61 EZ	ok	88
+AZTEC	["9","18","180","4","0","0","0","1","0","ABC"]	V6.60 EZ	ok	88
+AZTEC	["9","18","180","4","0","0","0","1","0","ABC"]	unknown	unknownFirmware	88
+AZTEC	["9","18","180","4","0","0","0","1","0","ABC"]	A9.99 EZ	unknownFirmware	88
+AZTEC <bytes>	["9","18","0","4","0","0","0","1","0","4100ff"]	V6.90 EZ	unsupportedFirmware	88
+AZTEC <bytes>	["9","18","0","4","0","0","0","1","0","4100ff"]	V6.92 EZ	ok	88
+AZTEC <bytes>	["9","18","0","4","0","0","0","1","0","4100ff"]	V6.91 EZ	ok	88
+AZTEC <bytes>	["9","18","0","4","0","0","0","1","0","4100ff"]	unknown	unknownFirmware	88
+AZTEC <bytes>	["9","18","0","4","0","0","0","1","0","4100ff"]	A9.99 EZ	unknownFirmware	88
+PUTBMP BPP	["12","29","m.bmp","8"]	V6.90 EZ	unsupportedFirmware	92
+PUTBMP BPP	["12","29","m.bmp","8"]	V6.92 EZ	ok	92
+PUTBMP BPP	["12","29","m.bmp","8"]	V6.91 EZ	ok	92
+PUTBMP BPP	["12","29","m.bmp","8"]	unknown	unknownFirmware	92
+PUTBMP BPP	["12","29","m.bmp","8"]	A9.99 EZ	unknownFirmware	92
+PUTBMP BPP CONTRAST	["12","29","m.bmp","8","100"]	V6.90 EZ	unsupportedFirmware	92
+PUTBMP BPP CONTRAST	["12","29","m.bmp","8","100"]	V6.92 EZ	ok	92
+PUTBMP BPP CONTRAST	["12","29","m.bmp","8","100"]	V6.91 EZ	ok	92
+PUTBMP BPP CONTRAST	["12","29","m.bmp","8","100"]	unknown	unknownFirmware	92
+PUTBMP BPP CONTRAST	["12","29","m.bmp","8","100"]	A9.99 EZ	unknownFirmware	92
+RSS	["8","7","UPCE","90","2","2","2","1","001234500005|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS	["8","7","UPCE","90","2","2","2","1","001234500005|ABCDEFG"]	V6.57 EZ	ok	107
+RSS	["8","7","UPCE","90","2","2","2","1","001234500005|ABCDEFG"]	V6.56 EZ	ok	107
+RSS	["8","7","UPCE","90","2","2","2","1","001234500005|ABCDEFG"]	unknown	unknownFirmware	107
+RSS	["8","7","UPCE","90","2","2","2","1","001234500005|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS EAN13	["300","300","180","10","1","123456789012|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS EAN13	["300","300","180","10","1","123456789012|ABCDEFG"]	V6.57 EZ	ok	107
+RSS EAN13	["300","300","180","10","1","123456789012|ABCDEFG"]	V6.56 EZ	ok	107
+RSS EAN13	["300","300","180","10","1","123456789012|ABCDEFG"]	unknown	unknownFirmware	107
+RSS EAN13	["300","300","180","10","1","123456789012|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS EAN8	["300","300","90","10","2","1234567|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS EAN8	["300","300","90","10","2","1234567|ABCDEFG"]	V6.57 EZ	ok	107
+RSS EAN8	["300","300","90","10","2","1234567|ABCDEFG"]	V6.56 EZ	ok	107
+RSS EAN8	["300","300","90","10","2","1234567|ABCDEFG"]	unknown	unknownFirmware	107
+RSS EAN8	["300","300","90","10","2","1234567|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSS14	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSS14	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSS14	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSS14	["300","300","0","10","2","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSS14	["300","300","0","10","2","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSS14S	["300","300","270","1","1","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSS14S	["300","300","270","1","1","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSS14S	["300","300","270","1","1","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSS14S	["300","300","270","1","1","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSS14S	["300","300","270","1","1","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSS14SO	["300","300","180","1","2","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSS14SO	["300","300","180","1","2","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSS14SO	["300","300","180","1","2","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSS14SO	["300","300","180","1","2","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSS14SO	["300","300","180","1","2","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSS14T	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSS14T	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSS14T	["300","300","0","10","2","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSS14T	["300","300","0","10","2","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSS14T	["300","300","0","10","2","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSSEXP	["300","300","180","1","2","2","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSSEXP	["300","300","180","1","2","2","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSSEXP	["300","300","180","1","2","2","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSSEXP	["300","300","180","1","2","2","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSSEXP	["300","300","180","1","2","2","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS RSSLIM	["300","300","0","1","1","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS RSSLIM	["300","300","0","1","1","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS RSSLIM	["300","300","0","1","1","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS RSSLIM	["300","300","0","1","1","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS RSSLIM	["300","300","0","1","1","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS UCC128CCA	["300","300","90","1","2","500","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS UCC128CCA	["300","300","90","1","2","500","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS UCC128CCA	["300","300","90","1","2","500","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS UCC128CCA	["300","300","90","1","2","500","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS UCC128CCA	["300","300","90","1","2","500","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS UCC128CCC	["300","300","270","1","1","500","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS UCC128CCC	["300","300","270","1","1","500","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS UCC128CCC	["300","300","270","1","1","500","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS UCC128CCC	["300","300","270","1","1","500","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS UCC128CCC	["300","300","270","1","1","500","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS UPCA	["300","300","270","1","2","1234567890|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS UPCA	["300","300","270","1","2","1234567890|ABCDEFG"]	V6.57 EZ	ok	107
+RSS UPCA	["300","300","270","1","2","1234567890|ABCDEFG"]	V6.56 EZ	ok	107
+RSS UPCA	["300","300","270","1","2","1234567890|ABCDEFG"]	unknown	unknownFirmware	107
+RSS UPCA	["300","300","270","1","2","1234567890|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+RSS UPCE	["10","10","0","2","2","001230000045|ABCDEFG"]	V6.55 EZ	unsupportedFirmware	107
+RSS UPCE	["10","10","0","2","2","001230000045|ABCDEFG"]	V6.57 EZ	ok	107
+RSS UPCE	["10","10","0","2","2","001230000045|ABCDEFG"]	V6.56 EZ	ok	107
+RSS UPCE	["10","10","0","2","2","001230000045|ABCDEFG"]	unknown	unknownFirmware	107
+RSS UPCE	["10","10","0","2","2","001230000045|ABCDEFG"]	A9.99 EZ	unknownFirmware	107
+<ESC>!C	[]	V5.22 EZ	unsupportedFirmware	123
+<ESC>!C	[]	V5.24 EZ	ok	123
+<ESC>!C	[]	V5.23 EZ	ok	123
+<ESC>!C	[]	unknown	unknownFirmware	123
+<ESC>!C	[]	A9.99 EZ	unknownFirmware	123
+<ESC>!D	[]	V6.60 EZ	unsupportedFirmware	124
+<ESC>!D	[]	V6.62 EZ	ok	124
+<ESC>!D	[]	V6.61 EZ	ok	124
+<ESC>!D	[]	unknown	unknownFirmware	124
+<ESC>!D	[]	A9.99 EZ	unknownFirmware	124
+<ESC>!O	[]	V6.92 EZ	unsupportedFirmware	125
+<ESC>!O	[]	V6.94 EZ	ok	125
+<ESC>!O	[]	V6.93 EZ	ok	125
+<ESC>!O	[]	unknown	unknownFirmware	125
+<ESC>!O	[]	A9.99 EZ	unknownFirmware	125
+<ESC>!P	[]	V6.92 EZ	unsupportedFirmware	126
+<ESC>!P	[]	V6.94 EZ	ok	126
+<ESC>!P	[]	V6.93 EZ	ok	126
+<ESC>!P	[]	unknown	unknownFirmware	126
+<ESC>!P	[]	A9.99 EZ	unknownFirmware	126
+<ESC>!Q	[]	V6.71 EZ	unsupportedFirmware	127
+<ESC>!Q	[]	V6.73 EZ	ok	127
+<ESC>!Q	[]	V6.72 EZ	ok	127
+<ESC>!Q	[]	unknown	unknownFirmware	127
+<ESC>!Q	[]	A9.99 EZ	unknownFirmware	127
+<ESC>!S	[]	V6.28 EZ	unsupportedFirmware	129
+<ESC>!S	[]	V6.30 EZ	ok	129
+<ESC>!S	[]	V6.29 EZ	ok	129
+<ESC>!S	[]	unknown	unknownFirmware	129
+<ESC>!S	[]	A9.99 EZ	unknownFirmware	129
+<ESC>!F	[]	V6.99 EZ	unsupportedFirmware	133
+<ESC>!F	[]	V7.01 EZ	ok	133
+<ESC>!F	[]	V7.00 EZ	ok	133
+<ESC>!F	[]	unknown	unknownFirmware	133
+<ESC>!F	[]	A9.99 EZ	unknownFirmware	133
+<ESC>!.	[]	V6.99 EZ	unsupportedFirmware	134
+<ESC>!.	[]	V7.01 EZ	ok	134
+<ESC>!.	[]	V7.00 EZ	ok	134
+<ESC>!.	[]	unknown	unknownFirmware	134
+<ESC>!.	[]	A9.99 EZ	unknownFirmware	134
+~!E	[]	V6.60 EZ	unsupportedFirmware	139
+~!E	[]	V6.62 EZ	ok	139
+~!E	[]	V6.61 EZ	ok	139
+~!E	[]	unknown	unknownFirmware	139
+~!E	[]	A9.99 EZ	unknownFirmware	139
+XOR$( )	["C$","A$","K$"]	V6.37 EZ	unsupportedFirmware	162
+XOR$( )	["C$","A$","K$"]	V6.39 EZ	ok	162
+XOR$( )	["C$","A$","K$"]	V6.38 EZ	ok	162
+XOR$( )	["C$","A$","K$"]	unknown	unknownFirmware	162
+XOR$( )	["C$","A$","K$"]	A9.99 EZ	unknownFirmware	162
+LOC( )	["POS1","1"]	V6.85 EZ	unsupportedFirmware	177
+LOC( )	["POS1","1"]	V6.87 EZ	ok	177
+LOC( )	["POS1","1"]	V6.86 EZ	ok	177
+LOC( )	["POS1","1"]	unknown	unknownFirmware	177
+LOC( )	["POS1","1"]	A9.99 EZ	unknownFirmware	177
+PUT	["0","\"X\",ASC(\",\"),13"]	V6.90 EZ	unsupportedFirmware	181
+PUT	["0","\"X\",ASC(\",\"),13"]	V6.92 EZ	ok	181
+PUT	["0","\"X\",ASC(\",\"),13"]	V6.91 EZ	ok	181
+PUT	["0","\"X\",ASC(\",\"),13"]	unknown	unknownFirmware	181
+PUT	["0","\"X\",ASC(\",\"),13"]	A9.99 EZ	unknownFirmware	181
+GET	["1","C$,D"]	V6.90 EZ	unsupportedFirmware	183
+GET	["1","C$,D"]	V6.92 EZ	ok	183
+GET	["1","C$,D"]	V6.91 EZ	ok	183
+GET	["1","C$,D"]	unknown	unknownFirmware	183
+GET	["1","C$,D"]	A9.99 EZ	unknownFirmware	183
+COPY	["","A.DAT","","B.DAT"]	V6.77 EZ	unsupportedFirmware	185
+COPY	["","A.DAT","","B.DAT"]	V6.79 EZ	ok	185
+COPY	["","A.DAT","","B.DAT"]	V6.78 EZ	ok	185
+COPY	["","A.DAT","","B.DAT"]	unknown	unknownFirmware	185
+COPY	["","A.DAT","","B.DAT"]	A9.99 EZ	unknownFirmware	185
+WHILE	["I=5"]	V5.09 EZ	unsupportedFirmware	189
+WHILE	["I=5"]	V5.11 EZ	ok	189
+WHILE	["I=5"]	V5.10 EZ	ok	189
+WHILE	["I=5"]	unknown	unknownFirmware	189
+WHILE	["I=5"]	A9.99 EZ	unknownFirmware	189
+WEND	[]	V5.09 EZ	unsupportedFirmware	189
+WEND	[]	V5.11 EZ	ok	189
+WEND	[]	V5.10 EZ	ok	189
+WEND	[]	unknown	unknownFirmware	189
+WEND	[]	A9.99 EZ	unknownFirmware	189
+DO	[]	V5.09 EZ	unsupportedFirmware	192
+DO	[]	V5.11 EZ	ok	192
+DO	[]	V5.10 EZ	ok	192
+DO	[]	unknown	unknownFirmware	192
+DO	[]	A9.99 EZ	unknownFirmware	192
+DO WHILE	["I>=5"]	V5.09 EZ	unsupportedFirmware	192
+DO WHILE	["I>=5"]	V5.11 EZ	ok	192
+DO WHILE	["I>=5"]	V5.10 EZ	ok	192
+DO WHILE	["I>=5"]	unknown	unknownFirmware	192
+DO WHILE	["I>=5"]	A9.99 EZ	unknownFirmware	192
+DO UNTIL	["I>5"]	V5.09 EZ	unsupportedFirmware	192
+DO UNTIL	["I>5"]	V5.11 EZ	ok	192
+DO UNTIL	["I>5"]	V5.10 EZ	ok	192
+DO UNTIL	["I>5"]	unknown	unknownFirmware	192
+DO UNTIL	["I>5"]	A9.99 EZ	unknownFirmware	192
+LOOP	[]	V5.09 EZ	unsupportedFirmware	192
+LOOP	[]	V5.11 EZ	ok	192
+LOOP	[]	V5.10 EZ	ok	192
+LOOP	[]	unknown	unknownFirmware	192
+LOOP	[]	A9.99 EZ	unknownFirmware	192
+LOOP WHILE	["I>=5"]	V5.09 EZ	unsupportedFirmware	192
+LOOP WHILE	["I>=5"]	V5.11 EZ	ok	192
+LOOP WHILE	["I>=5"]	V5.10 EZ	ok	192
+LOOP WHILE	["I>=5"]	unknown	unknownFirmware	192
+LOOP WHILE	["I>=5"]	A9.99 EZ	unknownFirmware	192
+LOOP UNTIL	["I>5"]	V5.09 EZ	unsupportedFirmware	192
+LOOP UNTIL	["I>5"]	V5.11 EZ	ok	192
+LOOP UNTIL	["I>5"]	V5.10 EZ	ok	192
+LOOP UNTIL	["I>5"]	unknown	unknownFirmware	192
+LOOP UNTIL	["I>5"]	A9.99 EZ	unknownFirmware	192
+EXITDO	[]	V5.09 EZ	unsupportedFirmware	192
+EXITDO	[]	V5.11 EZ	ok	192
+EXITDO	[]	V5.10 EZ	ok	192
+EXITDO	[]	unknown	unknownFirmware	192
+EXITDO	[]	A9.99 EZ	unknownFirmware	192
+INP( )	["N","1"]	V6.90 EZ	unsupportedFirmware	204
+INP( )	["N","1"]	V6.92 EZ	ok	204
+INP( )	["N","1"]	V6.91 EZ	ok	204
+INP( )	["N","1"]	unknown	unknownFirmware	204
+INP( )	["N","1"]	A9.99 EZ	unknownFirmware	204
+LOB( )	["N"]	V6.77 EZ	unsupportedFirmware	206
+LOB( )	["N"]	V6.79 EZ	ok	206
+LOB( )	["N"]	V6.78 EZ	ok	206
+LOB( )	["N"]	unknown	unknownFirmware	206
+LOB( )	["N"]	A9.99 EZ	unknownFirmware	206
+PREINPUT	["\"<\""]	V6.80 EZ	unsupportedFirmware	210
+PREINPUT	["\"<\""]	V6.82 EZ	ok	210
+PREINPUT	["\"<\""]	V6.81 EZ	ok	210
+PREINPUT	["\"<\""]	unknown	unknownFirmware	210
+PREINPUT	["\"<\""]	A9.99 EZ	unknownFirmware	210
+PREINPUT <character>	["255"]	V6.80 EZ	unsupportedFirmware	210
+PREINPUT <character>	["255"]	V6.82 EZ	ok	210
+PREINPUT <character>	["255"]	V6.81 EZ	ok	210
+PREINPUT <character>	["255"]	unknown	unknownFirmware	210
+PREINPUT <character>	["255"]	A9.99 EZ	unknownFirmware	210
+POSTINPUT	["MARK$"]	V6.80 EZ	unsupportedFirmware	211
+POSTINPUT	["MARK$"]	V6.82 EZ	ok	211
+POSTINPUT	["MARK$"]	V6.81 EZ	ok	211
+POSTINPUT	["MARK$"]	unknown	unknownFirmware	211
+POSTINPUT	["MARK$"]	A9.99 EZ	unknownFirmware	211
+POSTINPUT <character>	["255"]	V6.80 EZ	unsupportedFirmware	211
+POSTINPUT <character>	["255"]	V6.82 EZ	ok	211
+POSTINPUT <character>	["255"]	V6.81 EZ	ok	211
+POSTINPUT <character>	["255"]	unknown	unknownFirmware	211
+POSTINPUT <character>	["255"]	A9.99 EZ	unknownFirmware	211
+SET FILTER ON/OFF	["OFF"]	V6.80 EZ	unsupportedFirmware	212
+SET FILTER ON/OFF	["OFF"]	V6.82 EZ	ok	212
+SET FILTER ON/OFF	["OFF"]	V6.81 EZ	ok	212
+SET FILTER ON/OFF	["OFF"]	unknown	unknownFirmware	212
+SET FILTER ON/OFF	["OFF"]	A9.99 EZ	unknownFirmware	212
+OUT	["NET","\"Num\"",";","X"]	V6.92 EZ	unsupportedFirmware	215
+OUT	["NET","\"Num\"",";","X"]	V6.94 EZ	ok	215
+OUT	["NET","\"Num\"",";","X"]	V6.93 EZ	ok	215
+OUT	["NET","\"Num\"",";","X"]	unknown	unknownFirmware	215
+OUT	["NET","\"Num\"",";","X"]	A9.99 EZ	unknownFirmware	215
+OUTR	["\"Num\"",",","X"]	V6.67 EZ	unsupportedFirmware	217
+OUTR	["\"Num\"",",","X"]	V6.69 EZ	ok	217
+OUTR	["\"Num\"",",","X"]	V6.68 EZ	ok	217
+OUTR	["\"Num\"",",","X"]	unknown	unknownFirmware	217
+OUTR	["\"Num\"",",","X"]	A9.99 EZ	unknownFirmware	217
+STRCOMP( )	["N","A$","B$","0"]	V6.80 EZ	unsupportedFirmware	229
+STRCOMP( )	["N","A$","B$","0"]	V6.82 EZ	ok	229
+STRCOMP( )	["N","A$","B$","0"]	V6.81 EZ	ok	229
+STRCOMP( )	["N","A$","B$","0"]	unknown	unknownFirmware	229
+STRCOMP( )	["N","A$","B$","0"]	A9.99 EZ	unknownFirmware	229
+INSTR( )	["N","","A$","B$"]	V6.58 EZ	unsupportedFirmware	231
+INSTR( )	["N","","A$","B$"]	V6.60 EZ	ok	231
+INSTR( )	["N","","A$","B$"]	V6.59 EZ	ok	231
+INSTR( )	["N","","A$","B$"]	unknown	unknownFirmware	231
+INSTR( )	["N","","A$","B$"]	A9.99 EZ	unknownFirmware	231
+TRIM$( )	["C$","A$",""]	V6.58 EZ	unsupportedFirmware	233
+TRIM$( )	["C$","A$",""]	V6.60 EZ	ok	233
+TRIM$( )	["C$","A$",""]	V6.59 EZ	ok	233
+TRIM$( )	["C$","A$",""]	unknown	unknownFirmware	233
+TRIM$( )	["C$","A$",""]	A9.99 EZ	unknownFirmware	233
+LTRIM$( )	["C$","A$",""]	V6.58 EZ	unsupportedFirmware	235
+LTRIM$( )	["C$","A$",""]	V6.60 EZ	ok	235
+LTRIM$( )	["C$","A$",""]	V6.59 EZ	ok	235
+LTRIM$( )	["C$","A$",""]	unknown	unknownFirmware	235
+LTRIM$( )	["C$","A$",""]	A9.99 EZ	unknownFirmware	235
+RTRIM$( )	["C$","A$","\"x\""]	V6.58 EZ	unsupportedFirmware	237
+RTRIM$( )	["C$","A$","\"x\""]	V6.60 EZ	ok	237
+RTRIM$( )	["C$","A$","\"x\""]	V6.59 EZ	ok	237
+RTRIM$( )	["C$","A$","\"x\""]	unknown	unknownFirmware	237
+RTRIM$( )	["C$","A$","\"x\""]	A9.99 EZ	unknownFirmware	237
+TEXTPIXEL( )	["W1","MSG$","\"3\"","1"]	V6.60 EZ	unsupportedFirmware	239
+TEXTPIXEL( )	["W1","MSG$","\"3\"","1"]	V6.62 EZ	ok	239
+TEXTPIXEL( )	["W1","MSG$","\"3\"","1"]	V6.61 EZ	ok	239
+TEXTPIXEL( )	["W1","MSG$","\"3\"","1"]	unknown	unknownFirmware	239
+TEXTPIXEL( )	["W1","MSG$","\"3\"","1"]	A9.99 EZ	unknownFirmware	239
+BARCODEPIXEL( )	["W2","B$","\"128\"","1","1"]	V6.71 EZ	unsupportedFirmware	241
+BARCODEPIXEL( )	["W2","B$","\"128\"","1","1"]	V6.73 EZ	ok	241
+BARCODEPIXEL( )	["W2","B$","\"128\"","1","1"]	V6.72 EZ	ok	241
+BARCODEPIXEL( )	["W2","B$","\"128\"","1","1"]	unknown	unknownFirmware	241
+BARCODEPIXEL( )	["W2","B$","\"128\"","1","1"]	A9.99 EZ	unknownFirmware	241
+NOW$( )	["C$"]	V6.80 EZ	unsupportedFirmware	246
+NOW$( )	["C$"]	V6.82 EZ	ok	246
+NOW$( )	["C$"]	V6.81 EZ	ok	246
+NOW$( )	["C$"]	unknown	unknownFirmware	246
+NOW$( )	["C$"]	A9.99 EZ	unknownFirmware	246
+NOW	["A"]	V6.86 EZ	unsupportedFirmware	247
+NOW	["A"]	V6.88 EZ	ok	247
+NOW	["A"]	V6.87 EZ	ok	247
+NOW	["A"]	unknown	unknownFirmware	247
+NOW	["A"]	A9.99 EZ	unknownFirmware	247
+FORMAT$( )	["C$","NOW","\"Short Date\""]	V6.80 EZ	unsupportedFirmware	250
+FORMAT$( )	["C$","NOW","\"Short Date\""]	V6.82 EZ	ok	250
+FORMAT$( )	["C$","NOW","\"Short Date\""]	V6.81 EZ	ok	250
+FORMAT$( )	["C$","NOW","\"Short Date\""]	unknown	unknownFirmware	250
+FORMAT$( )	["C$","NOW","\"Short Date\""]	A9.99 EZ	unknownFirmware	250
+DATEADD()	["D","\"n\"","-2","NOW"]	V6.86 EZ	unsupportedFirmware	254
+DATEADD()	["D","\"n\"","-2","NOW"]	V6.88 EZ	ok	254
+DATEADD()	["D","\"n\"","-2","NOW"]	V6.87 EZ	ok	254
+DATEADD()	["D","\"n\"","-2","NOW"]	unknown	unknownFirmware	254
+DATEADD()	["D","\"n\"","-2","NOW"]	A9.99 EZ	unknownFirmware	254
+FSEARCH()	["N","1","\"ROW\""]	A1.87 EZ	unsupportedFirmware	257
+FSEARCH()	["N","1","\"ROW\""]	A1.89 EZ	ok	257
+FSEARCH()	["N","1","\"ROW\""]	A1.88 EZ	ok	257
+FSEARCH()	["N","1","\"ROW\""]	unknown	unknownFirmware	257
+FSEARCH()	["N","1","\"ROW\""]	V9.99 EZ	unknownFirmware	257
+FSEARCH()	["N","1","\"ROW\""]	A1.88	unknownFirmware	257
+FSEARCH()	["N","1","\"ROW\""]	A1.88 EZD	unknownFirmware	257
+TOUCHPRESS()	["N","1","2","14","26"]	A1.75 EZ	unsupportedFirmware	259
+TOUCHPRESS()	["N","1","2","14","26"]	A1.77 EZ	ok	259
+TOUCHPRESS()	["N","1","2","14","26"]	A1.76 EZ	ok	259
+TOUCHPRESS()	["N","1","2","14","26"]	unknown	unknownFirmware	259
+TOUCHPRESS()	["N","1","2","14","26"]	V9.99 EZ	unknownFirmware	259
+TOUCHPRESS()	["N","1","2","14","26"]	A1.76	unknownFirmware	259
+TOUCHPRESS()	["N","1","2","14","26"]	A1.76 EZD	unknownFirmware	259
+LABELRATIO	[]	V7.99 EZ	unsupportedFirmware	267
+LABELRATIO	[]	V8.01 EZ	ok	267
+LABELRATIO	[]	V8.00 EZ	ok	267
+LABELRATIO	[]	unknown	unknownFirmware	267
+LABELRATIO	[]	A9.99 EZ	unknownFirmware	267
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	A1.91 EZD	unsupportedFirmware	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	A1.93 EZD	ok	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	A1.92 EZD	ok	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	unknown	unknownFirmware	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	V9.99 EZ	unknownFirmware	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	A1.92	unknownFirmware	268
+REPLACE$()	["C$","A$","\"X\"","\"Y\""]	A1.92 EZC	unknownFirmware	268
+SET RIBBONEND	["ON"]	V6.90 EZ	unsupportedFirmware	294
+SET RIBBONEND	["ON"]	V6.92 EZ	ok	294
+SET RIBBONEND	["ON"]	V6.91 EZ	ok	294
+SET RIBBONEND	["ON"]	unknown	unknownFirmware	294
+SET RIBBONEND	["ON"]	A9.99 EZ	unknownFirmware	294
+SET FEED_LEN	["104"]	V5.09 EZ	unsupportedFirmware	300
+SET FEED_LEN	["104"]	V5.11 EZ	ok	300
+SET FEED_LEN	["104"]	V5.10 EZ	ok	300
+SET FEED_LEN	["104"]	unknown	unknownFirmware	300
+SET FEED_LEN	["104"]	A9.99 EZ	unknownFirmware	300
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	A2.04 EZC	unsupportedFirmware	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	A2.06 EZC	ok	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	A2.05 EZC	ok	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	unknown	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	V9.99 EZ	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	A2.05	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY VOLT\"",""]	A2.05 EZD	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	A2.04 EZC	unsupportedFirmware	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	A2.06 EZC	ok	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	A2.05 EZC	ok	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	unknown	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	V9.99 EZ	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	A2.05	unknownFirmware	301
+GETSENSOR()	["N","\"BATTERY CAP\"",""]	A2.05 EZD	unknownFirmware	301
+GETSENSOR()	["N","\"PEEL\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"PEEL\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"PEEL\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"PEEL\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"PEEL\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","0"]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","0"]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","0"]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","0"]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","0"]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","2"]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","2"]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","2"]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","2"]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","2"]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD VOLT\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"HEAD VOLT\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"HEAD VOLT\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"HEAD VOLT\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD VOLT\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"RIBBON\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","1"]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","1"]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","1"]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","1"]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","1"]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","3"]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","3"]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","3"]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"RIBBON\"","3"]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"RIBBON\"","3"]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"BLINE\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"BLINE\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"BLINE\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"BLINE\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"BLINE\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD TEMP\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"HEAD TEMP\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"HEAD TEMP\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"HEAD TEMP\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD TEMP\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD UP\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"HEAD UP\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"HEAD UP\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"HEAD UP\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"HEAD UP\"",""]	A9.99 EZ	unknownFirmware	302
+GETSENSOR()	["N","\"GAP\"",""]	V6.74 EZ	unsupportedFirmware	302
+GETSENSOR()	["N","\"GAP\"",""]	V6.76 EZ	ok	302
+GETSENSOR()	["N","\"GAP\"",""]	V6.75 EZ	ok	302
+GETSENSOR()	["N","\"GAP\"",""]	unknown	unknownFirmware	302
+GETSENSOR()	["N","\"GAP\"",""]	A9.99 EZ	unknownFirmware	302
+GETSETTING$()	["C$","\"SYSTEM\"","\"INFORMATION\"","\"MODEL\"",""]	V6.71 EZ	unsupportedFirmware	307
+GETSETTING$()	["C$","\"SYSTEM\"","\"INFORMATION\"","\"MODEL\"",""]	V6.73 EZ	ok	307
+GETSETTING$()	["C$","\"SYSTEM\"","\"INFORMATION\"","\"MODEL\"",""]	V6.72 EZ	ok	307
+GETSETTING$()	["C$","\"SYSTEM\"","\"INFORMATION\"","\"MODEL\"",""]	unknown	unknownFirmware	307
+GETSETTING$()	["C$","\"SYSTEM\"","\"INFORMATION\"","\"MODEL\"",""]	A9.99 EZ	unknownFirmware	307
+SET USBHOST	["SCANNER"]	V6.94 EZ	unsupportedFirmware	310
+SET USBHOST	["SCANNER"]	V6.96 EZ	ok	310
+SET USBHOST	["SCANNER"]	V6.95 EZ	ok	310
+SET USBHOST	["SCANNER"]	unknown	unknownFirmware	310
+SET USBHOST	["SCANNER"]	A9.99 EZ	unknownFirmware	310
+SET AUTORUN	["Boot.BAS"]	V6.85 EZ	unsupportedFirmware	311
+SET AUTORUN	["Boot.BAS"]	V6.87 EZ	ok	311
+SET AUTORUN	["Boot.BAS"]	V6.86 EZ	ok	311
+SET AUTORUN	["Boot.BAS"]	unknown	unknownFirmware	311
+SET AUTORUN	["Boot.BAS"]	A9.99 EZ	unknownFirmware	311
+SET RESPONSE	["ON"]	V7.08 EZ	unsupportedFirmware	313
+SET RESPONSE	["ON"]	V7.10 EZ	ok	313
+SET RESPONSE	["ON"]	V7.09 EZ	ok	313
+SET RESPONSE	["ON"]	unknown	unknownFirmware	313
+SET RESPONSE	["ON"]	A9.99 EZ	unknownFirmware	313
+SET RESPONSE <job>	["TASK7","BATCH"]	V7.08 EZ	unsupportedFirmware	313
+SET RESPONSE <job>	["TASK7","BATCH"]	V7.10 EZ	ok	313
+SET RESPONSE <job>	["TASK7","BATCH"]	V7.09 EZ	ok	313
+SET RESPONSE <job>	["TASK7","BATCH"]	unknown	unknownFirmware	313
+SET RESPONSE <job>	["TASK7","BATCH"]	A9.99 EZ	unknownFirmware	313
+SET DAYLIGHT_SAVE	["ON"]	V8.02 EZ	unsupportedFirmware	316
+SET DAYLIGHT_SAVE	["ON"]	V8.04 EZ	ok	316
+SET DAYLIGHT_SAVE	["ON"]	V8.03 EZ	ok	316
+SET DAYLIGHT_SAVE	["ON"]	unknown	unknownFirmware	316
+SET DAYLIGHT_SAVE	["ON"]	A9.99 EZ	unknownFirmware	316
+SET DAYLIGHT_SAVE <schedule>	["MAR 1 4:00","NOV 1 5:00"]	V8.02 EZ	unsupportedFirmware	316
+SET DAYLIGHT_SAVE <schedule>	["MAR 1 4:00","NOV 1 5:00"]	V8.04 EZ	ok	316
+SET DAYLIGHT_SAVE <schedule>	["MAR 1 4:00","NOV 1 5:00"]	V8.03 EZ	ok	316
+SET DAYLIGHT_SAVE <schedule>	["MAR 1 4:00","NOV 1 5:00"]	unknown	unknownFirmware	316
+SET DAYLIGHT_SAVE <schedule>	["MAR 1 4:00","NOV 1 5:00"]	A9.99 EZ	unknownFirmware	316
+SET REGISTRATION	["BYSIZE"]	A2.11 EZD	unsupportedFirmware	318
+SET REGISTRATION	["BYSIZE"]	A2.13 EZD	ok	318
+SET REGISTRATION	["BYSIZE"]	A2.12 EZD	ok	318
+SET REGISTRATION	["BYSIZE"]	unknown	unknownFirmware	318
+SET REGISTRATION	["BYSIZE"]	V9.99 EZ	unknownFirmware	318
+SET REGISTRATION	["BYSIZE"]	A2.12	unknownFirmware	318
+SET REGISTRATION	["BYSIZE"]	A2.12 EZC	unknownFirmware	318
+SET APPLICATOR	["OFF"]	A2.14 EZD	unsupportedFirmware	320
+SET APPLICATOR	["OFF"]	A2.16 EZD	ok	320
+SET APPLICATOR	["OFF"]	A2.15 EZD	ok	320
+SET APPLICATOR	["OFF"]	unknown	unknownFirmware	320
+SET APPLICATOR	["OFF"]	V9.99 EZ	unknownFirmware	320
+SET APPLICATOR	["OFF"]	A2.15	unknownFirmware	320
+SET APPLICATOR	["OFF"]	A2.15 EZC	unknownFirmware	320
+SET MENULOCK	["ON"]	A2.16 EZD	unsupportedFirmware	321
+SET MENULOCK	["ON"]	A2.18 EZD	ok	321
+SET MENULOCK	["ON"]	A2.17 EZD	ok	321
+SET MENULOCK	["ON"]	unknown	unknownFirmware	321
+SET MENULOCK	["ON"]	V9.99 EZ	unknownFirmware	321
+SET MENULOCK	["ON"]	A2.17	unknownFirmware	321
+SET MENULOCK	["ON"]	A2.17 EZC	unknownFirmware	321
+SET MENULOCK <password>	["\"9999\""]	A2.16 EZD	unsupportedFirmware	321
+SET MENULOCK <password>	["\"9999\""]	A2.18 EZD	ok	321
+SET MENULOCK <password>	["\"9999\""]	A2.17 EZD	ok	321
+SET MENULOCK <password>	["\"9999\""]	unknown	unknownFirmware	321
+SET MENULOCK <password>	["\"9999\""]	V9.99 EZ	unknownFirmware	321
+SET MENULOCK <password>	["\"9999\""]	A2.17	unknownFirmware	321
+SET MENULOCK <password>	["\"9999\""]	A2.17 EZC	unknownFirmware	321
+SET RIBBON_SAVER	["ON"]	A2.15	unsupportedFirmware	329
+SET RIBBON_SAVER	["ON"]	A2.17	ok	329
+SET RIBBON_SAVER	["ON"]	A2.16	ok	329
+SET RIBBON_SAVER	["ON"]	unknown	unknownFirmware	329
+SET RIBBON_SAVER	["ON"]	V9.99 EZ	unknownFirmware	329
+SET SBPLIMCMD	["OFF"]	A2.15	unsupportedFirmware	330
+SET SBPLIMCMD	["OFF"]	A2.17	ok	330
+SET SBPLIMCMD	["OFF"]	A2.16	ok	330
+SET SBPLIMCMD	["OFF"]	unknown	unknownFirmware	330
+SET SBPLIMCMD	["OFF"]	V9.99 EZ	unknownFirmware	330
+SET DPLIMCMD	["ON"]	A2.15	unsupportedFirmware	331
+SET DPLIMCMD	["ON"]	A2.17	ok	331
+SET DPLIMCMD	["ON"]	A2.16	ok	331
+SET DPLIMCMD	["ON"]	unknown	unknownFirmware	331
+SET DPLIMCMD	["ON"]	V9.99 EZ	unknownFirmware	331
+SET ZPLIMCMD	["OFF"]	A2.15	unsupportedFirmware	332
+SET ZPLIMCMD	["OFF"]	A2.17	ok	332
+SET ZPLIMCMD	["OFF"]	A2.16	ok	332
+SET ZPLIMCMD	["OFF"]	unknown	unknownFirmware	332
+SET ZPLIMCMD	["OFF"]	V9.99 EZ	unknownFirmware	332
+BT PAIRMODE	["LEGACY"]	A2.11	unsupportedFirmware	361
+BT PAIRMODE	["LEGACY"]	A2.13	ok	361
+BT PAIRMODE	["LEGACY"]	A2.12	ok	361
+BT PAIRMODE	["LEGACY"]	unknown	unknownFirmware	361
+BT PAIRMODE	["LEGACY"]	V9.99 EZ	unknownFirmware	361
+BT PAIRMODE <unquoted>	["SSP_USERCONFIRM"]	A2.11	unsupportedFirmware	361
+BT PAIRMODE <unquoted>	["SSP_USERCONFIRM"]	A2.13	ok	361
+BT PAIRMODE <unquoted>	["SSP_USERCONFIRM"]	A2.12	ok	361
+BT PAIRMODE <unquoted>	["SSP_USERCONFIRM"]	unknown	unknownFirmware	361
+BT PAIRMODE <unquoted>	["SSP_USERCONFIRM"]	V9.99 EZ	unknownFirmware	361
+NET DNS	["192.0.2.254","198.51.100.1"]	A2.08	unsupportedFirmware	374
+NET DNS	["192.0.2.254","198.51.100.1"]	A2.10	ok	374
+NET DNS	["192.0.2.254","198.51.100.1"]	A2.09	ok	374
+NET DNS	["192.0.2.254","198.51.100.1"]	unknown	unknownFirmware	374
+NET DNS	["192.0.2.254","198.51.100.1"]	V9.99 EZ	unknownFirmware	374
+NET SNMP	["OFF"]	A2.15	unsupportedFirmware	375
+NET SNMP	["OFF"]	A2.17	ok	375
+NET SNMP	["OFF"]	A2.16	ok	375
+NET SNMP	["OFF"]	unknown	unknownFirmware	375
+NET SNMP	["OFF"]	V9.99 EZ	unknownFirmware	375
+RFIDDETECT	[]	A2.15	unsupportedFirmware	392
+RFIDDETECT	[]	A2.17	ok	392
+RFIDDETECT	[]	A2.16	ok	392
+RFIDDETECT	[]	unknown	unknownFirmware	392
+RFIDDETECT	[]	V9.99 EZ	unknownFirmware	392
+GPM	["5","1"]	A2.15.110	unsupportedFirmware	412
+GPM	["5","1"]	A2.15	unknownFirmware	412
+GPM	["5","1"]	A2.15.112	ok	412
+GPM	["5","1"]	A2.15.111	ok	412
+GPM	["5","1"]	unknown	unknownFirmware	412
+GPM	["5","1"]	V9.99 EZ	unknownFirmware	412

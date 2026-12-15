@@ -1,3 +1,5 @@
+import 'package:koi_printer_command/koi_printer_command.dart';
+
 /// 连接包暴露的稳定错误分类枚举。
 enum KoiConnectionErrorCode {
   /// 调用方提供了格式错误或不完整的配置。
@@ -51,6 +53,7 @@ class KoiConnectionException implements Exception {
     this.cause,
     this.stackTrace,
     this.bytesSent = 0,
+    this.reply,
     this.mayHavePrinted = false,
   });
 
@@ -64,12 +67,14 @@ class KoiConnectionException implements Exception {
     bool retryable = false,
     StackTrace? stackTrace,
     int bytesSent = 0,
+    KoiDeviceReply? reply,
     bool mayHavePrinted = false,
   }) {
     if (error is KoiConnectionException) {
-      if (bytesSent == 0 && !mayHavePrinted) return error;
+      if (bytesSent == 0 && !mayHavePrinted && reply == null) return error;
       return KoiConnectionException(
         code: error.code,
+        reply: reply ?? error.reply,
         operation: error.operation,
         message: error.message,
         retryable: !mayHavePrinted && error.retryable,
@@ -94,6 +99,7 @@ class KoiConnectionException implements Exception {
 
     return KoiConnectionException(
       code: code,
+      reply: reply,
       operation: operation,
       message: error.toString(),
       retryable: !mayHavePrinted && inferredRetryable,
@@ -121,6 +127,9 @@ class KoiConnectionException implements Exception {
 
   /// 原始堆栈追踪信息（若有）。
   final StackTrace? stackTrace;
+
+  /// Incomplete or malformed data from this exchange. Diagnostic use only.
+  final KoiDeviceReply? reply;
 
   /// Confirmed transport bytes before failure; in-flight bytes are not guessed.
   final int bytesSent;

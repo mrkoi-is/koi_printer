@@ -1,0 +1,4 @@
+model	version	source	limitation
+HC100	ZV54.16.02ZC	https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/14197L-005-en.pdf#page=25	厂商腕带配置图，保留 ZV 前缀，未证实补丁级行为
+HC100	ZV54.16.0ZC	https://www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/zebranet-wired-wireless2-ug-en.pdf#page=48	厂商图示含点状填充，与 02ZC 不作等同处理
+HC100	V54. 17.14Z	https://amlabels.co.uk/pub/media/downloads/Zebra_HC100-Manual.pdf#page=2	分销商托管手册，原文空格保留，缺构建级交叉证据

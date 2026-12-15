@@ -13,12 +13,12 @@ void main() {
     document: KoiTicketDocument(elements: [KoiTextElement(text: 'A')]),
   );
   test(
-    'malformed v1 replies never reach receipt or status callbacks',
+    'malformed v2 replies never reach receipt or status callbacks',
     () async {
       final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
       addTearDown(() => server.close(force: true));
       const valid = {
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'original',
         'receiverId': 'receiver',
         'status': 'transferred',
@@ -34,7 +34,7 @@ void main() {
       };
       final malformed = <Map<String, Object?>>[
         {'requestId': 'original', 'status': 'transferred'},
-        change('protocolVersion', 2),
+        change('protocolVersion', 1),
         change('receiverId', ' '),
         change('bytesSent', -1),
         change('bytesSent', '42'),

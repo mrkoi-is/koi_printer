@@ -1,0 +1,314 @@
+入口	命令	槽位	字段	目标	字面值	来源	分类	关联
+cpcl	! U1 SETFF	2	越过标记后多送的距离（换算后 5–50 点）	下界	0	原有	未直接命中	待核
+cpcl	SETFF	2	越过标记后多送的距离（换算后 5–50 点）	下界	0	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	1	实时操作 a（按机型）	上界	255	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	上界	255	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	下界	0	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	3	重复次数（0 为持续）	上界	255	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	上界	255	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	下界	0	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	上界	255	原有	未直接命中	待核
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	下界	0	原有	未直接命中	待核
+escPos	ESC ( A <fn=48>	2	蜂鸣次数（按机型）	上界	255	原有	未直接命中	待核
+escPos	ESC ( A <fn=48>	3	周期（100 毫秒）	下界	1	原有	未直接命中	待核
+escPos	ESC ( A <fn=97> <timed>	1	蜂鸣次数（0 为持续，按机型）	上界	255	原有	未直接命中	待核
+escPos	FS ( L <fn=80>	1	检测容差（0.1 毫米，按机型）	上界	99	原有	未直接命中	待核
+escPos	FS q <image>	1	横向字节（每字节八点）	上界	65535	原有	定义变化	待核
+escPos	FS q <image>	2	纵向字节（每字节八点）	上界	65535	原有	未直接命中	待核
+escPos	GS ( E <fn=3>	1	内存开关编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( E <fn=4>	1	内存开关编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( E <fn=52>	1	查询参数 m（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( E <fn=5>	1	设置项编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( E <fn=6>	1	设置项编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( L <fn=113>	3	颜色编号	上界	255	原有	定义变化	待核
+escPos	GS ( L <fn=113>	4	宽度（点）	上界	8192	原有	未直接命中	待核
+escPos	GS ( L <fn=113>	5	高度（点）	上界	2400	原有	未直接命中	待核
+escPos	GS ( M <fn=1>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( M <fn=2>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( M <fn=3>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( M <fn=49>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( M <fn=50>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( M <fn=51>	1	存储区编号（按机型）	上界	255	原有	未直接命中	待核
+escPos	GS ( Q <fn=49>	1	起点 X	上界	4799	原有	未直接命中	待核
+escPos	GS ( Q <fn=49>	2	起点 Y	上界	4799	原有	未直接命中	待核
+escPos	GS ( Q <fn=49>	3	终点 X	下界	0	原有	未直接命中	待核
+escPos	GS ( Q <fn=49>	4	终点 Y	下界	0	原有	未直接命中	待核
+escPos	GS 8 L <fn=113>	3	颜色编号	上界	255	原有	定义变化	待核
+escPos	GS 8 L <fn=113>	4	宽度（点）	上界	8192	原有	未直接命中	待核
+escPos	GS 8 L <fn=113>	5	高度（点）	上界	2400	原有	未直接命中	待核
+escPos	GS v 0	3	行数	上界	65535	原有	未直接命中	待核
+tspl	AUTODETECT <size>	2	标记长度（点）	上界	65535	原有	未直接命中	待核
+tspl	BAR	4	高度（点）	上界	65535	原有	正例命中	tspl/BAR/ade93ce775a4aa20d221
+tspl	BARCODE	7	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE	8	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 11	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 11	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 11	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 128	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 128	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 128M	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 128M	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 25C	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25C	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25C	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 25I	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25I	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25I	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 25S	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25S	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 25S	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 39	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 39C	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39C	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39C	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 39S	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39S	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 39S	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE 93	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 93	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE 93	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE <bytes>	7	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE <bytes>	8	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CODA	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CODA	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CODA	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE CODE49	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CODE49	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE CODE49/489b6112bb267209f081
+tspl	BARCODE CODE49	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CODE49	7	宽条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE CODE49/489b6112bb267209f081
+tspl	BARCODE CPOST	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CPOST	6	窄条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE CPOST	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE CPOST	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE DPI	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE DPI	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE DPI/2898f5db5798ddd84e5b
+tspl	BARCODE DPI	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE DPI	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE DPL	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE DPL	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE DPL/e1274d777f5fc9582427
+tspl	BARCODE DPL	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE DPL	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE EAN128	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN128	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN128M	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN128M	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13+2	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13+2	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN13+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN14	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN14	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8+2	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8+2	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE EAN8+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE ITF14	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE ITF14	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE ITF14	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE LOGMARS	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE LOGMARS	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE LOGMARS	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE MSI	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE MSI	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE MSI	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE MSIC	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE MSIC	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE MSIC	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE PLANET	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE PLANET	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE PLANET/ca379c95a270f56832f1
+tspl	BARCODE PLANET	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE PLANET	7	宽条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE PLANET/ca379c95a270f56832f1
+tspl	BARCODE PLESSEY	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE PLESSEY	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE PLESSEY	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE POST	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE POST	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE TELEPEN	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE TELEPEN	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE TELEPEN/da2c69bbdfa07a92c2a4
+tspl	BARCODE TELEPEN	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE TELEPEN	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE TELEPENN	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE TELEPENN	6	窄条宽度（点）	下界	1	原有	正例命中	tspl/BARCODE TELEPENN/00a85113f2fc0a12498b
+tspl	BARCODE TELEPENN	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE TELEPENN	7	宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	BARCODE UPA+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPA+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA+2	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA+2	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCA+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE+2	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE+2	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPCE+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPE+5	6	窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BARCODE UPE+5	7	宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	BITMAP	3	宽度（字节）	上界	65535	原有	正例命中	tspl/BITMAP/ab1332e33429a45ee1b2
+tspl	BITMAP	4	高度（点）	上界	65535	原有	正例命中	tspl/BITMAP/d7dd9da9937aa4a759ce
+tspl	BLINE	3	补偿或偏移距离	上界	65535	原有	正例命中	tspl/BLINE/c2f587604ccfd318338e
+tspl	BLINEDETECT <size>	2	标记长度（点）	上界	65535	原有	未直接命中	待核
+tspl	BLOCK	7	横向倍率或宽度（磅）	上界	65535	原有	未直接命中	待核
+tspl	BLOCK	7	横向倍率或宽度（磅）	下界	0	原有	未直接命中	待核
+tspl	BLOCK	8	纵向倍率或高度（磅）	上界	65535	原有	未直接命中	待核
+tspl	BLOCK	8	纵向倍率或高度（磅）	下界	0	原有	未直接命中	待核
+tspl	BLOCK	9	行距增量（点）	上界	65535	原有	正例命中	tspl/BLOCK/3df5115b15fd2d1d6672
+tspl	BLOCK	9	行距增量（点）	下界	-65535	原有	正例命中	tspl/BLOCK/6cd73bd48e82895177d0
+tspl	BLOCK <bytes>	7	横向倍率或宽度（磅）	上界	65535	原有	未直接命中	待核
+tspl	BLOCK <bytes>	7	横向倍率或宽度（磅）	下界	0	原有	未直接命中	待核
+tspl	BLOCK <bytes>	8	纵向倍率或高度（磅）	上界	65535	原有	未直接命中	待核
+tspl	BLOCK <bytes>	8	纵向倍率或高度（磅）	下界	0	原有	未直接命中	待核
+tspl	BLOCK <bytes>	9	行距增量（点）	上界	65535	原有	正例命中	tspl/BLOCK <bytes>/5d392874263124522feb
+tspl	BLOCK <bytes>	9	行距增量（点）	下界	-65535	原有	正例命中	tspl/BLOCK <bytes>/7092b63522d2928e6e19
+tspl	BOX	1	X（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX	2	Y（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX	3	终点 X（点）	下界	0	原有	未直接命中	待核
+tspl	BOX	4	终点 Y（点）	下界	0	原有	未直接命中	待核
+tspl	BOX	5	线宽（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX RADIUS	1	X（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX RADIUS	2	Y（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX RADIUS	3	终点 X（点）	下界	0	原有	未直接命中	待核
+tspl	BOX RADIUS	4	终点 Y（点）	下界	0	原有	未直接命中	待核
+tspl	BOX RADIUS	5	线宽（点）	上界	65535	原有	未直接命中	待核
+tspl	BOX RADIUS	6	圆角半径（点）	上界	65535	原有	未直接命中	待核
+tspl	CIRCLE	3	圆直径（点）	上界	65535	原有	正例命中	tspl/CIRCLE/3511e842e21acdf6e03a
+tspl	CIRCLE	4	线宽（点）	上界	65535	原有	未直接命中	待核
+tspl	CODABLOCK	4	每行高度（模块）	上界	65535	原有	未直接命中	待核
+tspl	CODABLOCK	5	条码模块宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	DIAGONAL	1	X（点）	上界	65535	原有	正例命中	tspl/DIAGONAL/d41169f21e1e397e1e3e
+tspl	DIAGONAL	3	终点 X（点）	下界	0	原有	正例命中	tspl/DIAGONAL/d41169f21e1e397e1e3e
+tspl	DIAGONAL	5	线宽（点）	上界	65535	原有	正例命中	tspl/DIAGONAL/29888359e018e6203059
+tspl	DISPLAY <align>	5	横向倍数	上界	255	原有	正例命中	tspl/DISPLAY <align>/c2c6c6fe331bf68b2763
+tspl	DISPLAY <align>	6	纵向倍数	上界	255	原有	正例命中	tspl/DISPLAY <align>/c2c6c6fe331bf68b2763
+tspl	DISPLAY <bar>	3	宽度	上界	65535	原有	正例命中	tspl/DISPLAY <bar>/3ff6ec6fa123745842d3
+tspl	DISPLAY <bar>	4	高度	上界	65535	原有	正例命中	tspl/DISPLAY <bar>/3ff6ec6fa123745842d3
+tspl	DISPLAY <frame>	3	宽度	上界	65535	原有	正例命中	tspl/DISPLAY <frame>/b339d928dda5fbf8fd4d
+tspl	DISPLAY <frame>	4	高度	上界	65535	原有	正例命中	tspl/DISPLAY <frame>/b339d928dda5fbf8fd4d
+tspl	DISPLAY <frame>	5	边框厚度	上界	65535	原有	未直接命中	待核
+tspl	DISPLAY <rounded>	3	宽度	上界	65535	原有	正例命中	tspl/DISPLAY <rounded>/9b473516adb9be4d16f2
+tspl	DISPLAY <rounded>	4	高度	上界	65535	原有	正例命中	tspl/DISPLAY <rounded>/9b473516adb9be4d16f2
+tspl	DISPLAY <rounded>	5	边框厚度	上界	65535	原有	未直接命中	待核
+tspl	DISPLAY <rounded>	6	圆角半径	上界	32767	原有	正例命中	tspl/DISPLAY <rounded>/9b473516adb9be4d16f2
+tspl	DISPLAY <scale-xy>	5	横向倍数	上界	255	原有	正例命中	tspl/DISPLAY <scale-xy>/f340728cd10612ebce59
+tspl	DISPLAY <scale-xy>	6	纵向倍数	上界	255	原有	正例命中	tspl/DISPLAY <scale-xy>/f340728cd10612ebce59
+tspl	DISPLAY <scale>	5	缩放倍数	上界	255	原有	正例命中	tspl/DISPLAY <scale>/353997a00fd94d4806ed
+tspl	DMATRIX	3	宽度（点）	下界	1	原有	未直接命中	待核
+tspl	DMATRIX	4	高度（点）	下界	1	原有	未直接命中	待核
+tspl	DMATRIX	5	转义字节（0 为省略）	上界	255	原有	未直接命中	待核
+tspl	DMATRIX	5	转义字节（0 为省略）	下界	0	原有	正例命中	tspl/DMATRIX/2a74f96f6bee6f0416ae
+tspl	DMATRIX	6	模块宽度（0 为自动）	上界	65535	原有	未直接命中	待核
+tspl	DMATRIX	6	模块宽度（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX/2a74f96f6bee6f0416ae
+tspl	DMATRIX	9	行数（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX/2a74f96f6bee6f0416ae
+tspl	DMATRIX	10	列数（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX/2a74f96f6bee6f0416ae
+tspl	DMATRIX <bytes>	3	宽度（点）	下界	1	原有	未直接命中	待核
+tspl	DMATRIX <bytes>	4	高度（点）	下界	1	原有	未直接命中	待核
+tspl	DMATRIX <bytes>	5	转义字节（0 为省略）	上界	255	原有	未直接命中	待核
+tspl	DMATRIX <bytes>	5	转义字节（0 为省略）	下界	0	原有	未直接命中	待核
+tspl	DMATRIX <bytes>	6	模块宽度（0 为自动）	上界	65535	原有	未直接命中	待核
+tspl	DMATRIX <bytes>	6	模块宽度（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX <bytes>/d077c16330bf4bd8f4c7
+tspl	DMATRIX <bytes>	9	行数（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX <bytes>/d077c16330bf4bd8f4c7
+tspl	DMATRIX <bytes>	10	列数（0 为自动）	下界	0	原有	正例命中	tspl/DMATRIX <bytes>/d077c16330bf4bd8f4c7
+tspl	ELLIPSE	3	宽度（点）	上界	65535	原有	正例命中	tspl/ELLIPSE/bf05c3cbf40c8761f587
+tspl	ELLIPSE	4	高度（点）	上界	65535	原有	正例命中	tspl/ELLIPSE/bf05c3cbf40c8761f587
+tspl	ELLIPSE	5	线宽（点）	上界	65535	原有	未直接命中	待核
+tspl	ERASE	4	高度（点）	上界	65535	原有	正例命中	tspl/ERASE/f9da609f164cba0af9f1
+tspl	GAP	3	补偿或偏移距离	上界	65535	原有	正例命中	tspl/GAP/df5de982b31781ec0c12
+tspl	GAPDETECT <size>	2	标记长度（点）	上界	65535	原有	未直接命中	待核
+tspl	INPUT	2	最多输入字符数（0 为省略）	下界	0	原有	正例命中	tspl/INPUT/d7c216e21b90ec1dc242
+tspl	LIMITFEED	2	最大走纸量	下界	0	原有	未直接命中	待核
+tspl	LIMITFEED <paper>	2	最大走纸量	下界	0	原有	未直接命中	待核
+tspl	LIMITFEED <paper>	3	最短纸长	上界	65535	原有	正例命中	tspl/LIMITFEED <paper>/f1499d6c76793948b772
+tspl	LIMITFEED <paper>	3	最短纸长	下界	0	原有	正例命中	tspl/LIMITFEED <paper>/a2e0f3ffcbb5c31a4e13
+tspl	LIMITFEED <paper>	4	最大间隙	上界	65535	原有	正例命中	tspl/LIMITFEED <paper>/a2e0f3ffcbb5c31a4e13
+tspl	MAXICODE <postal>	4	服务类别	下界	0	原有	数字等值待核	tspl/MAXICODE <postal>/56cd62338477884d4bc4
+tspl	MAXICODE <postal>	5	国家代码	上界	999	原有	正例命中	tspl/MAXICODE <postal>/a5c33628c122a87ccd54
+tspl	MAXICODE <postal>	5	国家代码	下界	0	原有	数字等值待核	tspl/MAXICODE <postal>/773e9cd1154c717a2ff0
+tspl	MPDF417	4	模块宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	MPDF417	5	模块高度（点）	上界	65535	原有	未直接命中	待核
+tspl	PDF417	3	区域宽度（点）	下界	1	原有	未直接命中	待核
+tspl	PDF417	4	区域高度（点）	下界	1	原有	未直接命中	待核
+tspl	PDF417	9	可读文字 X（点）	上界	65535	原有	正例命中	tspl/PDF417/865f463aeeeb019475bf
+tspl	PDF417	10	可读文字 Y（点）	上界	65535	原有	正例命中	tspl/PDF417/865f463aeeeb019475bf
+tspl	PDF417	11	可读文字每行字数（0 关闭）	上界	2048	原有	正例命中	tspl/PDF417/865f463aeeeb019475bf
+tspl	PDF417	11	可读文字每行字数（0 关闭）	下界	0	原有	正例命中	tspl/PDF417/a236309992cc7f97db87
+tspl	PDF417 <bytes>	3	区域宽度（点）	下界	1	原有	未直接命中	待核
+tspl	PDF417 <bytes>	4	区域高度（点）	下界	1	原有	未直接命中	待核
+tspl	PDF417 <bytes>	9	可读文字 X（点）	上界	65535	原有	正例命中	tspl/PDF417 <bytes>/77fe0468179a3a55ca1a
+tspl	PDF417 <bytes>	10	可读文字 Y（点）	上界	65535	原有	正例命中	tspl/PDF417 <bytes>/77fe0468179a3a55ca1a
+tspl	PDF417 <bytes>	11	可读文字每行字数（0 关闭）	上界	2048	原有	正例命中	tspl/PDF417 <bytes>/77fe0468179a3a55ca1a
+tspl	PDF417 <bytes>	11	可读文字每行字数（0 关闭）	下界	0	原有	正例命中	tspl/PDF417 <bytes>/7a50f00844899d60c026
+tspl	PUTBMP BPP CONTRAST	5	灰阶对比度	上界	255	原有	正例命中	tspl/PUTBMP BPP CONTRAST/e20e0e555bf4e8608eab
+tspl	PUTBMP BPP CONTRAST	5	灰阶对比度	下界	0	原有	正例命中	tspl/PUTBMP BPP CONTRAST/c8ed7c691ef081ab55e0
+tspl	QRCODE <manual quoted>	9	最大条码区域（0 为省略）	上界	65535	原有	正例命中	tspl/QRCODE <manual quoted>/54ff70a95c843fab8cab
+tspl	QRCODE <manual>	9	最大条码区域（0 为省略）	上界	65535	原有	正例命中	tspl/QRCODE <manual>/ddb86b6d40910e5d1036
+tspl	REVERSE	4	高度（点）	上界	65535	原有	正例命中	tspl/REVERSE/ff8ea05746747698f665
+tspl	RFID POSITION	2	偏移量	上界	65535	原有	正例命中	tspl/RFID POSITION/a87dd4740d1df1199282
+tspl	RFID POSITION	2	偏移量	下界	-65535	原有	未直接命中	待核
+tspl	RFID READ <HF>	3	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID READ <HF>	4	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID READ <UHF>	3	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID READ <UHF>	4	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID READ <UHF>	4	读取或写入长度	下界	0	原有	未直接命中	待核
+tspl	RFID RFLOCK PERMABLOCK	1	用户区起始块	上界	65535	原有	未直接命中	待核
+tspl	RFID RFLOCK PERMABLOCK	2	连续块数	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <HF variable>	4	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <HF variable>	5	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <HF variable>	5	读取或写入长度	下界	0	原有	未直接命中	待核
+tspl	RFID WRITE <HF>	4	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <HF>	5	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <HF>	5	读取或写入长度	下界	0	原有	未直接命中	待核
+tspl	RFID WRITE <UHF variable>	3	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <UHF variable>	4	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <UHF variable>	4	读取或写入长度	下界	0	原有	未直接命中	待核
+tspl	RFID WRITE <UHF>	3	起始偏移（16 位字，可省略）	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <UHF>	4	读取或写入长度	上界	65535	原有	未直接命中	待核
+tspl	RFID WRITE <UHF>	4	读取或写入长度	下界	0	原有	未直接命中	待核
+tspl	RMQR	4	模块宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	SIZE	2	标签宽度	下界	0	原有	未直接命中	待核
+tspl	SIZE	3	标签长度	下界	0	原有	未直接命中	待核
+tspl	SIZE <width>	2	标签宽度	下界	0	原有	未直接命中	待核
+tspl	TEXT	5	横向倍率或宽度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT	5	横向倍率或宽度（磅）	下界	0	原有	未直接命中	待核
+tspl	TEXT	6	纵向倍率或高度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT	6	纵向倍率或高度（磅）	下界	0	原有	未直接命中	待核
+tspl	TEXT <bytes>	5	横向倍率或宽度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT <bytes>	5	横向倍率或宽度（磅）	下界	0	原有	未直接命中	待核
+tspl	TEXT <bytes>	6	纵向倍率或高度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT <bytes>	6	纵向倍率或高度（磅）	下界	0	原有	未直接命中	待核
+tspl	TEXT <expression>	5	横向倍率或宽度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT <expression>	5	横向倍率或宽度（磅）	下界	0	原有	未直接命中	待核
+tspl	TEXT <expression>	6	纵向倍率或高度（磅）	上界	65535	原有	未直接命中	待核
+tspl	TEXT <expression>	6	纵向倍率或高度（磅）	下界	0	原有	未直接命中	待核
+tspl	TLC39	4	Code 39 高度（点）	上界	65535	原有	未直接命中	待核
+tspl	TLC39	5	Code 39 窄条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	TLC39	6	Code 39 宽条宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	TLC39	6	Code 39 宽条宽度（点）	下界	1	原有	未直接命中	待核
+tspl	TLC39	7	条码模块宽度（点）	上界	65535	原有	未直接命中	待核
+tspl	TLC39	8	MicroPDF417 模块高度（点）	上界	65535	原有	未直接命中	待核
+tspl	TLC39	9	六位 ECI 编号	下界	0	原有	数字等值待核	tspl/TLC39/f2bb85869be7eb92ef95
+zpl	^SS	1	间隙传感器读数	下界	0	原有	数字等值待核	zpl/^SS/0a43ed2abad315c1cb99
+zpl	^SS	2	介质读数	下界	0	原有	数字等值待核	zpl/^SS/0a43ed2abad315c1cb99
+zpl	^SS	3	碳带读数	下界	0	原有	数字等值待核	zpl/^SS/917ab2cf2c3d3e0bd275
+zpl	^SS	4	标签点行数	下界	1	原有	数字等值待核	zpl/^SS/0a43ed2abad315c1cb99
+zpl	^SS	5	介质 LED 强度	下界	0	原有	数字等值待核	zpl/^SS/0a43ed2abad315c1cb99
+zpl	^SS	6	碳带 LED 强度	下界	0	原有	数字等值待核	zpl/^SS/917ab2cf2c3d3e0bd275
+zpl	^SS	7	黑标读数	下界	0	原有	数字等值待核	zpl/^SS/917ab2cf2c3d3e0bd275
+zpl	^SS	8	黑标介质读数	下界	0	原有	数字等值待核	zpl/^SS/0a43ed2abad315c1cb99
+zpl	^SS	9	黑标 LED 强度	下界	0	原有	数字等值待核	zpl/^SS/917ab2cf2c3d3e0bd275
+zpl	^ST	1	月	下界	1	原有	数字等值待核	zpl/^ST/1a43131e52013429fcb6
+zpl	^ST	2	日	下界	1	原有	数字等值待核	zpl/^ST/1a43131e52013429fcb6
+zpl	^ST	4	时	下界	0	原有	数字等值待核	zpl/^ST/179c5c503e3d5db97ffd
+zpl	^ST	5	分	下界	0	原有	数字等值待核	zpl/^ST/1a43131e52013429fcb6
+zpl	^ST	6	秒	下界	0	原有	数字等值待核	zpl/^ST/1a43131e52013429fcb6

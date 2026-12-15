@@ -1,0 +1,4 @@
+model	firmware	feature	page	source
+TM-P60II	5.14 ESC/POS	动态状态页	59	https://download4.epson.biz/sec_pubs/bs/pdf/TM-P60II_trg_en_revL.pdf#page=59
+TM-P60II Peeler	6.14 ESC/POS	动态状态页	67	https://download4.epson.biz/sec_pubs/bs/pdf/TM-P60II_peeler_trg_en_revL.pdf#page=67
+TM-P60II iOS Bluetooth	5.14 ESC/POS	蓝牙安全设置	55	https://download4.epson.biz/sec_pubs/bs/pdf/TM-P60II_trg_en_revL.pdf#page=55

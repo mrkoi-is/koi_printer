@@ -357,7 +357,7 @@ void main() {
       final client = await WebSocket.connect('ws://127.0.0.1:$port');
       client.add(
         jsonEncode({
-          'protocolVersion': 1,
+          'protocolVersion': 2,
           'requestId': 'detached',
           'type': 'print',
           'manifest': const KoiTemplateManifest(
@@ -384,7 +384,7 @@ void main() {
         try {
           connection.add(
             jsonEncode({
-              'protocolVersion': 1,
+              'protocolVersion': 2,
               'type': 'status',
               'receiverId': receiver,
               'requestId': id,
@@ -416,7 +416,7 @@ void main() {
     Future<String> submit(String id, {String? expectedProfileId}) async {
       final responses = <Map<String, dynamic>>[];
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'type': 'print',
         'requestId': id,
         if (expectedProfileId != null)
@@ -457,7 +457,7 @@ void main() {
         cancel: (_) async {},
       );
       await first.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'type': 'print',
         'requestId': 'original',
         'manifest': const KoiTemplateManifest(
@@ -484,7 +484,7 @@ void main() {
       expect(find.textContaining('可查询原作业'), findsOneWidget);
       final replies = <Map<String, dynamic>>[];
       await server.controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'type': 'status',
         'requestId': 'original',
         'receiverId': store.receiverId,

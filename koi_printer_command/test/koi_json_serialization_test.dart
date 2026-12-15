@@ -700,6 +700,34 @@ void main() {
       expect(restored.dots, 0);
     });
 
+    test(
+      'raw octets snapshot both JSON boundaries and reject malformed lists',
+      () {
+        final wire = List.generate(256, (i) => i);
+        final data = koiTicketElementToJson(KoiRawBytesElement(wire));
+        wire[0] = 9;
+        final restored = koiTicketElementFromJson(data) as KoiRawBytesElement;
+        (data['bytes'] as List<int>)[1] = 8;
+        expect(restored.bytes, List.generate(256, (i) => i));
+        expect(() => restored.bytes[0] = 1, throwsUnsupportedError);
+        for (final bad in <Object?>[
+          null,
+          'ff',
+          [-1],
+          [256],
+          [1.0],
+          [true],
+          ['5'],
+          [null],
+        ]) {
+          expect(
+            () => koiTicketElementFromJson({'type': 'rawBytes', 'bytes': bad}),
+            throwsFormatException,
+          );
+        }
+      },
+    );
+
     test('RawBytesElement round-trip', () {
       const original = KoiRawBytesElement([0x1B, 0x40, 0xFF]);
       final json = koiTicketElementToJson(original);

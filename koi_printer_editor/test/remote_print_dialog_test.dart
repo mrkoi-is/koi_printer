@@ -12,8 +12,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 const _addressKey = 'koi_last_remote_ip';
-const _pendingKey = 'koi_pending_remote_job';
-const _scopeKey = 'koi_pending_remote_scope';
+const _pendingKey = 'koi_v2_pending_remote_job';
+const _scopeKey = 'koi_v2_pending_remote_scope';
 const _address = 'ws://127.0.0.1:8080';
 
 class FakeClient extends KoiRemotePrintClient {
@@ -21,6 +21,8 @@ class FakeClient extends KoiRemotePrintClient {
   Map<String, dynamic>? response;
   Completer<Map<String, dynamic>>? reply;
   bool queried = false;
+  bool strict = false;
+  bool approved = false;
   int cancellations = 0;
   final ids = <String?>[];
   final protocols = <KoiCommandProtocol?>[];
@@ -38,9 +40,12 @@ class FakeClient extends KoiRemotePrintClient {
   Future<Map<String, dynamic>> send(
     Uri address,
     KoiTemplateManifest manifest, {
+    KoiNativeProgram? program,
     void Function(String)? onStatus,
     void Function(Map<String, dynamic>)? onReceipt,
     KoiCommandProtocol? protocol,
+    bool strictCompatibility = false,
+    bool previewDifferencesConfirmed = false,
     String? expectedProfileId,
     bool? rasterizeLabelChinese,
     int copies = 1,
@@ -52,6 +57,8 @@ class FakeClient extends KoiRemotePrintClient {
   }) async {
     queried = queryOnly;
     ids.add(requestId);
+    strict = strictCompatibility;
+    approved = previewDifferencesConfirmed;
     protocols.add(protocol);
     profiles.add(expectedProfileId);
     manifests.add(manifest);
@@ -96,6 +103,97 @@ Widget _dialog(EditorState state, KoiRemotePrintClient client) =>
     );
 
 void main() {
+  for (final choice in ['取消', '另存兼容模板', '仅本次转换并发送']) {
+    testWidgets('Unsupported native QR: $choice', (tester) async {
+      SharedPreferences.setMockInitialValues({_addressKey: _address});
+      final client = FakeClient({'status': 'transferred', 'bytesSent': 1});
+      final state =
+          EditorState(
+            initialElements: [
+              EditorElement(
+                id: 'qr',
+                element: const KoiQrCodeElement(
+                  data: 'sample',
+                  strategy: KoiQrRenderStrategy.normal,
+                ),
+              ),
+            ],
+          )..setPreviewProfile(
+            const KoiPrinterProfile(
+              id: 'legacy',
+              name: 'Legacy',
+              vendor: 'test',
+              protocols: [KoiCommandProtocol.escPos],
+              connections: [KoiConnectionType.ble],
+              supportsQrCode: false,
+            ),
+          );
+      addTearDown(state.dispose);
+      final before = state.manifest.toJsonString();
+      await tester.pumpWidget(_dialog(state, client));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('发送打样'));
+      await tester.pumpAndSettle();
+      expect(client.ids, isEmpty);
+      await tester.tap(find.text(choice));
+      await tester.pumpAndSettle();
+      expect(state.manifest.toJsonString(), before);
+      final saved = await state.repository.list();
+      expect(saved, hasLength(choice == '另存兼容模板' ? 1 : 0));
+      expect(client.manifests, hasLength(choice == '仅本次转换并发送' ? 1 : 0));
+      for (final manifest in [...saved, ...client.manifests]) {
+        final doc = manifest.document as KoiTicketDocument;
+        final qr = doc.elements.single as KoiQrCodeElement;
+        expect(qr.strategy, KoiQrRenderStrategy.img);
+        expect(qr.data, 'sample');
+      }
+    });
+  }
+  testWidgets('Strict font mismatch needs explicit approval', (tester) async {
+    SharedPreferences.setMockInitialValues({_addressKey: _address});
+    final client = FakeClient({'status': 'transferred', 'bytesSent': 1});
+    final state =
+        EditorState(
+          initialElements: [
+            EditorElement(
+              id: 'media',
+              element: const KoiLabelSetupElement(widthMm: 50, heightMm: 25),
+            ),
+            EditorElement(
+              id: 'text',
+              element: const KoiPositionedTextElement(
+                x: 5,
+                y: 5,
+                font: '3',
+                text: 'ABC',
+              ),
+            ),
+            EditorElement(id: 'print', element: const KoiLabelPrintElement()),
+          ],
+        )..setPreviewProfile(
+          const KoiPrinterProfile(
+            id: 'label',
+            name: 'label',
+            vendor: 'test',
+            protocols: [KoiCommandProtocol.tspl],
+            connections: [KoiConnectionType.ble],
+          ),
+        );
+    addTearDown(state.dispose);
+    await tester.pumpWidget(_dialog(state, client));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('严格校验机型与固件'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('发送打样'));
+    await tester.pumpAndSettle();
+    expect(client.ids, isEmpty);
+    await tester.tap(find.text('发送原始指令'));
+    await tester.pumpAndSettle();
+    expect(client.strict, isTrue);
+    expect(client.approved, isTrue);
+    expect(client.manifests.single.toJson(), state.manifest.toJson());
+  });
+
   testWidgets('unmount before persistence completes aborts submission', (
     tester,
   ) async {
@@ -503,7 +601,7 @@ void main() {
         await tester.tap(find.text('发送打样'));
         await tester.pumpAndSettle();
         final prefs = await SharedPreferences.getInstance();
-        const pending = 'koi_pending_remote_job';
+        const pending = 'koi_v2_pending_remote_job';
         final id = client.ids.single;
         expect(id, isNotNull);
         if (status == 'transferred') {
@@ -553,7 +651,7 @@ void main() {
   testWidgets('Reopened dialog queries saved ID until a conclusive reply', (
     tester,
   ) async {
-    const key = 'koi_pending_remote_job';
+    const key = 'koi_v2_pending_remote_job';
     SharedPreferences.setMockInitialValues({
       'koi_last_remote_ip': 'ws://127.0.0.1:8080',
       key: 'pending-proof',
@@ -629,7 +727,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({
       'koi_last_remote_ip': 'ws://127.0.0.1:8080',
-      'koi_pending_remote_job': 'lost-ack',
+      'koi_v2_pending_remote_job': 'lost-ack',
     });
     final client = FakeClient({'status': 'unknown', 'receiverId': 'wrong'});
     final state = EditorState();
@@ -646,7 +744,7 @@ void main() {
     await tester.enterText(find.byType(TextField), 'ws://127.0.0.1:9000');
     await tester.tap(find.text('查询原作业'));
     await tester.pumpAndSettle();
-    const key = 'koi_pending_remote_scope';
+    const key = 'koi_v2_pending_remote_scope';
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getString(key), isNull);
     client.response = {

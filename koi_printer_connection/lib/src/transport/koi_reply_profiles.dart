@@ -30,8 +30,12 @@ final _zplRfidLog = KoiReplyFraming(
 final _zplStatus = KoiReplyFraming(
   maxBytes: 2048,
   waitForDeadline: true,
-  inspect: (reply) =>
-      KoiZplStatusQuery.parse(reply) == null ? _incomplete : _complete,
+  inspect: (reply) {
+    final frame = _zplStxEtx(reply);
+    if (frame != _complete) return frame;
+    // An ETX-terminated invalid frame cannot be repaired by waiting.
+    return KoiZplStatusQuery.parse(reply) == null ? _invalid : _complete;
+  },
 );
 final _sgdHostStatusFrame = KoiReplyFraming(
   maxBytes: 128,
@@ -958,4 +962,33 @@ bool _validSgdLines(List<int> bytes, {required int end}) {
     }
   }
   return end >= 2 && bytes[end - 2] == 13 && bytes[end - 1] == 10;
+}
+
+/// The router already inspected explicit frames. Never run a caller's
+/// potentially stateful inspector a second time after completing a read.
+KoiDeviceReply koiClassifyReply(
+  List<int> request,
+  List<int> raw, {
+  required KoiReplyFraming? framing,
+  required bool strict,
+  required int session,
+  required int currentSession,
+}) {
+  final rule = framing ?? koiReplyFramingForRequest(request);
+  final verified =
+      KoiEscPosHandshake.forRequest(request) != null ||
+      (rule != null &&
+          rule.verifiesIntegrity &&
+          raw.length <= rule.maxBytes &&
+          (framing != null || rule.inspect(raw) == KoiReplyProgress.complete));
+  return KoiDeviceReply(
+    raw,
+    sessionId: session,
+    strict: strict,
+    integrity: session != currentSession
+        ? KoiReplyIntegrity.invalid
+        : verified
+        ? KoiReplyIntegrity.complete
+        : KoiReplyIntegrity.unknown,
+  );
 }

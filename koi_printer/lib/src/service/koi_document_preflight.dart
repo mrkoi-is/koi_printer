@@ -3,6 +3,7 @@ import 'package:koi_printer/src/koi_printer_factory.dart';
 import 'package:koi_printer/src/koi_template_engine.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer/src/preview/koi_zpl_label.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 import 'package:koi_printer_connection/koi_printer_connection.dart';
@@ -50,6 +51,7 @@ KoiDocumentPlan planKoiDocument(
   required Map<String, dynamic> data,
   required KoiPrintOptions options,
   required KoiPrinterProfile? profile,
+  KoiFirmwareBinding? firmware,
   int index = 0,
   bool allowUnresolved = false,
   KoiConnectionType Function()? connection,
@@ -113,6 +115,19 @@ KoiDocumentPlan planKoiDocument(
     KoiTicketDocument() => _resolveTicket(document, options, profile, reject),
     KoiLabelDocument() => normalizeKoiPrintDocumentCopies(document),
   };
+  for (final issue in koiCompatibilityIssues(
+    normalized,
+    protocol,
+    mode: options.compatibility,
+    profileId: profile?.id,
+    escPos: profile?.escPosCapabilities,
+    firmware: firmware,
+  )) {
+    diagnostics.add(atPrintLocation(path, issue));
+  }
+  if (diagnostics.any((issue) => issue.isError)) {
+    throw KoiPreflightException(diagnostics);
+  }
   final rawLabel =
       normalized is KoiLabelDocument &&
       koiHasRawLabelPrint(normalized, protocol);

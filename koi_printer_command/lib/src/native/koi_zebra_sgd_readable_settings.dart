@@ -809,6 +809,8 @@ const _zebraSgdReadableSettings = [
   'wlan.poor_signal_threshold',
   'wlan.preamble',
   'wlan.private_key_password',
+  // V68.18.7Z, P1105470-20EN p. 113. Distinct from country_code.
+  'wlan.region_code',
   'wlan.roam.interchannel_delay',
   'wlan.roam.interval',
   'wlan.roam.max_chan_scan_time',

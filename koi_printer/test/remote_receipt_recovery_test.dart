@@ -17,7 +17,7 @@ Map<String, dynamic> _request(
   String type = 'print',
   String? receiverId,
 }) => {
-  'protocolVersion': 1,
+  'protocolVersion': 2,
   'requestId': id,
   'type': type,
   'receiverId': ?receiverId,

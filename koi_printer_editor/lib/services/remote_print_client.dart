@@ -39,7 +39,7 @@ class KoiRemotePrintClient {
     final phase = reply['phase'];
     final confirmation = reply['confirmationLevel'];
     final possible = reply['mayHavePrinted'];
-    if (reply['protocolVersion'] != 1 ||
+    if (reply['protocolVersion'] != 2 ||
         receiver is! String ||
         receiver.trim().isEmpty ||
         bytes is! int ||
@@ -49,7 +49,7 @@ class KoiRemotePrintClient {
         (queryOnly && reply['status'] != 'unknown' && expiry == null) ||
         (expiry != null &&
             (expiry is! String || DateTime.tryParse(expiry) == null))) {
-      throw const FormatException('Invalid v1 print receipt');
+      throw const FormatException('Invalid v2 print receipt');
     }
     final valid = switch (reply['status']) {
       'accepted' =>
@@ -68,15 +68,63 @@ class KoiRemotePrintClient {
       'unknown' => phase == 'unknown',
       _ => false,
     };
-    if (!valid) throw const FormatException('Inconsistent v1 print receipt');
+    koiDecodeReplies(reply);
+    if (!valid) throw const FormatException('Inconsistent v2 print receipt');
+  }
+
+  /// Control operations are never translated into print submissions.
+  Future<Map<String, dynamic>> control(
+    Uri address,
+    String id,
+    String type, {
+    String? receiverId,
+    Map<String, dynamic>? receipt,
+  }) async {
+    if (!const {'capabilities', 'synced', 'reviewed'}.contains(type)) {
+      throw ArgumentError.value(type);
+    }
+    final channel = WebSocketChannel.connect(address);
+    try {
+      await channel.ready.timeout(connectTimeout);
+      channel.sink.add(
+        jsonEncode({
+          'protocolVersion': 2,
+          'requestId': id,
+          'type': type,
+          'receiverId': ?receiverId,
+          'replyDigest': ?receipt?['replyDigest'],
+          'generation': ?receipt?['generation'],
+        }),
+      );
+      final raw = await channel.stream.first.timeout(ackTimeout);
+      final result = jsonDecode(raw as String) as Map<String, dynamic>;
+      if (result['protocolVersion'] != 2 ||
+          result['requestId'] != id ||
+          result['receiverId'] is! String ||
+          (result['receiverId'] as String).isEmpty ||
+          receiverId != null && result['receiverId'] != receiverId ||
+          type == 'capabilities' &&
+              (result['type'] != type || result['nativeReplies'] != true) ||
+          type != 'capabilities' &&
+              (result[type] != true ||
+                  result['generation'] != receipt?['generation'])) {
+        throw const FormatException('接收端版本、身份或回执不符');
+      }
+      return result;
+    } finally {
+      await channel.sink.close();
+    }
   }
 
   Future<Map<String, dynamic>> send(
     Uri address,
     KoiTemplateManifest manifest, {
+    KoiNativeProgram? program,
     void Function(String)? onStatus,
     void Function(Map<String, dynamic>)? onReceipt,
     KoiCommandProtocol? protocol,
+    bool strictCompatibility = false,
+    bool previewDifferencesConfirmed = false,
     String? expectedProfileId,
     bool? rasterizeLabelChinese,
     int copies = 1,
@@ -120,7 +168,7 @@ class KoiRemotePrintClient {
       } else {
         channel.sink.add(
           jsonEncode({
-            'protocolVersion': 1,
+            'protocolVersion': 2,
             'requestId': id,
             'receiverId': ?peer,
             'type': 'cancel',
@@ -222,12 +270,19 @@ class KoiRemotePrintClient {
       }
       channel.sink.add(
         jsonEncode({
-          'protocolVersion': 1,
+          'protocolVersion': 2,
           'requestId': id,
           'receiverId': ?receiverId,
-          'type': queryOnly ? 'status' : 'print',
-          if (!queryOnly) 'manifest': manifest.toJson(),
+          'type': queryOnly
+              ? 'status'
+              : strictCompatibility
+              ? 'printStrict'
+              : 'print',
+          if (!queryOnly && program == null) 'manifest': manifest.toJson(),
+          if (!queryOnly && program != null) 'program': program.toJson(),
           'options': {
+            if (previewDifferencesConfirmed)
+              'previewDifferencesConfirmed': true,
             'copies': copies,
             if (paperSize != null)
               'paperSize': {

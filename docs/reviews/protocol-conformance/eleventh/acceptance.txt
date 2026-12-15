@@ -1,0 +1,19 @@
+analyze.log
+No issues found!
+async.log
+00:00 +2: All tests passed!
+editor.log
+00:05 +45: All tests passed!
+sdk.log
+00:23 +13: All tests passed!
+storage.log
+00:00 +2: All tests passed!
+transport.log
+00:00 +6: All tests passed!
+reg-editor.log
+00:16 +50: All tests passed!
+reg-sdk.log
+00:20 +103: All tests passed!
+Rejected 11 independent mutations
+total	86748	56195	0	27537	3016	64.78
+NOT ACCEPTED: historical builds, setter, grammar, device, replies, storage, editor, preview

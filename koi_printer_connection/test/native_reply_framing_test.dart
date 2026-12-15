@@ -32,6 +32,38 @@ void main() {
     framing: framing,
   );
 
+  test('empty transport chunks do not complete an unframed request', () async {
+    expect(
+      await request(
+        [0x7f],
+        [
+          [],
+          [0, 255],
+        ],
+      ),
+      [0, 255],
+    );
+  });
+  for (final byte in [-1, 256]) {
+    test('non-octet $byte invalidates active and queued exchanges', () async {
+      var writes = 0;
+      Future<List<int>> query() => router.request(
+        [1],
+        (_) async {
+          writes++;
+          input.add([byte]);
+        },
+        timeout: const Duration(seconds: 1),
+        framing: KoiReplyFraming.fixedLength(1),
+      );
+      await Future.wait([
+        expectLater(query(), throwsFormatException),
+        expectLater(query(), throwsA(isA<KoiConnectionException>())),
+      ]);
+      expect(writes, 1);
+    });
+  }
+
   const hostStatus =
       '\x02003,0,0,0400,000,0,0,0,000,0,0,0\x03\r\n'
       '\x02001,0,0,0,0,2,0,0,00000001,1,000\x03\r\n'
@@ -850,6 +882,20 @@ void main() {
       }
     },
   );
+
+  test('ZPL ~HQES distinguishes partial, invalid and competing frames', () {
+    final rule = koiReplyFramingForRequest(ascii.encode('~HQES'))!;
+    final ready = ascii.encode(
+      '\x02PRINTER STATUS\r\nERRORS: 0 00000000 00000000\r\n'
+      'WARNINGS: 0 00000000 00000000\x03',
+    );
+    for (var i = 0; i < ready.length; i++) {
+      expect(rule.inspect(ready.sublist(0, i)), KoiReplyProgress.incomplete);
+    }
+    expect(rule.inspect(ready), _complete);
+    expect(rule.inspect([...ready, ...ready]), _invalid);
+    expect(rule.inspect([2, 65, 3]), _invalid);
+  });
 
   test('ZPL ~HB waits for ETX, CR and LF', () async {
     final query = ascii.encode('~HB');

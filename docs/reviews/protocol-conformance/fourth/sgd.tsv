@@ -1,0 +1,1373 @@
+资料版次	发行页	机型	固件	操作	名称页行	名称标记	证据限制	机型动词
+7.2	6	ZD220	V89.21.37Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD220	V89.21.37Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	6	ZD230	V89.21.37Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD230	V89.21.37Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	6	ZD888	V89.21.37Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD888	V89.21.37Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	6	ZQ511	V91.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ511	V91.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ521	V91.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ521	V91.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZT411	V92.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT411	V92.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZT421	V92.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT421	V92.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZD411	V93.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD411	V93.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZD421	V93.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD421	V93.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZD611	V93.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD611	V93.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZD621	V93.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZD621	V93.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZE511	V94.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZE511	V94.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZE521	V94.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZE521	V94.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZT510	V96.21.37Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT510	V96.21.37Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	6	ZT610	V96.21.37Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT610	V96.21.37Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	6	ZT620	V96.21.37Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT620	V96.21.37Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	6	ZT111	V97.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT111	V97.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZT211	V97.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT211	V97.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZT231	V97.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZT231	V97.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ610 Plus	V100.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ610 Plus	V100.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ620 Plus	V100.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ620 Plus	V100.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ630 Plus	V100.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ630 Plus	V100.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ310 Plus	V101.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ310 Plus	V101.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZQ320 Plus	V101.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZQ320 Plus	V101.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	6	ZR300 Plus	V101.21.37Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	6	ZR300 Plus	V101.21.37Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZD220	V89.21.34Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD220	V89.21.34Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	9	ZD230	V89.21.34Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD230	V89.21.34Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	9	ZD888	V89.21.34Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD888	V89.21.34Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	9	ZQ511	V91.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ511	V91.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ521	V91.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ521	V91.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZT411	V92.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT411	V92.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZT421	V92.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT421	V92.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZD411	V93.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD411	V93.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZD421	V93.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD421	V93.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZD611	V93.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD611	V93.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZD621	V93.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZD621	V93.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZE511	V94.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZE511	V94.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZE521	V94.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZE521	V94.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZT510	V96.21.34Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT510	V96.21.34Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	9	ZT610	V96.21.34Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT610	V96.21.34Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	9	ZT620	V96.21.34Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT620	V96.21.34Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	9	ZT111	V97.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT111	V97.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZT211	V97.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT211	V97.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZT231	V97.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZT231	V97.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ610 Plus	V100.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ610 Plus	V100.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ620 Plus	V100.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ620 Plus	V100.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ630 Plus	V100.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ630 Plus	V100.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ310 Plus	V101.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ310 Plus	V101.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZQ320 Plus	V101.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZQ320 Plus	V101.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	9	ZR300 Plus	V101.21.34Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	9	ZR300 Plus	V101.21.34Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZD220	V89.21.33Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD220	V89.21.33Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	12	ZD230	V89.21.33Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD230	V89.21.33Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	12	ZD888	V89.21.33Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD888	V89.21.33Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	12	ZQ511	V91.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ511	V91.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ521	V91.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ521	V91.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZT411	V92.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT411	V92.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZT421	V92.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT421	V92.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZD411	V93.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD411	V93.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZD421	V93.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD421	V93.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZD611	V93.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD611	V93.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZD621	V93.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZD621	V93.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZE511	V94.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZE511	V94.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZE521	V94.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZE521	V94.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZT510	V96.21.33Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT510	V96.21.33Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	12	ZT610	V96.21.33Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT610	V96.21.33Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	12	ZT620	V96.21.33Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT620	V96.21.33Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	12	ZT111	V97.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT111	V97.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZT211	V97.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT211	V97.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZT231	V97.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZT231	V97.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ610 Plus	V100.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ610 Plus	V100.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ620 Plus	V100.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ620 Plus	V100.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ630 Plus	V100.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ630 Plus	V100.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ310 Plus	V101.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ310 Plus	V101.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZQ320 Plus	V101.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZQ320 Plus	V101.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	12	ZR300 Plus	V101.21.33Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	12	ZR300 Plus	V101.21.33Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZD220	V89.21.30Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD220	V89.21.30Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	24	ZD230	V89.21.30Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD230	V89.21.30Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	24	ZD888	V89.21.30Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD888	V89.21.30Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	24	ZQ511	V91.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ511	V91.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ521	V91.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ521	V91.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZT411	V92.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT411	V92.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZT421	V92.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT421	V92.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZD411	V93.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD411	V93.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZD421	V93.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD421	V93.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZD611	V93.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD611	V93.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZD621	V93.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZD621	V93.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZE511	V94.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZE511	V94.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZE521	V94.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZE521	V94.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZT510	V96.21.30Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT510	V96.21.30Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	24	ZT610	V96.21.30Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT610	V96.21.30Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	24	ZT620	V96.21.30Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT620	V96.21.30Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	24	ZT111	V97.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT111	V97.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZT211	V97.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT211	V97.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZT231	V97.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZT231	V97.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ610 Plus	V100.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ610 Plus	V100.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ620 Plus	V100.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ620 Plus	V100.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ630 Plus	V100.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ630 Plus	V100.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ310 Plus	V101.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ310 Plus	V101.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZQ320 Plus	V101.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZQ320 Plus	V101.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	24	ZR300 Plus	V101.21.30Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	24	ZR300 Plus	V101.21.30Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZD220	V89.21.27Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD220	V89.21.27Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	27	ZD230	V89.21.27Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD230	V89.21.27Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	27	ZD888	V89.21.27Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD888	V89.21.27Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	27	ZQ511	V91.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ511	V91.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ521	V91.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ521	V91.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZT411	V92.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT411	V92.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZT421	V92.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT421	V92.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZD411	V93.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD411	V93.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZD421	V93.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD421	V93.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZD611	V93.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD611	V93.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZD621	V93.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZD621	V93.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZE511	V94.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZE511	V94.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZE521	V94.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZE521	V94.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZT510	V96.21.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT510	V96.21.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	27	ZT610	V96.21.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT610	V96.21.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	27	ZT620	V96.21.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT620	V96.21.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	27	ZT111	V97.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT111	V97.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZT211	V97.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT211	V97.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZT231	V97.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZT231	V97.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ610 Plus	V100.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ610 Plus	V100.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ620 Plus	V100.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ620 Plus	V100.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ630 Plus	V100.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ630 Plus	V100.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ310 Plus	V101.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ310 Plus	V101.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZQ320 Plus	V101.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZQ320 Plus	V101.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	27	ZR300 Plus	V101.21.27Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	27	ZR300 Plus	V101.21.27Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZD220	V89.21.26Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD220	V89.21.26Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	29	ZD230	V89.21.26Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD230	V89.21.26Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	29	ZD888	V89.21.26Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD888	V89.21.26Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	29	ZQ511	V91.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ511	V91.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZQ521	V91.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ521	V91.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT411	V92.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT411	V92.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT421	V92.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT421	V92.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZD411	V93.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD411	V93.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZD421	V93.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD421	V93.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZD611	V93.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD611	V93.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZD621	V93.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZD621	V93.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZE511	V94.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZE511	V94.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZE521	V94.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZE521	V94.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT510	V96.21.26Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT510	V96.21.26Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	29	ZT610	V96.21.26Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT610	V96.21.26Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	29	ZT620	V96.21.26Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT620	V96.21.26Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	29	ZT111	V97.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT111	V97.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT211	V97.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT211	V97.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT211XX	V97.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT211XX	V97.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZT231	V97.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZT231	V97.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZQ610 Plus	V100.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ610 Plus	V100.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZQ620 Plus	V100.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ620 Plus	V100.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZQ630 Plus	V100.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ630 Plus	V100.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZQ300 Plus	V101.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZQ300 Plus	V101.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	29	ZR300 Plus	V101.21.26Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	29	ZR300 Plus	V101.21.26Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	32	ZQ610 Plus	V100.21.25Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	32	ZQ610 Plus	V100.21.25Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	32	ZQ620 Plus	V100.21.25Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	32	ZQ620 Plus	V100.21.25Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	32	ZQ630 Plus	V100.21.25Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	32	ZQ630 Plus	V100.21.25Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	36	ZQ310 Plus	V101.21.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	36	ZQ310 Plus	V101.21.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	36	ZQ320 Plus	V101.21.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	36	ZQ320 Plus	V101.21.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	38	ZT510	V80.20.29Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZT510	V80.20.29Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	38	ZT610	V80.20.29Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZT610	V80.20.29Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	38	ZT620	V80.20.29Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZT620	V80.20.29Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	38	ZQ511	V91.21.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZQ511	V91.21.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	38	ZQ521	V91.21.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZQ521	V91.21.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	38	ZQ610 Plus	V100.21.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZQ610 Plus	V100.21.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	38	ZQ620 Plus	V100.21.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZQ620 Plus	V100.21.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	38	ZQ630 Plus	V100.21.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	38	ZQ630 Plus	V100.21.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	40	ZT510	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT510	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	40	ZT610	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT610	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	40	ZT620	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT620	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	40	ZT411	V92.21.17Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT411	V92.21.17Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	40	ZT421	V92.21.17Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT421	V92.21.17Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	40	ZT111	V97.21.18Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT111	V97.21.18Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	40	ZT211	V97.21.18Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT211	V97.21.18Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	40	ZT231	V97.21.18Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	40	ZT231	V97.21.18Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	42	ZT510	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	42	ZT510	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	42	ZT610	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	42	ZT610	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	42	ZT620	V80.20.27Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	42	ZT620	V80.20.27Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT210	V72.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT210	V72.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT220	V72.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT220	V72.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT230	V72.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT230	V72.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT510	V80.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT510	V80.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT610	V80.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT610	V80.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZT620	V80.20.25Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT620	V80.20.25Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	45	ZQ310	V81.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ310	V81.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZQ320	V81.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ320	V81.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZR318	V82.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZR318	V82.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZR328	V82.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZR328	V82.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZD510	V83.20.25Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD510	V83.20.25Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	45	ZQ610	V85.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ610	V85.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZQ620	V85.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ620	V85.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZQ630	V85.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ630	V85.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZR658	V86.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZR658	V86.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZR668	V86.20.25Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZR668	V86.20.25Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	45	ZD220	V89.21.16Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD220	V89.21.16Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	45	ZD230	V89.21.16Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD230	V89.21.16Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	45	ZD888	V89.21.16Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD888	V89.21.16Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	45	ZQ511	V91.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ511	V91.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZQ521	V91.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZQ521	V91.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZT411	V92.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT411	V92.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZT421	V92.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT421	V92.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZD421C	V93.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD421C	V93.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZD421D	V93.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD421D	V93.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZD421T	V93.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD421T	V93.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZD621D	V93.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD621D	V93.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZD621T	V93.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZD621T	V93.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZE511	V94.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZE511	V94.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZE521	V94.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZE521	V94.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZT111	V97.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT111	V97.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZT211	V97.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT211	V97.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	45	ZT231	V97.21.16Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	45	ZT231	V97.21.16Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	52	ZD421C	V93.21.12Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	52	ZD421C	V93.21.12Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	52	ZD421D	V93.21.12Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	52	ZD421D	V93.21.12Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	52	ZD421T	V93.21.12Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	52	ZD421T	V93.21.12Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	52	ZD621D	V93.21.12Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	52	ZD621D	V93.21.12Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	52	ZD621T	V93.21.12Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	52	ZD621T	V93.21.12Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZT210	V72.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT210	V72.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZT220	V72.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT220	V72.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZT230	V72.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT230	V72.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZT510	V80.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT510	V80.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZT610	V80.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT610	V80.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZT620	V80.20.24Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT620	V80.20.24Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	54	ZQ310	V81.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ310	V81.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZQ320	V81.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ320	V81.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZR318	V82.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZR318	V82.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZR328	V82.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZR328	V82.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZD510	V83.20.24Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD510	V83.20.24Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	54	ZQ610	V85.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ610	V85.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZQ620	V85.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ620	V85.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZQ630	V85.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ630	V85.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZR658	V86.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZR658	V86.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZR668	V86.20.24Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZR668	V86.20.24Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	54	ZD220	V89.21.11Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD220	V89.21.11Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	54	ZD230	V89.21.11Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD230	V89.21.11Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	54	ZD888	V89.21.11Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD888	V89.21.11Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	54	ZQ511	V91.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ511	V91.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZQ521	V91.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZQ521	V91.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZT411	V92.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT411	V92.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZT421	V92.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZT421	V92.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZD421C	V93.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD421C	V93.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZD421D	V93.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD421D	V93.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZD421T	V93.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD421T	V93.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZD621D	V93.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD621D	V93.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZD621T	V93.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZD621T	V93.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZE511	V94.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZE511	V94.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	54	ZE521	V94.21.11Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	54	ZE521	V94.21.11Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	58	ZT411	V92.10.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	58	ZT411	V92.10.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	58	ZT421	V92.10.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	58	ZT421	V92.10.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZT210	V72.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT210	V72.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZT220	V72.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT220	V72.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZT230	V72.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT230	V72.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZD500	V74.20.23Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD500	V74.20.23Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	60	ZT510	V80.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT510	V80.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZT610	V80.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT610	V80.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZT620	V80.20.23Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT620	V80.20.23Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	60	ZQ310	V81.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ310	V81.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZQ320	V81.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ320	V81.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZR318	V82.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZR318	V82.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZR328	V82.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZR328	V82.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZD510	V83.20.23Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD510	V83.20.23Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	60	ZD410D	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD410D	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD420C	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD420C	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD420D	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD420D	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD420T	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD420T	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD620D	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD620D	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD620T	V84.20.23Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD620T	V84.20.23Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZQ610	V85.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ610	V85.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZQ620	V85.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ620	V85.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZQ630	V85.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ630	V85.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZR658	V86.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZR658	V86.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZR668	V86.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZR668	V86.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	60	ZD220	V89.21.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD220	V89.21.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	60	ZD230	V89.21.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD230	V89.21.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	60	ZD888	V89.21.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD888	V89.21.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	60	ZQ511	V91.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ511	V91.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZQ521	V91.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZQ521	V91.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZT411	V92.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT411	V92.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZT421	V92.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZT421	V92.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD421C	V93.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD421C	V93.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD421D	V93.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD421D	V93.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD421T	V93.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD421T	V93.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD621D	V93.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD621D	V93.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZD621T	V93.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZD621T	V93.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZE511	V94.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZE511	V94.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	60	ZE521	V94.21.09Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	60	ZE521	V94.21.09Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	65	ZQ510	V76.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	65	ZQ510	V76.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	65	ZQ520	V76.20.23Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	65	ZQ520	V76.20.23Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZT210	V72.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT210	V72.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZT220	V72.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT220	V72.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZT230	V72.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT230	V72.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZD500	V74.20.22Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD500	V74.20.22Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	67	ZQ510	V76.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ510	V76.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZQ520	V76.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ520	V76.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZT510	V80.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT510	V80.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZT610	V80.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT610	V80.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZT620	V80.20.22Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT620	V80.20.22Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	67	ZQ310	V81.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ310	V81.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZQ320	V81.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ320	V81.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZR318	V82.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZR318	V82.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZR328	V82.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZR328	V82.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZD510	V83.20.22Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD510	V83.20.22Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	67	ZD410D	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD410D	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZD420C	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD420C	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZD420D	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD420D	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZD420T	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD420T	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZD620D	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD620D	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZD620T	V84.20.22Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD620T	V84.20.22Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZQ610	V85.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ610	V85.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZQ620	V85.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ620	V85.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZQ630	V85.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ630	V85.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZR658	V86.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZR658	V86.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZR668	V86.20.22Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZR668	V86.20.22Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	67	ZD220	V89.21.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD220	V89.21.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	67	ZD230	V89.21.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD230	V89.21.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	67	ZD888	V89.21.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZD888	V89.21.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	67	ZQ511	V91.21.05Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ511	V91.21.05Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZQ521	V91.21.05Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZQ521	V91.21.05Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZT411	V92.21.05Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT411	V92.21.05Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	67	ZT421	V92.21.05Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	67	ZT421	V92.21.05Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD500	V74.20.21Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD500	V74.20.21Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	70	ZD500R	V74.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD500R	V74.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZT410	V75.20.21Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT410	V75.20.21Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	70	ZT420	V75.20.21Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT420	V75.20.21Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	70	ZQ510	V76.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ510	V76.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZQ520	V76.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ520	V76.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZT510	V80.20.21Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT510	V80.20.21Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	70	ZT610	V80.20.21Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT610	V80.20.21Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	70	ZT620	V80.20.21Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT620	V80.20.21Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	70	ZQ310	V81.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ310	V81.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZQ320	V81.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ320	V81.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZR318	V82.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZR318	V82.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZR328	V82.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZR328	V82.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZD510	V83.20.21Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD510	V83.20.21Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	70	ZD410D	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD410D	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD420C	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD420C	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD420D	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD420D	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD420T	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD420T	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD620D	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD620D	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZD620T	V84.20.21Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD620T	V84.20.21Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZQ610	V85.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ610	V85.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZQ620	V85.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ620	V85.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZQ630	V85.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZQ630	V85.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZR658	V86.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZR658	V86.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZR668	V86.20.21Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZR668	V86.20.21Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	70	ZD220	V89.21.04Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD220	V89.21.04Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	70	ZD230	V89.21.04Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD230	V89.21.04Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	70	ZD888	V89.21.04Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZD888	V89.21.04Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	70	ZT411	V92.21.04Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT411	V92.21.04Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	70	ZT421	V92.21.04Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	70	ZT421	V92.21.04Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZT210	V72.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT210	V72.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZT220	V72.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT220	V72.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZT230	V72.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT230	V72.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZD500	V74.20.20Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD500	V74.20.20Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	73	ZD500R	V74.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD500R	V74.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZT410	V75.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT410	V75.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZT420	V75.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT420	V75.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZQ510	V76.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ510	V76.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZQ520	V76.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ520	V76.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZT510	V80.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT510	V80.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZT610	V80.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT610	V80.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZT620	V80.20.20Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT620	V80.20.20Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	73	ZQ310	V81.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ310	V81.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZQ320	V81.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ320	V81.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZR318	V82.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZR318	V82.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZR328	V82.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZR328	V82.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZD510	V83.20.20Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD510	V83.20.20Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	73	ZD410D	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD410D	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZD420C	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD420C	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZD420D	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD420D	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZD420T	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD420T	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZD620D	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD620D	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZD620T	V84.20.20Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD620T	V84.20.20Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZQ610	V85.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ610	V85.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZQ620	V85.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ620	V85.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZQ630	V85.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZQ630	V85.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZR658	V86.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZR658	V86.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZR668	V86.20.20Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZR668	V86.20.20Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	73	ZD220	V89.21.03Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD220	V89.21.03Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	73	ZD230	V89.21.03Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD230	V89.21.03Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	73	ZD888	V89.21.03Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZD888	V89.21.03Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	73	ZT411	V92.21.03Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT411	V92.21.03Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	73	ZT421	V92.21.03Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	73	ZT421	V92.21.03Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZT210	V72 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT210	V72 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZT220	V72 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT220	V72 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZT230	V72 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT230	V72 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZD500	V74 / .18	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD500	V74 / .18	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	79	ZD500R	V74 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD500R	V74 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZT410	V75 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT410	V75 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZT420	V75 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT420	V75 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZQ510	V76 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ510	V76 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZQ520	V76 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ520	V76 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZT510	V80 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT510	V80 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZT610	V80 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT610	V80 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZT620	V80 / .18	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT620	V80 / .18	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	79	ZQ310	V81 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ310	V81 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZQ320	V81 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ320	V81 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZR318	V82 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZR318	V82 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZR328	V82 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZR328	V82 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZD510	V83 / .18	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD510	V83 / .18	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	79	ZD410D	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD410D	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZD420C	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD420C	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZD420D	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD420D	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZD420T	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD420T	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZD620D	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD620D	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZD620T	V84 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD620T	V84 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZR658	V86 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZR658	V86 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZR668	V86 / .18	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZR668	V86 / .18	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZT411	V92 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT411	V92 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZT421	V92 / .18	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZT421	V92 / .18	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	79	ZQ610	V85 / .19	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ610	V85 / .19	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZQ620	V85 / .19	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ620	V85 / .19	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZQ630	V85 / .19	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZQ630	V85 / .19	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	79	ZD220	V89 / .01	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD220	V89 / .01	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	79	ZD230	V89 / .01	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD230	V89 / .01	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	79	ZD888	V89 / .01	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	79	ZD888	V89 / .01	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	85	ZQ630	V85.20.16	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZQ630	V85.20.16	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	85	ZQ630R	V85.20.16	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZQ630R	V85.20.16	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	85	ZQ310	V81.20.16Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZQ310	V81.20.16Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	85	ZQ320	V81.20.16Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZQ320	V81.20.16Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	85	ZR318	V82.20.16Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZR318	V82.20.16Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	85	ZR328	V82.20.16Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	85	ZR328	V82.20.16Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	89	QLn220	V68.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	89	QLn220	V68.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	89	QLn220 Healthcare	V68.20.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	89	QLn220 Healthcare	V68.20.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	89	QLn320	V68.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	89	QLn320	V68.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	89	QLn320 Healthcare	V68.20.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	89	QLn320 Healthcare	V68.20.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	89	QLn420	V68.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	89	QLn420	V68.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn220	V68.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn220	V68.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn220 Healthcare	V68.20.01ZB	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn220 Healthcare	V68.20.01ZB	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	93	QLn320	V68.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn320	V68.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn320 Healthcare	V68.20.01ZB	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn320 Healthcare	V68.20.01ZB	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	93	QLn420	V68.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn420	V68.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn220	V68.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn220	V68.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn220 Healthcare	V68.20.01Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn220 Healthcare	V68.20.01Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	93	QLn320	V68.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn320	V68.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	93	QLn320 Healthcare	V68.20.01Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn320 Healthcare	V68.20.01Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	93	QLn420	V68.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	93	QLn420	V68.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn220	V68.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn220	V68.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn220 Healthcare	V68.19.15Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn220 Healthcare	V68.19.15Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	98	QLn320	V68.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn320	V68.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn320 Healthcare	V68.19.15Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn320 Healthcare	V68.19.15Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	98	QLn420	V68.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn420	V68.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn220	V68.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn220	V68.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn220 Healthcare	V68.19.13Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn220 Healthcare	V68.19.13Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	98	QLn320	V68.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn320	V68.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	98	QLn320 Healthcare	V68.19.13Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn320 Healthcare	V68.19.13Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	98	QLn420	V68.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	98	QLn420	V68.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	101	QLn HC	V68.19.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	101	QLn HC	V68.19.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	101	QLn220	V68.19.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	101	QLn220	V68.19.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	101	QLn320	V68.19.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	101	QLn320	V68.19.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	101	QLn420	V68.19.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	101	QLn420	V68.19.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	103	QLn HC	V68.19.7Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	103	QLn HC	V68.19.7Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	103	QLn220	V68.19.7Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	103	QLn220	V68.19.7Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	103	QLn320	V68.19.7Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	103	QLn320	V68.19.7Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	103	QLn420	V68.19.7Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	103	QLn420	V68.19.7Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	106	QLn220	V68.19.6Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	106	QLn220	V68.19.6Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	106	QLn320	V68.19.6Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	106	QLn320	V68.19.6Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	106	QLn420	V68.19.6Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	106	QLn420	V68.19.6Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	108	QLn220	V68.19.4Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	108	QLn220	V68.19.4Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	108	QLn320	V68.19.4Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	108	QLn320	V68.19.4Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	108	QLn420	V68.19.4Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	108	QLn420	V68.19.4Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn220	V68.19.2Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn220	V68.19.2Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn320	V68.19.2Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn320	V68.19.2Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn420	V68.19.2Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn420	V68.19.2Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn220	V68.19.1Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn220	V68.19.1Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn320	V68.19.1Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn320	V68.19.1Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	109	QLn420	V68.19.1Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	109	QLn420	V68.19.1Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	124	QLn220	V68.16.1Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	124	QLn220	V68.16.1Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	124	QLn320	V68.16.0Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	124	QLn320	V68.16.0Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	125	ZT210	V72.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	125	ZT210	V72.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	125	ZT220	V72.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	125	ZT220	V72.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	125	ZT230	V72.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	125	ZT230	V72.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT210	V72.20.01ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT210	V72.20.01ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT220	V72.20.01ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT220	V72.20.01ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT230	V72.20.01ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT230	V72.20.01ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT210	V72.20.01Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT210	V72.20.01Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT220	V72.20.01Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT220	V72.20.01Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	128	ZT230	V72.20.01Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	128	ZT230	V72.20.01Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT210	V72.19.15Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT210	V72.19.15Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT220	V72.19.15Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT220	V72.19.15Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT230	V72.19.15Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT230	V72.19.15Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT210	V72.19.13Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT210	V72.19.13Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT220	V72.19.13Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT220	V72.19.13Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	133	ZT230	V72.19.13Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	133	ZT230	V72.19.13Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	134	ZT210	V72.19.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	134	ZT210	V72.19.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	134	ZT220	V72.19.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	134	ZT220	V72.19.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	134	ZT230	V72.19.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	134	ZT230	V72.19.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	136	ZT210	V72.19.6Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	136	ZT210	V72.19.6Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	136	ZT220	V72.19.6Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	136	ZT220	V72.19.6Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	136	ZT230	V72.19.6Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	136	ZT230	V72.19.6Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT210	V72.19.5Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT210	V72.19.5Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT220	V72.19.5Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT220	V72.19.5Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT230	V72.19.5Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT230	V72.19.5Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT210	V72.19.1Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT210	V72.19.1Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT220	V72.19.1Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT220	V72.19.1Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	138	ZT230	V72.19.1Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	138	ZT230	V72.19.1Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT210	V72.18.4Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT210	V72.18.4Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT220	V72.18.4Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT220	V72.18.4Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT230	V72.18.4Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT230	V72.18.4Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT210	V72.18.3Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT210	V72.18.3Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT220	V72.18.3Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT220	V72.18.3Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	139	ZT230	V72.18.3Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	139	ZT230	V72.18.3Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	140	ZT210	V72.18.2ZA	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	140	ZT210	V72.18.2ZA	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	140	ZT220	V72.18.2ZA	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	140	ZT220	V72.18.2ZA	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	140	ZT230	V72.18.2ZA	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	140	ZT230	V72.18.2ZA	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	141	ZT210	V72.18.2Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	141	ZT210	V72.18.2Z	setvar device.unpause	1631/7	X	发行说明第142页仅列键名	待证
+7.2	141	ZT220	V72.18.2Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	141	ZT220	V72.18.2Z	setvar device.unpause	1631/7	X	发行说明第142页仅列键名	待证
+7.2	141	ZT230	V72.18.2Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	141	ZT230	V72.18.2Z	setvar device.unpause	1631/7	X	发行说明第142页仅列键名	待证
+7.2	144	iMZ220	V73.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	144	iMZ220	V73.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	144	iMZ320	V73.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	144	iMZ320	V73.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	147	iMZ220	V73.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	147	iMZ220	V73.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	147	iMZ320	V73.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	147	iMZ320	V73.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	148	iMZ220	V73.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	148	iMZ220	V73.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	148	iMZ320	V73.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	148	iMZ320	V73.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	152	iMZ220	V73.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	152	iMZ220	V73.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	152	iMZ320	V73.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	152	iMZ320	V73.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	152	iMZ220	V73.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	152	iMZ220	V73.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	152	iMZ320	V73.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	152	iMZ320	V73.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	153	iMZ220	V73.19.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	153	iMZ220	V73.19.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	153	iMZ320	V73.19.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	153	iMZ320	V73.19.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	154	iMZ220	V73.19.7Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	154	iMZ220	V73.19.7Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	154	iMZ320	V73.19.7Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	154	iMZ320	V73.19.7Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	156	iMZ220	V73.19.6Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	156	iMZ220	V73.19.6Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	156	iMZ320	V73.19.6Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	156	iMZ320	V73.19.6Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	158	ZD500	V74.20.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	158	ZD500	V74.20.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	158	ZD500R	V74.20.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	158	ZD500R	V74.20.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	162	ZD500	V74.20.01ZB	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	162	ZD500	V74.20.01ZB	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	162	ZD500R	V74.20.01ZB	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	162	ZD500R	V74.20.01ZB	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	162	ZD500	V74.20.01Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	162	ZD500	V74.20.01Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	162	ZD500R	V74.20.01Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	162	ZD500R	V74.20.01Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	167	ZD500	V74.19.15Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	167	ZD500	V74.19.15Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	167	ZD500R	V74.19.15Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	167	ZD500R	V74.19.15Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	167	ZD500	V74.19.13Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	167	ZD500	V74.19.13Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	167	ZD500R	V74.19.13Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	167	ZD500R	V74.19.13Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	168	ZD500	V74.19.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	168	ZD500	V74.19.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	168	ZD500R	V74.19.10Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	168	ZD500R	V74.19.10Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	170	ZD500	V74.19.9Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	170	ZD500	V74.19.9Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	170	ZD500R	V74.19.9Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	170	ZD500R	V74.19.9Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	171	ZD500	V74.19.7Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	171	ZD500	V74.19.7Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	171	ZD500R	V74.19.7Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	171	ZD500R	V74.19.7Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	171	ZD500R	V74.19.6Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	171	ZD500R	V74.19.6Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	172	ZT410	V75.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	172	ZT410	V75.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	172	ZT420	V75.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	172	ZT420	V75.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	176	ZT410	V75.20.01ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	176	ZT410	V75.20.01ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	176	ZT420	V75.20.01ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	176	ZT420	V75.20.01ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	176	ZT410	V75.20.01Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	176	ZT410	V75.20.01Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	176	ZT420	V75.20.01Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	176	ZT420	V75.20.01Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	181	ZT410	V75.19.15Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	181	ZT410	V75.19.15Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	181	ZT420	V75.19.15Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	181	ZT420	V75.19.15Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	181	ZT410	V75.19.13Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	181	ZT410	V75.19.13Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	181	ZT420	V75.19.13Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	181	ZT420	V75.19.13Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	182	ZT410	V75.19.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	182	ZT410	V75.19.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	182	ZT420	V75.19.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	182	ZT420	V75.19.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	183	ZT410	V75.19.7Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	183	ZT410	V75.19.7Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	183	ZT420	V75.19.7Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	183	ZT420	V75.19.7Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	185	ZQ510	V76.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	185	ZQ510	V76.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	185	ZQ520	V76.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	185	ZQ520	V76.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	189	ZQ510	V76.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	189	ZQ510	V76.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	189	ZQ520	V76.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	189	ZQ520	V76.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	189	ZQ510	V76.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	189	ZQ510	V76.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	189	ZQ520	V76.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	189	ZQ520	V76.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	194	ZQ510	V76.19.15ZA	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	194	ZQ510	V76.19.15ZA	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	194	ZQ520	V76.19.15ZA	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	194	ZQ520	V76.19.15ZA	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	194	ZQ510	V76.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	194	ZQ510	V76.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	194	ZQ520	V76.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	194	ZQ520	V76.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	195	ZQ510	V76.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	195	ZQ510	V76.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	195	ZQ520	V76.19.13Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	195	ZQ520	V76.19.13Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	197	ZR338	V78.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	197	ZR338	V78.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	201	ZR338	V78.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	201	ZR338	V78.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	201	ZR338	V78.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	201	ZR338	V78.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	205	ZR338	V78.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	205	ZR338	V78.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	205	ZR338	V78.19.12Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	205	ZR338	V78.19.12Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	206	ZR628	V79.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	206	ZR628	V79.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	206	ZR638	V79.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	206	ZR638	V79.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	210	ZR628	V79.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	210	ZR628	V79.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	210	ZR638	V79.20.01ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	210	ZR638	V79.20.01ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	210	ZR628	V79.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	210	ZR628	V79.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	210	ZR638	V79.20.01Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	210	ZR638	V79.20.01Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	215	ZR628	V79.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	215	ZR628	V79.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	215	ZR638	V79.19.15Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	215	ZR638	V79.19.15Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	215	ZR628	V79.19.12Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	215	ZR628	V79.19.12Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	215	ZR638	V79.19.12Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	215	ZR638	V79.19.12Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	216	ZT510	V80.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	216	ZT510	V80.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	216	ZT610	V80.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	216	ZT610	V80.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	216	ZT620	V80.20.10Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	216	ZT620	V80.20.10Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT510	V80.20.09Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT510	V80.20.09Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT610	V80.20.09Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT610	V80.20.09Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT620	V80.20.09Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT620	V80.20.09Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT510	V80.20.06ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT510	V80.20.06ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT610	V80.20.06ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT610	V80.20.06ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT620	V80.20.06ZB	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT620	V80.20.06ZB	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT510	V80.20.04Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT510	V80.20.04Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT610	V80.20.04Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT610	V80.20.04Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	220	ZT620	V80.20.04Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	220	ZT620	V80.20.04Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	221	ZT610	V80.20.03Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	221	ZT610	V80.20.03Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	221	ZT620	V80.20.03Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	221	ZT620	V80.20.03Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.2	222	ZQ310	V81.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	222	ZQ310	V81.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	222	ZQ320	V81.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	222	ZQ320	V81.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	226	ZQ310	V81.20.06ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	226	ZQ310	V81.20.06ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	226	ZQ320	V81.20.06ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	226	ZQ320	V81.20.06ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	226	ZQ310	V81.20.06Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	226	ZQ310	V81.20.06Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	226	ZQ320	V81.20.06Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	226	ZQ320	V81.20.06Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	227	ZR318	V82.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	227	ZR318	V82.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	227	ZR328	V82.20.10Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	227	ZR328	V82.20.10Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	231	ZR318	V82.20.06ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	231	ZR318	V82.20.06ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	231	ZR328	V82.20.06ZB	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	231	ZR328	V82.20.06ZB	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	231	ZR318	V82.20.06Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	231	ZR318	V82.20.06Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	231	ZR328	V82.20.06Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	231	ZR328	V82.20.06Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	232	ZD510 HC	V83.20.14Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	232	ZD510 HC	V83.20.14Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	233	ZD410	V84.20.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	233	ZD410	V84.20.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	233	ZD420	V84.20.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	233	ZD420	V84.20.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	233	ZD620	V84.20.10Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	233	ZD620	V84.20.10Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD410	V84.20.07Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD410	V84.20.07Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD420	V84.20.07Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD420	V84.20.07Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD620	V84.20.07Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD620	V84.20.07Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD410	V84.20.05ZB	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD410	V84.20.05ZB	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD420	V84.20.05ZB	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD420	V84.20.05ZB	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	237	ZD620	V84.20.05ZB	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	237	ZD620	V84.20.05ZB	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	238	ZD410	V84.20.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	238	ZD410	V84.20.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	238	ZD420	V84.20.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	238	ZD420	V84.20.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	238	ZD620	V84.20.05Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	238	ZD620	V84.20.05Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	239	ZD410	V77.20.01Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	239	ZD410	V77.20.01Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	239	ZD420	V77.20.01Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	239	ZD420	V77.20.01Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	243	ZD410	V77.19.17Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	243	ZD410	V77.19.17Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	243	ZD420	V77.19.17Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	243	ZD420	V77.19.17Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	243	ZD410	V77.19.16Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	243	ZD410	V77.19.16Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	243	ZD420	V77.19.16Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	243	ZD420	V77.19.16Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	243	ZD410	V77.19.14Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	243	ZD410	V77.19.14Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.2	244	ZQ610	V85.20.11Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	244	ZQ610	V85.20.11Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	244	ZQ620	V85.20.11Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	244	ZQ620	V85.20.11Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	245	ZR658	V86.20.11Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	245	ZR658	V86.20.11Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	245	ZR668	V86.20.11Z	getvar wlan.region_code	1696/15	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	245	ZR668	V86.20.11Z	setvar device.unpause	1678/30	X	不可借用 do	待证
+7.2	246	ZD421	V93.21.06Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	246	ZD421	V93.21.06Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	246	ZD421d	V93.21.06Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	246	ZD421d	V93.21.06Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	246	ZD421t	V93.21.06Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	246	ZD421t	V93.21.06Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	246	ZD621d	V93.21.06Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	246	ZD621d	V93.21.06Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	246	ZD621t	V93.21.06Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	246	ZD621t	V93.21.06Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	247	ZE511	V94.21.08Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	247	ZE511	V94.21.08Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	247	ZE521	V94.21.08Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	247	ZE521	V94.21.08Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	247	ZE511	V94.21.07Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	247	ZE511	V94.21.07Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.2	247	ZE521	V94.21.07Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.2	247	ZE521	V94.21.07Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZD220	V89.21.38Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD220	V89.21.38Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.3	6	ZD230	V89.21.38Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD230	V89.21.38Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.3	6	ZD888	V89.21.38Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD888	V89.21.38Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.3	6	ZQ511	V91.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ511	V91.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ521	V91.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ521	V91.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZT411	V92.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT411	V92.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZT421	V92.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT421	V92.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZD411	V93.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD411	V93.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZD421	V93.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD421	V93.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZD611	V93.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD611	V93.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZD621	V93.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZD621	V93.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZE511	V94.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZE511	V94.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZE521	V94.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZE521	V94.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZT510	V96.21.38Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT510	V96.21.38Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.3	6	ZT610	V96.21.38Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT610	V96.21.38Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.3	6	ZT620	V96.21.38Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT620	V96.21.38Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.3	6	ZT111	V97.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT111	V97.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZT211	V97.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT211	V97.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZT231	V97.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZT231	V97.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ610 Plus	V100.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ610 Plus	V100.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ620 Plus	V100.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ620 Plus	V100.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ630 Plus	V100.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ630 Plus	V100.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ310 Plus	V101.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ310 Plus	V101.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZQ320 Plus	V101.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZQ320 Plus	V101.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.3	6	ZR300 Plus	V101.21.38Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.3	6	ZR300 Plus	V101.21.38Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZD220	V89.21.39Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD220	V89.21.39Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.4转引	6	ZD230	V89.21.39Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD230	V89.21.39Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.4转引	6	ZD888	V89.21.39Z	getvar wlan.region_code	1671/28	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD888	V89.21.39Z	setvar device.unpause	1655/15	X	不可借用 do	待证
+7.4转引	6	ZQ511	V91.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ511	V91.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ521	V91.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ521	V91.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZT411	V92.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT411	V92.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZT421	V92.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT421	V92.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZD411	V93.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD411	V93.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZD421	V93.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD421	V93.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZD611	V93.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD611	V93.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZD621	V93.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZD621	V93.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZE511	V94.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZE511	V94.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZE521	V94.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZE521	V94.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZT510	V96.21.39Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT510	V96.21.39Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.4转引	6	ZT610	V96.21.39Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT610	V96.21.39Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.4转引	6	ZT620	V96.21.39Z	getvar wlan.region_code	1648/22	X	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT620	V96.21.39Z	setvar device.unpause	1631/7	X	不可借用 do	待证
+7.4转引	6	ZT111	V97.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT111	V97.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZT211	V97.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT211	V97.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZT231	V97.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZT231	V97.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ610 Plus	V100.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ610 Plus	V100.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ620 Plus	V100.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ620 Plus	V100.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ630 Plus	V100.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ630 Plus	V100.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ310 Plus	V101.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ310 Plus	V101.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZQ320 Plus	V101.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZQ320 Plus	V101.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证
+7.4转引	6	ZR300 Plus	V101.21.39Z	getvar wlan.region_code	-	未匹配	仅有 QNx V68.18.7Z 历史语法	待证
+7.4转引	6	ZR300 Plus	V101.21.39Z	setvar device.unpause	-	未匹配	不可借用 do	待证

@@ -54,8 +54,8 @@ void main() {
       connection.responses.add([0x42]);
     };
 
-    expect(await adapter.sendAndReceive([1]), [0x42]);
-    expect(await adapter.sendAndReceive([2]), [0x42]);
+    expect((await adapter.sendAndReceive([1])).rawBytes, [0x42]);
+    expect((await adapter.sendAndReceive([2])).rawBytes, [0x42]);
     expect(connection.inputListenCount, 1);
     expect(connection.writes, 2);
   });
@@ -96,7 +96,12 @@ void main() {
         ..add([2, 65])
         ..add([66, 3]);
     };
-    expect(await adapter.sendAndReceive('~HQSN'.codeUnits), [2, 65, 66, 3]);
+    expect((await adapter.sendAndReceive('~HQSN'.codeUnits)).rawBytes, [
+      2,
+      65,
+      66,
+      3,
+    ]);
   });
 
   test('reconnects after an unexpected link drop', () async {

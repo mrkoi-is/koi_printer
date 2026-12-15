@@ -47,6 +47,11 @@ final class KoiNativeProgram {
     var c = cpcl;
     for (final (id, arguments) in instructions) {
       final form = forms[id];
+      if (framing != null && id.toLowerCase() == 'setvar device.unpause') {
+        throw FormatException(
+          '$id 的手册示例使用了暂停键。请确认恢复意图后另选 do device.unpause',
+        );
+      }
       if (form == null) throw FormatException('当前指令集没有 $id');
       if (entries.isNotEmpty &&
           (form.requiresSeparateTransmission ||
@@ -207,4 +212,70 @@ final class KoiNativeProgram {
       for (final e in steps) [e.command.id, e.values],
     ],
   };
+}
+
+/// Groups only independently terminated SGD operations into separate writes.
+extension KoiNativeExchanges on KoiNativeProgram {
+  /// Resolve a single verification request after complete literal fields.
+  /// Stored formats, duplicated numbers, counters and multiple labels do
+  /// not independently establish the byte count.
+  int? verificationLength(int index) {
+    if (protocol != KoiCommandProtocol.zpl ||
+        framing != null ||
+        index < 4 ||
+        index >= steps.length - 1 ||
+        (index - 1) % 3 != 0 ||
+        steps.first.command.id != '^XA' ||
+        steps[index].command.id != '^HV <binary>' ||
+        steps.last.command.id != '^XZ' ||
+        !(steps.length == index + 2 ||
+            (steps.length == index + 3 &&
+                steps[index + 1].command.id == '^FS'))) {
+      return null;
+    }
+    final reply = steps[index].request.reply;
+    if (reply is! KoiZplVerificationReply || reply.perLabel) return null;
+    final fields = <int, int>{};
+    for (var i = 1; i < index; i += 3) {
+      if (steps[i].command.id != '^FN' ||
+          steps[i].values.length != 1 ||
+          steps[i + 1].command.id != '^FD <hex>' ||
+          steps[i + 2].command.id != '^FS') {
+        return null;
+      }
+      final number = int.tryParse(steps[i].values.single);
+      if (number == null || fields.containsKey(number)) return null;
+      final hex = steps[i + 1].values.single.replaceAll(RegExp(r'\s'), '');
+      if (hex.isEmpty || hex.length.isOdd) return null;
+      fields[number] = hex.length ~/ 2;
+    }
+    final length = fields[int.tryParse(steps[index].values.first)];
+    return length != null && length <= reply.count ? length : null;
+  }
+
+  /// True when a single write has several possible response owners.
+  bool get ambiguousReplies =>
+      (framing == null || framing == KoiSgdFraming.batch) &&
+      steps.where((s) => s.request.reply != null).length > 1;
+
+  /// Preserve the entire wire sequence for in-label queries and SGD batches.
+  Iterable<({List<int> bytes, List<int> owners})> get exchanges sync* {
+    final format = framing;
+    if (format == null || format == KoiSgdFraming.batch) {
+      yield (
+        bytes: bytes,
+        owners: [
+          for (final (i, step) in steps.indexed)
+            if (step.request.reply != null) i,
+        ],
+      );
+      return;
+    }
+    for (final (i, step) in steps.indexed) {
+      yield (
+        bytes: format.encode([(step.command, step.values)]).bytes,
+        owners: [if (step.request.reply != null) i],
+      );
+    }
+  }
 }

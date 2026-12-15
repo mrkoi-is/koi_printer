@@ -1,0 +1,1343 @@
+id	before	after	stage	check	route	command	subject	rule
+000af0a95ea5fb3126458a79	OPEN	PASS	P4	parser	cpcl	TIMEOUT	286	单行工具会话允许端点 0
+00185ddcd675acb1f4bc550d	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+00296e5aea51fd8f6df847e4	OPEN	PASS	P4	parser	zpl	~PL	318	按标题与正文采用波浪号，送出长度三位，范围 0–255
+002bc762296e5bc243ef6d57	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	syntax
+008b2c3979ab9fe2e2a75e40	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/six-places
+00d0b280a3327f27c26194de	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	syntax
+00e2687625112bd6d538a460	OPEN	PASS	P4	parser	cpcl	! U1 JOURNAL	217	JOURNAL 无参数形式及回包声明
+0103484a1ed7a7f0417a5ac4	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.add	613	syntax
+015421000b235bf98f026d5c	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+0185c1ddbecc8f3f27271823	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.head_open_brightness	725	syntax
+01b9f1d49796faa2e481d1ea	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+01f2bf052cd9137e3f62fa38	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	syntax
+0241c0c09306f7adceda2e39	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	syntax
+0297d4e4dc2870bd904bff4c	OPEN	PASS	P4	parser	cpcl	ON-FEED	275	忽略进纸键
+030af83975bb4285a17f2104	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p1	793	syntax
+0378bc2038bbd5d28cf50b85	OPEN	PASS	P4	parser	zpl.sgd	do file.type	833	syntax
+0391e8e9f8c6a2e08ece12b0	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	syntax
+03a2a3434396ab14d9830c9a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	syntax
+03d60df6247eac7b2d8b5dec	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_name	1071	syntax
+03fa04d5f2893c3f41f0f4b7	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 3 项取 10
+0490cee3ed8b07604582351c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.end_print	671	syntax
+04b7b3131f82de5c1a6aa1d8	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor>	225–226	保留五位数
+04dded33d7446d7ff6034b18	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir	831	syntax
+0561d67c9633df9b51856f6e	OPEN	PASS	P4	parser	cpcl.sgd	do formats.cancel_all	835	syntax
+0596b30b4275081c7b1e6345	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	232	第 1 项取 20000
+0651a28ab64e2fb3b25515ff	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	小型电量图标附百分比
+065e423ef77327921ba5bb07	OPEN	PASS	P4	parser	cpcl	BAUD	256	会话正文，多指令工具会话中的串口速率
+06da5b4b30901c28bb421fbe	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+06f8083d75cf8be79780e6f3	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+0707cfdd053c1d547dee6919	OPEN	PASS	P4	parser	cpcl.sgd	setvar display.language	806	syntax
+072c23d6ebca20df7090c275	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.pause	675	syntax
+07551361238fa631846c8dfa	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_interactive_mode	693	syntax
+076bfdcd4b7fedcffe34b932	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.feed	673	syntax
+07e2275943a1e29116e81e68	OPEN	PASS	P4	parser	zpl.sgd	do ezpl.manual_calibration	816	syntax
+082d3310d797bff1bdf77806	OPEN	PASS	P4	parser	cpcl	PJ <sensor alert>	225–226	检测模式决定是否需要保留参数
+08ad35d42e6c106e2c068106	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	第 2 项取 0
+08d204523e9ced17c1fb2519	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.max_entries	624	review
+091e95e0a84d8ec7561d7c51	OPEN	PASS	P4	parser	zpl.sgd	do rfid.log.clear	1564	syntax
+095e51e2ee035a1c6f4248f9	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+0989a71789ca761098c24ee2	OPEN	PASS	P4	parser	cpcl.sgd	do formats.cancel_all	835	syntax
+09b5f6b9b94af81e0570e11c	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER PURGE-LP	221–222	缺纸时清除行打印缓存
+09ce0ae0d4c77dde2e942711	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready	669	syntax
+0a17afd77a6759f5838c7de7	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER	221–222	缺纸等待，四次重试
+0a580c9fb042d61de481db76	OPEN	PASS	P4	parser	cpcl	ENDMULTILINE	124	多行长终止行
+0a7830f08c0bfd594eb12446	OPEN	PASS	P4	parser	cpcl	! U1 OLB	276–277	先设警报持续时间，再发带空格的通知
+0a7870c0b86f15ed28eb44d6	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+0a83ded93df3d1e1b14816af	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.max_entries	624	review
+0a8b993bfa8010a53729efd7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+0a9ee11438280f07a45c096d	OPEN	PASS	P4	parser	zpl.sgd	do media.cut_now	863	syntax
+0ac54fee9dc2d2c3cac29150	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_connection_timeout	692	syntax
+0afaa3fb0897ca16c45c439c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+0b17733a3efebffe00f5ad63	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	缺省图标、中或大尺寸与调试、百分比显示
+0b239f1ddadb00dbe7b9878b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.voltage	668	syntax
+0b6cb18a6f41c38f851dbcf5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready	669	syntax
+0b71e23de78dd781e608707c	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.remove	621	syntax
+0c1989ba2973a4876b81bc35	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.feed	673	syntax
+0c1c349dec8a77170d4dcc2d	OPEN	PASS	P4	parser	zpl.sgd	do ezpl.manual_calibration	816	syntax
+0c399276d927e725b4fd7ca6	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length_always	1091	syntax
+0c4ff0c87b5bd9953d5d6947	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842–843	supplement
+0c55d7161fe08cc005433b08	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	manual/choice
+0c774a17bacabdf3dfd65f9f	OPEN	PASS	P4	parser	zpl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+0cb90bc2086c8332618b0229	OPEN	PASS	P4	parser	zpl.sgd	do head.element_test	839	syntax
+0cfc343c5e3705e539104481	OPEN	PASS	P4	parser	cpcl	! U1 AUTO-PACE	210	工具会话指定参数 9
+0d176c218d438cb3f211167a	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	第 1 项取 0
+0dc6e24018b5ea917ba40b3c	OPEN	PASS	P4	parser	cpcl	PA	229	第 2 项取 240
+0dd1ba5e7a11b7b0ba1670ab	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_firmware_downloads	667	syntax
+0dd2b378df9b6bd6e1521f33	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.voltage	668	syntax
+0df13f67ee465cdd648a64dd	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+0e596cacb6f577d89655608f	OPEN	PASS	P4	parser	cpcl	SETVAR	284–285	设置独立的带引号参数值
+0e9cd0c04e9d569e80674e3d	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length	1090	syntax
+0ee9bab22382eda1c471fe27	OPEN	PASS	P4	parser	cpcl	FORM (Utilities Command)	215	单行工具会话 FORM 与应答约定
+0ef54959e31e757543bffbf4	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+0f2083ff568eed892a827a54	OPEN	PASS	P4	parser	cpcl.sgd	do ezpl.manual_calibration	816	syntax
+0f2bacf96483fb8e85cd7f58	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE <first row>	265	字节输出省略起始行
+0f2d1ef468f6e7b2af1d3245	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/six-places
+0f4ca372062c97176fc7cd25	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+0f58f929668113ff7554e6cf	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	review
+0fd47b2052f039c417dc917c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/six-places
+0fe12fa9daa3c0ee32c6e750	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+1008f68e638d6ba1a3d85543	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	manual/choice
+10241caac5b1f344e907cfa8	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+10515a0a6049f14b20eafe6a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	syntax
+10b797ff06f0de49a4e9d5e6	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.add	618	syntax
+10d1a4853d2db856bba1c68c	OPEN	PASS	P4	parser	cpcl	SETLP	176	第 3 项取 0
+10d749f2e458d5388d3db7cf	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor>	225–226	检测模式决定是否需要保留参数
+110297c6d9bd6e0eea58e006	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+1147ade6f2ee5d8ef4b0afa0	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+114f46e72b0864531a40e5a8	OPEN	PASS	P4	parser	cpcl	<ESC>p	295	设备关机，裸控制字节不附加换行
+119ee669271dbe72a80eeb27	OPEN	PASS	P4	parser	cpcl	! U1 AUTO-PACE	210	第 1 项取 65535
+11a3f9ea4d57014f8abcfab1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.clear_log	783	syntax
+120a01f5cfffc069b75cc47b	OPEN	PASS	P4	parser	cpcl	! U1 PA	229	工具会话指定参数 5 3
+12546ec25d9edceb77056d0c	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+12aebf048991b1c830f69745	OPEN	PASS	P4	parser	cpcl.sgd	do zpl.calibrate	1085	syntax
+12b2747ea9cfa94626bbf5a9	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+12d48ac1d3d6d88eddf4eeb5	OPEN	PASS	P4	parser	cpcl	TEMP-MOVE	156	第 1 项取 -65535
+12dd71576c0181a08d7e8afb	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+133064b2818a7d113c3392d4	OPEN	PASS	P4	parser	cpcl	! U1 SPEED	234	允许端点 5
+13c5d647b09510c709dbb399	OPEN	PASS	P4	parser	cpcl	! U1 PACE	224	PACE 无参数形式及回包声明
+13c803919941049279c599eb	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 3
+13d3198b262f994e6ae49381	OPEN	PASS	P4	parser	zpl.sgd	do display.calibrate	805	syntax
+13e262fa6d16303fd6888b84	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.reprint	676	syntax
+1440f93c7210c4aa43770240	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+14881dccecaf2d8fb3b6caa7	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length	1090	syntax
+14b5bbe90f6c475c3ff4996f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+14b929f3b8facb1ee1c8d693	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+14e42cd5cd19725cf0eb842b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready	669	syntax
+152bd153e284447703451bc1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796–797	manual/choice
+15431f404c357c8c25a71809	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.*	795–798	supplement
+155db02dc360060db4169c52	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.clear_log	783	syntax
+15b20f90c5a404f31ba0f0c8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+15bd71ba922d818a0caee4d7	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+15c78f3e0988af30dd408131	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.clear_log	783	syntax
+15ce3af4af24b9914ee335a4	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	syntax
+15e7176c9445a1a53fba7575	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.*	795–798	supplement
+15fc2669ceeabfffbf902721	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+1665d89fc8881a7816d11ebe	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <alert>	225–226	检测模式决定是否需要保留参数
+1689ba5eaea11f70850faa37	OPEN	PASS	P4	parser	cpcl	! U1 PREFEED	228	工具会话指定参数 15
+168c5a1df819904ffea633fc	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 2
+16c1bd009f0d03fd78fd38d9	OPEN	PASS	P4	parser	cpcl	! U1 OLB	276–277	时长按八分之一秒
+16e31d70691e08643ec88b82	OPEN	PASS	P4	parser	cpcl	! U1 FONT-GROUP	107	字体组下界
+1715ff060afc9acf3453ecea	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.cover_open_brightness	724	syntax
+1771f3ce0275ca13284d1c32	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+1778ba13a27427260b7a4492	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+17dc47e6366e7d70cbe9310a	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+17e09ddf2c31fc3fdf3ac5e1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.set_clock_to_build_date	779	syntax
+1808f20f80d5f92238419b17	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.location	729	syntax
+1882f1fccfca84b5eb65e964	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_out	679	syntax
+18840aad83ca074ae1cc3828	OPEN	PASS	P4	parser	zpl.sgd	do zpl.calibrate	1085	syntax
+18b882a37e736ea7f2121a74	OPEN	PASS	P4	parser	cpcl	GAP-SENSE	216	GAP-SENSE 无参数形式及回包声明
+18d73bf820e73d545a6bde34	OPEN	PASS	P4	parser	cpcl	MOVE	120	第 2 项取 65535
+1906d1f3c1cbd4de945603da	OPEN	PASS	P4	parser	zpl.sgd	do head.element_test	839	syntax
+19352ad218bbb80e4ad84044	OPEN	PASS	P4	parser	cpcl	TEMP-MOVE	156	第 2 项取 -65535
+193c272e039a6590da4fe525	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	manual/choice
+194e44567b3f2fb061bceac7	OPEN	PASS	P4	parser	cpcl	ENDPDF	75	PDF417 终止行
+196251fec6dfa98a47c9e382	OPEN	PASS	P4	parser	zpl.sgd	setvar device.set_clock_to_build_date	779	syntax
+19a3dfec8590baa1187676eb	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir_format	832	syntax
+19b107915bcb009862742291	OPEN	PASS	P4	parser	cpcl	END	104	结束标签
+19bf1d4397053f2f8a70d9e5	OPEN	PASS	P4	parser	cpcl	! U1 CENTER	92	允许端点 65535
+19d124c67cee7457cc66699c	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.line_number	1066	syntax
+19fd0e3bee1ece3a7fdce33d	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+1a2c4144fbe840d1ff5d23ad	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM	225–226	检测模式决定是否需要保留参数
+1a31f81e50a7b23285bdc21b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.head_open_brightness	725	syntax
+1a60c046a2dd310f0394face	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready	669	syntax
+1a7e1cad5f11b01ad0f0dc3d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/six-places
+1aa168ce8ef6a784fdf0c1d5	OPEN	PASS	P4	parser	cpcl	! U1 PA	229	第 1 项取 0
+1aa6c0754c35b8c7a89d831f	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+1ac9f0dc3bc74a78fbfdeb1b	OPEN	PASS	P4	parser	cpcl	! U1 MULTI	219	工具会话指定参数 2
+1ad872784f892234b1ff9010	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	syntax
+1b6071a4a2cb86ca19bae35c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.friendly_name	706	syntax
+1beb90706233453a372a98b9	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.retry_interval	1361	domain/syntax
+1c25ea5c03657618b330f4e6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+1c2a72d8356d70570bb8405e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_select	762	syntax
+1c2d022b84a15131290c194c	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY	276–277	先设警报持续时间，再发带空格的通知
+1c3848e4d226eff4eeb65723	OPEN	PASS	P4	parser	cpcl	! U1 SETVAR	284–285	指定串口波特率变量写入
+1c3c88e7456cbfa3813a5978	OPEN	PASS	P4	parser	cpcl	! U1 ON-FEED	275	单项工具会话重新打印
+1c6c0990dae3256f82b917de	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.cover_open_brightness	724	syntax
+1c718a2aa568752a65a3ddcd	OPEN	PASS	P4	parser	cpcl	VCONCAT	96–99	第 1 项取 65535
+1d8632404e5b15e071694b00	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor alert>	225–226	检测模式决定是否需要保留参数
+1e1722b091763bc6ceb6d968	OPEN	PASS	P4	parser	cpcl.sgd	do mqtt.logging.clear	893	syntax
+1e32b9b6a880274db65bdbdd	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	manual/choice
+1e6a66c5d57cfb8aff3a59b2	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+1e6c5413cae8d9f591e10e2e	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+1ed4d042d64a77f208a51dbf	OPEN	PASS	P4	parser	cpcl	PRINT	104	打印并结束标签
+1f3cdcca76e835cf5345cb73	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY	276–277	只指定文字通知，不附警报选项
+1f761e117aff0081cc2f72ef	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.reprint	676	syntax
+1fa53b5595360a3fb8367351	OPEN	PASS	P4	parser	cpcl	BI	87	小型电量图标附百分比
+1fb0cc109796a55e513b194d	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+1fcc6fe96052f31e8f10f0f3	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	syntax
+1ffe544058a1aaca27487bb9	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.head_open_brightness	725	syntax
+20118f9aa598654dd6f2b7ad	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.feed	673	syntax
+207272d0d981ac8d13ad3330	OPEN	PASS	P4	parser	cpcl	SETLP-BUFFER	179	单行工具会话允许端点 0
+20afd400938b204b11a45a2d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_out	679	syntax
+20df40920da1ca6415aefecd	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+216a229b2a46f620c45fab1b	OPEN	PASS	P4	parser	cpcl.sgd	do head.element_test	839	syntax
+216dfcf8c390ce41c75b86a4	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+218a68929d1acaec52a58e33	OPEN	PASS	P4	parser	cpcl	VCONCAT	96–99	第 2 项取 65535
+21bba6b1dda93424f9be8700	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+21d996387c80c7b69bef3f2a	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+21e37288995b1111ba464ac4	OPEN	PASS	P4	parser	cpcl	! U1 OOP RUN	221	执行文件命令保留参数
+22400999f9bee7cc5ca3053e	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.max_entries	1367	review
+2277e78ae7451fdeb7a44ae9	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER PURGE-LP	221–222	缺纸保留行缓存
+229f496e44d6afc2cc197215	OPEN	PASS	P4	parser	cpcl	<ESC>V	296	打印诊断报告，裸控制字节不附加换行
+23157787717aa71210a8a0a7	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.rfid_void	677	syntax
+231c04a43dc470fd88bb8dea	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+2344c650a2119f0e083d2acc	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+2361e670a30eb34871816dbc	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 2 项取 10
+2375e7e7ca6dbec0e84bcb87	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print_mode	682	syntax
+23c31f063a8aedc43f29fcc6	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.left_position	1093	syntax
+2414f48357a86a50c2662527	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+24312e25fcf22ecff7039aa2	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+246db568899dd4502e7fa006	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY	276–277	只指定一秒警报，无文字选项
+247458ce4a3b52f6412c39c4	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir	831	syntax
+24819ee1974b749e35352b43	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir_format	832	syntax
+249b6798a5113cb14d5fb23a	OPEN	PASS	P4	parser	zpl	~PM	320	USB 专用请求省略可选次数，仅构造字节
+251181a26cd906b16a24c2da	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.clear	1365	syntax
+2517329e84b82fc9cd89d07b	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length	1090	domain/syntax
+25a37bde1d8b424d49770863	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.head_open_brightness	725	syntax
+2679169fbfdab749a1554e40	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.media_path_brightness	727	syntax
+26b276cd113b3fa0c1f0f7b5	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	第 1 项取 65535
+26d21ee96a6533d24387d5da	OPEN	PASS	P4	parser	cpcl	! U1 PJ	225–226	卡纸检测模式与保留参数 INDEX
+270968fe335e91e9ef86a203	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	syntax
+2744515b2a6ee179e0f47233	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.friendly_name	706	syntax
+2748c29a90c2e1cb9fd43af1	OPEN	PASS	P4	parser	zpl.sgd	setvar display.language	806	syntax
+274ca549b16f921b6a17d506	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842–843	supplement
+277ec7b10bb24d07881b9d8c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.voltage	668	syntax
+2788a959fe3a2069229eda81	OPEN	PASS	P4	parser	cpcl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+27a1df31d0f5434196a199b4	OPEN	PASS	P4	parser	cpcl	! U1 TONE	235	工具会话指定参数 82
+2825f115f1b46814f9559d45	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line1	710	syntax
+283811385a2d1ec090b23495	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.program_list	1076	syntax
+286d4c4092b9365893c8109c	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+2891c3a8f864f7c01a94c07a	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir	831	syntax
+28eb08972c2417b59295594e	OPEN	PASS	P4	parser	zpl	~KB	282	电池放电，仅校验请求
+2921a961b696703c5719ff3c	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.left_position	1093	syntax
+29a573eeda8a72b1784fbc71	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	supplement
+29ca3be3dea3e45605381d15	OPEN	PASS	P4	parser	cpcl	PRESENT-AT	229	第 2 项取 240
+29f87dc90dec589f4c763ccf	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 4
+2a1bc26cce3a06900571fb6d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.media_out	674	syntax
+2aaac46aa48f622f88a3f2b9	OPEN	PASS	P4	parser	cpcl	! U1 PA	229	第 1 项取 20000
+2acd920e81571e5f6b992094	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.max_length	650	syntax
+2adcb4bef4631df46ef6407d	OPEN	PASS	P4	parser	cpcl	VERSION	241	VERSION 无参数形式及回包声明
+2b2e6ef86ac3c1d3a8619cfd	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.max_length	650	syntax
+2b361ee6157562bcb59c25cb	OPEN	PASS	P4	parser	zpl.sgd	do device.syslog.clear_log	783	syntax
+2b5e90b1fb475b4ec8a8e551	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_out	679	syntax
+2b621ceb07c45c7702f0ea9b	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+2ba4e3ed45defc55db3100dc	OPEN	PASS	P4	parser	cpcl	<ESC>g	185–186	单行位图长度为双字节大端，后续打印换行另发
+2ba7a2ca3c261b3cb6ecffb6	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor alert>	225–226	保留五位数并附警报
+2bdcb86a9fd7cb4670eb1621	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+2be344259323d402c1b493f2	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	supplement
+2bf53f9d0655ee651e0e58b8	OPEN	PASS	P4	parser	zpl	~JX	280	取消正在接收的格式，仅校验请求
+2c6bb5ed4b93c43ab8f8f708	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	第 2 项取 65535
+2d0954709eae8dbb8cfca9a1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796–797	manual/choice
+2d0a83790201b418e6b1686d	OPEN	PASS	P4	parser	cpcl	PJ	225–226	检测模式决定是否需要保留参数
+2d38a02f8e4b2e65bcb07f6d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/six-places
+2d888023623deee17c3a806a	OPEN	PASS	P4	parser	cpcl.sgd	do device.syslog.clear_log	783	syntax
+2d8ee687dbddbbb6cc03a47e	OPEN	PASS	P4	parser	cpcl	! U1 ON-FEED	275	工具会话指定参数 IGNORE
+2dd0ad87afbb26a203ae1046	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.cover_open_brightness	724	syntax
+2e23529d3c080333b15eb1ed	OPEN	PASS	P4	parser	cpcl	TIMEOUT	286	单行工具会话允许端点 65535
+2ea85389cc2462f2f0ecec14	OPEN	PASS	P4	parser	cpcl	! U1 CENTER	92	允许端点 0
+2eb3ea262fc47e1e90ab8d71	OPEN	PASS	P4	parser	cpcl	BAUD	256	串口速率表，受机型限制
+2edeeafc19820894d9064053	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+2f199aa444921af049b63e8b	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.max_entries	624	domain/review
+2f438957f93b411372531f78	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.add	618	syntax
+2fd80b208f8301c9a46836b9	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+301959b1c5762b1f85de79cc	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+30429260d17b51237d8a4c82	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	syntax
+30710eba640a074cc5f53d10	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+30abdb89bf6492acbfc9874c	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	5 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+30ff8d8a881c8c89ca4c338e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	syntax
+311d56199a9775a8918786d3	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+3133ec332a13504626924026	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+316ae2d18ff070ea1512a701	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+316b4ada298be40a23f940d9	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842–843	supplement
+31a0fc8727a299c2ec934b85	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.clear	1365	syntax
+31dbe520e46367d70d6a1647	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor alert>	225–226	卡纸检测通知文字带双引号
+3231db212de05d571f4ee831	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready	669	syntax
+324d2ba4c7ca81484f4a2afa	OPEN	PASS	P4	parser	zpl	^JM	269	本机或半分辨率，取值 A
+3272801acd3e0f66747e427d	OPEN	PASS	P4	parser	cpcl	! U1 SETSP	154	第 1 项取 999
+32ddea8e36ac3955225909ed	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.internal_wired_setting_location	720	syntax
+32e2d0090398a7d5f496fac4	OPEN	PASS	P4	parser	cpcl	! U1 CENTER	92	工具会话指定参数 310
+33abd7f8e6d52f9845c65eac	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/six-places
+3405129d0565603d5f25c200	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.add	618	syntax
+340ee667ce963156fb02275b	OPEN	PASS	P4	parser	cpcl.sgd	do mqtt.logging.clear	893	syntax
+347130720d33c7f91be58a84	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	supplement
+349893cebfebf09a70f09acc	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+349a26b3c377b1ae7d487cda	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.reseller_key	1078	syntax
+34ab2157994d67f761e5d210	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.max_log_entries	631	domain/syntax
+3518e000a5d35749fad6b9bc	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+353879aaa40fbc76ce3fb796	OPEN	PASS	P4	parser	cpcl	SET-TOF	233	允许端点 -400
+3543415c80bc81c5dc8b73cf	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+35760d05e14e54700e8e06db	OPEN	PASS	P4	parser	cpcl	JOURNAL	217	JOURNAL 无参数形式及回包声明
+3579199555651548af36a5f1	OPEN	PASS	P4	parser	cpcl	ON-FEED	275	会话正文，进纸键打印最近标签
+359b63a5c26718a22fe8248c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_connection_timeout	692	domain/syntax
+35eee623f4171d4727edd866	OPEN	PASS	P4	parser	cpcl	! U1 OOP PURGE-LP	221–222	缺纸时清除行打印缓存
+36cf66c64e94f2fb4799b757	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_interactive_mode	693	syntax
+36d151fccd712c5927dd4237	OPEN	PASS	P4	parser	cpcl	MAX-LABEL-HEIGHT	274	MAX-LABEL-HEIGHT 无参数形式及回包声明
+36d60d3a65cce2cebe27be38	OPEN	PASS	P4	parser	cpcl	MOVE	120	第 2 项取 -65535
+378bf6586f134f02dc58ff73	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	20,232–233	保留 DOT 合法端点及其他单位下可合法的正值，换算后须为 5–50 点
+37b113ed5bbfbdd410c1ff90	OPEN	PASS	P2	grammar	escPos	FF (in Page mode)	-	适用性与全部分支复核
+37da9c519d4b84487903cc9e	NEW	UNKNOWN	P1	build	escPos	蓝牙安全设置	TM-P60II iOS Bluetooth/5.14 ESC/POS	面板功能与指令等价性待证
+37ebf7f428179b509d29608a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796–797	manual/choice
+383693c6ee0d54926c64fcee	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.reset_delay	1059	domain/syntax
+3840915ccbd9c6690db11750	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	syntax
+38424d0a40ce4cbf98470059	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.retry_interval	1358	domain/syntax
+385f753f8cf85f07113498a6	OPEN	PASS	P4	parser	zpl	^ZZ	376	自动关机秒数，第 1 位 999999，范围 0–999999
+38b40d2a19916bb0ed846d33	OPEN	PASS	P4	parser	cpcl	! U1 MCR	299–301	只启用磁道二，连续读取时直接回包
+390ede3d4239cda7e6a38ef6	OPEN	PASS	P4	parser	cpcl.sgd	do media.present.eject	874	domain/syntax
+391372c88658d08167995a8f	OPEN	PASS	P4	parser	cpcl	setvar	284–285	设置独立的带引号参数值
+393799556703a2da83ab2db8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	supplement
+395df28427739b4e6663b0e8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.location	729	syntax
+398a9e26cbd0a87cc7d5f862	OPEN	PASS	P4	parser	cpcl	! U1 BAR-SENSE <threshold>	212	显式传感器阈值 0
+39e8510fdb199fcb3c8092c4	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.program_list	1076	syntax
+39f90006a3255a928b6ffa24	OPEN	PASS	P4	parser	zpl	^ZZ	376	开关与替代值
+3a09e8ae566f9e4d0612e961	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.max_entries	1367	review
+3a8046554fd5fe50981bccaf	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_connection_timeout	692	syntax
+3ac9f82a590c56e80fa3f3ec	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+3af2cadd8d2ea22af9e28459	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+3b02b471c2dbba740a848492	OPEN	PASS	P4	parser	cpcl	BI	87	第 2 项取 65535
+3b27214b2576333a2ca9aca5	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.max_entries	1367	review
+3b3077b446deef8d8a6bb0c3	OPEN	PASS	P4	parser	cpcl	! U1 AUTO-PACE	210	第 1 项取 0
+3b77b408d591ef6b2d0ab276	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.feed	673	syntax
+3baf3d1c53a12d730c17a70a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.rfid_void	677	syntax
+3bb646abe883fdf0b1db10e4	OPEN	PASS	P4	parser	cpcl	PJ <alert>	225–226	卡纸检测通知文字带双引号
+3bcbbce502fdd4808d38b3c1	OPEN	PASS	P4	parser	zpl.sgd	do file.dir	831	syntax
+3c228a688d09527b2e1ceb35	OPEN	PASS	P4	parser	cpcl	!	38	分辨率组合与数量、偏移的闭区间端点
+3c6281c12e7ad52ebc3f2f2f	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <alert>	225–226	卡纸检测通知文字带双引号
+3c96cb10bd15ad3d298e3b96	OPEN	PASS	P4	parser	zpl.sgd	setvar display.language	806	syntax
+3cc16043cd1dfb92b87036c9	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.line_number	1066	syntax
+3cc7fc1d0908230f230f0a62	OPEN	PASS	P4	parser	cpcl	! U1 ON-LOW-BATTERY	276–277	先设警报持续时间，再发带空格的通知
+3d00a36d28e13c15f3edbc7e	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	第 1 项取 0
+3d0398dd52e563f148af0b25	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+3d1d8b894db73294c0c03418	OPEN	PASS	P4	parser	zpl.sgd	do alerts.add	613	syntax
+3d44e87b01ac314239ae4d35	OPEN	PASS	P4	parser	zpl.sgd	do mqtt.logging.clear	893	syntax
+3d6f764ad4851a2ca7c16b90	OPEN	PASS	P2	grammar	escPos	ESC V	-	适用性与全部分支复核
+3d79be28af1d917d3e31d58b	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+3d941e08b21e43c58c2f538b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	syntax
+3dad10e472a5cc4216e2dfbc	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.reseller_key	1078	syntax
+3dbc53764c6f445e570882bf	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	258 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+3dcc1d9fe718dcfdbc0dba2f	OPEN	PASS	P4	parser	zpl.sgd	do media.cut_now	863	syntax
+3e5613c005863f72f787a1a9	OPEN	PASS	P4	parser	cpcl	! U1 SPEED	234	工具会话指定参数 3
+3ed1ed0c7bad14dc92868bc6	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.set_clock_to_build_date	779	syntax
+3f03638a00a734467c5b430d	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER	221–222	缺纸清空，缺省重试一次
+3f1048f12eda132cec5c23ab	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	258 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+3f42bca08ebd7d70b91b45c9	OPEN	PASS	P4	parser	cpcl	PAPER-JAM	225–226	检测模式决定是否需要保留参数
+3f9ce71ed1cd3d89932202f1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+40783396b7afac2fb1a41509	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.add	618	syntax
+407847d3b694e0c2d0af6b35	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.proxy	626	syntax
+40d7c076fee2e1a57079dfed	OPEN	PASS	P4	parser	cpcl	AUTOCAL	209	AUTOCAL 无参数形式及回包声明
+412cf189352cf94eb1d7c600	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+41401a403fedcd2239df7dfc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.enable	786	syntax
+414c2c62ea43b9c16b8dbd15	OPEN	PASS	P4	parser	zpl	! CISDFCRC16	652–653	CRC 开关与校验和模式 示例 2 低字节补码
+4169b88929032fe0333d9dbf	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile_select	761	syntax
+4177b2c8abb98775f6e89332	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY ALARM	276–277	警报时长
+417b62fb383229b6968d9767	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile_select	761	syntax
+41ce3dd7fefa364b67d63e5f	OPEN	PASS	P4	parser	cpcl	PREFEED	228	允许端点 -4000
+41e40f884edc07195763553c	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.program_list	1076	syntax
+4218f6fbad4fcde7c44396b9	OPEN	PASS	P4	parser	cpcl	! U1 BAR-SENSE <threshold>	212	显式传感器阈值 255
+424c42402d870f0de543a4f7	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+426906d5ed5beb5d46634ea7	OPEN	PASS	P4	parser	cpcl	<ESC>N	295	确认复位，裸控制字节不附加换行
+42de50eb25a3aff662fad51e	OPEN	PASS	P4	parser	zpl	~JK	306	延迟切纸须独立发送，仅校验请求
+4307759c207874919b5a549d	OPEN	PASS	P4	parser	cpcl	FORM	215	标签会话走纸到下一张
+432ff51ea18a0737a000b16c	OPEN	PASS	P4	parser	zpl	~PH	317	立即送纸
+4344d9f8e2cf76ebca86c12a	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+4366dc6c7d29da88b298aadc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_out	679	syntax
+43723f929366269b616cdb4a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	syntax
+4384239a3566242fd5916bf1	OPEN	PASS	P4	parser	zpl	~PM	320	次数，第 2 位 0，范围 0–3
+439cd95993944c6efe863e72	OPEN	PASS	P4	parser	cpcl	MCR	299–301	三磁道查询，分隔符、成败前缀、后缀、接口顺序，QUERY 推迟回包
+43c5e9a714ee18c9dce278d4	OPEN	PASS	P4	parser	cpcl.sgd	do file.type	833	syntax
+44068d0fdee70fd3e898919d	OPEN	PASS	P4	parser	zpl.sgd	do media.present.eject	874	syntax
+441d3c6a8d969501562275dd	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.friendly_name	706	syntax
+4451e315eb689ea55bbe723e	OPEN	PASS	P4	parser	zpl	! CISDFCRC16	652–653	CRC 开关与校验和模式 参数表原和
+445d8926a4cf4aef746fdb9e	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+44990d06e6451cb76687939e	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor alert>	225–226	卡纸检测通知文字带双引号
+44a1c21662818aa62191538f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_select	762	syntax
+44a9561e0c009dd51628021f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.service_required	680	syntax
+44b8252b7d583e756236a7c8	OPEN	PASS	P4	parser	cpcl	OLB ALARM	276	只启用低电量提示音
+44c0a14a0e18cffd772f7349	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_value	1072	syntax
+44ce0314dbd561d4b3b88311	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p1	793	syntax
+44d7a99b9dde4c8f64f33944	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.max_length	650	syntax
+4503d55e8f3e21fa5acabfcc	OPEN	PASS	P4	parser	cpcl	POSTFEED	227	会话正文，打印后走纸
+45278dc3dedb18c1b3d3abc2	OPEN	PASS	P4	parser	cpcl	SETLP-TIMEOUT	180	单行工具会话允许端点 0
+4533bc537265197a288f4b83	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.proxy	626	syntax
+455c1723ac3b430f4d554e1a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p1	793	syntax
+457282eb5e44e76de022a60e	OPEN	PASS	P4	parser	cpcl	BI	87	缺省图标、中或大尺寸与调试、百分比显示
+45a97b46caf0a09aaff11efd	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor>	225–226	保留五位数
+45b864d5381e6f2e75d4f6f5	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+45c3e2cc448ab4744e9b8365	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+45df1556eb39ead967eb4084	OPEN	PASS	P4	parser	zpl	~PM	320	序列号和次数，仅构造字节
+46145ee843b6c548ea5ca1f9	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	位输出指定起始行
+46c6be0b391cb828db61fa74	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+46c7502ae20c86c10745ea75	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.reseller_key	1078	syntax
+4723d995b290624af563a11a	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.line_number	1066	syntax
+4796334c09dd7409dc60b0f8	OPEN	PASS	P4	parser	zpl	~NR	387	串行网络全体透明模式，仅校验请求
+4796e813a087a6075bc6b910	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+47b2c91a5cdf13f957d83376	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.rfid_void	677	syntax
+4802f913af88704417ae37ba	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.clear_log	783	syntax
+48519a2b65451b63ad0e0cc3	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/six-places
+488c7a14d097cda7f5b77601	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.rfid_void	677	syntax
+48a39d496844260a9e249633	OPEN	PASS	P4	parser	zpl.sgd	setvar formats.cancel_all	835	syntax
+48bbb03b5d85a91b1a9ff841	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.service_required	680	syntax
+48d86228a3f81f63a9080e44	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_sgds.max_log_entries	633	domain/review
+494333d5ca7f9aed8a54d3e7	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.remove	621	syntax
+49b075bf706f52beb946e2f1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	syntax
+49caef2e867ab97280745efc	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER RUN	221	执行文件命令保留参数
+49d9e6a9053e892fef58e5b2	OPEN	PASS	P4	parser	zpl	~JP	272	清当前格式并暂停，仅校验请求
+49dbac41685e68f5def78e3c	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+49ff07117eb8d3b4bcee9d55	OPEN	PASS	P4	parser	cpcl	OOP	221	第 2 项取 0
+4a42023a262ff2c34c3b22b4	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	syntax
+4a5e130ba1273d0b93013221	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor>	225–226	保留五位数
+4ac4ca21b9dea1280e6d59e6	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.enable	786	syntax
+4b06de8cbba89b95b4f0542e	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+4b238cda79ae10f070aefab3	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.clear	622	syntax
+4b240df90235b9111d52993b	OPEN	PASS	P4	parser	cpcl	! U1 PRESENT-AT	229	第 1 项取 20000
+4b8813bf06ab88ef7ea75663	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+4b88985007e7b4e93b1c1750	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length	1090	syntax
+4b8f0743cc072fd8b0fd3230	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/six-places
+4bbff9d6dea3028f4052a177	OPEN	PASS	P4	parser	zpl.sgd	setvar device.reset_button_enable	756	syntax
+4c27d8622859b1e6e135c361	OPEN	PASS	P4	parser	cpcl	PREFEED	228	会话正文，打印前走纸
+4c2cf22e7f752288e1046c00	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length	1090	domain/syntax
+4c3f2766fb060c824085b94d	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	syntax
+4c495bd660d3d126492af134	OPEN	PASS	P4	parser	cpcl	! U1 COUNTRY	205	工具会话指定参数 USA
+4c7e358b5f1b94ef9e922bdb	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	syntax
+4c8b2c5a71ad6766c8e85fd1	OPEN	PASS	P4	parser	cpcl	! U1 POSTFEED	227	允许端点 -4000
+4cdce32264fc6a614ce1417e	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+4ce615dad90ea61bc9a5379d	OPEN	PASS	P4	parser	cpcl	SETLP-TIMEOUT	180	单指令工具会话，行打印超时，八分之一秒单位
+4ce962aba82c967275610426	OPEN	PASS	P2	grammar	escPos	ESC T	-	适用性与全部分支复核
+4d0ef13c8983a3de48219d78	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor alert>	225–226	卡纸检测通知文字带双引号
+4d1dbd45bbc2cad26eec9f1a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.pause	675	syntax
+4d5094d8c789fbb666d44edc	OPEN	PASS	P4	parser	cpcl	! U1 ON-LOW-BATTERY NONE	277	ON-LOW-BATTERY NONE 无参数形式及回包声明
+4d59e2fa85c45576004e220b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.company_contact	688	syntax
+4d8454fd551bcdc8b758d678	OPEN	PASS	P4	parser	zpl	~NT	391	单机透明模式，仅校验请求
+4ded2576c56018b89cea64cc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_firmware_downloads	667	syntax
+4df973dfd25fffd464b7252d	OPEN	PASS	P4	parser	cpcl	! U1 PA	229	第 2 项取 240
+4e62d02a8ca5591cbd9378f8	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	manual/choice
+4e79d869bad4f28ab43cb4dd	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_value	1072	syntax
+4eba0501cb94a86601af75ae	OPEN	PASS	P4	parser	zpl.sgd	do ezpl.manual_calibration	816	syntax
+4ecfef4ceccad17b1a429e57	OPEN	PASS	P4	parser	zpl	~DN	177	终止下载，仅校验请求
+4eede39e1f4ffb269c70571b	OPEN	PASS	P4	parser	cpcl	! U1 OOP PURGE-LP	221–222	缺纸保留行缓存
+4f9875ac246b9c183a58f66a	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	小型电量图标附百分比
+4fa3f004c56292ae892c4be8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/six-places
+503803055e478570e8adb57f	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	syntax
+506691c28f081b04d51d0ec0	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.max_length	650	domain/syntax
+507ae2a8fe0db0867a9b8e5e	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.add	613	syntax
+50ab0c39e36e73143c8aa05c	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	syntax
+50c0168ad7ed3d1e7e8a63e5	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.program_list	1076	syntax
+510c34bd53f57aaaa647b9f9	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_firmware_downloads	667	syntax
+512538cabb242db157085e11	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+512c5afe9bc8ed587207f30a	OPEN	PASS	P4	parser	cpcl	! U1 IMAGE	110	工具会话指定参数 OR
+5171e8dcad033f6d86701d8f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_select	762	syntax
+51f8d02a2c4f727e132fb78a	OPEN	PASS	P4	parser	cpcl	! U1 OLB	276–277	只指定一秒警报，无文字选项
+5217be7deb02b9e6d2842776	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.left_position	1093	syntax
+523f70669ad5f72e1339213a	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.add	618	syntax
+524f16460e3a467405fb6963	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	manual/choice
+5283009babb0967e2d14cc5a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print	681	syntax
+5296872cbb832743ac9aaf4d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_connection_timeout	692	syntax
+52aa82ab3633729564a39b0f	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.clear	1365	syntax
+52e0466436fd263ee18b6c82	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p1	793	syntax
+53077e9c51c3c5ae494e06cc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+5321942430330415dabf8ad4	OPEN	PASS	P4	parser	cpcl	! U1 MCR-QUERY	304	MCR-QUERY 无参数形式及回包声明
+53389a8f425fb057e953e6eb	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+5342e10304faf1ddc02cac4f	OPEN	PASS	P4	parser	cpcl	PA	229	第 2 项取 0
+534fa7ced90c2497fe024328	OPEN	PASS	P4	parser	zpl	^JU	278	配置加载与保存，取值 S
+53aa79757b0ab36726a39411	OPEN	PASS	P4	parser	zpl.sgd	do alerts.add	613	syntax
+53b9fa7066a8291a105dba89	OPEN	PASS	P4	parser	cpcl.sgd	setvar formats.cancel_all	835	syntax
+53c89952d3dad6bf5c5fed11	OPEN	PASS	P4	parser	cpcl	! U1 TONE	235	允许端点 -100
+53e93f67b70f787e07ebdac0	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+53fbac70dd9496d48b5e1016	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_value	1072	syntax
+5406247efdab2d2e0102f101	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+54a03de00b20335e440aee72	OPEN	PASS	P4	parser	cpcl.sgd	do head.element_test	839	syntax
+54a9692144e6806ceb31b511	OPEN	PASS	P4	parser	cpcl	IMAGE	110	混合方式选择异或
+54dac476e2d6e9d8cbd4f785	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+5557ef116ba88bfc2f4dc9f9	OPEN	PASS	P4	parser	cpcl.sgd	do media.cut_now	863	syntax
+559783b19095d40c27753220	OPEN	PASS	P4	parser	cpcl	! U1 BEEP	257	工具会话指定参数 12
+55dd86fc25d0db7e9375d5ba	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+55f20aea9abd6b411631f1fc	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	syntax
+56523c8b3bda60aed9beb802	OPEN	PASS	P4	parser	cpcl	! U1 MAX-LABEL-HEIGHT	274	MAX-LABEL-HEIGHT 无参数形式及回包声明
+565a1142d8b5f0c9259517ed	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+56ca25c21c4d55264a426974	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+56cab52d252dbfeb483ddbc0	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_select	762	syntax
+56d18cd861481a3c0a0a475d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.save_local_file	789	syntax
+56fd3abc93182b85a43f0601	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir_format	832	syntax
+57284f69941380126a8bfb56	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/six-places
+57a25f7b9df744b221cb9359	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.clear	622	syntax
+57a61cf6c690425e5b6b7967	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_firmware_downloads	667	syntax
+57b562f2da4d3399013f93cd	OPEN	PASS	P4	parser	cpcl	FILE <crc16 rename>	322–323	文件操作次序 crc16 rename
+57c51084bc6f5bb2ca69720e	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	syntax
+57d48dc16b5c9bafef4db570	OPEN	PASS	P4	parser	zpl.sgd	setvar device.internal_wired_setting_location	720	syntax
+57edb59c952b559d15a3e733	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	supplement
+583acf3bea88abbf29147c2a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.enable	786	syntax
+586bb49c2802f65c36a840c5	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length	1090	syntax
+58a27f28b3ecc57ac3100398	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_connection_timeout	692	syntax
+58e7182748625fb2e168330a	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+59302019eb6507705f9f2da3	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_interactive_mode	693	syntax
+593a88ce03f5529c206fcf12	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	syntax
+59b4df72155c416d9cc80369	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_out	679	syntax
+5a053be0345b2502dc06e40b	OPEN	PASS	P4	parser	cpcl	<ESC>i	243	扩展状态，裸控制字节不附加换行
+5a418183e9229b097fd60161	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	按字节输出，起始行在行数之后
+5a4974ff423a8394517537ec	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	syntax
+5a4c2c969dd58645260e9a3c	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.retry_interval	1358	domain/syntax
+5a4d7c36a63c8215e2484bc7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	supplement
+5aa7d42074a814bd8fb87cdd	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.clear	622	syntax
+5aa901f40e030e075dd01abb	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile_select	761	syntax
+5afb42ea345f7fd932768982	OPEN	PASS	P4	parser	zpl.sgd	setvar file.type	833	syntax
+5b65381f740ccc7f89172ccb	OPEN	PASS	P4	parser	cpcl	WAIT	287	允许端点 65535
+5bd455f42d54d7f9b9f6b787	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+5bf08af0e5f91203e8d2fe1f	OPEN	PASS	P4	parser	cpcl	<BEL>	291	发声，裸控制字节不附加换行
+5c0a1951ebb0d9e9abde3894	OPEN	PASS	P4	parser	cpcl	! U1 GAP-SENSE <threshold>	216	显式传感器阈值 0
+5c0b3342a142019c530be92a	OPEN	PASS	P4	parser	cpcl	TEMP-MOVE	156	第 2 项取 65535
+5c0e0dde77d87649bdca59e4	OPEN	PASS	P4	parser	cpcl	GAP-SENSE <threshold>	216	显式传感器阈值 255
+5c403740871b69a9740d29ea	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir_format	832	syntax
+5c4670ae545e99ddfb08dc20	OPEN	PASS	P4	parser	cpcl	<BS>	292	退格，裸控制字节不附加换行
+5c50ac319980447ee9a8628e	OPEN	PASS	P4	parser	cpcl	OLB	276–277	只指定文字通知，不附警报选项
+5c82feaff7240e422cd5739c	OPEN	PASS	P4	parser	cpcl	! U1 IMAGE	110	标签或工具会话的替代选项
+5c90e4cc10a1a4d0aa41abed	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.internal_wired_setting_location	720	syntax
+5cbe0ac224abb3ea0f42d6dc	OPEN	PASS	P4	parser	cpcl	NO-PACE	220	NO-PACE 无参数形式及回包声明
+5cce1af5902b32518cbba840	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR	225–226	检测模式决定是否需要保留参数
+5cd19814bb27b3dbdc8a6857	OPEN	PASS	P4	parser	zpl.sgd	setvar device.location	729	syntax
+5cfe95e854a86b243e5ebccd	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+5d0724397249a1244c21841a	OPEN	PASS	P4	parser	cpcl	SETLP	176	第 3 项取 65535
+5d0a012c2c3f42ca77eaf11d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.reprint	676	syntax
+5d18487fbc11aaaa19d9e226	OPEN	PASS	P4	parser	zpl.sgd	setvar formats.cancel_all	835	syntax
+5d5cde44733bdf1c1afa752c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	supplement
+5d730610c11b9bf4605e2b1e	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.max_entries	1367	review
+5d7bd79babf2cc6689d7e582	OPEN	PASS	P4	parser	zpl.sgd	do device.syslog.clear_log	783	syntax
+5d8f4f6f53fc824dcc23d463	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print	681	syntax
+5dc4905fde3fb263cdff7101	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	supplement
+5ddc1fd114470addd31e1b7a	OPEN	PASS	P4	parser	cpcl	BAR-SENSE <threshold>	212	显式传感器阈值 128
+5ded3cc15dde276d1211a086	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir	831	syntax
+5e6683fdd54e93e71541c62b	OPEN	PASS	P4	parser	cpcl	TURN	236	标签顶边先出
+5e8423aca66553d821824cfa	OPEN	PASS	P4	parser	cpcl	TURN	236	会话正文，标签倒置
+5e9b7ed2572d5f78ac6847d9	OPEN	PASS	P4	parser	zpl	^DF	174	存储标签格式，驱动器 E 和文件类型 ZPL
+5ea2567e787a98dbf56356b4	OPEN	PASS	P4	parser	cpcl	OOP	221	第 2 项取 65535
+5eb4a7923cfd124e9e839b6b	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir_format	832	syntax
+5f0617248aaa4e5d2e0d826b	OPEN	PASS	P4	parser	zpl.sgd	setvar formats.cancel_all	835	syntax
+5f1295d8b80320b68d3a29f7	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor>	225–226	保留五位数
+5f140ed512bdde79508bc58e	OPEN	PASS	P4	parser	cpcl	ENDMAXICODE	71	MaxiCode 终止行
+5f1ab1dc9e219da216acdec9	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+5f60410912b3fc52e4a04941	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_interactive_mode	693	syntax
+5f90c09f3e3640b0ba44398a	OPEN	PASS	P4	parser	zpl	^ZZ	376	自动关机秒数，第 1 位 0，范围 0–999999
+5f965945ddeddd8aae0a7f01	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+5f9f7ee5388027cdefc901ea	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+5fc425800f29564395287d0a	OPEN	PASS	P4	parser	cpcl	FILE <rename>	322–323	文件操作次序 rename
+5ffeb7872d4bcd9015c05900	OPEN	PASS	P4	parser	cpcl	! U1 CHAR-SET	205	工具会话指定参数 USA
+600fd982886505e62daec16a	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+602778d230f6f4a837b1c5a3	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.clear	1365	syntax
+608e740da1365768d1c28247	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER RUN	221–222	缺纸执行文件名后保留未使用数值
+60a4602eaade433cecedb396	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line2	711	syntax
+60c9a84dd1f512368ff66817	OPEN	PASS	P4	parser	cpcl	SETLP-TIMEOUT	180	单行工具会话允许端点 99999
+60fe59fc2455d9594f2a8649	OPEN	PASS	P4	parser	cpcl	! U1 PRESENT-AT	229	第 1 项取 0
+6136c365a46584c682d83609	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+6170895ad2b57e10c9607865	OPEN	PASS	P4	parser	cpcl	OLB ALERT	276	只启用低电量主机通知
+6186b5a26feed2026f0724ef	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 3 项取 1450
+61d3a40b3c21aba918764b59	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.remove	621	syntax
+61de39deb23647f243f21aec	OPEN	PASS	P4	parser	cpcl	SETFF	232	第 2 项取 5
+620363d53ba7d3df7d3144f8	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+621996c50d1c926be47b6e75	OPEN	PASS	P4	parser	cpcl	! U1 GAP-SENSE <threshold>	216	显式传感器阈值 255
+6253326c4f5dc280144fa8f0	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready	669	syntax
+62a30a09237ca3ec4ebc70b7	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+62bafc8bc2c26c2660000b72	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_low	678	syntax
+62ffe70f6f8054b19c9ae42d	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+6328d75ecdc86f1303badba0	OPEN	PASS	P4	parser	zpl.sgd	do media.present.eject	874	syntax
+6334c8ca84c840f8760394b7	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+6343f35aad85a9b48cbba097	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	1 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+635958fda0761169b9e7d049	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.media_out	674	syntax
+638ca8c3e6969b68fc8611a2	OPEN	PASS	P4	parser	cpcl	!	38	标签会话以横向偏移、两个分辨率、长度、份数开启
+63e23c54e3ab88c95918253d	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.reset_delay	1059	domain/syntax
+644168e9d4ac8611220d0f9e	OPEN	PASS	P4	parser	cpcl	! U1 PJ <alert>	225–226	检测模式决定是否需要保留参数
+646949e2668d4a9d124645f7	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.remove	621	syntax
+651006c9b2fa4662684a45db	OPEN	PASS	P4	parser	zpl	^JS	275	传感器类型，取值 A
+651a51fb0af5cd437965c07e	OPEN	PASS	P2	grammar	escPos	CAN	-	适用性与全部分支复核
+653bb3df4bb16b9923e1ac21	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+656a53f6edf05a3a57a4a52e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p2	794	domain/syntax
+6596b8a8a56dd7771ca96f05	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+659d6b7296c2f6d6303db1fe	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	manual/choice
+65a6bacd61503aa5f401051e	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	manual/choice
+65c7d4968902905061713464	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	syntax
+66225f4fc8c9094c06984419	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/six-places
+6624bbd5bf5834c92f0ce1ee	OPEN	PASS	P4	parser	zpl	^JS	275	传感器类型，取值 T
+663da8e0cc0a2ee53bbfa99b	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	缺省图标、中或大尺寸与调试、百分比显示
+6674a787347979488639ebf2	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.clear_log	783	syntax
+6689e715c98f7cfe73467f78	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+66bebcabb76dc2e1c8d17021	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	manual/choice
+66cf444dbe4f056a3c5bd8af	OPEN	PASS	P4	parser	cpcl	! U1 NO-PACE	220	NO-PACE 无参数形式及回包声明
+66eebcc2ccfb56b821dba6ba	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length	1090	syntax
+66f982e244b08ec976b57898	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir_format	832	syntax
+671429695cf71c74f86baa70	OPEN	PASS	P4	parser	cpcl	AUTO-PACE <default>	210	省略延迟值，使用设备默认值
+67568d2d5e0c413cdaa86ea5	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+6779ba0491b4a9b582dfa971	OPEN	PASS	P4	parser	zpl.sgd	setvar display.language	806	syntax
+67b17d1e4885dd1104528ee3	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir	831	syntax
+67b9d30a64d9d050feea4058	OPEN	PASS	P4	parser	cpcl	FEED	214	第 1 项取 4000
+67beba68b9fb59840f331e00	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+680adf62af677956c38b5b00	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.left_position	1093	domain/syntax
+68123194e98e4c2cb8993f42	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print_mode	682	syntax
+688c19ce7a47f14c2af9aa3b	OPEN	PASS	P4	parser	zpl	! CISDFCRC16	652–653	CRC 开关与校验和模式 示例 1 补码
+689695b8ccfd894d55c2d54e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line2	711	syntax
+68dffc87ea4150f5a8ce2220	OPEN	PASS	P4	parser	cpcl	SET-TOF	233	允许端点 400
+68e678a37836847e5e587bbb	OPEN	PASS	P4	parser	cpcl	OOP RUN	221	执行文件命令保留参数
+68fcd16c4bffab7b95f11154	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+6918a71e7a734fb60c8a2bfc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842	manual/choice
+694c6d42455376289d9b4a1f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line2	711	syntax
+6982c1405dc3b5ca226a0812	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+69a2fc6b986f2a9f82380458	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.log_max_file_size	788	domain/syntax
+69a8ab95f86d7896fcb4facb	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.retry_interval	1358	domain/syntax
+69b19ee10f8d2736525ab4ff	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.voltage	668	syntax
+69b23833ed92ac1e6b221f40	OPEN	PASS	P4	parser	zpl	~JL	268	测量标签长度，仅校验请求
+69d05e91974c175951d800a4	OPEN	PASS	P4	parser	cpcl	LABEL	218	LABEL 无参数形式及回包声明
+6a06a6723c972c0b0cb267b9	OPEN	PASS	P4	parser	cpcl	! U1 PREFEED	228	允许端点 4000
+6a0d7dc688559b3dc1ca5f62	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+6a38ccce8c277f8e65c77740	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.retry_interval	1361	domain/syntax
+6a6d66a37ed316763a1f6e02	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.max_length	650	syntax
+6a8ed77f43d2d3da7391ef56	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+6ac28a5fb400940fe38cdecf	OPEN	PASS	P4	parser	cpcl.sgd	do zpl.calibrate	1085	syntax
+6ade7e06ade9467cbae08b79	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print_mode	682	syntax
+6ba6505c7543df6ea389df45	OPEN	PASS	P4	parser	cpcl	BAR-SENSE <threshold>	212	显式传感器阈值 0
+6c3a9733ae14b3632629ae71	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	syntax
+6c79a1df06a2155027298768	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	syntax
+6c7ee403def0b7d903b5c3f9	OPEN	PASS	P4	parser	cpcl.sgd	do rfid.log.clear	1564	syntax
+6c7fabd560420c7bae10ee8a	OPEN	PASS	P4	parser	cpcl	setvar <session>	284–285	设置独立的带引号参数值
+6c889cd1f54db3e033a4f4bf	OPEN	PASS	P4	parser	cpcl	! U1 ON-FEED	275	标签或工具会话的替代选项
+6c9613cbc841c65606e7ec45	OPEN	PASS	P4	parser	cpcl.sgd	do device.syslog.clear_log	783	syntax
+6d2034633426606e107aeb17	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+6d3235483b99cc7d27b7e9ca	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.max_length	650	domain/syntax
+6d919e933dd2a706ff9fcd07	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line2	711	syntax
+6da43639be24761ee64028bb	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.media_out	674	syntax
+6dad9a72500847e91576f939	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+6de941e1f43026a07f0a5213	OPEN	PASS	P4	parser	cpcl.sgd	setvar formats.cancel_all	835	syntax
+6e19066a0396b3d2b9a74a47	OPEN	PASS	P4	parser	cpcl	! U1 CENTER	92	省略对齐范围
+6e37ef546a4c076fc182d4ed	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line1	710	syntax
+6e59bf3dc0833e0d31008bb8	OPEN	PASS	P4	parser	cpcl	IMAGE	110	切回叠加黑点的缺省方式
+6ecf2ec4778dfa52a4cad2cc	OPEN	PASS	P4	parser	cpcl	DEL	318	单指令工具会话，删除文件别名
+6ed4b54b94f11b1f5826f987	OPEN	PASS	P4	parser	cpcl	NAME	241	NAME 无参数形式及回包声明
+6f2a48e5754b0506e151ea5a	OPEN	PASS	P4	parser	cpcl	SETFF	232	会话正文，最大走纸与额外距离
+6fc8220dedb73decf2e449cd	OPEN	PASS	P4	parser	cpcl	MOVE	120	持续偏移量，向右在前、向上在后
+6fddc8b47e8530fc2d576c1a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795	syntax
+6fdf74e96a42287c4d05e352	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor alert>	225–226	保留五位数并附警报
+7002dbe0f27b86d3080c8823	OPEN	PASS	P4	parser	cpcl	PJ <alert>	225–226	检测模式决定是否需要保留参数
+716e218170e03914cbd3919f	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+71709a748c48a4d8501da3b3	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir_format	832	syntax
+71a6aa5f26607c4bc6dea0f1	OPEN	PASS	P4	parser	cpcl	! U1 BEEP	257	允许端点 65535
+71cbe475cf3b7181c2d6aaa7	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+71e434833280d2489f63a064	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+7224e4871056d79f7f73cf62	OPEN	PASS	P4	parser	cpcl.sgd	do device.syslog.clear_log	783	syntax
+7279c23f517dee649d4e988a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.media_path_brightness	727	syntax
+72c9f8b570e2072bf9b5d5ed	OPEN	PASS	P4	parser	zpl.sgd	do alerts.add	613	syntax
+72e84417814e0854dbd20d2b	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.clear	622	syntax
+737950baec27b6d47f6fdfe2	OPEN	PASS	P4	parser	zpl.sgd	do file.dir_format	832	syntax
+739d2c0e7a2da284daa92864	OPEN	PASS	P4	parser	cpcl	MCR	299–301	只启用磁道二，连续读取时直接回包
+73d116ccd807c66fc8a277c6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.location	729	domain/syntax
+744f493915304fb557e5fcdc	OPEN	PASS	P4	parser	cpcl	! U1 ON-LOW-BATTERY	276–277	只指定一秒警报，无文字选项
+745257ac80e386f0663886da	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.orientation	736	syntax
+74cd34c6d30963d4f84cca59	OPEN	PASS	P4	parser	zpl.sgd	do head.element_test	839	syntax
+753efdd1687cebc2f5f45e81	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR	225–226	卡纸检测模式与保留参数 INDEX
+757576872be932a725763650	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/six-places
+758b7bd88249577a5da504aa	OPEN	PASS	P4	parser	zpl.sgd	do file.delete	830	syntax
+75a5a3e06ced4f061d2d408e	OPEN	PASS	P4	parser	cpcl	<ESC>h	242	状态位，裸控制字节不附加换行
+75e74e7fe6b4a007165c9506	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+75e8a86bc8ec2e5c48305f90	OPEN	PASS	P4	parser	zpl.sgd	do file.type	833	syntax
+7622f18967cb9516a991d6f9	OPEN	PASS	P4	parser	cpcl	OOP RUN	221–222	缺纸执行文件名后保留未使用数值
+76840e85824eeddbca87f720	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.head_open_brightness	725	syntax
+76a61f9df7409a1aea88ab16	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+76e4bc0b86753146f424ef63	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line1	710	syntax
+770a598b7eeb3c5256826229	OPEN	PASS	P4	parser	cpcl.sgd	setvar display.language	806	syntax
+770d11d4f9172ebb74f1e53f	OPEN	PASS	P4	parser	zpl.sgd	do media.cut_now	863	syntax
+770e097f69b25025f53e2ca4	OPEN	PASS	P4	parser	cpcl	AUTO-PACE	210	会话正文，自动节奏等待时间
+773eea32ce6b7da1f0faab4b	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.line_number	1066	syntax
+77da04e7517408576f9780dc	OPEN	PASS	P4	parser	zpl.sgd	do formats.cancel_all	835	syntax
+77e309550439adc05a260288	OPEN	PASS	P4	parser	zpl.sgd	do display.calibrate	805	syntax
+77eeaac92c0ea6014a663bb1	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER	221	第 2 项取 0
+77f7f9f1d9caf7a03e379a42	OPEN	PASS	P2	grammar	escPos	ESC FF	-	适用性与全部分支复核
+78286162ab542c7c8a1c4c4f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+785fc0269035c1e6cd0216d6	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line2	711	syntax
+7890e45dc6e13c2ca37d46fb	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	第 2 项取 65535
+7894c93f01657215876bc6e6	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	第 2 项取 0
+78c4e8d53bf7c73644942ba5	OPEN	PASS	P4	parser	cpcl.sgd	do media.present.eject	874	syntax
+793f4c78e20b9b11cedb743d	OPEN	PASS	P4	parser	cpcl.sgd	do display.calibrate	805	syntax
+79a53966c585f1e4245d172b	OPEN	PASS	P4	parser	cpcl	BI	87	第 2 项取 0
+79ae44a25b5d3691d279ff67	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.enable	786	syntax
+7a1fb3f80eab72ebd241847c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p1	793	domain/syntax
+7a2e3d77625abb518e13a23f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_interactive_mode	693	syntax
+7a42784e2b6efd7c6e7e235d	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.max_entries	1367	domain/review
+7a56671c8c562d393c35b867	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+7a6b0acf7594725125ee4d66	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	syntax
+7a86089a766694f3f0f99f1b	OPEN	PASS	P4	parser	zpl.sgd	do mqtt.logging.clear	893	syntax
+7aa050d88b11fbbeeb5fc295	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 4 项取 65535
+7ab165ad4b6484b9f30513a4	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.end_print	671	syntax
+7acf0c4e3a6c10b67bdb156c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+7ad6b78fea53c5de229d7dbe	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842–843	supplement
+7b23b6ea07abb87b8c790b30	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	syntax
+7b7edf6265e1d4f463c639c0	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.reseller_key	1078	syntax
+7ba1538e891fabf1bc2d68b8	OPEN	PASS	P4	parser	cpcl.sgd	do rfid.log.clear	1564	syntax
+7bac4283e82fbb2d5866f697	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+7bb663bbd09b17061dbf696b	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	第 3 项取 0
+7c12e508792b9a2fe04e9fea	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+7c6ba4befb86fc9b3868de65	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER RUN	221–222	缺纸执行文件名后保留未使用数值
+7cd1f4ff99ae19b3da680d79	OPEN	PASS	P4	parser	zpl.sgd	do mqtt.logging.clear	893	syntax
+7d2a67f2a06f1cae8838b2e2	OPEN	PASS	P4	parser	cpcl.sgd	do mqtt.logging.clear	893	syntax
+7d6713345b8235dc4e728250	OPEN	PASS	P4	parser	cpcl	! U1 FONT-GROUP	107	两组字体字号平铺在同一行
+7d7f3d7809c93777e9a3d5b2	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.cover_open_brightness	724	syntax
+7d9fe74614b31ea13ed7c7c5	OPEN	PASS	P4	parser	zpl.sgd	do zpl.calibrate	1085	syntax
+7dc3b0806f40178d73303f31	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+7ea17aff13b02d85f662d64b	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor>	225–226	保留五位数
+7ece3cff80ac921f69fb4fc6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	syntax
+7f1e6a22bbb1dd10171bcf10	OPEN	PASS	P4	parser	cpcl.sgd	do zpl.calibrate	1085	syntax
+7f269dcdad52fd181a54e7cc	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR	225–226	卡纸检测模式与保留参数 INDEX
+7f5bdbbaa0de6ed7ddf06808	OPEN	PASS	P4	parser	cpcl.sgd	setvar formats.cancel_all	835	syntax
+7f7a9aee11da42a512cd8ea3	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	syntax
+7f81f4a987927c3b4e3b6d47	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842–843	supplement
+7fcaf811057bb19bf7e047ac	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_connection_timeout	692	syntax
+7ffa5aa0f1b7dd5495c7b670	OPEN	PASS	P4	parser	cpcl	FILE <crc16>	322–323	文件操作次序 crc16
+8031ed4204664c2424272dae	OPEN	PASS	P4	parser	zpl.sgd	do file.dir_format	832	syntax
+80aa27e144fcfa53e5c19bf7	OPEN	PASS	P4	parser	cpcl	SETLP	176	第 2 项取 65535
+80d601916609e7525946d24d	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+80e76848f2d5dc8ea3eb0dde	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+814fdb2e111f1e155e6c5ae1	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor alert>	225–226	检测模式决定是否需要保留参数
+8165ce54365741b6315585c8	OPEN	PASS	P4	parser	cpcl	! UTILITIES	22	工具会话长前缀
+816ead16001a4f7b2afa6c62	OPEN	PASS	P4	parser	cpcl	VCONCAT	96–99	第 1 项取 0
+81750bd2d7bc49ca8f137a8e	OPEN	PASS	P4	parser	cpcl	PRESENT-AT	229	会话正文，出纸量与延迟
+8179b25fbe293e49f4d48790	OPEN	PASS	P4	parser	cpcl	END (File Session Command)	321	结束文件定义
+817c85bc767ff2e5e89cd553	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.pause	675	syntax
+81a0687ada5dfa58864fb06f	OPEN	PASS	P4	parser	cpcl	! U1 MULTI	219	允许端点 1
+81d1661f77c99272fcdc6489	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+81d3a59d5fc9c124d9686a24	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_name	1071	syntax
+81e55e6a988cf006f4f83f6a	OPEN	PASS	P4	parser	cpcl	PACE	224	PACE 无参数形式及回包声明
+81fd6cb0b6f97e47310b0fd5	OPEN	PASS	P4	parser	cpcl.sgd	do file.delete	830	syntax
+8205ae77ed286230119ed1eb	OPEN	PASS	P4	parser	cpcl	WAIT	287	会话正文，标签打印等待时长
+8230c1e38d6d8807f57328b9	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+82810a9df8e1ccc979b54d7a	OPEN	PASS	P4	parser	cpcl	CONCAT	96–99	两段使用不同字体和偏移，独立行终止串接
+82a63181c2d738ea924c5c51	OPEN	PASS	P4	parser	zpl.sgd	do file.delete	830	syntax
+82a87e1706a502d99153ae33	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER	221–222	缺纸清空，缺省重试一次
+82ca9af9bcb4abe7e8a2b2cb	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <alert>	225–226	卡纸检测通知文字带双引号
+830fe10934de758f1f47e3a6	OPEN	PASS	P4	parser	zpl.sgd	do device.syslog.clear_log	783	syntax
+832c8072759920a4d1b30746	OPEN	PASS	P4	parser	cpcl	PRESENT-AT	229	第 1 项取 0
+834a0d0747c66617014d6c59	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	manual/choice
+834c3162a48779ab8c2ee5b9	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+8378179b525d18da75fcd49a	OPEN	PASS	P4	parser	cpcl	PA	229	会话正文，出纸量与延迟短别名
+83a1bf60a320139c36a0dbed	OPEN	PASS	P4	parser	cpcl	TEMP-MOVE	156	第 1 项取 65535
+83f3ce50fe5a6383d514562b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.head_open_brightness	725	syntax
+84179b1e026b0f2035975e1f	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+8417d6b84ba5807fdeae8559	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	manual/choice
+84b0dfe09de9e012fe14c519	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+84e24c045ef90dc60e927615	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print	681	syntax
+84e3242cb4417de25ba7c364	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER	221	第 2 项取 65535
+85169483ba533407275e637b	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+852daefcfe1f8391c505fedb	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir_format	832	syntax
+854fc031118e8b125d42ddcd	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842	manual/choice
+8574706b06e328e7f37f1131	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	5 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+85b854813de4243d951c93f9	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 2 项取 1450
+86472837ac2bacfe7d6b333a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.cover_open_brightness	724	syntax
+86533e9fbdb308d298cf8702	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+8686e0b1e3b00da6cdd130ed	OPEN	PASS	P4	parser	cpcl	! U1 VERSION	241	VERSION 无参数形式及回包声明
+86a25b8a04bd73bb556528dc	OPEN	PASS	P4	parser	zpl.sgd	do formats.cancel_all	835	syntax
+86f585903b59f18bbadce5f7	OPEN	PASS	P4	parser	cpcl	OOP	221–222	缺纸等待，四次重试
+87530c46f7d08de9e61be710	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.save_local_file	789	syntax
+8782f0e3dba32227452d7386	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/six-places
+878638f6ee8a00c89aa1d927	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+878bf12f9b82ec631243a967	OPEN	PASS	P4	parser	cpcl	GAP-SENSE <threshold>	216	显式传感器阈值 0
+87bf8ac5b4cb93188bf75215	OPEN	PASS	P4	parser	cpcl	! U1 SET-TOF	233	允许端点 -400
+88296dd34e75186d47359532	OPEN	PASS	P4	parser	cpcl	! U1 MCR	299–301	超时上界，QUERY 推迟回执
+882b7ca2a6eb4d17aaa51a73	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+885b2e93313113dc73b339cc	OPEN	PASS	P4	parser	cpcl	SETFF	20,232–233	保留 DOT 合法端点及其他单位下可合法的正值，换算后须为 5–50 点
+886bf61b86ebe1851215b69d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	syntax
+888a39902e86e5d133d8c064	NEW	UNKNOWN	P1	build	escPos	动态状态页	TM-P60II Peeler/6.14 ESC/POS	面板功能与指令等价性待证
+888b705754ecd8c902d95e6d	OPEN	PASS	P4	parser	cpcl	! U1 TONE	235	允许端点 200
+88dadbb9f64b14086199205f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	syntax
+8931d36510ff7c811a41f3bc	OPEN	PASS	P4	parser	cpcl	! U1 MCR	299–301	三磁道查询，分隔符、成败前缀、后缀、接口顺序，QUERY 推迟回包
+895be4fa520c3cd508222349	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.configuration	784	syntax
+8972177fcba0932a3360c73d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	syntax
+89e278ef28c2bc5a3014bfde	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print_mode	682	syntax
+89fd52bddc558efefa9b7f4d	OPEN	PASS	P4	parser	cpcl	ENDAZTEC	47	Aztec 终止行
+8a6c1a5421f086c4ab521191	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	5 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+8a70c6af50ae19ae1d987593	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.configuration	784	syntax
+8a8c6d63a8358edba573f3c6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796–797	manual/choice
+8ab236a44bad8f23bf82486e	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.proxy	626	syntax
+8ac772d9a5c3b501d66fdac0	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	第 2 项取 65535
+8af750a7f0d2d47daccc53b1	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER	221	第 2 项取 0
+8b459803510f3baa39ab8ce4	OPEN	PASS	P4	parser	cpcl	WAIT	287	允许端点 0
+8b90c1aa3815d3cb4cc71b42	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+8ba192d7f74a67d7abfb94dd	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+8bc964a8bff7118fe54c9a76	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	syntax
+8bd3049046f9917b7af311ff	OPEN	PASS	P4	parser	zpl.sgd	do rfid.log.clear	1564	syntax
+8c0c2bce7fb1c16c4754ab0d	OPEN	PASS	P4	parser	cpcl	! U1 TURN	236	工具会话指定参数 0
+8c862c83aa4d88d054b73461	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir	831	syntax
+8cb7532f7f3da822ff550305	OPEN	PASS	P4	parser	cpcl	LP-ORIENT	170	恢复正常行打印方向
+8cd84ce87c8560521b6fa990	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/six-places
+8ce9f92c5a5a881613b41448	OPEN	PASS	P4	parser	cpcl	<CR>	184	回车，裸控制字节不附加换行
+8d10dfb296cf37c927867e4e	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.location	729	syntax
+8d6040d916bc5eca50a61fec	OPEN	PASS	P4	parser	cpcl	CONCAT	96–99	第 2 项取 0
+8dbdca97b16ffd12459d8a11	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	supplement
+8dd465f9a4e1d4958bf7d568	OPEN	PASS	P2	grammar	escPos	ESC L	-	适用性与全部分支复核
+8e2a5d27fcf25556427767a7	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+8e95a024ecc28ec268f23b99	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+8ea3b6fd1752aa245d633649	OPEN	PASS	P4	parser	cpcl	BI	87	第 1 项取 65535
+8ec990fa319a7c325cd1027a	OPEN	PASS	P4	parser	zpl.sgd	setvar file.dir	831	syntax
+8ee7884f47ed20489bad3451	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.media_out	674	syntax
+8efd1f3d23f5c9713c857dd3	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/six-places
+8f066dfe3a0200bfe0369316	OPEN	PASS	P4	parser	cpcl	OOP PURGE-LP	221–222	缺纸时清除行打印缓存
+8f34b2ac9dbe6969cfee2af2	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_low	678	syntax
+8f7b1e6fb0fef14c3d8fbea0	OPEN	PASS	P4	parser	zpl.sgd	setvar device.company_contact	688	syntax
+8f9a4a0e40bdffb8ef77a840	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.type	833	syntax
+8fd70ea33598b661a7e872e2	OPEN	PASS	P4	parser	cpcl	! U1 MCR-CAN	303	MCR-CAN 无参数形式及回包声明
+8ffd50e0c79f7bd83e62ba5c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	syntax
+9049d7e6a1cab49c6e675696	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.orientation	736	syntax
+90be14dd23da034c45d409d3	OPEN	PASS	P4	parser	cpcl	VCONCAT	96–99	第 2 项取 0
+90ff31d8ed7f39bce561a654	OPEN	PASS	P4	parser	cpcl	! U1 CONTRAST	213	工具会话指定参数 1
+911d344771c30ddeb9363ff6	OPEN	PASS	P4	parser	cpcl	VCHECKSUM	288	VCHECKSUM 无参数形式及回包声明
+91235407399ba99a517a88f4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_low	678	syntax
+916b320af21c9e165e9ea057	OPEN	PASS	P4	parser	cpcl	! U1	22	带尾随空格的单项工具会话前缀，与后续正文同行
+91947a0cabee8b98bc8d77ff	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+9196df121d58a447d4badd69	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.max_entries	624	review
+91c47078086f97aa9460459a	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	第 3 项取 65535
+9200cd41865a3ea36cc50af6	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	syntax
+926ed62cc0a98d0348cb341f	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.line_number	1066	syntax
+927e8839f541488e10b9d31f	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor>	225–226	检测模式决定是否需要保留参数
+929f333029fc6cc429d5a132	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+92f9e07161c95968fe318409	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.friendly_name	706	syntax
+939833f0a646fdcca263619c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p2	794	syntax
+93e2ad5a57a2598ccbe881f6	OPEN	PASS	P4	parser	zpl.sgd	do formats.cancel_all	835	syntax
+93e65c80ee6908201a1290e5	OPEN	PASS	P4	parser	cpcl.sgd	do file.type	833	syntax
+942ec39f20d67834ab2becd8	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.configuration	784	syntax
+94598be0ee28a6dcb17bb663	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.proxy	626	syntax
+947e02986e5f505ceaa6754e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.friendly_name	706	syntax
+949e542e56e544ad399f01f1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.latitude	742	bounds/six-places
+94ab0c3bc9aba0730e6e5256	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length_always	1091	syntax
+94dabf898fc03370e4ae1db1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.media_path_brightness	727	syntax
+950f882cef3b8f9601d19bf7	OPEN	PASS	P4	parser	cpcl	<FF>	237	换页，裸控制字节不附加换行
+956d7ebcb440ac432032cb7a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.service_required	680	syntax
+95717dd3456c6d5d49bcd972	OPEN	PASS	P4	parser	cpcl	PJ <sensor>	225–226	检测模式决定是否需要保留参数
+963d2c20831f5b478c736f29	OPEN	PASS	P4	parser	cpcl.sgd	setvar display.language	806	syntax
+966df9f426185977e2eb070e	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+96822a269e74e7adfb815dbc	OPEN	PASS	P4	parser	zpl	^DF	174	存储标签格式，驱动器 R 和文件类型 ZPL
+96b44c94c7e3e68b80c69f3b	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+972d743f2b431d9f11691d82	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.*	795–798	supplement
+973e78fdde11bc7224ffdbf8	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+97472bbeb617e6fd29eda16b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	syntax
+9786f42ee657714d78bea07a	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.test_on	1363	syntax
+980182c434f3fa7f32386873	OPEN	PASS	P4	parser	cpcl	! U1 AUTOCAL	209	AUTOCAL 无参数形式及回包声明
+989966ce380099e41494ca62	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+98b88a3daaf8c7ab5777a10b	OPEN	PASS	P4	parser	cpcl	OLB NONE	277	OLB NONE 无参数形式及回包声明
+98e7115cd48bc6f24482bb69	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.left_position	1093	domain/syntax
+98ef59250b2cf776829c796a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_low	678	syntax
+98f8468500bc1062681d6dbe	OPEN	PASS	P4	parser	cpcl	SETLP-BUFFER	179	单指令工具会话，行打印缓冲区高度
+98fa5fda170b3f0b904d6bc8	OPEN	PASS	P4	parser	cpcl	PAPER-JAM	225–226	卡纸检测模式与保留参数 INDEX
+994c1e72a71a7af448661134	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print	681	syntax
+995fcc6b2116be69f71d464b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.service_required	680	syntax
+9964c1881ea6cbac072fe53e	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.reprint	676	syntax
+9983cf181043371a83dbafbe	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.internal_wired_setting_location	720	syntax
+99ea682a9b2d7981102f7a18	OPEN	PASS	P4	parser	cpcl	OLB ALARM	276–277	警报时长
+99f5278683747a802ebffa6a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+99ffc8ad4c23fbf21a5d50a8	OPEN	PASS	P4	parser	zpl.sgd	do file.type	833	syntax
+9a674769b4f0b27922bf3fe5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+9ab59e0e61fd0ebb819f11fe	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+9aba980751c54536af57192e	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+9ae36be847ba7217b35dc0d2	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+9ae9cb9055820a62b39f1657	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER RUN	221	执行文件命令保留参数
+9b359099d86b5f72fa67581f	OPEN	PASS	P4	parser	cpcl	SETLP	176	单指令工具会话，预缩放字体与行高
+9b8e2f28c28e7dfe7445c399	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+9bbde7d0a88bb80bd69ba616	OPEN	PASS	P4	parser	cpcl	DELETE	318	单指令工具会话，删除文件全名
+9c6feb2459bd4bea5526753d	OPEN	PASS	P4	parser	cpcl	PA	229	第 1 项取 0
+9ca230960c4e748744f0d439	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.ribbon_low	678	syntax
+9ce441093ade8006c3d8727f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+9cff9afce8235201fd050b37	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+9d46da701d69a689e684cbf1	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	manual/choice
+9d75ca7a0870ce79f9c18266	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+9d841a6960933e37ab497271	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor>	225–226	检测模式决定是否需要保留参数
+9dae8e707099f2c73361b749	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	syntax
+9dc631c11ceac15d1a6b8fc3	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.location	729	syntax
+9dcc1f05c45e2083f38e94b1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796–797	manual/choice
+9de4ec845d7044fddc4e21b0	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor alert>	225–226	检测模式决定是否需要保留参数
+9e38db356d6f5e4ba12366fb	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.retry_interval	1361	domain/syntax
+9e5ac4e6c421ba63d802b049	OPEN	PASS	P4	parser	cpcl	OLB	276–277	先设警报持续时间，再发带空格的通知
+9e5fc819ad5dce3f0a5d33a7	OPEN	PASS	P4	parser	zpl	^DF	174	存储标签格式，驱动器 B 和文件类型 ZPL
+9e767d72bef618db5cf36650	OPEN	PASS	P4	parser	zpl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+9ec1ad62a10b6ab03140702b	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+9f1a58787810dd4040483941	OPEN	PASS	P4	parser	cpcl	! U1 ON-OUT-OF-PAPER PURGE-LP	221–222	缺纸保留行缓存
+9f585976c20da8453e75deb4	OPEN	PASS	P4	parser	cpcl	! U1 CONTRAST	213	允许端点 0
+9f5c1e691c1f9c96cea4e705	OPEN	PASS	P4	parser	cpcl	ENDDATAMATRIX	55	Data Matrix 终止行
+9f84845d315e336074105110	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+9f9e96c6c2a6264e79ddb19f	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.max_length	650	syntax
+9fdf38f4cae3ad763c35f5e0	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+a00292712a2e21403dee22de	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.retry_interval	1358	domain/syntax
+a00fce5630a24ee289d0a26f	OPEN	PASS	P4	parser	cpcl	CONCAT	96–99	第 2 项取 65535
+a019f052ab3aa4ff6be27cab	OPEN	PASS	P4	parser	zpl.sgd	do display.calibrate	805	syntax
+a08a497820bff8843896d833	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/six-places
+a09778845736f3268b6c16f1	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+a09e3a1706e292e3693357fa	OPEN	PASS	P4	parser	zpl.sgd	do file.dir	831	syntax
+a10c4a3826bbf1aef78384a2	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.program_list	1076	syntax
+a18717a55d512da65d09bf0d	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+a1a8fd523116ac0f63bfae4c	OPEN	PASS	P4	parser	cpcl.sgd	do file.dir	831	syntax
+a210337c1b78da396fe3bd14	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir_format	832	syntax
+a2fc8c9e738fb49d6a7a8a50	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 1
+a30eb3b6585e73fc84254803	OPEN	PASS	P4	parser	zpl.sgd	setvar device.company_contact	688	syntax
+a37f507630524de4cf66fd6b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+a382b42b7445ebf50c584fac	OPEN	PASS	P4	parser	cpcl	POSTFEED	227	允许端点 -4000
+a38949bf06aa7575b2ae61bd	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.set_clock_to_build_date	779	syntax
+a3966561a33aa915ad03523d	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.left_position	1093	syntax
+a3c838c185245f6aaad948cc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	syntax
+a3ce8fd8b6997abb32d5dd6b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.company_contact	688	domain/syntax
+a3d5da6a81a0259e2473b8fc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.media_path_brightness	727	syntax
+a45ebe3dfd9010fae3f93278	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+a4b2e2155a3042a180dfdb5b	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE <first row>	265	省略起始行的位输出
+a4c7ca122fc1db850a4ca550	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <alert>	225–226	卡纸检测通知文字带双引号
+a4eb108c88c510595c11f2aa	OPEN	PASS	P4	parser	cpcl	! U1 ON-LOW-BATTERY	276–277	只指定文字通知，不附警报选项
+a501d3f1a383c250fb73522f	OPEN	PASS	P4	parser	cpcl	! U1 OOP RUN	221–222	缺纸执行文件名后保留未使用数值
+a54e4f52df03889682bf3c2f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	manual/choice
+a5e5f4ed6a81ef5360d0aab8	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+a60d4c430e17c3aabc526b25	OPEN	PASS	P4	parser	cpcl	MCR-QUERY	304	MCR-QUERY 无参数形式及回包声明
+a62202f2b262a6046867ee6c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile	760	syntax
+a635d27a4ea09dbea9f985e4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.voltage	668	syntax
+a69439c348cd5a046bf2b724	OPEN	PASS	P4	parser	cpcl	MOVE	120	第 1 项取 -65535
+a6e5923b6c110ffc3036c30d	OPEN	PASS	P4	parser	cpcl.sgd	do media.present.eject	874	syntax
+a6e75427d7e60a55186577e4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p1	793	syntax
+a6f3adcff65e39ad2467e29d	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+a7aa5f5405edc7e0b9585fad	OPEN	PASS	P4	parser	cpcl	<ESC>I	294	主机诊断报告，裸控制字节不附加换行
+a7bb0ed20a05520c063938f8	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.retry_interval	1361	domain/syntax
+a7e3ba01341b8891a234bfe5	OPEN	PASS	P4	parser	cpcl	ENDQR	81	QR 终止行
+a80082dda37abc4390384e0a	OPEN	PASS	P4	parser	cpcl	MULTI	219	允许端点 1
+a8939e30d33c0e746d70b572	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length_always	1091	syntax
+a91dda776905ef6a14b812ce	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length_always	1091	syntax
+a945de271be443fc73c90b94	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+a9492023ad8d74a0ad4bb00c	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_name	1071	syntax
+a9a10cde3474a392a214bef5	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+a9bc7baea0df1bd6c80bc476	OPEN	PASS	P4	parser	cpcl	SETFF	232	第 2 项取 50
+a9f8c2968bd1c2dbffebf070	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.company_contact	688	syntax
+aa0f320ff6436d9dab107a63	OPEN	PASS	P4	parser	cpcl	! U1 BI	87	第 2 项取 0
+aa428d930754ae00b45cad83	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+aa45ee28453d698526e221ba	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	第 1 项取 65535
+aa8e64d2b175d3eadcf81fae	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.company_contact	688	syntax
+aad3ebba3453d09091092924	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+aad9446427394a304c8ad101	OPEN	PASS	P4	parser	cpcl	FEED	214	第 1 项取 -4000
+ab09f71df2d79520490bf3cc	OPEN	PASS	P4	parser	zpl	~PM	320	次数，第 2 位 3，范围 0–3
+ab213f934187c5f13cdc4b11	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	syntax
+ab9d967b8827a522eb03d995	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+abce960cffb1059b0aed9951	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	258 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+abdb766874e937ff408590ab	OPEN	PASS	P4	parser	cpcl	MCR-CAN	303	MCR-CAN 无参数形式及回包声明
+ac0449768edd276c9eb7785c	OPEN	PASS	P4	parser	cpcl	SETFF	232	第 1 项取 20000
+ac4747c0d2dd04c28eddea59	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.pause	675	syntax
+acd0e049a8a10179c838005b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p2	794	syntax
+acfa9045db630ae752f9a457	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER PURGE-LP	221–222	缺纸时清除行打印缓存
+ad281f54d3c094ded522aec5	OPEN	PASS	P4	parser	zpl	~JO	271	检测失败后继续，仅校验请求
+ad31c962426f39a4ba9f7c29	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY NONE	277	ON-LOW-BATTERY NONE 无参数形式及回包声明
+ad7e43c4a7e51077af91a159	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+ad93a6da3eb9074cdc752f81	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_name	1071	syntax
+adb7cf8b9b09ea8d1485c186	OPEN	PASS	P4	parser	cpcl	! U1 SET-TOF	233	允许端点 400
+adb8205c61ffcb8986a8b5da	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+ae22b515e30a1c54575d371a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+ae508fb794225c14b95fc10d	OPEN	PASS	P4	parser	cpcl	! U1 PA	229	第 2 项取 0
+ae509af187bccabceb530792	OPEN	PASS	P4	parser	zpl	~JF	257	低电量暂停，取值 N
+ae703dccb209494136ee0fe3	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+aee1f408f56096be9aa34ef9	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.end_print	671	syntax
+aef52656497da0c0c06e9d05	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.max_length	650	syntax
+af7df17df7a528891cf83584	OPEN	PASS	P4	parser	cpcl	MCR	299–301	超时上界，QUERY 推迟回执
+af86a4b69bc375e9a5804b1b	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+afbf63076e6f5937fa11a730	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+afe77edc7ce178bf06b89d9e	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.reset_button_enable	756	syntax
+b002744742607d09da9eecfd	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+b026c0020fb0113a1c63bdc5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842	manual/choice
+b05d16e25f08c1614a24c33d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	review
+b0c3a9470750bcd7a07594cf	OPEN	PASS	P4	parser	zpl.sgd	setvar device.internal_wired_setting_location	720	syntax
+b0f208ceecec3508e2d1cf38	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	bounds/six-places
+b0f506734fcdc8a26c66f91d	OPEN	PASS	P4	parser	cpcl.sgd	do head.element_test	839	syntax
+b19c3791a8ff19448c1cedc1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.location	729	domain/syntax
+b1a53b3762d49d83a05896f6	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+b1ac9e63c02dd8414585fc67	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.reset_button_enable	756	syntax
+b1e0342f6c5ba89ef56cc0a3	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	syntax
+b1e6cbd07e8c2ecd2466ff54	OPEN	PASS	P4	parser	cpcl	OLB <alert alarm>	276	先通知主机再指定铃声时长
+b210be12408837970e7c7320	OPEN	PASS	P4	parser	cpcl	! U	22	工具会话短前缀
+b22c8d1fb8a76c38b173d9fd	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR <sensor alert>	225–226	卡纸检测通知文字带双引号
+b23036f44286ca8b3042dd5d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.*	795–798	supplement
+b2696a4a9e82f2e3d1b50103	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.clear_log	783	syntax
+b2f8530ea5a16998cd1d6088	OPEN	PASS	P4	parser	cpcl.sgd	do media.cut_now	863	syntax
+b2fac608928db5c6a519f100	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	supplement
+b328a2b24fac178670ce9f5e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_interactive_mode	693	syntax
+b331894782bb4c2a1fc4f8af	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_sgds.max_log_entries	633	review
+b35169702220b74e7742213b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/six-places
+b35cb97dc385ae44e7df3b39	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.retry_interval	1358	syntax
+b3705ecaeca02f3997423b3e	OPEN	PASS	P4	parser	cpcl	GAP-SENSE <threshold>	216	显式传感器阈值 128
+b46daea36ea7f7bff780f139	OPEN	PASS	P4	parser	zpl	~JN	270	打印头检测失败后停止，仅校验请求
+b4905d72a3e3fffabfd2e3c9	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/six-places
+b496217c2f8aad3f9531b546	OPEN	PASS	P2	grammar	escPos	ESC {	-	适用性与全部分支复核
+b4b5ec87ee8eb6a33db60d62	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	232	第 1 项取 0
+b4c5b4ba82ec0be19fbfd74f	OPEN	PASS	P4	parser	cpcl	BAR-SENSE	212	BAR-SENSE 无参数形式及回包声明
+b4fdbb8e2fd11e558018132d	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <alert>	225–226	检测模式决定是否需要保留参数
+b4ff3b5ccd9212af0fcb19d7	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+b54cc27f96de4b84369f7314	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p1	793	syntax
+b556b2512cab243a345e3346	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	第 1 项取 65535
+b58f4872a0e61171f547164b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.configuration	784	syntax
+b58f6898452172dcda97017b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p2	794	syntax
+b5c6f53a39039a5a62aa5a12	OPEN	PASS	P4	parser	cpcl	! U1 MULTI	219	允许端点 3
+b5d3357bae168f48e22ec35b	OPEN	PASS	P4	parser	cpcl	! U1 MCR	299–301	单独第一磁道，QUERY 延迟回执，末尾选择 SRF
+b5ff6302bf02f7f096534446	OPEN	PASS	P4	parser	cpcl	! U1 PREFEED	228	允许端点 -4000
+b62bbdef95917ccab1e3a20c	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER	221	第 2 项取 65535
+b68e4188767e8cd5a8f98085	OPEN	PASS	P4	parser	zpl	^JS	275	传感器类型，取值 R
+b74a32fd27b12564c46cb2e4	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+b791efd26546db78b4c88c2f	OPEN	PASS	P4	parser	cpcl	BAR-SENSE <threshold>	212	显式传感器阈值 255
+b7a8b6ecc6f3343524904b9b	OPEN	PASS	P2	grammar	escPos	FF (in Standard mode)	-	适用性与全部分支复核
+b7a9ceba21c97f36d81f5531	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	第 1 项取 0
+b7bf7bde15fce348c3efea1a	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	syntax
+b7e828af64b2cc5468f453cb	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor alert>	225–226	检测模式决定是否需要保留参数
+b7f736345bbc480f359e3ca3	OPEN	PASS	P4	parser	cpcl.sgd	do media.present.eject	874	syntax
+b84d34f317d1e6870823ba19	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	syntax
+b8a59ec205fffd4d0b1ea0f3	OPEN	PASS	P4	parser	cpcl	SETLP	176	第 2 项取 0
+b8ca4e13641522d67ea9351a	OPEN	PASS	P4	parser	cpcl	ON-FEED	275	标签或工具会话的替代选项
+b8d88cb20ced9a7e82e986a8	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+b8f88cc08f3e121231a87179	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print	681	syntax
+b8fa1072d6aa996ab5915f0a	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	301,1094	bounds/derived-unconfirmed
+b914ba5fca60f3be4f93ddb0	OPEN	PASS	P4	parser	zpl.sgd	do file.dir_format	832	syntax
+b91ab47216db2db3fa2699bd	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842	manual/choice
+b9273761851c4d4d7af83797	OPEN	PASS	P4	parser	cpcl	PJ <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+b995626414686e1fdb54e7d4	OPEN	PASS	P4	parser	cpcl.sgd	do media.cut_now	863	syntax
+b998c66cadc5d9b022808ab1	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.max_entries	624	review
+b9ab60188dc645f119230b32	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+b9b9595a8d4831f98c5fa8a8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p1	793	domain/syntax
+b9e7712893020f55d34f664e	OPEN	PASS	P4	parser	cpcl.sgd	do formats.cancel_all	835	syntax
+ba3c158b191d0bf25a13487a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+ba430730c816f59f092cdeb3	OPEN	PASS	P4	parser	zpl.sgd	setvar device.company_contact	688	syntax
+ba4ecfc7984c42f3e5ae2028	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.line_number	1066	syntax
+ba7934ffc9941792484b1421	OPEN	PASS	P4	parser	cpcl	! U1 BAR-SENSE	212	BAR-SENSE 无参数形式及回包声明
+bada0caca7f4e787049c32e2	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_value	1072	syntax
+baf4105a67da8b64b77f45fc	OPEN	PASS	P4	parser	cpcl	PJ	225–226	卡纸检测模式与保留参数 INDEX
+bb1afb6e7d399f64c087a029	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_name	1071	syntax
+bb7aa172de1f82ba10a7fa33	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length	1090	syntax
+bbda84ccd864131703fd8dc8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_p2	794	syntax
+bbdac28e41a95c18829b447a	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.remove	621	syntax
+bbeca2c58b5afdc7ff31d9c4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.enable	786	syntax
+bc16a2feee5b8263d45ece05	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	review
+bc1a0b0eb42c1ceeb6634204	OPEN	PASS	P4	parser	cpcl	MOVE	120	第 1 项取 65535
+bc541b069111a54f5e2e4d9c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.media_out	674	syntax
+bc6313378597eb95a3d28da6	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_orientation	1092	syntax
+bc83380e9f370d5ba2183e6f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+bc8eab1146808df2267f9174	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.service_required	680	syntax
+bd57d30f26edb5ab973af8d1	OPEN	PASS	P4	parser	zpl.sgd	do zpl.calibrate	1085	syntax
+bd791a1fc88cfb141d6676c1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	review
+bd9633fdd9b63eeef03bb02e	OPEN	PASS	P4	parser	cpcl	PJ <sensor alert>	225–226	卡纸检测通知文字带双引号
+bdd99ed7bf48783ad1622f52	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.max_entries	1367	domain/review
+bddf6b81b261822152b62588	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.type	833	syntax
+be06c9f90b0c15d082b54218	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+be1321e8f94e6f76a9b4e766	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	syntax
+be2d9dcebd5af551714e15f9	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+be4bf8c18e9b8854b018e522	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+be5905b217d119667caa3b76	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.download_connection_timeout	692	domain/syntax
+bf508746d577928a98e720c8	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.retry_interval	1361	syntax
+bf71a5a42c99c7894cea83f7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p2	794	domain/syntax
+bf7798a6c07102a360552080	OPEN	PASS	P4	parser	zpl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+bf7f2f1ca36423e506616f02	OPEN	PASS	P4	parser	cpcl	! U1 PRESENT-AT	229	第 2 项取 0
+bf93c44282c10c30431b1c05	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/numeric-spelling
+bfa765486baeaf3b2067919b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile_select	761	syntax
+bfaae26072d45682d480bd4e	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+bfd831ddc24f039508b4b3f7	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor>	225–226	检测模式决定是否需要保留参数
+bffe00dedbadd0d5b9451995	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+c086b967ddf79af82ca49c65	OPEN	PASS	P4	parser	cpcl	DIR	320	单行工具会话 DIR 与应答约定
+c12f280f070af31d71e51090	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 R
+c14668212b777752d755c7f8	OPEN	PASS	P4	parser	cpcl	PRESENT-AT	229	第 1 项取 20000
+c147b5445fd54f505bada545	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.rfid_void	677	syntax
+c179775b6b7959ec9877bdc5	OPEN	PASS	P4	parser	cpcl	MCR	299–301	单独第一磁道，QUERY 延迟回执，末尾选择 SRF
+c18dfb3a99521a2eaecaa2d6	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY <alert alarm>	276	先通知主机再指定铃声时长
+c1bea9accf5e5402cddf7311	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <sensor>	225–226	检测模式决定是否需要保留参数
+c1dca45467f98e3c1b4d1f8c	OPEN	PASS	P4	parser	zpl	~PR	325	重印一张，仅校验请求
+c222df732372b89931a41a14	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	syntax
+c22b3912eef4c309254c358e	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+c2304928b0262b0ae0615d6a	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	1 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+c25c9ee0c0d893065505db27	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+c2f46d8daa18429f0ca8aacc	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+c3baaf3027096980cf39bd37	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	manual/choice
+c3cabf1cff33a26e875c3cf1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/six-places
+c3dafbbc0ace478c70e0f16a	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+c3e5ce9218951e8a9d9d9d1a	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.clear	1365	syntax
+c3ea38e28d7f166b8a685cc6	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+c4175a0e839414d1b35849e1	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796	supplement
+c439913ddb0e89a584c3285a	OPEN	PASS	P4	parser	cpcl	FEED	214	单指令工具会话，工具会话立即走纸
+c43dc9fa69536b442e24a546	OPEN	PASS	P4	parser	zpl.sgd	setvar device.reset_button_enable	756	syntax
+c4780475356dd6c3ec3cd8bd	OPEN	PASS	P4	parser	cpcl	CONCAT	96–99	第 1 项取 0
+c556bd00c307cac4235d4aef	OPEN	PASS	P4	parser	cpcl.sgd	do file.delete	830	syntax
+c5ca63307f31d0178e2d4e27	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY ALARM	276	只启用低电量提示音
+c6073f595a7efc7e24b0fc29	OPEN	PASS	P4	parser	zpl.sgd	setvar device.orientation	736	syntax
+c64718d49a3ba1eba7309f1b	OPEN	PASS	P4	parser	zpl.sgd	setvar file.type	833	syntax
+c677967110f8b56c3a5156a1	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	258 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+c67ec62b9b091e7d0017bfec	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和第 315 页公式正和，CRC16 未启用，文件尾不附加换行
+c697fd7b7b4d153dabbc7aab	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795	syntax
+c698797affeb6e47111277ee	OPEN	PASS	P4	parser	cpcl	SET-TOF	233	会话正文，页首偏移量
+c6b808056f8e1b32a866c332	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	232	第 2 项取 50
+c6e02ed99d9aba3aee02d0b2	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_select	762	syntax
+c6e27e1e0a3b49ae50b75bb0	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	232	第 2 项取 5
+c6ee39a1f182886e888f2db9	OPEN	PASS	P4	parser	cpcl	POSTFEED	227	允许端点 4000
+c7338472824f9ace96dfb282	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+c747f1140a263063dce2ae39	OPEN	PASS	P4	parser	cpcl	ENDML	124	多行短终止行
+c7abc5f7202bda3f42695be5	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.add	613	syntax
+c7b05167323f1778983d758c	OPEN	PASS	P4	parser	cpcl	MULTI	219	会话正文，每行打印数量
+c7d7d3d939667cace7736daf	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY	276–277	时长按八分之一秒
+c8398523d61be6569f88f0a1	OPEN	PASS	P4	parser	cpcl	! U1 OLB NONE	277	OLB NONE 无参数形式及回包声明
+c8826edfca37a94c647344aa	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+c8d6dfbce42e740920587eb5	OPEN	PASS	P4	parser	cpcl	PJ <sensor>	225–226	保留五位数
+c8f32fb9d0c0708d2853324b	OPEN	PASS	P4	parser	cpcl	! U1 FG	107	两组字体字号平铺在同一行
+c92344520959b509ef206775	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.max_entries	624	review
+c9461250b507edfdc9c7ac26	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.media_out	674	syntax
+c973988f4080ef51a3b4e9b7	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_sgds.max_log_entries	633	domain/review
+c9817942211fb468e654d8f1	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+c98204512ce8bcc0b5665993	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	单指令工具会话，TTF 横纵字号与行高
+c98b8f9b5fa11bc681f08011	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.end_print	671	syntax
+c9a85df412d3d34d57eacc7c	OPEN	PASS	P4	parser	cpcl	! U1 SPEED	234	允许端点 0
+c9b8aaf0bd123ebb240a30de	OPEN	PASS	P4	parser	cpcl	VCONCAT	96–99	两段使用不同字体和偏移，独立行终止串接
+c9f18c67bc2ec4831e57b4e7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.friendly_name	706	domain/syntax
+ca16636c7525b1e6b4b13780	OPEN	PASS	P4	parser	cpcl	! U1 CONTRAST	213	允许端点 3
+ca39a2d833ec14e932f4956e	OPEN	PASS	P4	parser	zpl.sgd	do file.delete	830	syntax
+ca7974201be126b248f78748	OPEN	PASS	P4	parser	zpl.sgd	setvar device.download_connection_timeout	692	syntax
+caaf2fb7564769ed7c8eb6c6	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p2	794	syntax
+cac3693dea9dc338808cc705	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	5 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+cb5585557c92fee8cc211f93	OPEN	PASS	P4	parser	zpl.sgd	setvar device.friendly_name	706	syntax
+cb676d15ce69fbdc9e7578fe	OPEN	PASS	P4	parser	cpcl	PA	229	第 1 项取 20000
+cb781b4b0297ec341544f1f1	OPEN	PASS	P4	parser	cpcl	PRINT (File Session Command)	324	结束文件定义并打印
+cb81473cfa29e3cb15b040ca	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.media_path_brightness	727	syntax
+cbd4799a5954000247fed7b1	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	小型电量图标附百分比
+cc06f3d0fe5b60af2fb2defd	OPEN	PASS	P4	parser	cpcl	! U1 LABEL	218	LABEL 无参数形式及回包声明
+cc3f9c9b11ff22145476a3a7	OPEN	PASS	P4	parser	zpl.sgd	setvar device.location	729	syntax
+cc918a69aee9f0b498471b75	OPEN	PASS	P4	parser	cpcl	OLB <alert alarm>	276–277	通知后警报
+ccbcf1da64c08c7df9c943b3	OPEN	PASS	P4	parser	cpcl	! U1 VCHECKSUM	288	VCHECKSUM 无参数形式及回包声明
+cccc299e7d8a0c01b3e89452	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <alert>	225–226	卡纸检测通知文字带双引号
+cd34b5f74a68728b81e59ab3	OPEN	PASS	P4	parser	zpl.sgd	do rfid.log.clear	1564	syntax
+cd49c8fef919860d91e3af47	OPEN	PASS	P4	parser	cpcl	! U1 BEEP	257	允许端点 0
+ce32c3d7cc709474f2e6ada7	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+ce435c6c55c413451a776c76	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.clear	1365	syntax
+ce9727bb01f25a420e77e1e6	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+ceee4b4d1a81d60cfd47fb7d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.create	796	supplement
+cf7be428ab1bc3334927d79b	OPEN	PASS	P4	parser	zpl.sgd	setvar file.type	833	syntax
+cf8156cff03dc7a819c6cba9	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/six-places
+cfbbd883af3ab9a1824471ed	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile_select	761	syntax
+cff5722a212e10a95b39a80c	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.test.test_on	1363	manual/choice
+d008c59557e7f6210473a9e1	OPEN	PASS	P4	parser	cpcl	! U1 OOP	221	第 2 项取 0
+d00b512a3c71a607ba0fcb8c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_p2	794	syntax
+d032d4017947f30cff35322b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+d0fa0ca4c227f28892a2865c	OPEN	PASS	P4	parser	cpcl	! U1 SET-TOF	233	工具会话指定参数 43
+d11c0ec88ec61a9175d7cdd4	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+d12602739633b59a259b1229	OPEN	PASS	P4	parser	zpl	^DF	174	存储标签格式，驱动器 A 和文件类型 ZPL
+d134e93cf9f04ece20059fd7	OPEN	PASS	P4	parser	zpl	~JQ	273	退出解释器，仅校验请求
+d1379dc7eb60a0f87f4c643b	OPEN	PASS	P4	parser	cpcl	! U1 BAR-SENSE <threshold>	212	显式传感器阈值 128
+d157ba5cbcd15c7c192ff891	OPEN	PASS	P4	parser	cpcl	! U1 OLB	276–277	只指定文字通知，不附警报选项
+d2912914c39a0780e63625b6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.reprint	676	syntax
+d2c69c94a132e59708508c8a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.enable	786	syntax
+d355ab063e45165e6d06673b	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_length_always	1091	syntax
+d36a8e6dce1acc4cb1baa29c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	syntax
+d395d5d470a8b911d5b66c3a	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+d3ef9131fada5f51c7778f9e	OPEN	PASS	P4	parser	cpcl.sgd	do ezpl.manual_calibration	816	syntax
+d448c286a3632ad671b26d56	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY <alert alarm>	276–277	通知后警报
+d45d1a6b0fa67f18b5248a59	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM	225–226	卡纸检测模式与保留参数 INDEX
+d4684de7d9ed91d1b447f665	OPEN	PASS	P4	parser	cpcl	! U1 GETVAR	269–271	读取指定串口波特率变量
+d4a5a5fa53f4751c0391a321	OPEN	PASS	P4	parser	cpcl	! U1 POSTFEED	227	允许端点 4000
+d4abe9d60eba58e223d15035	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	review
+d4c475a3ab3b4d5399e4c0c1	OPEN	PASS	P4	parser	cpcl	! U1 OOP	221–222	缺纸等待，四次重试
+d4cc03c009e1c17b21f8ac7e	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.log_tracked	630	syntax
+d4ddd59ab0e3077b2d1eace7	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.proxy	626	syntax
+d52f6a7f5d97c73b81a6693e	OPEN	PASS	P4	parser	zpl	^DF	174	允许 16 字符名
+d5453dce1ffe139f962ea82f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.set_clock_to_build_date	779	syntax
+d56ca56f1db8d2ba1d26df07	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.*	795–798	supplement
+d584caab26a378d4967600ef	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+d5aa84653be7db7ba7bd533a	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和第 315 页公式正和，CRC16 开启，文件尾不附加换行
+d5e74b03fbfe77a1a57dbb7b	OPEN	PASS	P4	parser	zpl.sgd	do alerts.tracked_settings.max_log_entries	631	domain/syntax
+d603e37d2dd076222f80e941	OPEN	PASS	P4	parser	cpcl	! U1 PRESENT-AT	229	工具会话指定参数 5 3
+d62271adc99d28d4123512a0	OPEN	PASS	P4	parser	cpcl	OOP	221–222	缺纸清空，缺省重试一次
+d63e5aec27300badc9353572	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE	265	第 2 项取 0
+d65502ba3a2401c1843bc6b9	OPEN	PASS	P4	parser	cpcl.sgd	do file.delete	830	syntax
+d69a4dbd19fcfbfd4371397f	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/numeric-spelling
+d6d308ab0a8a90bd5d414ba3	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.longitude	743	bounds/numeric-spelling
+d7175828a1cdfa3c3db17559	OPEN	PASS	P4	parser	zpl.sgd	setvar device.set_clock_to_build_date	779	syntax
+d72600303525ec6272c19611	OPEN	PASS	P4	parser	cpcl	! U1 PRESENT-AT	229	第 2 项取 240
+d72dbc235b0a644ccc7c70c8	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.proxy	626	syntax
+d761b99023cb7099838709ef	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+d7a24eab3c1c808c9dccc1ed	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+d7e6b835af52f32e504c0949	NEW	UNKNOWN	P1	build	escPos	动态状态页	TM-P60II/5.14 ESC/POS	面板功能与指令等价性待证
+d7f4a6ca03002de20b4059f5	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.program_list	1076	syntax
+d8021b7c6c25d7995a20da93	OPEN	PASS	P4	parser	cpcl.sgd	do rfid.log.clear	1564	syntax
+d859babde57616c373b2800d	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.logging.max_entries	1367	review
+d86aafc88579ab1c1cffa816	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.left_position	1093	syntax
+d8982fa28de58c0ae50905df	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+d898708908f3c330a65c5496	OPEN	PASS	P2	grammar	escPos	ESC S	-	适用性与全部分支复核
+d8d4775cbf0b7f5abc2ad407	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+d935ac1ea9f614b8a184c2b8	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.proxy	1356	syntax
+d984364d22bec7498d39b3f6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.end_print	671	syntax
+d9a2a2819b377e7019bde53f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.reset_button_enable	756	syntax
+d9a5efe093ebf9eb0962b1e5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+d9aa6ff09106efcdef296467	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	bounds/six-places
+d9d138c47b5e4203c8e22276	OPEN	PASS	P4	parser	cpcl	ON-OUT-OF-PAPER	221–222	缺纸等待，四次重试
+d9f925ab2c1098afbe432b0f	OPEN	PASS	P4	parser	cpcl	TEMP-MOVE	156	临时右移与上移
+d9fcb7d271411e83a64815fd	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.label_length_always	1091	syntax
+da1d8a6ed56ba450f3e0be3e	OPEN	PASS	P4	parser	cpcl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+da81228ef13103dc06a9e96a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.feed	673	syntax
+da9393cbe61225724b3e6ec0	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor alert>	225–226	保留五位数并附警报
+db2154dc0780e3a5820dfb46	OPEN	PASS	P4	parser	cpcl	PAPER-JAM <sensor alert>	225–226	检测模式决定是否需要保留参数
+db34b83d91613da9d0fcfa1d	OPEN	PASS	P4	parser	cpcl	! U1 NAME	241	NAME 无参数形式及回包声明
+db38ba31b771fca82042b128	OPEN	PASS	P4	parser	cpcl	FILE <rename crc16>	322–323	文件操作次序 rename crc16
+db3efa557e0d89bc32845bb9	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.save_local_file	789	syntax
+dbb2bac97fa7a6cc7d24f891	OPEN	PASS	P4	parser	zpl	~RO	330	计数器选择，取值 C
+dbc61156d2f2d98be04451de	OPEN	PASS	P4	parser	cpcl	CONCAT	96–99	第 1 项取 65535
+dc11a9cedde07f7698721736	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+dc282007e5178dbdb1b2485b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_select	762	syntax
+dc4b999ceabdbc65a31288b5	OPEN	PASS	P4	parser	cpcl	SETFF	232	第 1 项取 0
+dc74d219b39bcf945346c12d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.sensor_profile	760	manual/choice
+dca2aa85189add6a129589ab	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	manual/choice
+dcf25f3e9e83ffddd8a942d1	OPEN	PASS	P4	parser	cpcl	! CISDF	312–315	1 个原始字节，校验和禁用，CRC16 未启用，文件尾不附加换行
+dd00e9dcffb349023584e0c6	OPEN	PASS	P4	parser	cpcl	OOP PURGE-LP	221–222	缺纸保留行缓存
+dd325c64a55e9da26ae16f62	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.pause	675	syntax
+dd494534964366687fe7eef5	OPEN	PASS	P4	parser	cpcl	BI	87	第 1 项取 0
+ddca426103c8f9f8354ca122	OPEN	PASS	P4	parser	cpcl	! U1 SETSP	154	工具会话指定参数 5
+ddedb8cb075a69258b7d9feb	OPEN	PASS	P2	grammar	escPos	ESC a	-	适用性与全部分支复核
+de22b6cff92310f25fce00e9	OPEN	PASS	P4	parser	cpcl	! U1 SETFF	232	工具会话指定参数 384 5
+de2f6da5420a5203c3d80547	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+de638fa4b46d987bd77efb41	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.voltage	668	syntax
+de8c19f757049d1673d28556	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.cover_open_brightness	724	syntax
+def70cd07ad47618c6384d0f	OPEN	PASS	P4	parser	cpcl	! U1 ON-INDEX-MARK-ERROR	225–226	检测模式决定是否需要保留参数
+df043a033daa0679c9ab82bb	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.logging.clear	622	syntax
+df0eefa5e3e50a04d61ebb9c	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_firmware_downloads	667	syntax
+dfdd6ef8365f7dd12592476b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+e022243e6fef8083c7d167f7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.create	796–797	manual/choice
+e0324ff0d8c17665f542d617	OPEN	PASS	P4	parser	cpcl.sgd	do ezpl.manual_calibration	816	syntax
+e0abca33b1cf0a287185829f	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.left_position	1093	syntax
+e0b4a99c7896d31dcde4795d	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+e0dfd5c2edb231d3536b9c83	OPEN	PASS	P4	parser	zpl.sgd	setvar device.internal_wired_setting_location	720	syntax
+e15a4a95baa1f04b22cdf7c4	OPEN	PASS	P4	parser	cpcl.sgd	do bluetooth.clear_bonding_cache	1110	syntax
+e184739186eab63e04e9596a	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor alert>	225–226	保留五位数并附警报
+e2287ed34c4df2dbfb7b7bac	OPEN	PASS	P4	parser	zpl.sgd	setvar device.orientation	736	syntax
+e22d5b52cc8a5b927f3db337	OPEN	PASS	P4	parser	cpcl	! U1 SETSP	154	第 1 项取 0
+e2431ce0c72eaecfb2e2bff1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.start_print_mode	682	syntax
+e2fbbcfd39fb29a1a1238d56	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+e3354a11d618d0df0bc0b699	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+e380c4b1557de69ef33f18fb	OPEN	PASS	P4	parser	zpl.sgd	setvar device.allow_non_display_numeric_comparison	1107	syntax
+e395028654f949e2de69f077	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	manual/choice
+e3a4bee4a2fd3401e982327b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+e3e368e40b6438ebdf0c5d6a	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.rfid_void	677	syntax
+e40a7cd179d149089cc81f8c	OPEN	PASS	P4	parser	cpcl	! U1 PJ <alert>	225–226	卡纸检测通知文字带双引号
+e48d54758964ace6122bf25a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.orientation	736	syntax
+e4a48c3abb86b45e54f7c43b	OPEN	PASS	P4	parser	cpcl	! U1 ON-LOW-BATTERY	276–277	时长按八分之一秒
+e4d40cc285842ac8d9606e8d	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE <first row>	265	第 2 项取 65535
+e4fc9623cfe177c01e91e417	OPEN	PASS	P4	parser	cpcl	<LF>	183	换行，裸控制字节不附加换行
+e50053ba714c2e5ccb3431ec	OPEN	PASS	P4	parser	cpcl	PJ <sensor alert>	225–226	保留五位数并附警报
+e56bd5272179db64c5e8836f	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.orientation	736	syntax
+e5c508ae103587bad950e330	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.light.media_path_brightness	727	syntax
+e65f5ddac94f66b89052fe35	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+e6689e8af1559fbe23ca5768	OPEN	PASS	P4	parser	cpcl	ENDCONCAT	96	串接终止行
+e674914b14901f9fb072ca8a	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.test.location	1359	syntax
+e704d442f586c11da067b162	OPEN	PASS	P4	parser	cpcl	PRESENT-AT	229	第 2 项取 0
+e715c155e185f8018c1abd18	OPEN	PASS	P4	parser	zpl.sgd	do file.dir	831	syntax
+e72b3fccd671083ff626616b	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_out	679	syntax
+e73442248eb5e1e615909e4e	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.reset_delay	1059	syntax
+e735ffa23d361dbca59b5292	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+e73e812c94208095da9b0fc9	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_non_display_numeric_comparison	1107	manual/choice
+e801dacc13064434b47ad534	OPEN	PASS	P4	parser	zpl	~JF	257	低电量暂停，取值 Y
+e80493216490f2eda8e3e5cf	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor alert>	225–226	卡纸检测通知文字带双引号
+e829673b2718e3542ad895d9	OPEN	PASS	P2	grammar	escPos	FF	-	适用性与全部分支复核
+e85936c6dd8806ad74e1d13d	OPEN	PASS	P4	parser	zpl	~JA	251	取消缓冲区格式，仅校验请求
+e86e285be3be4d6d4a108e41	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <alert>	225–226	检测模式决定是否需要保留参数
+e88f6199f3384e314d2b08f2	OPEN	PASS	P4	parser	cpcl	! U1 POSTFEED	227	工具会话指定参数 14
+e8a683df5fe6d0100d64c729	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	bounds/numeric-spelling
+e8a71d1a7312db0014888b22	OPEN	PASS	P4	parser	cpcl.sgd	setvar capture.channel1.port	651	syntax
+e8aef9a1b9862668f15745f8	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.max_entries	624	domain/review
+e8c4f56a921b16222297041b	OPEN	PASS	P4	parser	zpl	! CISDFCRC16	652–653	CRC 开关与校验和模式 禁用
+e8f6e78d6a09b1f40a374ef7	OPEN	PASS	P4	parser	zpl.sgd	do weblink.logging.max_entries	1367	review
+e90f5b9f76af06b713d43b25	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.add_breakpoint	1062	syntax
+e9a8be2ba6c66a2654f6c47e	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.type	833	syntax
+e9f35631d0f1e63448f54536	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.authentication.remove	621	syntax
+ea0718bbc29fde7b45131c1c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.accuracy	740	syntax
+ea2461ccb93567f3d08873dc	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.save_local_file	789	syntax
+ea4234478e5c06ed75be904b	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.save_local_file	789	syntax
+ea716445bda300feb454ba9c	OPEN	PASS	P4	parser	cpcl	ON-INDEX-MARK-ERROR <alert>	225–226	检测模式决定是否需要保留参数
+ea92c651c00b6aea29ca9373	OPEN	PASS	P4	parser	cpcl	! U1 PJ	225–226	检测模式决定是否需要保留参数
+eb0b1756a0ccf8dc9f056063	OPEN	PASS	P4	parser	cpcl	SETVAR <session>	284–285	设置独立的带引号参数值
+eb1814742abff4efb064ae96	OPEN	PASS	P4	parser	cpcl.sgd	setvar file.dir	831	syntax
+eb747473f8b2f33c8cd9e983	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.error_on_pause	672	manual/choice
+eb780f98742ac10fbd019224	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+eb8c79fd55109a6d04ab41a2	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	syntax
+ebd898aabd065a9c6fa8e5eb	OPEN	PASS	P4	parser	cpcl	PREFEED	228	允许端点 4000
+ec24fc97c0f156cc05b3d1c7	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+ec3cd3ba6198e741b8c8db8c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.reset_button_enable	756	syntax
+ec4a908edde1006627b693f8	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.accuracy	740	syntax
+ec947bf0e2aed38f5e79d92e	OPEN	PASS	P4	parser	cpcl	DUMP-IMAGE <first row>	265	第 2 项取 0
+ed1f867bb3cb056af5aeb33d	OPEN	PASS	P4	parser	cpcl	! U1 OOP	221	第 2 项取 65535
+ed30f16f5d84ec2960e75f27	OPEN	PASS	P4	parser	zpl	~WR	401	无线模块复位，仅校验请求
+ed563ac0cafeb3b7a1e4658a	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.*	795–798	supplement
+ed783a31ca59c11308bb82a1	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.data_ready_activation	670	syntax
+ed836fe9eefb3b9277db4932	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.feedenabled	707	syntax
+ed98d8cefbc0ac74712fb1f3	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.log_max_file_size	788	domain/syntax
+ede46198ac2a746232ea4436	OPEN	PASS	P4	parser	cpcl	! U1 OOP	221–222	缺纸清空，缺省重试一次
+ee7f749827eca2d2bf84773c	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line1	710	syntax
+ee9ab51adfc25a66ace8fedb	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_value	1072	syntax
+eec6c7d08da5224ed60ac770	OPEN	PASS	P4	parser	cpcl	<ESC>v	244	产品和版本信息，裸控制字节不附加换行
+eef659a5b72d3217d9eb93fb	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.position.altitude	741	syntax
+eefafe038c80660385621734	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.reprint	676	syntax
+ef066eb1778da1348f5ff7b8	OPEN	PASS	P4	parser	zpl.sgd	setvar device.company_contact	688	domain/syntax
+ef298c426cd35b6bed35ca4f	OPEN	PASS	P4	parser	cpcl	TYPE	325	单指令工具会话，读取文件内容
+ef55a0961369920415092b35	OPEN	PASS	P4	parser	zpl.sgd	do media.present.eject	874	syntax
+ef9c0584ae53f5c13aa20560	OPEN	PASS	P4	parser	cpcl	CHECKSUM	259	单行工具会话 CHECKSUM 与应答约定
+efb4824cfe01290dd7af3fb6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.service_required	680	syntax
+effc3cba5bf2aed0a3eea1f9	OPEN	PASS	P4	parser	cpcl	! U1 GAP-SENSE	216	GAP-SENSE 无参数形式及回包声明
+f0367f46da49114fa67b2eca	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.retry_interval	1358	syntax
+f03b683cdf0c05e442dd1c74	OPEN	PASS	P4	parser	cpcl.sgd	do weblink.ip.conn1.test.location	1359	syntax
+f0a6a0ec654bc866a7f9c2da	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print	681	syntax
+f0b25869026e4fd4bcb7b7c5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.save_local_file	789	syntax
+f0dd4b632b5b6b8d2d9e972e	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.label_orientation	1092	manual/choice
+f183dcbc5f5fba214fe004ee	OPEN	PASS	P4	parser	cpcl	! U1 BAT-INDICATOR	87	缺省图标、中或大尺寸与调试、百分比显示
+f1bb3f0db961447c2c37cfeb	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.test_on	1363	manual/choice
+f1c7c5926fe6dcf12a20515d	OPEN	PASS	P4	parser	cpcl	OLB	276–277	只指定一秒警报，无文字选项
+f228dc51947d38222328cdb8	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.allow_firmware_downloads	667	syntax
+f263b6598049bf476a03598b	OPEN	PASS	P4	parser	cpcl	! U1 FG	107	字体组下界
+f277f318a0d4f8702a70f2e6	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.latitude	742	syntax
+f2861e986543ea770bce07b8	OPEN	PASS	P4	parser	cpcl	! CISDFCRC16	312–315	1 个原始字节，校验和禁用，CRC16 开启，文件尾不附加换行
+f2f08ad39ae2c65577b1bbf9	OPEN	PASS	P4	parser	zpl.sgd	setvar zpl.relative_darkness	1094	syntax
+f2fdf2fdbd9aa489fa58e482	OPEN	PASS	P4	parser	zpl.sgd	setvar capture.channel1.port	651	syntax
+f3ecae9c5761f58d65921665	OPEN	PASS	P4	parser	zpl.sgd	setvar device.user_vars.set_range	795–797	manual/choice
+f4034213fabd1cb507f3ccd5	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line1	710	syntax
+f42439d9e125aea5755eebfa	OPEN	PASS	P4	parser	cpcl.sgd	do display.calibrate	805	syntax
+f4f700821ab20f769bce44ad	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.clear_breakpoints	1064	syntax
+f5356cf326bdec76f4a55e72	OPEN	PASS	P4	parser	cpcl	! U1 TURN	236	标签或工具会话的替代选项
+f54865ac63fbe4797ebe217c	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.variable_name	1071	syntax
+f5acff155377bd6bae2d2238	OPEN	PASS	P4	parser	cpcl	ON-LOW-BATTERY ALERT	276	只启用低电量主机通知
+f5f008672400bdbedce79e61	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	258 个原始字节，校验和第 314 页示例补码，CRC16 未启用，文件尾不附加换行
+f60f57862a301b6a5dca6b93	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.reseller_key	1078	syntax
+f61150c7d7be18ef3f26b793	OPEN	PASS	P4	parser	cpcl	SETLP <truetype>	176	第 4 项取 0
+f641aebaba99c1cdbecccdc4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.diagnostic_print	842–843	supplement
+f6694cc2691ce7ddbf0bb396	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.configuration	784	syntax
+f6b004fcb1cbe2f9138004e5	OPEN	PASS	P4	parser	cpcl	AUTO-PACE	210	第 1 项取 65535
+f6c390fc248495c463859d8d	OPEN	PASS	P4	parser	zpl	~PM	320	模拟标识和空可选次数，仅作离线编码
+f6cd203b579a777f7b5ae81c	OPEN	PASS	P4	parser	cpcl	AUTO-PACE	210	第 1 项取 0
+f6f7933ecb5341283a59d685	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842	manual/choice
+f74292cd797a7692ca4faa02	OPEN	PASS	P4	parser	zpl.sgd	setvar device.frontpanel.line1	710	syntax
+f7af36b14e41a31a7f165e08	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.max_entries	624	review
+f7bb8c3240b3c159296227be	OPEN	PASS	P4	parser	zpl.sgd	do media.present.eject	874	domain/syntax
+f7eb9be3e29d4481155826a4	OPEN	PASS	P4	parser	zpl.sgd	setvar device.friendly_name	706	domain/syntax
+f87be599f2b29062a94486b7	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.frontpanel.line2	711	syntax
+f8a17847b1cdf2847a9269ea	OPEN	PASS	P4	parser	cpcl.sgd	setvar zpl.relative_darkness	1094	bounds/relative
+f8ef944659586e8a26a3db57	OPEN	PASS	P4	parser	cpcl	! U1 PJ <sensor>	225–226	卡纸检测模式与保留参数 GAP 0
+f9019f1e368dd2bb4c19de30	OPEN	PASS	P4	parser	cpcl	OLB	276–277	时长按八分之一秒
+f95674752683da31dff57501	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.control.delete_breakpoint	1065	syntax
+f9579973033b7779d8ad0455	OPEN	PASS	P4	parser	zpl	^JM	269	本机或半分辨率，取值 B
+f9d27f3abfec5b019b7be4c0	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.start_print_mode	682	syntax
+f9f773c4ba457c8e2df75190	OPEN	PASS	P4	parser	cpcl	TIMEOUT	286	单指令工具会话，不活动超时
+fa0cef620a31694e911f0fe1	OPEN	PASS	P4	parser	cpcl.sgd	setvar zbi.reseller_key	1078	syntax
+fa7f2f1890739e3eff9fbd7e	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.syslog.log_max_file_size	788	syntax
+faa6721722711b47136c2197	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.diagnostic_print	842	manual/choice
+facaa6ec6fac9ca9e87bb1d6	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.http.logging.clear	622	syntax
+fb08eecbc9b3ac50e65440ac	OPEN	PASS	P4	parser	cpcl	LP-ORIENT	170	单指令工具会话，行打印旋转
+fb309cada7d171400c3e4296	OPEN	PASS	P4	parser	cpcl	MCR	299–301	单独第一磁道，QUERY 延迟回执，末尾选择 SER
+fb34da8020784c3a818ce837	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.feed	673	syntax
+fb63d29a8ac01ea26daf7461	OPEN	PASS	P4	parser	zpl.sgd	setvar device.sensor_profile_select	761	syntax
+fb6817ee284c574debe4a550	OPEN	PASS	P4	parser	cpcl.sgd	setvar device.applicator.end_print	671	syntax
+fba62de7516ac55baa736a87	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.clear_log	629	syntax
+fba9dbb69fb5a0d0578cd929	OPEN	PASS	P4	parser	zpl.sgd	setvar device.position.altitude	741	bounds/six-places
+fc12cd5c09008bf0fcad8a62	OPEN	PASS	P4	parser	zpl.sgd	setvar device.syslog.configuration	784	syntax
+fc7974c128a7f1d844704145	OPEN	PASS	P4	parser	cpcl.sgd	do display.calibrate	805	syntax
+fc852cb3cf4b9aaa0a5639a9	OPEN	PASS	P4	parser	cpcl	! U1 PAPER-JAM <sensor alert>	225–226	保留五位数并附警报
+fce2f6e0c61205381efad2b8	OPEN	PASS	P4	parser	cpcl	! U1 GAP-SENSE <threshold>	216	显式传感器阈值 128
+fcf98bf01c1342dd2ba78a4f	OPEN	PASS	P4	parser	zpl.sgd	do alerts.http.authentication.add	618	syntax
+fcfe2c86adf1f40c954c200e	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.zbi_notified	634	review
+fd262a6f68f7ce133bb273fd	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.ribbon_low	678	syntax
+fd2c30ead2f7c149a0a8d265	OPEN	PASS	P4	parser	cpcl	! U1 MCR	299–301	单独第一磁道，QUERY 延迟回执，末尾选择 SER
+fd85f3f10c46bf14c742ba30	OPEN	PASS	P4	parser	cpcl.sgd	do file.type	833	syntax
+fda793351d755e42593b4764	OPEN	PASS	P4	parser	cpcl	BAT-INDICATOR	87	第 2 项取 65535
+fdd227f58cc6b79332c7d7e2	OPEN	PASS	P4	parser	cpcl	! U1 AUTO-PACE <default>	210	省略延迟值，使用设备默认值
+fde6716bea89465d6c3c2a61	OPEN	PASS	P4	parser	cpcl	! CISDFRCRC16	312–315	5 个原始字节，校验和第 314 页示例补码，CRC16 开启，文件尾不附加换行
+fe088611ed197724d08f4b81	OPEN	PASS	P4	parser	cpcl.sgd	do alerts.tracked_settings.max_log_entries	631	syntax
+fe6b5e8cf54a2f77d2cf415a	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn2.proxy	1356	syntax
+fea7361f6aa628a024439db7	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.error_on_pause	672	review
+fee203e1981c6b0593c3b2db	OPEN	PASS	P4	parser	zpl.sgd	do weblink.ip.conn1.test.retry_interval	1361	syntax
+ff9febc932d3d37374590a05	OPEN	PASS	P4	parser	zpl	~NC	381	网络唤醒编号，范围 1–999
+ffa4d874a012eeba809e0a0e	OPEN	PASS	P4	parser	zpl.sgd	setvar device.light.ribbon_path_brightness	726	syntax
+ffd1738e33ab2ab435d5cd4d	OPEN	PASS	P4	parser	zpl.sgd	setvar device.applicator.pause	675	syntax
+ffffa7a12d29f752c0cfa618	OPEN	PASS	P4	parser	zpl.sgd	setvar zbi.control.variable_value	1072	syntax

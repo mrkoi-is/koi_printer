@@ -1,0 +1,67 @@
+10.13页	机型	指令	槽位	该版取值	本次端点	现行名称标记	输入ID	手册判断	设备判断
+306	TM-J2000	GS v 0	3	1..4607	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-J2100	GS v 0	3	1..4607	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-T90	GS v 0	3	1..4095	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-L90	GS v 0	3	1..4095	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-T88IV	GS v 0	3	1..2303	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-T20	GS v 0	3	1..2303	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-T88V	GS v 0	3	1..2303	65535	X	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+306	TM-T70	GS v 0	3	1..2303	65535	v	escPos/GS v 0/1677b85558cb13db63c4	超出该版参数表	实际固件待证
+302	TM-J2000	FS q <image>	2	1..576	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-J2100	FS q <image>	2	1..576	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-T90	FS q <image>	2	1..288	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-T70	FS q <image>	2	1..288	65535	v	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-T20	FS q <image>	2	1..288	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-T88IV	FS q <image>	2	1..288	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-T88V	FS q <image>	2	1..288	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+302	TM-U220	FS q <image>	2	1..288	65535	X	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	超出该版参数表	实际固件待证
+295	TM-J2000	GS ( L <fn=113>	4	1..2048	8192	X	escPos/GS ( L <fn=113>/b77999772633f15b129d	超出该版参数表	实际固件待证
+295	TM-J2100	GS ( L <fn=113>	4	1..2048	8192	X	escPos/GS ( L <fn=113>/b77999772633f15b129d	超出该版参数表	实际固件待证
+295	TM-J2000	GS ( L <fn=113>	5	1..128	2400	X	escPos/GS ( L <fn=113>/fbdb5709c77592a35223	超出该版参数表	实际固件待证
+295	TM-J2100	GS ( L <fn=113>	5	1..128	2400	X	escPos/GS ( L <fn=113>/fbdb5709c77592a35223	超出该版参数表	实际固件待证
+295	TM-J2000	GS 8 L <fn=113>	4	1..2048	8192	X	escPos/GS 8 L <fn=113>/bdede69f6b17bb61dc0f	超出该版参数表	实际固件待证
+295	TM-J2100	GS 8 L <fn=113>	4	1..2048	8192	X	escPos/GS 8 L <fn=113>/bdede69f6b17bb61dc0f	超出该版参数表	实际固件待证
+295	TM-J2000	GS 8 L <fn=113>	5	1..128	2400	X	escPos/GS 8 L <fn=113>/3c01c9250f69e1068b91	超出该版参数表	实际固件待证
+295	TM-J2100	GS 8 L <fn=113>	5	1..128	2400	X	escPos/GS 8 L <fn=113>/3c01c9250f69e1068b91	超出该版参数表	实际固件待证
+705	TM-J2000	GS ( E <fn=3>	1	1,2,8	255	X	escPos/GS ( E <fn=3>/7c144d03736ebaee28ca	超出该版参数表	实际固件待证
+705	TM-J2100	GS ( E <fn=3>	1	1,2,8	255	X	escPos/GS ( E <fn=3>/7c144d03736ebaee28ca	超出该版参数表	实际固件待证
+705	TM-T90	GS ( E <fn=3>	1	1,2,8	255	X	escPos/GS ( E <fn=3>/7c144d03736ebaee28ca	超出该版参数表	实际固件待证
+719	TM-J2000	GS ( E <fn=4>	1	1,2,8	255	X	escPos/GS ( E <fn=4>/634255d54510bdb7a7c8	超出该版参数表	实际固件待证
+719	TM-J2100	GS ( E <fn=4>	1	1,2,8	255	X	escPos/GS ( E <fn=4>/634255d54510bdb7a7c8	超出该版参数表	实际固件待证
+719	TM-T90	GS ( E <fn=4>	1	1,2,8	255	X	escPos/GS ( E <fn=4>/634255d54510bdb7a7c8	超出该版参数表	实际固件待证
+721	TM-J2000	GS ( E <fn=5>	1	3	255	X	escPos/GS ( E <fn=5>/ef2064a7d568660b471b	超出该版参数表	实际固件待证
+721	TM-J2100	GS ( E <fn=5>	1	3	255	X	escPos/GS ( E <fn=5>/ef2064a7d568660b471b	超出该版参数表	实际固件待证
+751	TM-J2000	GS ( E <fn=6>	1	3	255	X	escPos/GS ( E <fn=6>/d11a9d37bb232667526b	超出该版参数表	实际固件待证
+751	TM-J2100	GS ( E <fn=6>	1	3	255	X	escPos/GS ( E <fn=6>/d11a9d37bb232667526b	超出该版参数表	实际固件待证
+791	TM-J2000	GS ( M <fn=1>	1	1,49	255	X	escPos/GS ( M <fn=1>/0013f5d55a7630065380	超出该版参数表	实际固件待证
+791	TM-J2100	GS ( M <fn=1>	1	1,49	255	X	escPos/GS ( M <fn=1>/0013f5d55a7630065380	超出该版参数表	实际固件待证
+791	TM-T90	GS ( M <fn=1>	1	1,49	255	X	escPos/GS ( M <fn=1>/0013f5d55a7630065380	超出该版参数表	实际固件待证
+791	TM-L90	GS ( M <fn=1>	1	1,49	255	X	escPos/GS ( M <fn=1>/0013f5d55a7630065380	超出该版参数表	实际固件待证
+791	TM-P60	GS ( M <fn=1>	1	1,49	255	X	escPos/GS ( M <fn=1>/0013f5d55a7630065380	超出该版参数表	实际固件待证
+792	TM-J2000	GS ( M <fn=2>	1	0,1,48,49	255	X	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	超出该版参数表	实际固件待证
+792	TM-J2100	GS ( M <fn=2>	1	0,1,48,49	255	X	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	超出该版参数表	实际固件待证
+792	TM-T90	GS ( M <fn=2>	1	0,1,48,49	255	X	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	超出该版参数表	实际固件待证
+792	TM-L90	GS ( M <fn=2>	1	0,1,48,49	255	X	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	超出该版参数表	实际固件待证
+792	TM-P60	GS ( M <fn=2>	1	0,1,48,49	255	X	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	超出该版参数表	实际固件待证
+793	TM-J2000	GS ( M <fn=3>	1	0,1,48,49	255	X	escPos/GS ( M <fn=3>/b84951bf65610735b841	超出该版参数表	实际固件待证
+793	TM-J2100	GS ( M <fn=3>	1	0,1,48,49	255	X	escPos/GS ( M <fn=3>/b84951bf65610735b841	超出该版参数表	实际固件待证
+793	TM-T90	GS ( M <fn=3>	1	0,1,48,49	255	X	escPos/GS ( M <fn=3>/b84951bf65610735b841	超出该版参数表	实际固件待证
+793	TM-L90	GS ( M <fn=3>	1	0,1,48,49	255	X	escPos/GS ( M <fn=3>/b84951bf65610735b841	超出该版参数表	实际固件待证
+793	TM-P60	GS ( M <fn=3>	1	0,1,48,49	255	X	escPos/GS ( M <fn=3>/b84951bf65610735b841	超出该版参数表	实际固件待证
+791	TM-J2000	GS ( M <fn=49>	1	1,49	255	X	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	超出该版参数表	实际固件待证
+791	TM-J2100	GS ( M <fn=49>	1	1,49	255	X	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	超出该版参数表	实际固件待证
+791	TM-T90	GS ( M <fn=49>	1	1,49	255	X	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	超出该版参数表	实际固件待证
+791	TM-L90	GS ( M <fn=49>	1	1,49	255	X	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	超出该版参数表	实际固件待证
+791	TM-P60	GS ( M <fn=49>	1	1,49	255	X	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	超出该版参数表	实际固件待证
+792	TM-J2000	GS ( M <fn=50>	1	0,1,48,49	255	X	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	超出该版参数表	实际固件待证
+792	TM-J2100	GS ( M <fn=50>	1	0,1,48,49	255	X	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	超出该版参数表	实际固件待证
+792	TM-T90	GS ( M <fn=50>	1	0,1,48,49	255	X	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	超出该版参数表	实际固件待证
+792	TM-L90	GS ( M <fn=50>	1	0,1,48,49	255	X	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	超出该版参数表	实际固件待证
+792	TM-P60	GS ( M <fn=50>	1	0,1,48,49	255	X	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	超出该版参数表	实际固件待证
+793	TM-J2000	GS ( M <fn=51>	1	0,1,48,49	255	X	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	超出该版参数表	实际固件待证
+793	TM-J2100	GS ( M <fn=51>	1	0,1,48,49	255	X	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	超出该版参数表	实际固件待证
+793	TM-T90	GS ( M <fn=51>	1	0,1,48,49	255	X	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	超出该版参数表	实际固件待证
+793	TM-L90	GS ( M <fn=51>	1	0,1,48,49	255	X	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	超出该版参数表	实际固件待证
+793	TM-P60	GS ( M <fn=51>	1	0,1,48,49	255	X	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	超出该版参数表	实际固件待证
+446	TM-P60	ESC ( A <fn=48>	2	1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63	255	X	escPos/ESC ( A <fn=48>/d3f7b6e6618e7b0e1fe6	超出该版参数表	实际固件待证
+449	TM-U230	ESC ( A <fn=97> <timed>	1	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63	255	X	escPos/ESC ( A <fn=97> <timed>/db1b1265a406b4addae5	超出该版参数表	实际固件待证

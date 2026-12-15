@@ -1,0 +1,4 @@
+model	firmware	feature	page	limitation
+TM-P20 Bluetooth	1.01 ESC/POS	蓝牙安全设置可变更	60	未证实等价的原生指令与各固件行为
+TM-P20 Wi-Fi	1.01 ESC/POS	动态状态页二维码	63	受 SimpleAP 和 USB 连接状态限制，未证实等价指令
+TM-P20 Bluetooth	1.01 ESC/POS	蓝牙状态页可打印	64	面板功能不外推为状态查询指令

@@ -2,9 +2,11 @@ import 'dart:async';
 import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
+import 'package:koi_printer/koi_native_program.dart';
 import 'package:koi_printer/src/config/koi_print_config.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer/src/preview/koi_zpl_label.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_document_preflight.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
@@ -52,6 +54,7 @@ class _PendingJob {
   final List<_PreparedTransfer> transfers;
   final List<_LabelPage> labelPages;
   final List<KoiDiagnostic> diagnostics;
+  final replies = <KoiDeviceReply>[];
   final complete = Completer<KoiPrintResult>();
   final cancelSignal = Completer<void>();
   bool cancelled = false;
@@ -108,12 +111,40 @@ class KoiPrintJobQueue {
        _prepareZplLabel = prepareZplLabel;
 
   KoiPrinterAdapter? _adapter;
+  KoiFirmwareBinding? _firmware;
+  int? _firmwareSession;
+
+  /// Bind local evidence until this session ends.
+  void bindFirmware(KoiFirmwareBinding? observation) {
+    final target = adapter;
+    if (observation != null && (target == null || !target.isReady)) {
+      throw StateError('No active printer session');
+    }
+    final current = _firmware;
+    if (observation != null &&
+        current != null &&
+        _firmwareSession == target?.sessionId) {
+      if (current.deviceId != observation.deviceId ||
+          current.profileId != observation.profileId) {
+        _firmware = null;
+        throw StateError('Device identity changed; confirm the new device');
+      }
+      if (current.source == KoiFirmwareSource.device &&
+          observation.source == KoiFirmwareSource.manual) {
+        throw StateError('Automatic firmware observation takes precedence');
+      }
+    }
+    _firmwareSession = target?.sessionId;
+    _firmware = observation;
+  }
+
   final PrepareLabelPage? _prepareZplLabel;
 
   /// Replacing the target invalidates work for the previous adapter.
   KoiPrinterAdapter? get adapter => _adapter;
   set adapter(KoiPrinterAdapter? value) {
     if (identical(value, _adapter)) return;
+    _firmware = null;
     _adapter = value;
     unawaited(clear());
     final active = _active;
@@ -197,6 +228,49 @@ class KoiPrintJobQueue {
     }
     final sessionId = target.sessionId;
     try {
+      if (request.program case final program?) {
+        if (request.documents.isNotEmpty ||
+            options.copies != 1 ||
+            options.executionTimeout <= Duration.zero ||
+            options.protocol != null && options.protocol != program.protocol) {
+          throw const FormatException('原生作业需要单一协议、单份且不能混入文档');
+        }
+        final strict = options.compatibility == KoiCompatibilityMode.strict;
+        final diagnostics = <KoiDiagnostic>[
+          if (program.ambiguousReplies)
+            KoiDiagnostic(
+              'ambiguousBatch',
+              '回包无法唯一归属，只能保留整批数据',
+              path: 'commands',
+              isError: strict,
+            ),
+          if (profile == null)
+            KoiDiagnostic('unknownProfile', '接收端未核实目标机型', isError: strict)
+          else
+            ...program.checkTarget(
+              profile,
+              mode: options.compatibility,
+              firmware: _firmwareSession == sessionId ? _firmware : null,
+            ),
+          if (program.steps.any((step) => step.request.reply != null) &&
+              target is! KoiFramedPrinterAdapter)
+            const KoiDiagnostic('replyUnsupported', '当前连接不支持原生回包'),
+        ];
+        if (diagnostics.any((d) => d.isError)) {
+          return _diagnosticsFailure(request.jobId, diagnostics);
+        }
+        final pending = _PendingJob(
+          request,
+          target,
+          sessionId,
+          const [],
+          const [],
+          diagnostics,
+        );
+        _queue.add(pending);
+        if (!_processing) unawaited(_process());
+        return await pending.complete.future;
+      }
       if (options.copies <= 0 ||
           request.documents.isEmpty ||
           options.executionTimeout <= Duration.zero) {
@@ -231,6 +305,7 @@ class KoiPrintJobQueue {
           data: request.data,
           options: options,
           profile: profile,
+          firmware: _firmwareSession == sessionId ? _firmware : null,
           index: documentIndex,
           connection: () => target.connectionType,
           renderer: renderer,
@@ -238,6 +313,18 @@ class KoiPrintJobQueue {
           prepareZplLabel: _prepareZplLabel,
         );
         diagnostics.addAll(plan.diagnostics);
+        if (options.compatibility == KoiCompatibilityMode.strict &&
+            !options.previewDifferencesConfirmed &&
+            plan.diagnostics.any((d) => d.code == 'previewFontDifference')) {
+          throw KoiPreflightException([
+            ...diagnostics,
+            const KoiDiagnostic(
+              'previewConfirmationRequired',
+              '请确认字体预览差异后再发送原始指令',
+              property: 'font',
+            ),
+          ]);
+        }
         final protocol = plan.protocol;
         final cut = plan.cut;
         final pages = plan.pages;
@@ -471,6 +558,7 @@ class KoiPrintJobQueue {
         var sent = 0;
         var inFlightBytes = 0;
         var attempted = false;
+        List<int>? waitingFor;
         void notifyProgress(int bytes) {
           try {
             job.request.onTransferProgress?.call(bytes);
@@ -485,6 +573,107 @@ class KoiPrintJobQueue {
               ? job.transfers
               : await _prepareLabelTransfers(job, clock);
           if (transfers == null) continue;
+          if (job.request.program case final program?) {
+            final strict =
+                job.request.options.compatibility ==
+                KoiCompatibilityMode.strict;
+            for (final exchange in program.exchanges) {
+              _ensureBoundJob(job);
+              final remaining =
+                  job.request.options.executionTimeout - clock.elapsed;
+              if (remaining <= Duration.zero) {
+                throw TimeoutException('Native job deadline');
+              }
+              final bytes = exchange.bytes;
+              final owners = exchange.owners;
+              final batch = owners.length > 1;
+              final frame = batch
+                  ? KoiReplyFraming.responseWindow(maxBytes: 2 * 1024 * 1024)
+                  : owners.isEmpty
+                  ? null
+                  : koiReplyFramingForNativeRequest(
+                      program.steps[owners.single].request,
+                      expectedPayloadBytes: program.verificationLength(
+                        owners.single,
+                      ),
+                    );
+              job.started = true;
+              attempted = true;
+              if (owners.isEmpty) {
+                await _sendDocument(job, [bytes], remaining, (count) {
+                  inFlightBytes = count;
+                  notifyProgress(sent + count);
+                });
+              } else {
+                final adapter = job.adapter as KoiFramedPrinterAdapter;
+                waitingFor = owners;
+                final reply = await adapter
+                    .sendAndReceive(
+                      bytes,
+                      strict: strict,
+                      framing: frame,
+                      timeout: remaining < const Duration(seconds: 2)
+                          ? remaining
+                          : const Duration(seconds: 2),
+                    )
+                    .timeout(
+                      remaining,
+                      onTimeout: () async {
+                        await job.disconnectIfCurrent();
+                        throw TimeoutException('Native exchange deadline');
+                      },
+                    );
+                waitingFor = null;
+                final capture = KoiDeviceReply(
+                  reply.rawBytes,
+                  sessionId: job.sessionId,
+                  jobId: job.request.jobId,
+                  batch: batch,
+                  step: batch ? null : owners.single,
+                  strict: strict || reply.strict,
+                  truncated: reply.truncated,
+                  integrity:
+                      !_isBound(job) ||
+                          reply.sessionId != job.sessionId ||
+                          reply.integrity == KoiReplyIntegrity.invalid
+                      ? KoiReplyIntegrity.invalid
+                      : batch || frame?.verifiesIntegrity == false
+                      ? KoiReplyIntegrity.unknown
+                      : reply.integrity,
+                );
+                job.replies.add(capture);
+                if (capture.diagnostic case final code?) {
+                  job.diagnostics.add(
+                    KoiDiagnostic(
+                      code,
+                      '回包完整性或归属未核实',
+                      isError: capture.rejected,
+                      path: batch ? 'commands' : 'commands[${owners.single}]',
+                    ),
+                  );
+                }
+              }
+              inFlightBytes = 0;
+              sent += bytes.length;
+              notifyProgress(sent);
+              _ensureBoundJob(job);
+              if (job.replies.lastOrNull?.rejected == true) {
+                job.complete.complete(
+                  KoiPrintFailure(
+                    error: '回包仅供诊断，禁止重发',
+                    errorCode: 'rejectedReply',
+                    bytesSent: sent,
+                    mayHavePrinted: true,
+                    jobId: job.request.jobId,
+                    diagnostics: job.diagnostics,
+                    replies: List.unmodifiable(job.replies),
+                  ),
+                );
+                break;
+              }
+            }
+            if (job.complete.isCompleted) continue;
+          }
           for (var copy = 0; copy < job.request.options.copies; copy++) {
             _ensureBoundJob(job);
             final lastCopy = copy == job.request.options.copies - 1;
@@ -530,12 +719,38 @@ class KoiPrintJobQueue {
             KoiPrintSuccess(
               bytesSent: sent,
               jobId: job.request.jobId,
+              replies: List.unmodifiable(job.replies),
               diagnostics: job.diagnostics,
               // A different session cannot vouch for the transferred bytes.
               deviceConfirmed: deviceConfirmed && _isBound(job),
             ),
           );
         } on Object catch (error) {
+          if (error is KoiConnectionException &&
+              waitingFor != null &&
+              error.reply != null) {
+            final partial = error.reply!;
+            final batch = waitingFor.length > 1;
+            job.replies.add(
+              KoiDeviceReply(
+                partial.rawBytes,
+                jobId: job.request.jobId,
+                step: batch ? null : waitingFor.single,
+                batch: batch,
+                integrity: KoiReplyIntegrity.invalid,
+                sessionId: partial.sessionId,
+                strict: partial.strict,
+                truncated: partial.truncated,
+              ),
+            );
+            job.diagnostics.add(
+              KoiDiagnostic(
+                'partialReply',
+                '传输异常，原始回包仅供诊断',
+                path: batch ? 'commands' : 'commands[${waitingFor.single}]',
+              ),
+            );
+          }
           final cancelled =
               job.cancelled ||
               error is KoiConnectionException &&
@@ -547,6 +762,8 @@ class KoiPrintJobQueue {
             KoiPrintFailure(
               error: error.toString(),
               errorCode: cancelled ? 'cancelled' : 'transport',
+              replies: List.unmodifiable(job.replies),
+              diagnostics: job.diagnostics,
               jobId: job.request.jobId,
               bytesSent:
                   sent + (reported > inFlightBytes ? reported : inFlightBytes),

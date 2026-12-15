@@ -87,10 +87,10 @@ void main() {
       const KoiBleConnectionConfig(deviceName: 'BLE', deviceId: 'ble-1'),
     );
 
-    final response = await adapter.sendAndReceive(
+    final response = (await adapter.sendAndReceive(
       [0x10],
       timeout: const Duration(milliseconds: 100),
-    );
+    )).rawBytes;
 
     expect(response, [0x00]);
     expect(transport.events, [
@@ -133,7 +133,7 @@ void main() {
     transport.onWrite = (bytes) =>
         transport.values.add(Uint8List.fromList([7]));
     expect(
-      await adapter.sendAndReceive([1]),
+      (await adapter.sendAndReceive([1])).rawBytes,
       [7],
     );
     expect(
@@ -239,10 +239,10 @@ void main() {
       );
 
       expect(
-        await adapter.sendAndReceive(
+        (await adapter.sendAndReceive(
           [1],
           framing: KoiReplyFraming.fixedLength(1),
-        ),
+        )).rawBytes,
         [0x04],
       );
       expect(transport.lastReadCharacteristic, contains('ff02'));
@@ -431,10 +431,10 @@ void main() {
           ..add(Uint8List.fromList(reply.substring(20).codeUnits));
       };
       expect(
-        await adapter.sendAndReceive(
+        (await adapter.sendAndReceive(
           '~HQES'.codeUnits,
           timeout: const Duration(milliseconds: 100),
-        ),
+        )).rawBytes,
         reply.codeUnits,
       );
     },
@@ -604,11 +604,14 @@ void main() {
           ..add(Uint8List.fromList([2, 65]))
           ..add(Uint8List.fromList([66, 3]));
       };
-      expect(await adapter.queryNative(zpl), [2, 65, 66, 3]);
+      expect((await adapter.queryNative(zpl)).rawBytes, [2, 65, 66, 3]);
       expect(transport.writes.single, '/HQSN'.codeUnits);
       transport.onWrite = (_) => transport.values.add(Uint8List.fromList([42]));
       expect(
-        await adapter.queryNative(zpl, framing: KoiReplyFraming.fixedLength(1)),
+        (await adapter.queryNative(
+          zpl,
+          framing: KoiReplyFraming.fixedLength(1),
+        )).rawBytes,
         [42],
       );
       final epson = KoiNativeCommandCatalog.forProtocol(
@@ -622,10 +625,10 @@ void main() {
         if (data.first == 0x1d) transport.values.add(Uint8List.fromList(block));
       };
       expect(
-        await adapter.queryNative(
+        (await adapter.queryNative(
           keys,
           framing: KoiReplyFraming.fixedLength(1),
-        ),
+        )).rawBytes,
         block,
       );
       expect(transport.writes.last, [6]);
@@ -693,13 +696,13 @@ void main() {
         );
       }
       expect(transport.writes, isEmpty);
-      expect(await adapter.queryNative(status), [4]);
-      expect(await adapter.sendAndReceive(status.bytes), [4]);
+      expect((await adapter.queryNative(status)).rawBytes, [4]);
+      expect((await adapter.sendAndReceive(status.bytes)).rawBytes, [4]);
       expect(
-        await adapter.queryNative(
+        (await adapter.queryNative(
           files,
           framing: KoiReplyFraming.fixedLength(1),
-        ),
+        )).rawBytes,
         [4],
       );
     },

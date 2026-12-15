@@ -49,7 +49,7 @@ void main() {
     Future<Map<String, dynamic>> send(String id, KoiLabelDocument doc) async {
       final receipts = <Map<String, dynamic>>[];
       await remote.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': id,
         'type': 'print',
         'manifest': KoiTemplateManifest(
@@ -109,7 +109,7 @@ void main() {
       );
       final receipts = <Map<String, dynamic>>[];
       await remote.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'invalid',
         'type': 'print',
         'manifest': KoiTemplateManifest(

@@ -1,0 +1,9 @@
+id	stage	status	outstanding
+history	P1	open	机型、固件、选件和资料来源未穷尽，候选构建不等于已安装版本
+syntax	P2	open	手册中所有嵌套语法、组合约束、原始二进制与负向条件尚无完整清单
+setter	P3	open	缺少 SETVAR device.unpause 的独立动词级证据，历史版本覆盖不全
+session	P4	open	跨标签、断线、重置与资源持久性，以及 ESC/POS 和 TSPL 状态未穷尽
+receiver	P5	open	未穷尽各确认阶段双端策略和设备切换、迟到或交错回包
+storage	P6	open	双端磁盘耗尽、断电、分段续传及过期配置组合缺证
+editor	P7	open	未穷尽模板转换、历史恢复、设备选件、操作和实时进度
+preview	P8	open	速度限制、字体、资源、计数器、条码及跨页渲染差异缺少逐项独立基准

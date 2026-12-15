@@ -13,7 +13,7 @@ void main() {
     document: KoiTicketDocument(elements: [KoiTextElement(text: 'A')]),
   );
   Map<String, dynamic> request(String id) => {
-    'protocolVersion': 1,
+    'protocolVersion': 2,
     'requestId': id,
     'type': 'print',
     'manifest': manifest.toJson(),
@@ -55,7 +55,7 @@ void main() {
       expect(received, hasLength(1));
     },
   );
-  test('v1 round-trips the optional Chinese raster setting', () async {
+  test('v2 round-trips the optional Chinese raster setting', () async {
     final values = <bool?>[];
     final controller = KoiRemotePrintController(
       submit: (job) async {
@@ -101,7 +101,7 @@ void main() {
       final pending = controller.handle(request('reconnect'), (_) {});
       final receipts = <Map<String, dynamic>>[];
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'type': 'status',
         'requestId': 'reconnect',
       }, receipts.add);
@@ -186,7 +186,7 @@ void main() {
       expect(replies.last['bytesSent'], 123);
       final queried = <Map<String, dynamic>>[];
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'job',
         'type': 'status',
       }, queried.add);
@@ -217,18 +217,18 @@ void main() {
     );
     await controller.handle({}, results.add);
     await controller.handle({
-      'protocolVersion': 2,
+      'protocolVersion': 1,
       'requestId': 'bad',
     }, results.add);
     await controller.handle({
-      'protocolVersion': 1,
+      'protocolVersion': 2,
       'requestId': 'unknown',
       'type': 'status',
     }, results.add);
     expect(results.last['status'], 'unknown');
     final pending = controller.handle(request('cancel'), results.add);
     await controller.handle({
-      'protocolVersion': 1,
+      'protocolVersion': 2,
       'requestId': 'cancel',
       'type': 'cancel',
     }, results.add);
@@ -240,7 +240,7 @@ void main() {
       isTrue,
     );
     await controller.handle({
-      'protocolVersion': 1,
+      'protocolVersion': 2,
       'requestId': 'broken',
       'type': 'print',
       'manifest': <String, dynamic>{},
@@ -301,7 +301,7 @@ void main() {
       expect(replies.last['expiresAt'], isA<String>());
       final lookup = <Map<String, dynamic>>[];
       await reopened.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'same-id',
         'type': 'status',
         'receiverId': firstStore.receiverId,
@@ -365,7 +365,7 @@ void main() {
       );
       await active;
       await reopened.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'interrupted',
         'type': 'status',
       }, replies.add);
@@ -407,7 +407,7 @@ void main() {
       final print = controller.handle(request('held'), printReplies.add);
       await store.started.future;
       final cancel = controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'held',
         'type': 'cancel',
       }, cancelReplies.add);
@@ -451,7 +451,7 @@ void main() {
   );
 
   test(
-    'transport evidence and expiration keep the v1 status contract',
+    'transport evidence and expiration keep the v2 status contract',
     () async {
       var now = DateTime.utc(2026);
       final replies = <Map<String, dynamic>>[];
@@ -470,7 +470,7 @@ void main() {
       );
       now = now.add(const Duration(hours: 1));
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'expiry',
         'type': 'status',
       }, replies.add);

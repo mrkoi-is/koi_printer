@@ -160,7 +160,19 @@ class TopToolbar extends StatelessWidget {
             tooltip: '配置原生指令',
             onPressed: () => showDialog<void>(
               context: context,
-              builder: (_) => NativeCommandDialog(
+              builder: (ctx) => NativeCommandDialog(
+                onProof: (program, strict, firmware) => showDialog<void>(
+                  context: ctx,
+                  builder: (_) => ChangeNotifierProvider.value(
+                    value: state,
+                    child: RemotePrintDialog(
+                      program: program,
+                      strict: strict,
+                      firmware: firmware,
+                    ),
+                  ),
+                ),
+                profile: state.previewProfile,
                 initialProtocol: state.isTicketMode
                     ? KoiCommandProtocol.escPos
                     : state.targetProtocol,

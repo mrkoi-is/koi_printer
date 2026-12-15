@@ -97,11 +97,12 @@ class MockPrinterAdapter implements KoiPrinterAdapter {
   }
 
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
   }) async {
-    return [0x12];
+    return KoiDeviceReply([0x12]);
   }
 
   @override

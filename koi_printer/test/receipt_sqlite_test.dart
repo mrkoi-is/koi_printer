@@ -56,6 +56,55 @@ void main() {
     },
   );
 
+  test(
+    'review rollback preserves both reservation and diagnostic space',
+    () async {
+      final first = await KoiRemoteFileReceiptStore.open(path);
+      final row = _job();
+      final entries = [
+        {'id': 'a'},
+      ];
+      final job = KoiRemoteReceipt(
+        requestId: row.requestId,
+        fingerprint: row.fingerprint,
+        reservedAt: row.reservedAt,
+        expiresAt: row.expiresAt,
+        capacityBytes: 4096,
+        response: {...row.response, 'commands': entries, 'generation': '1'},
+      );
+      entries.single['id'] = 'b';
+      expect((job.response['commands'] as List).single, {'id': 'a'});
+      expect(
+        () => (job.response['commands'] as List).clear(),
+        throwsUnsupportedError,
+      );
+      await first.reserve(job);
+      final db = sqlite3.open(path);
+      addTearDown(db.close);
+      db.execute(
+        'CREATE TRIGGER simulate_failure BEFORE DELETE ON reply_space '
+        "BEGIN SELECT RAISE(ABORT,'interrupted'); END",
+      );
+      final reviewed = job.acknowledge(true, null, _now);
+      await expectLater(first.replaceReceipt(job, reviewed), throwsA(anything));
+      await first.close();
+      final reopened = await KoiRemoteFileReceiptStore.open(path);
+      addTearDown(reopened.close);
+      expect((await reopened.find(job.requestId, _now))!.isUnresolved, isTrue);
+      expect(db.select('SELECT * FROM reply_space'), hasLength(1));
+      expect((await reopened.reserve(job)).created, isFalse);
+      db.execute('DROP TRIGGER simulate_failure');
+      await reopened.replaceReceipt(job, reviewed);
+      final saved = (await reopened.find(job.requestId, _now))!;
+      expect(saved.response['reviewed'], isTrue);
+      expect(
+        saved.acknowledge(true, null, _now.add(const Duration(days: 1))),
+        same(saved),
+      );
+      expect(db.select('SELECT * FROM reply_space'), isEmpty);
+    },
+  );
+
   test('an unrelated SQLite file cannot become a receipt database', () async {
     sqlite3.open(path)
       ..execute('CREATE TABLE other (n INTEGER)')

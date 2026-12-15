@@ -60,6 +60,7 @@ const _extraReads = {
   'rfid.adaptive_antenna',
   'rfid.adaptive_sweep',
   'wlan',
+  'wlan.region_code',
   'wlan.wep.key_format',
   'ip.telnet.enable',
   'alerts.tracked_settings.log',

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:collection';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
@@ -65,6 +66,62 @@ class KoiLinkCleanup {
   }
 }
 
+/// Records only the active serialized exchange, even if the link is
+/// invalidated before the asynchronous frame inspector runs.
+final class KoiExchangeCapture {
+  /// Keep the bounded diagnostic prefix separately from the frame parser.
+  KoiExchangeCapture(this.session, this.strict);
+
+  /// Original session ID.
+  final int session;
+
+  /// Requested integrity policy.
+  final bool strict;
+  final _data = BytesBuilder();
+  bool _truncated = false;
+  bool _started = false;
+  int _written = 0;
+
+  /// Keep no more than one full native response window for malformed data.
+  void add(List<int> chunk) {
+    final room = 2 * 1024 * 1024 - _data.length;
+    if (chunk.length > room) _truncated = true;
+    if (room > 0) {
+      _data.add(chunk.length > room ? chunk.sublist(0, room) : chunk);
+    }
+  }
+
+  /// Report only a completed request write, excluding protocol ACKs.
+  Future<void> write(
+    List<int> bytes,
+    Future<void> Function(List<int>) writer,
+  ) async {
+    final first = !_started;
+    _started = true;
+    await writer(bytes);
+    if (first) _written = bytes.length;
+  }
+
+  /// Preserve the original transport classification and attach the evidence.
+  KoiConnectionException failure(Object error, StackTrace stack) =>
+      KoiConnectionException.from(
+        error,
+        operation: 'sendAndReceive',
+        stackTrace: stack,
+        bytesSent: _written,
+        mayHavePrinted: _started,
+        reply: _data.isEmpty
+            ? null
+            : KoiDeviceReply(
+                _data.takeBytes(),
+                integrity: KoiReplyIntegrity.invalid,
+                strict: strict,
+                sessionId: session,
+                truncated: _truncated,
+              ),
+      );
+}
+
 /// One immutable connection session. Closing invalidates active and queued I/O.
 class KoiByteStreamRouter {
   /// Creates a [KoiByteStreamRouter] instance.
@@ -89,6 +146,7 @@ class KoiByteStreamRouter {
   StackTrace? _failureStack;
   StreamSubscription<List<int>>? _subscription;
   bool _responseSynchronized = true;
+  KoiExchangeCapture? _capture;
 
   static const _disconnectedError = KoiConnectionException(
     code: KoiConnectionErrorCode.disconnected,
@@ -105,7 +163,13 @@ class KoiByteStreamRouter {
     if (_subscription != null) throw StateError('Session already attached');
     _subscription = source.listen(
       (data) {
-        if (!_incoming.isClosed) _incoming.add(List<int>.from(data));
+        if (_incoming.isClosed || _reason != null || data.isEmpty) return;
+        if (data.any((byte) => byte < 0 || byte > 255)) {
+          invalidate(const FormatException('Invalid printer response byte'));
+          return;
+        }
+        _capture?.add(data);
+        _incoming.add(List<int>.of(data));
       },
       // Both ordinary reads and block handshakes observe the same failure
       // through their active guards. Never deliver a second stream error.
@@ -180,113 +244,128 @@ class KoiByteStreamRouter {
     KoiReplyFraming? framing,
     bool collectResponseWindow = false,
     int responseWindowByteLimit = 64,
+    KoiExchangeCapture? capture,
   }) {
     final snapshot = List<int>.of(bytes);
     return execute(() async {
       if (!_responseSynchronized) throw _disconnectedError;
-      if (KoiEscPosHandshake.forRequest(snapshot) case final handshake?) {
-        return _requestEscPosHandshake(snapshot, writer, handshake, timeout);
-      }
-      final rule =
-          framing ??
-          (collectResponseWindow ? null : koiReplyFramingForRequest(snapshot));
-      final waitForDeadline = rule?.waitForDeadline ?? collectResponseWindow;
-      final response = Completer<List<int>>();
-      final received = <int>[];
-      final view = UnmodifiableListView(received);
-      var extraAfterFrame = false;
-      Timer? responseDeadline;
-      // Convert errors to data before writing, even when writing is blocked.
-      final observed = response.future
-          .then<({List<int>? data, Object? error, StackTrace? stack})>(
-            (data) => (data: data, error: null, stack: null),
-            onError: (Object error, StackTrace stack) =>
-                (data: null, error: error, stack: stack),
+      _capture = capture;
+      try {
+        if (KoiEscPosHandshake.forRequest(snapshot) case final handshake?) {
+          return await _requestEscPosHandshake(
+            snapshot,
+            writer,
+            handshake,
+            timeout,
           );
-      void inspect(bool deadlineElapsed) {
-        try {
-          switch (rule!.inspect(view)) {
-            case KoiReplyProgress.complete:
-              response.complete(received);
-            case KoiReplyProgress.incomplete:
-              if (deadlineElapsed) {
-                response.completeError(
-                  TimeoutException('Incomplete printer reply', timeout),
-                );
-              }
-            case KoiReplyProgress.invalid:
-              response.completeError(
-                const FormatException('Invalid printer reply frame'),
-              );
-          }
-        } on Object catch (error, stack) {
-          response.completeError(error, stack);
         }
-      }
-
-      final subscription = _incoming.stream.listen(
-        (data) {
-          if (response.isCompleted) {
-            if (rule != null && data.isNotEmpty) extraAfterFrame = true;
-            return;
+        final rule =
+            framing ??
+            (collectResponseWindow
+                ? null
+                : koiReplyFramingForRequest(snapshot));
+        final waitForDeadline = rule?.waitForDeadline ?? collectResponseWindow;
+        final response = Completer<List<int>>();
+        final received = <int>[];
+        final view = UnmodifiableListView(received);
+        var extraAfterFrame = false;
+        Timer? responseDeadline;
+        // Convert errors to data before writing, even when writing is blocked.
+        final observed = response.future
+            .then<({List<int>? data, Object? error, StackTrace? stack})>(
+              (data) => (data: data, error: null, stack: null),
+              onError: (Object error, StackTrace stack) =>
+                  (data: null, error: error, stack: stack),
+            );
+        void inspect(bool deadlineElapsed) {
+          try {
+            switch (rule!.inspect(view)) {
+              case KoiReplyProgress.complete:
+                response.complete(received);
+              case KoiReplyProgress.incomplete:
+                if (deadlineElapsed) {
+                  response.completeError(
+                    TimeoutException('Incomplete printer reply', timeout),
+                  );
+                }
+              case KoiReplyProgress.invalid:
+                response.completeError(
+                  const FormatException('Invalid printer reply frame'),
+                );
+            }
+          } on Object catch (error, stack) {
+            response.completeError(error, stack);
           }
-          if (rule != null) {
-            if (data.length > rule.maxBytes - received.length) {
-              response.completeError(
-                const FormatException('Printer reply exceeds byte limit'),
-              );
+        }
+
+        final subscription = _incoming.stream.listen(
+          (data) {
+            if (response.isCompleted) {
+              if (rule != null && data.isNotEmpty) extraAfterFrame = true;
               return;
             }
-            received.addAll(data);
-            if (!waitForDeadline) inspect(false);
-          } else if (collectResponseWindow) {
-            // Bound diagnostic data while still treating any extra bytes as
-            // ambiguous. TCP reads do not define message boundaries.
-            received.addAll(
-              data.take(responseWindowByteLimit - received.length),
-            );
-          } else {
-            response.complete(data);
-          }
-        },
-        onDone: () {
-          if (!response.isCompleted) response.completeError(_disconnectedError);
-        },
-      );
-      try {
-        await _guard(Future<void>.sync(() => writer(snapshot)), writeTimeout);
-        if (waitForDeadline) {
-          responseDeadline = Timer(timeout, () {
-            if (response.isCompleted) return;
-            if (received.isEmpty) {
-              response.completeError(
-                TimeoutException('No status reply', timeout),
+            if (rule != null) {
+              if (data.length > rule.maxBytes - received.length) {
+                response.completeError(
+                  const FormatException('Printer reply exceeds byte limit'),
+                );
+                return;
+              }
+              received.addAll(data);
+              if (!waitForDeadline) inspect(false);
+            } else if (collectResponseWindow) {
+              // Bound diagnostic data while still treating any extra bytes as
+              // ambiguous. TCP reads do not define message boundaries.
+              received.addAll(
+                data.take(responseWindowByteLimit - received.length),
               );
-            } else if (rule != null) {
-              inspect(true);
             } else {
-              response.complete(received);
+              response.complete(data);
             }
-          });
-        }
-        final result = await _guard(
-          observed,
-          waitForDeadline ? null : timeout,
+          },
+          onDone: () {
+            if (!response.isCompleted) {
+              response.completeError(_disconnectedError);
+            }
+          },
         );
-        if (result.error != null) {
-          invalidate(result.error);
-          Error.throwWithStackTrace(result.error!, result.stack!);
+        try {
+          await _guard(Future<void>.sync(() => writer(snapshot)), writeTimeout);
+          if (waitForDeadline) {
+            responseDeadline = Timer(timeout, () {
+              if (response.isCompleted) return;
+              if (received.isEmpty) {
+                response.completeError(
+                  TimeoutException('No status reply', timeout),
+                );
+              } else if (rule != null) {
+                inspect(true);
+              } else {
+                response.complete(received);
+              }
+            });
+          }
+          final result = await _guard(
+            observed,
+            waitForDeadline ? null : timeout,
+          );
+          if (result.error != null) {
+            invalidate(result.error);
+            Error.throwWithStackTrace(result.error!, result.stack!);
+          }
+          if (extraAfterFrame) {
+            throw const FormatException('Extra data after printer reply frame');
+          }
+          return result.data!;
+        } on Object {
+          _responseSynchronized = false;
+          rethrow;
+        } finally {
+          responseDeadline?.cancel();
+          await subscription.cancel();
         }
-        if (extraAfterFrame) {
-          throw const FormatException('Extra data after printer reply frame');
-        }
-        return result.data!;
-      } on Object {
-        _responseSynchronized = false;
-        rethrow;
       } finally {
-        responseDeadline?.cancel();
-        await subscription.cancel();
+        _capture = null;
       }
     });
   }

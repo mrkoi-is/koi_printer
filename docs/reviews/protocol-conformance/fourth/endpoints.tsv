@@ -1,0 +1,226 @@
+入口	命令	槽位	字段	目标	字面值	语法页	输入ID	结果	字节SHA256
+escPos	DLE DC4 <fn=3> <pattern>	1	实时操作 a（按机型）	上界	255	10	escPos/DLE DC4 <fn=3> <pattern>/f8b6e47e88577d498e77	编码	a16adadb9309b74b8f7208953e7e4290edb42afd5f794788e62cdcbcfabd8af2
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	上界	255	10	escPos/DLE DC4 <fn=3> <pattern>/2da710cf36fdf267519d	编码	c7c8ed9a780ec9423c0c385c51a9eac5de67e0df44b9fcefb2fd01186e60c67a
+escPos	DLE DC4 <fn=3> <pattern>	2	音型编号 n（按机型）	下界	0	10	escPos/DLE DC4 <fn=3> <pattern>/4c2429837c982679bed7	编码	a5ee40de6dc518777abb10dc88ea88853b4a168371b2ff3989c782372db43bc1
+escPos	DLE DC4 <fn=3> <pattern>	3	重复次数（0 为持续）	上界	255	10	escPos/DLE DC4 <fn=3> <pattern>/feeb52dd9f3f482eb9da	编码	1485fb6a8213d22f1189e267e86561c0d8708490dc25b53c9245a4789ccb87e2
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	上界	255	10	escPos/DLE DC4 <fn=3> <pattern>/97cb52fefd271b236548	编码	0d62399f148b866e47f66566db459da6b0313b759e75f2a0f327a56e1f880f33
+escPos	DLE DC4 <fn=3> <pattern>	4	发声时长 t1（按机型）	下界	0	10	escPos/DLE DC4 <fn=3> <pattern>/1078e3a7d9d9185c5839	编码	fb52c8940d87c1a453b9d034c6122365d04390100217e76f1d46544720b7cd28
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	上界	255	10	escPos/DLE DC4 <fn=3> <pattern>/6bab8c85628e71bf018d	编码	b0ec90c841110d6b27edcb355ac1f7471df07ef594b261bb4358a00f7b72d15a
+escPos	DLE DC4 <fn=3> <pattern>	5	间隔 t2（按机型）	下界	0	10	escPos/DLE DC4 <fn=3> <pattern>/04a33d0ed8441b5c30bf	编码	6eef64491f4d15fccbb8a1f4acbe0963ebaf15813e38ef60a29f3429eac574e6
+escPos	ESC ( A <fn=48>	2	蜂鸣次数（按机型）	上界	255	21	escPos/ESC ( A <fn=48>/d3f7b6e6618e7b0e1fe6	编码	e35efdf89b1d770f06ff70217140294abacf0323839b8b33c992c9ad7b012071
+escPos	ESC ( A <fn=48>	3	周期（100 毫秒）	下界	1	21	escPos/ESC ( A <fn=48>/e361914928896914037a	编码	da641939ca06840fe3a9ce99932aa823ef5cd879d149b57d21a38dba78247fc3
+escPos	ESC ( A <fn=97> <timed>	1	蜂鸣次数（0 为持续，按机型）	上界	255	22	escPos/ESC ( A <fn=97> <timed>/db1b1265a406b4addae5	编码	c072b6bb593cd29e731af6920e9f039ee1fc13ae3ba4c1adbcaa8fdc89eef0b8
+escPos	FS ( L <fn=80>	1	检测容差（0.1 毫米，按机型）	上界	99	83	escPos/FS ( L <fn=80>/bd8e3b90cb4b262941ca	编码	3a7824c31e762b26ffabdce426ff3bcdbb1d6cfa2f9a5ade2daa7f9e693d72a6
+escPos	FS q <image>	2	纵向字节（每字节八点）	上界	65535	95	escPos/FS q <image>/cc1e5bcfbc1aa04a0a8e	编码	4de976c446b814eba4bf53286fbc3cc8cfa7e500ee2b2043dc0f8fd2782be300
+escPos	GS ( E <fn=3>	1	内存开关编号（按机型）	上界	255	111	escPos/GS ( E <fn=3>/7c144d03736ebaee28ca	编码	2b2adc6d3000ae2cbebf70de246bab010b67dc5f5ea6ac6d02434caae390e4bb
+escPos	GS ( E <fn=4>	1	内存开关编号（按机型）	上界	255	112	escPos/GS ( E <fn=4>/634255d54510bdb7a7c8	编码	c3587db14ba63941df55b751855df89361b7f247d1b883ddc658a32b6a168179
+escPos	GS ( E <fn=52>	1	查询参数 m（按机型）	上界	255	129	escPos/GS ( E <fn=52>/6a711833d5748664d54a	编码	86a1c980e1cddae488a7893c8ac3223113f1247237bb2972884e3237739ed3ad
+escPos	GS ( E <fn=5>	1	设置项编号（按机型）	上界	255	113	escPos/GS ( E <fn=5>/ef2064a7d568660b471b	编码	52ccd1d04316a05f3d80de41711ee2c1b3c7fc3d102bf79d28839b537c575c74
+escPos	GS ( E <fn=6>	1	设置项编号（按机型）	上界	255	114	escPos/GS ( E <fn=6>/d11a9d37bb232667526b	编码	aeaff9cea78632a1e0f58c25f25b37645d4897f7bbeaf8891bbcfbc5c87b3b35
+escPos	GS ( L <fn=113>	4	宽度（点）	上界	8192	159	escPos/GS ( L <fn=113>/b77999772633f15b129d	编码	ffc05ffcd417384df4c5fc638d3c9b65fb9642f5684367cc97a040fe078bd6c8
+escPos	GS ( L <fn=113>	5	高度（点）	上界	2400	159	escPos/GS ( L <fn=113>/fbdb5709c77592a35223	编码	41b2370d95dc43a0459ca4a0394452c52c972791ae4932d4256b34849a5222af
+escPos	GS ( M <fn=1>	1	存储区编号（按机型）	上界	255	161	escPos/GS ( M <fn=1>/0013f5d55a7630065380	编码	e7ee75b65e26ba642c38b8351c4583c84842d6da8891fad4f05d70d0412db02c
+escPos	GS ( M <fn=2>	1	存储区编号（按机型）	上界	255	162	escPos/GS ( M <fn=2>/e13ea0e676b0c3854361	编码	6adcba5199028b793eab6d4dc42eecfe57aa49493b7d3fb3795c8ff694b68f09
+escPos	GS ( M <fn=3>	1	存储区编号（按机型）	上界	255	163	escPos/GS ( M <fn=3>/b84951bf65610735b841	编码	57964f3479023ddf4d2d3175d5590f43c2e0a74c96ad66fbc0cbff7a1948daa5
+escPos	GS ( M <fn=49>	1	存储区编号（按机型）	上界	255	161	escPos/GS ( M <fn=49>/f8f432418a3ee914aa69	编码	c1dfbcbfde07cadc267ccc25c27e7e08d44c47902321ec4b2ee32055bc381c7f
+escPos	GS ( M <fn=50>	1	存储区编号（按机型）	上界	255	162	escPos/GS ( M <fn=50>/b144fd3befef08f87f7f	编码	ef7042ab3e13521e130762ad0be2b7fc0f28d43b5345512081b7650ea59ad7a9
+escPos	GS ( M <fn=51>	1	存储区编号（按机型）	上界	255	163	escPos/GS ( M <fn=51>/8a046cfc7a7574e7a1e7	编码	72bad162f503bc08d01b4833710b73c6d2d7a2f781e7fc6f0783759b013e3c32
+escPos	GS 8 L <fn=113>	4	宽度（点）	上界	8192	159	escPos/GS 8 L <fn=113>/bdede69f6b17bb61dc0f	编码	4b7e705291877cc14dbdbec1274370ec31b0ad7f08e0d77ef28bd9c4f4018476
+escPos	GS 8 L <fn=113>	5	高度（点）	上界	2400	159	escPos/GS 8 L <fn=113>/3c01c9250f69e1068b91	编码	f909071fc3a40c86cab477d0142902b0af0c89034888b3d7ae4569727bbb7a5e
+escPos	GS v 0	3	行数	上界	65535	250	escPos/GS v 0/1677b85558cb13db63c4	编码	2391f1a61952b2762e2edc5a606131db6d0c72eb294514ecb24dd437b5a396e2
+tspl	AUTODETECT <size>	2	标记长度（点）	上界	65535	8	tspl/AUTODETECT <size>/a466d658e2d9055a6d01	拒绝	-
+tspl	BARCODE	7	窄条宽度（点）	上界	65535	56,61–62	tspl/BARCODE/547d707959eb8c5c7383	拒绝	-
+tspl	BARCODE	8	宽条宽度（点）	上界	65535	56,61–62	tspl/BARCODE/f733afc1bbfc9ce18f07	拒绝	-
+tspl	BARCODE 11	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 11/8f1c6117b47cc34f4542	拒绝	-
+tspl	BARCODE 11	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 11/57183aac0fc784e5032f	拒绝	-
+tspl	BARCODE 11	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 11/b5819ac1e8afde7696c8	拒绝	-
+tspl	BARCODE 128	6	窄条宽度（点）	上界	65535	56	tspl/BARCODE 128/767b62134ac08f84e895	拒绝	-
+tspl	BARCODE 128	7	宽条宽度（点）	上界	65535	56	tspl/BARCODE 128/ecb6d0ca3a4cce8d1982	拒绝	-
+tspl	BARCODE 128M	6	窄条宽度（点）	上界	65535	56,61–62	tspl/BARCODE 128M/850b6c73f1df712e244b	编码	e353118fb2a96edff9381b0ddb20f5166ea901cb1a629aa709fe1c2b84ce12cf
+tspl	BARCODE 128M	7	宽条宽度（点）	上界	65535	56,61–62	tspl/BARCODE 128M/eb5f2cb8c1d63c60787e	编码	534d31e725aea462ac944bf5d04fb3e21d633e85bd450bb979e2464df21d40cd
+tspl	BARCODE 25	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 25/7143048fb2edfc8092a0	拒绝	-
+tspl	BARCODE 25	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 25/32627d71dae235fd9e16	拒绝	-
+tspl	BARCODE 25	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 25/87f353c82076cf4af6e3	拒绝	-
+tspl	BARCODE 25C	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 25C/afda817cc4881cd24e08	拒绝	-
+tspl	BARCODE 25C	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 25C/4f6e5d9fffa8dd69fc39	拒绝	-
+tspl	BARCODE 25C	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 25C/bdd1016e10dea5702368	拒绝	-
+tspl	BARCODE 25I	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 25I/a1743ceb9e72d0144bd8	拒绝	-
+tspl	BARCODE 25I	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 25I/25a0ced5a7646e3cd49d	拒绝	-
+tspl	BARCODE 25I	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 25I/d5e48af2c57358d55cad	拒绝	-
+tspl	BARCODE 25S	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 25S/72867d6c715517407742	拒绝	-
+tspl	BARCODE 25S	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 25S/b3ef364fb1fb61c7a74c	拒绝	-
+tspl	BARCODE 25S	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 25S/d7e4015135d5c924887f	拒绝	-
+tspl	BARCODE 39	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 39/0b4bf914f53ca7dd1201	拒绝	-
+tspl	BARCODE 39	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 39/f579fb8a7ef0a03041f8	拒绝	-
+tspl	BARCODE 39	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 39/0939de169874312d2469	拒绝	-
+tspl	BARCODE 39C	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 39C/abc5ee9467d67814dc3f	拒绝	-
+tspl	BARCODE 39C	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 39C/0ee3746b4750f1d18606	拒绝	-
+tspl	BARCODE 39C	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 39C/90b340ff5c082aa26069	拒绝	-
+tspl	BARCODE 39S	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 39S/cb12a14abb08474783fd	拒绝	-
+tspl	BARCODE 39S	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 39S/f4ba587eafcdde838985	编码	c05fe86f8c85dc1ebf5d312cd2bca598c3c3bd2513022a9abdd026b385854e43
+tspl	BARCODE 39S	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 39S/9c3c682841e233131221	拒绝	-
+tspl	BARCODE 93	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE 93/43aeadd496dcd83fc600	拒绝	-
+tspl	BARCODE 93	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE 93/5ef27e8875188c978809	拒绝	-
+tspl	BARCODE 93	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE 93/459db38f69afe395020c	拒绝	-
+tspl	BARCODE <bytes>	7	窄条宽度（点）	上界	65535	56,58–59	tspl/BARCODE <bytes>/985da2d54bbfdb7476a2	拒绝	-
+tspl	BARCODE <bytes>	8	宽条宽度（点）	上界	65535	56,58–59	tspl/BARCODE <bytes>/30435da48afb87b4e9c9	拒绝	-
+tspl	BARCODE CODA	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE CODA/8bf6d4da4c61cfece57a	拒绝	-
+tspl	BARCODE CODA	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE CODA/eb0c33973278b5fb23f4	拒绝	-
+tspl	BARCODE CODA	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE CODA/46b546ac4f9be4ee7d12	拒绝	-
+tspl	BARCODE CODE49	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE CODE49/18d39f8c12bc1f08f271	编码	c272a9a0d258fecaf530528b2c22e669d7d78e9484c14f98a44a1122c352019e
+tspl	BARCODE CODE49	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE CODE49/9c9bcd7333223c476dfd	编码	cbde44873ff5eba63ab5dadf5d962a9b2cabaf63f8504db9c617b6f54ce60d10
+tspl	BARCODE CPOST	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE CPOST/10622719421e25079091	拒绝	-
+tspl	BARCODE CPOST	6	窄条宽度（点）	下界	1	54–63	tspl/BARCODE CPOST/17395a0f8d716706238f	拒绝	-
+tspl	BARCODE CPOST	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE CPOST/c4488873442ef5c778ca	拒绝	-
+tspl	BARCODE CPOST	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE CPOST/7524375e0da47deded6e	拒绝	-
+tspl	BARCODE DPI	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE DPI/81fe9cc35a83874c84d5	拒绝	-
+tspl	BARCODE DPI	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE DPI/0cc87f23c1d589224109	编码	16caa254aa82aa683b63a4b982b8e8f5aa71af21135c2fb52b04aebdd9326701
+tspl	BARCODE DPI	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE DPI/aa7b9587c3440a9b5573	拒绝	-
+tspl	BARCODE DPL	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE DPL/88b2bec349aa958b126d	拒绝	-
+tspl	BARCODE DPL	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE DPL/5577502e34249e7aec7c	编码	a719008c90580dd2cc216c2994ce9b4b52a5d02c32cba4c14a3acf508507e3ad
+tspl	BARCODE DPL	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE DPL/84a66df14bc3acb2cb56	拒绝	-
+tspl	BARCODE EAN128	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN128/5b913304436e56a94c7e	拒绝	-
+tspl	BARCODE EAN128	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN128/aef79bdee0c505d6454b	拒绝	-
+tspl	BARCODE EAN128M	6	窄条宽度（点）	上界	65535	56,61–62	tspl/BARCODE EAN128M/6ef717370dbbc2c7a6f2	拒绝	-
+tspl	BARCODE EAN128M	7	宽条宽度（点）	上界	65535	56,61–62	tspl/BARCODE EAN128M/8b73d92305a5bb4fde7e	拒绝	-
+tspl	BARCODE EAN13	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13/f351022c4bc4bc8a8cf4	拒绝	-
+tspl	BARCODE EAN13	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13/97c8e864dfe01a8667df	拒绝	-
+tspl	BARCODE EAN13+2	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13+2/8089a00fb2d0f07a06d8	拒绝	-
+tspl	BARCODE EAN13+2	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13+2/21c4a20a7dc18eae3266	拒绝	-
+tspl	BARCODE EAN13+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13+5/dfbe284a3870f4de23a3	拒绝	-
+tspl	BARCODE EAN13+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN13+5/7d5361109e6837d238a3	拒绝	-
+tspl	BARCODE EAN14	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN14/dfaa880dbf3792a3203e	拒绝	-
+tspl	BARCODE EAN14	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN14/7c167873512b392e1ff4	拒绝	-
+tspl	BARCODE EAN8	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8/c9a4ec59950d2ed039e0	拒绝	-
+tspl	BARCODE EAN8	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8/911c19cb61ffc3d347ab	拒绝	-
+tspl	BARCODE EAN8+2	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8+2/f8a222235fa6fb6af274	拒绝	-
+tspl	BARCODE EAN8+2	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8+2/60c4ed7a93a7a29ef8cc	拒绝	-
+tspl	BARCODE EAN8+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8+5/75f2d3e1fb8af1f459ba	拒绝	-
+tspl	BARCODE EAN8+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE EAN8+5/d9fcc715474819d44bac	拒绝	-
+tspl	BARCODE ITF14	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE ITF14/3a4530a2078f95a68d75	拒绝	-
+tspl	BARCODE ITF14	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE ITF14/5b181ef5cddbc98a8f1d	拒绝	-
+tspl	BARCODE ITF14	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE ITF14/b9e46597550e3529a319	拒绝	-
+tspl	BARCODE LOGMARS	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE LOGMARS/068b5bded2a427e52b11	拒绝	-
+tspl	BARCODE LOGMARS	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE LOGMARS/6e33d2b436705e562500	编码	5bb5114c654baedd5eade933d509da12b34d4d660fcf9d5bc557b347a5f2d1b3
+tspl	BARCODE LOGMARS	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE LOGMARS/7e700c4ff2ada03dfa85	拒绝	-
+tspl	BARCODE MSI	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE MSI/aa0e0322a4716269ed80	拒绝	-
+tspl	BARCODE MSI	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE MSI/fd7a1fda89c3cd487234	拒绝	-
+tspl	BARCODE MSI	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE MSI/797160e8e66b951777f9	拒绝	-
+tspl	BARCODE MSIC	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE MSIC/67f1ba4dca7785dcc6a8	拒绝	-
+tspl	BARCODE MSIC	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE MSIC/000ce4c01d5dbfce8932	拒绝	-
+tspl	BARCODE MSIC	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE MSIC/14e3131e020aebdb951c	拒绝	-
+tspl	BARCODE PLANET	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE PLANET/6933117634bc037833ec	编码	f82d82351c6771dcbe5b33d4e5bcfadc5b87f4c07f4eecd0a35c082b1c017533
+tspl	BARCODE PLANET	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE PLANET/3ee42b313ef10d0bffc8	编码	cd06543deffb941b92412ec0bd50e0da30529a96a4df62e37750158364004637
+tspl	BARCODE PLESSEY	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE PLESSEY/fe77e5ff7bc30b49d67f	拒绝	-
+tspl	BARCODE PLESSEY	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE PLESSEY/1e2f5341ec427b5cb5ff	拒绝	-
+tspl	BARCODE PLESSEY	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE PLESSEY/3443369b55dc999a8df8	拒绝	-
+tspl	BARCODE POST	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE POST/0b64fa205203a835851e	拒绝	-
+tspl	BARCODE POST	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE POST/db898f7faff681a1109e	拒绝	-
+tspl	BARCODE TELEPEN	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE TELEPEN/0f49bab549a7d5fd02a0	拒绝	-
+tspl	BARCODE TELEPEN	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE TELEPEN/95a1498534ada6efd03f	编码	5b3aab8fd804fa253e43376ba51781175a5340e6134d6cbe786d6e1c6c58ac23
+tspl	BARCODE TELEPEN	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE TELEPEN/87ff515f5fe93c7bfadc	拒绝	-
+tspl	BARCODE TELEPENN	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE TELEPENN/0e6e6a7ae13ca6e560ba	拒绝	-
+tspl	BARCODE TELEPENN	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE TELEPENN/6df1d1ce6d9499dcef7f	编码	ba07c06f1659ed5a1cb0fbbc681c35acaae5457d93f69cc066a7bd560dee4329
+tspl	BARCODE TELEPENN	7	宽条宽度（点）	下界	1	54–63	tspl/BARCODE TELEPENN/9dad6729f82f99463c41	拒绝	-
+tspl	BARCODE UPA+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPA+5/298db424fb12482cf36f	拒绝	-
+tspl	BARCODE UPA+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPA+5/6a0a87ed3980e57ef10e	拒绝	-
+tspl	BARCODE UPCA	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA/5dc502e3acbb9c5ec9c9	拒绝	-
+tspl	BARCODE UPCA	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA/25125ff79282f4e7e13a	拒绝	-
+tspl	BARCODE UPCA+2	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA+2/08abd6305c8f19d45186	拒绝	-
+tspl	BARCODE UPCA+2	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA+2/34faf51f8e3b4e8e2dd1	拒绝	-
+tspl	BARCODE UPCA+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA+5/251a43765cd06aa5f203	拒绝	-
+tspl	BARCODE UPCA+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCA+5/69a6efc3e78c479a2fdb	拒绝	-
+tspl	BARCODE UPCE	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE/e86a4fec0c0ee15af9fb	拒绝	-
+tspl	BARCODE UPCE	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE/4b2e2b604ea6097723cc	拒绝	-
+tspl	BARCODE UPCE+2	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE+2/65ced8b6c80d4abb35f7	拒绝	-
+tspl	BARCODE UPCE+2	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE+2/ed27b4765d15bd910015	拒绝	-
+tspl	BARCODE UPCE+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE+5/311f229e2ba59836d14f	拒绝	-
+tspl	BARCODE UPCE+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPCE+5/5c3bf4c6b00b163e0f0a	拒绝	-
+tspl	BARCODE UPE+5	6	窄条宽度（点）	上界	65535	54–63	tspl/BARCODE UPE+5/a8798af179347f5fcf33	拒绝	-
+tspl	BARCODE UPE+5	7	宽条宽度（点）	上界	65535	54–63	tspl/BARCODE UPE+5/e4cea9827ddf4cd39f31	拒绝	-
+tspl	BLINEDETECT <size>	2	标记长度（点）	上界	65535	7	tspl/BLINEDETECT <size>/39e9366d4f35b2de65f9	拒绝	-
+tspl	BLOCK	7	横向倍率或宽度（磅）	上界	65535	118–119	tspl/BLOCK/eeacd9b56794f1c867ea	拒绝	-
+tspl	BLOCK	7	横向倍率或宽度（磅）	下界	0	118–119	tspl/BLOCK/3f2ee40e28233977a730	拒绝	-
+tspl	BLOCK	8	纵向倍率或高度（磅）	上界	65535	118–119	tspl/BLOCK/6965d6a795b16f74469d	拒绝	-
+tspl	BLOCK	8	纵向倍率或高度（磅）	下界	0	118–119	tspl/BLOCK/24efd08ea34313b2f8a3	拒绝	-
+tspl	BLOCK <bytes>	7	横向倍率或宽度（磅）	上界	65535	118–119	tspl/BLOCK <bytes>/2ef83de443d828b88b9c	拒绝	-
+tspl	BLOCK <bytes>	7	横向倍率或宽度（磅）	下界	0	118–119	tspl/BLOCK <bytes>/0866deb0b377509b655b	拒绝	-
+tspl	BLOCK <bytes>	8	纵向倍率或高度（磅）	上界	65535	118–119	tspl/BLOCK <bytes>/641e066d7a630a2c55be	拒绝	-
+tspl	BLOCK <bytes>	8	纵向倍率或高度（磅）	下界	0	118–119	tspl/BLOCK <bytes>/6d88d916d3c431ab2e61	拒绝	-
+tspl	BOX	1	X（点）	上界	65535	70	tspl/BOX/94c598f32b0b1212f48b	编码	d6b328fd61491803a10a1a478adf1ed0a4f5d2082305905b00bc6b1cc2a14215
+tspl	BOX	2	Y（点）	上界	65535	70	tspl/BOX/f5adf50f18d0c514a0ed	编码	18b0a02d5047305e67ae9b596c0aa4a78dfbf2a1188728c441058fcd71f540c1
+tspl	BOX	3	终点 X（点）	下界	0	70	tspl/BOX/b0c3f300974e248be6a6	编码	7fa810101f43e94666371cc9da5fc141f5c91edd03923517c6ba627ef6334e41
+tspl	BOX	4	终点 Y（点）	下界	0	70	tspl/BOX/f076f2ae0f5f4072a788	编码	2f2802d57d7a63e4fbeffbd0a066ef9e60b5b89d9b06aa49975d72bef4ba8930
+tspl	BOX	5	线宽（点）	上界	65535	70	tspl/BOX/c1f2fe5c76e328a4d76c	编码	6ffbe8381c27202247786b57592f4deb88b5f9a7ae2e0711dde89dd72cb3e292
+tspl	BOX RADIUS	1	X（点）	上界	65535	70	tspl/BOX RADIUS/4da724cb7c83da1a904e	编码	f3fd3bf5c6bc47200167b10666d2ba99078e02e6d11b5395f7ab007d18fe2d0d
+tspl	BOX RADIUS	2	Y（点）	上界	65535	70	tspl/BOX RADIUS/2acfcfafacebdfd66e11	编码	cb16343d1c6972a75f501129588afa0ac377c753cc731b2a255bf812ef9d7791
+tspl	BOX RADIUS	3	终点 X（点）	下界	0	70	tspl/BOX RADIUS/b2591877d74d8c33b782	编码	329c1b20d1c207caf2e7ea50bc04f49b2fe5cd33cc55224f816167b9f72194e9
+tspl	BOX RADIUS	4	终点 Y（点）	下界	0	70	tspl/BOX RADIUS/db3df6ffa59d111a5dea	编码	950814aa145a259628eda5935ab659a4e88ad7c95ea1c830035c684734b755f2
+tspl	BOX RADIUS	5	线宽（点）	上界	65535	70	tspl/BOX RADIUS/a97eb0d0cd6b368426bc	编码	228cac1bb937eb9f4e22e3b9c8a8261407d527425cbb213a8953c62d021b0474
+tspl	BOX RADIUS	6	圆角半径（点）	上界	65535	70	tspl/BOX RADIUS/1aade7fa72dc4f72c660	编码	16117552d483503116d44185c15cc457b605aa08a50ad335a9a357f5181dd27f
+tspl	CIRCLE	4	线宽（点）	上界	65535	72	tspl/CIRCLE/15e08f1a70c44b09d850	编码	0903f53103442665f59c2157d45bd2b5a1cf0a3f2f622f39f311a12718b63b82
+tspl	CODABLOCK	4	每行高度（模块）	上界	65535	74	tspl/CODABLOCK/43e96b5bf8ba43768136	编码	bd6d59d062d41198f20d64c8137c4f0f60ef7f9ea26889f654ef46c9937590b4
+tspl	CODABLOCK	5	条码模块宽度（点）	上界	65535	74	tspl/CODABLOCK/f6984663d25968987c1d	编码	f6c561ae025ca24104c7a9c5e185dc391c76c7e6f88bfd5fa18bffc8df5290b2
+tspl	DISPLAY <frame>	5	边框厚度	上界	65535	43–44	tspl/DISPLAY <frame>/c8e21b14b86d00e43e48	编码	a086fa5abc753e3cf260744dafe205c5d4240ff841c449ff7a709aacf1db489d
+tspl	DISPLAY <rounded>	5	边框厚度	上界	65535	43–44	tspl/DISPLAY <rounded>/b70d850310e311d38d1e	编码	28e3ddb0a3135e96c286faff63123dc0c03eb9f6f04f8e8b07937c2b55fb93b3
+tspl	DMATRIX	3	宽度（点）	下界	1	76–78	tspl/DMATRIX/b9eb17fe3c9cb8da2d1e	编码	b9074132b5095ae9157f0bc84982a0ed019e33c324732846ccab040f6eca2885
+tspl	DMATRIX	4	高度（点）	下界	1	76–78	tspl/DMATRIX/0da1973e41e82c5099a6	编码	b92c25eb831d3e852e5ccb350fbcb7289c19924fa9e8aa7068c0b143f0f23699
+tspl	DMATRIX	5	转义字节（0 为省略）	上界	255	76–78	tspl/DMATRIX/d73c43f89671d57d2f20	拒绝	-
+tspl	DMATRIX	6	模块宽度（0 为自动）	上界	65535	76–78	tspl/DMATRIX/65bcfc9a1bc9441f0b1a	编码	7920b0f4a285efe5a770d719a995c072506e3a72c986d2b59c562ccaa1f97883
+tspl	DMATRIX <bytes>	3	宽度（点）	下界	1	76–78	tspl/DMATRIX <bytes>/7f8a153a65bdbf959c4f	编码	b9074132b5095ae9157f0bc84982a0ed019e33c324732846ccab040f6eca2885
+tspl	DMATRIX <bytes>	4	高度（点）	下界	1	76–78	tspl/DMATRIX <bytes>/7b188c661c84fbfec234	编码	b92c25eb831d3e852e5ccb350fbcb7289c19924fa9e8aa7068c0b143f0f23699
+tspl	DMATRIX <bytes>	5	转义字节（0 为省略）	上界	255	76–78	tspl/DMATRIX <bytes>/e93288a47a804961d349	拒绝	-
+tspl	DMATRIX <bytes>	5	转义字节（0 为省略）	下界	0	76–78	tspl/DMATRIX <bytes>/a01d2bd8e7e27a169aa7	拒绝	-
+tspl	DMATRIX <bytes>	6	模块宽度（0 为自动）	上界	65535	76–78	tspl/DMATRIX <bytes>/951deda1f81532ad32e3	编码	7920b0f4a285efe5a770d719a995c072506e3a72c986d2b59c562ccaa1f97883
+tspl	ELLIPSE	5	线宽（点）	上界	65535	73	tspl/ELLIPSE/39ca9a3493d705ea6253	编码	d8776dc7ea8c684032a5e7af1e59e2870837fcd253337367153e146eaaa13799
+tspl	GAPDETECT <size>	2	标记长度（点）	上界	65535	6	tspl/GAPDETECT <size>/71e6d6d1421599aad52e	拒绝	-
+tspl	LIMITFEED	2	最大走纸量	下界	0	35	tspl/LIMITFEED/5165843419aad5b7c82e	编码	b551e1eac9f49fc0a78ec6a21e2e9f270700937ac6346aa04ad074eb101d6734
+tspl	LIMITFEED <paper>	2	最大走纸量	下界	0	35	tspl/LIMITFEED <paper>/2f8ab3c1404c29d92f34	编码	2baa24a7c397b48b088fd51962ccfb21ff1edbea18c2b9f921c19e19154b4831
+tspl	MPDF417	4	模块宽度（点）	上界	65535	90	tspl/MPDF417/e0e69ae3e2ae744db3c9	编码	f8eac6379586c4a2df744a02c4be723dd7728c509bfa4cd8d33801bccf246c7b
+tspl	MPDF417	5	模块高度（点）	上界	65535	90	tspl/MPDF417/4ddce56b31cd67508a78	编码	6982a269ccbf4432ca52a7b2977989a9c9c96c85018954c3bd4959f6d21b1ccc
+tspl	PDF417	3	区域宽度（点）	下界	1	83–84	tspl/PDF417/208ac9704df1d16629f7	拒绝	-
+tspl	PDF417	4	区域高度（点）	下界	1	83–84	tspl/PDF417/3f7d46899b1ee80dc193	拒绝	-
+tspl	PDF417 <bytes>	3	区域宽度（点）	下界	1	83–84	tspl/PDF417 <bytes>/e1d15ab041e49b93f635	拒绝	-
+tspl	PDF417 <bytes>	4	区域高度（点）	下界	1	83–84	tspl/PDF417 <bytes>/694d02bf6a66b45226df	拒绝	-
+tspl	RFID POSITION	2	偏移量	下界	-65535	380,395	tspl/RFID POSITION/424137b299270d7f6427	编码	ad7d8e29ab8a392044b322ff5c1be0b227a95ff37f3beebdedc821f7129cf733
+tspl	RFID READ <HF>	3	起始偏移（16 位字，可省略）	上界	65535	396	tspl/RFID READ <HF>/639f029ae9cc93e4074d	编码	0862526ed814d85e60ddf90f8251023988d3a5fd9d293b6850874ac962317635
+tspl	RFID READ <HF>	4	读取或写入长度	上界	65535	396	tspl/RFID READ <HF>/5c84217b01584c60ab1e	编码	a3029e3471996fa509689548cee4583e1ae1820cd148e948764ac9a62085c41f
+tspl	RFID READ <UHF>	3	起始偏移（16 位字，可省略）	上界	65535	383–384	tspl/RFID READ <UHF>/013a222ba943c6f4f34c	编码	b4bbe9628a49ae2a7c66b95d491cd58fe0055d928eb3a1973b1ff7622ae50243
+tspl	RFID READ <UHF>	4	读取或写入长度	上界	65535	383–384	tspl/RFID READ <UHF>/19bffd951de92c6cf4f6	编码	ce1c05f57baef7600d19af37f7fbf6cc1854e057e9c8a2af2986911b80defc41
+tspl	RFID READ <UHF>	4	读取或写入长度	下界	0	383–384	tspl/RFID READ <UHF>/b578cafe0b270bc073d6	拒绝	-
+tspl	RFID RFLOCK PERMABLOCK	1	用户区起始块	上界	65535	389–391	tspl/RFID RFLOCK PERMABLOCK/60fd90ebeb5eda3c2403	编码	78acdc604d7031142557d54652c7f08d64284f5fa34967d0da916ee47eea53ca
+tspl	RFID RFLOCK PERMABLOCK	2	连续块数	上界	65535	389–391	tspl/RFID RFLOCK PERMABLOCK/b5dabdc67ca38cdd7fb5	编码	b808de5566be741dffc323cd0026916a95448388c2c3c72d7b65b0e4e1efcfd2
+tspl	RFID WRITE <HF variable>	4	起始偏移（16 位字，可省略）	上界	65535	396–397	tspl/RFID WRITE <HF variable>/bc0d5db8fd5c48159afc	编码	4d7d1302670bfff5e37fc5da77a4b32aa0a73d2e2f488311f8dc2520ada94acb
+tspl	RFID WRITE <HF variable>	5	读取或写入长度	上界	65535	396–397	tspl/RFID WRITE <HF variable>/e109aa2260c0372a6e9f	编码	37d9561774ca19d8b01f72dd1c29cb59bf51dc8b607680d28eb4f9205849f27c
+tspl	RFID WRITE <HF variable>	5	读取或写入长度	下界	0	396–397	tspl/RFID WRITE <HF variable>/045079179e8b5c724ef8	拒绝	-
+tspl	RFID WRITE <HF>	4	起始偏移（16 位字，可省略）	上界	65535	396–397	tspl/RFID WRITE <HF>/eb8a06b56916a9c0b25e	编码	c3a909ebbaa21b5e1eb5017782ab104fdbf8f5c86439cf278b02eff2ec0693a0
+tspl	RFID WRITE <HF>	5	读取或写入长度	上界	65535	396–397	tspl/RFID WRITE <HF>/c57cc1c6765874fdb514	编码	7dcf9e1a6239b3540fe684de2b4d3ebcc39373a949a201427c49ff0a4ccc987a
+tspl	RFID WRITE <HF>	5	读取或写入长度	下界	0	396–397	tspl/RFID WRITE <HF>/5c8011c1a197455b4993	拒绝	-
+tspl	RFID WRITE <UHF variable>	3	起始偏移（16 位字，可省略）	上界	65535	383–384	tspl/RFID WRITE <UHF variable>/c9f087c3f70f8e613ea9	编码	a919b87203413766518435ecf372533ecfb3cec5c2c08110573017b1c8fdf365
+tspl	RFID WRITE <UHF variable>	4	读取或写入长度	上界	65535	383–384	tspl/RFID WRITE <UHF variable>/58f6069da23f3ed21856	编码	d1163f19f1c48beaa4f9557a2de38d4f5edd8d89d71b5beba9ca2d214fcf7c3b
+tspl	RFID WRITE <UHF variable>	4	读取或写入长度	下界	0	383–384	tspl/RFID WRITE <UHF variable>/47d759efc38360693e77	拒绝	-
+tspl	RFID WRITE <UHF>	3	起始偏移（16 位字，可省略）	上界	65535	383–384	tspl/RFID WRITE <UHF>/11fad441b6ee98b5a138	编码	c98023011d05f9c6b62b782fe367ef6056c2946c67df2e206058acd4bc3b7d70
+tspl	RFID WRITE <UHF>	4	读取或写入长度	上界	65535	383–384	tspl/RFID WRITE <UHF>/b5c3ff15be438fc2ef41	编码	f55219c2cb3db208909757588ade07d3fad5ca9a9e2559bd87a97e1527ffdb7a
+tspl	RFID WRITE <UHF>	4	读取或写入长度	下界	0	383–384	tspl/RFID WRITE <UHF>/3202c5e74f9523e1510f	拒绝	-
+tspl	RMQR	4	模块宽度（点）	上界	65535	103	tspl/RMQR/5aa6ec530d657655a7f8	编码	56e6026f0573759d44a8e2b6fe3f86751dd395bfe919e28d5ec9ab51bf8b0efb
+tspl	SIZE	2	标签宽度	下界	0	1	tspl/SIZE/8dda977c123a00d061db	拒绝	-
+tspl	SIZE	3	标签长度	下界	0	1	tspl/SIZE/ed711712c445f2aa3672	编码	6a943de6cffde83a7e5df6aa9dc2fd6df79b57a45a8b4801600ec8911a286e9b
+tspl	SIZE <width>	2	标签宽度	下界	0	1	tspl/SIZE <width>/25ea55b7bb43178fa77a	拒绝	-
+tspl	TEXT	5	横向倍率或宽度（磅）	上界	65535	114–115	tspl/TEXT/ee078b60962fb9ed3fcd	拒绝	-
+tspl	TEXT	5	横向倍率或宽度（磅）	下界	0	114–115	tspl/TEXT/1af0ee109abca034360e	拒绝	-
+tspl	TEXT	6	纵向倍率或高度（磅）	上界	65535	114–115	tspl/TEXT/82602eeeb627a8cd1eae	拒绝	-
+tspl	TEXT	6	纵向倍率或高度（磅）	下界	0	114–115	tspl/TEXT/fe70b0ca2afaeb1a6183	拒绝	-
+tspl	TEXT <bytes>	5	横向倍率或宽度（磅）	上界	65535	114–115,353–354	tspl/TEXT <bytes>/003e10d216fd9e82e023	拒绝	-
+tspl	TEXT <bytes>	5	横向倍率或宽度（磅）	下界	0	114–115,353–354	tspl/TEXT <bytes>/4dff9d66ae98926f4eac	拒绝	-
+tspl	TEXT <bytes>	6	纵向倍率或高度（磅）	上界	65535	114–115,353–354	tspl/TEXT <bytes>/6eee32d5a4d70e0cd65b	拒绝	-
+tspl	TEXT <bytes>	6	纵向倍率或高度（磅）	下界	0	114–115,353–354	tspl/TEXT <bytes>/448953e8432ae2c2a2ae	拒绝	-
+tspl	TEXT <expression>	5	横向倍率或宽度（磅）	上界	65535	114–115,353–354	tspl/TEXT <expression>/e7c14d8755f03684b888	拒绝	-
+tspl	TEXT <expression>	5	横向倍率或宽度（磅）	下界	0	114–115,353–354	tspl/TEXT <expression>/108c4dced5ad72da89f4	拒绝	-
+tspl	TEXT <expression>	6	纵向倍率或高度（磅）	上界	65535	114–115,353–354	tspl/TEXT <expression>/de42c6c2be0d26ea2e0b	拒绝	-
+tspl	TEXT <expression>	6	纵向倍率或高度（磅）	下界	0	114–115,353–354	tspl/TEXT <expression>/73f253aa027e4c4eae39	拒绝	-
+tspl	TLC39	4	Code 39 高度（点）	上界	65535	65	tspl/TLC39/453d2498e1c13508be13	编码	4bd8460b6c222c324451a67b020c3d1248ba906b16eba86616da8ef3a4f6140d
+tspl	TLC39	5	Code 39 窄条宽度（点）	上界	65535	65	tspl/TLC39/d5b88008f07da3c80295	拒绝	-
+tspl	TLC39	6	Code 39 宽条宽度（点）	上界	65535	65	tspl/TLC39/9332c827002867cbf283	编码	ae07c34f546891a8e7327e668569961883c3092de6186dbe35d327910a89944d
+tspl	TLC39	6	Code 39 宽条宽度（点）	下界	1	65	tspl/TLC39/6c9935db8274c95d6b13	拒绝	-
+tspl	TLC39	7	条码模块宽度（点）	上界	65535	65	tspl/TLC39/fde84a2249ed12af9317	编码	429f047983faf4d61a114c7f3c1c40c903b4c514ffe75e7ca1a780abb1ba8243
+tspl	TLC39	8	MicroPDF417 模块高度（点）	上界	65535	65	tspl/TLC39/8335e5b2245e518c52e7	编码	9d7bae6569e74236d7872bec49aecff56758741c61a0519d78b3ac632e6b996e

@@ -153,6 +153,14 @@ class PositionedBarcodeElementInspector
             onChanged: (value) =>
                 update(context, elementId, element.copyWith(narrow: value)),
           ),
+          if (protocol == KoiCommandProtocol.tspl)
+            if (KoiTsplRenderer.barcodeNarrowLimit(type) case final int limit)
+              Text(
+                '$type 窄条宽度范围为 1–$limit 点',
+                style: element.narrow > limit || element.narrow < 1
+                    ? TextStyle(color: Theme.of(context).colorScheme.error)
+                    : null,
+              ),
           if (showWide) ...[
             const SizedBox(height: 8),
             _buildNumberField(

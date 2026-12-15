@@ -59,8 +59,8 @@
         "idsSha256": "e1bff3014e96b36a75d4b16e3ca466ee9cf0f7db8934642eb9ff0d0d859b9792"
       },
       "current": {
-        "count": 1506,
-        "idsSha256": "43c0a122c6a8032fee4ccdb786e78f1e06fd7c43fb941606b05eab2c4c66613a"
+        "count": 1507,
+        "idsSha256": "7db2b355e591b2892168ea86010ff3181129e748ed28236c717a3aaf1a21db18"
       },
       "added": [
         "do alerts.tracked_settings.zbi_notified",
@@ -79,6 +79,7 @@
         "getvar rfid.antenna_sweep",
         "getvar weblink",
         "getvar wlan.8021x.peap.peap_password",
+        "getvar wlan.region_code",
         "setvar alerts.http.logging.max_entries",
         "setvar interface.network.active.arp_interval",
         "setvar mqtt.conn1.server_address",
@@ -96,8 +97,8 @@
         "idsSha256": "e1bff3014e96b36a75d4b16e3ca466ee9cf0f7db8934642eb9ff0d0d859b9792"
       },
       "current": {
-        "count": 1506,
-        "idsSha256": "43c0a122c6a8032fee4ccdb786e78f1e06fd7c43fb941606b05eab2c4c66613a"
+        "count": 1507,
+        "idsSha256": "7db2b355e591b2892168ea86010ff3181129e748ed28236c717a3aaf1a21db18"
       },
       "added": [
         "do alerts.tracked_settings.zbi_notified",
@@ -116,6 +117,7 @@
         "getvar rfid.antenna_sweep",
         "getvar weblink",
         "getvar wlan.8021x.peap.peap_password",
+        "getvar wlan.region_code",
         "setvar alerts.http.logging.max_entries",
         "setvar interface.network.active.arp_interval",
         "setvar mqtt.conn1.server_address",

@@ -1,0 +1,18 @@
+analyze.log
+No issues found!
+catalog-0.log
+00:50 +1: All tests passed!
+catalog-1.log
+00:35 +1: All tests passed!
+catalog-2.log
+03:12 +1: All tests passed!
+editor.log
+00:07 +24: All tests passed!
+state.log
+00:12 +15: All tests passed!
+trace.log
+00:09 +64: All tests passed!
+Rejected 10 mutations
+Counter({'ESC {': 256, 'ESC T': 8, 'ESC V': 6, 'ESC a': 6, 'CAN': 1, 'ESC FF': 1, 'ESC L': 1, 'ESC S': 1, 'FF (in Page mode)': 1, 'FF (in Standard mode)': 1, 'FF': 1})
+total	86754	59934	0	23798	3022	69.08
+NOT ACCEPTED: outstanding history, SGD, syntax, device, replies, storage, editor and preview

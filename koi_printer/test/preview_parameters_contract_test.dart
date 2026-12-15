@@ -92,6 +92,37 @@ void main() {
     expect(strict.diagnostics.single.path, draft.diagnostics.single.path);
   });
 
+  testWidgets('TSPL Code 39 uses the actual wide bars and two gaps', (
+    tester,
+  ) async {
+    for (final (wide, dots) in [(4, 76), (6, 94)]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: KoiPreviewRenderer.build(
+              document: KoiLabelDocument(
+                elements: [
+                  const KoiLabelSetupElement(widthMm: 40, heightMm: 30),
+                  KoiPositionedBarcodeElement(
+                    x: 5,
+                    y: 5,
+                    type: '39',
+                    data: 'A',
+                    wide: wide,
+                  ),
+                ],
+              ),
+              paperWidthPx: 400,
+            ),
+          ),
+        ),
+      );
+      expect(
+        tester.getSize(find.byType(BarcodeWidget)).width,
+        closeTo(dots * 3.78 / 8, 0.001),
+      );
+    }
+  });
   testWidgets('each protocol previews the physical width of Code 93 shifts', (
     tester,
   ) async {
@@ -130,7 +161,8 @@ void main() {
       expect(widget.data, [65, 97]);
       final dotScale = switch (protocol) {
         KoiCommandProtocol.escPos => 1.0,
-        KoiCommandProtocol.cpcl => 3.78 * 25.4 / 203,
+        // 40 mm at 203 dpi rounds to the 320 dots in the CPCL session.
+        KoiCommandProtocol.cpcl => 40 * 3.78 / 320,
         _ => 3.78 / 8,
       };
       expect(tester.getSize(finder).width, closeTo(128 * dotScale, 0.001));

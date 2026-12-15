@@ -13,14 +13,15 @@ class StatusAdapter extends MockPrinterAdapter {
   final List<Object> responses;
   final requests = <List<int>>[];
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
   }) async {
     requests.add(List.of(bytes));
     final response = responses.removeAt(0);
     if (response is Exception) throw response;
-    return response as List<int>;
+    return KoiDeviceReply(response as List<int>);
   }
 }
 
@@ -478,12 +479,13 @@ class _PendingStatusAdapter extends MockPrinterAdapter {
   int get sessionId => _session;
 
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
   }) {
     queries++;
-    return _reply.future;
+    return _reply.future.then(KoiDeviceReply.new);
   }
 
   void replaceSessionWithReply(List<int> reply) {

@@ -1,0 +1,5 @@
+model	version	check	status	source
+HC100	V54.17.12Z	配置示例，仅机型级忽略指令有依据，缺构建级行为证明	UNKNOWN	https://media.supplychain.nhs.uk/media/documents/FSL835/Manual/46472_HC100_Good_User_Guide_July_2013.pdf#page=2
+HC100	V54.17.12ZP07	保留后缀，缺构建级行为证明	UNKNOWN	https://www.fujieisyscom.co.jp/usermanual/zebra-printer/hc100-ug_ja.pdf#page=61
+HC100	V54.16.X	仅固件族，缺补丁级行为证明	UNKNOWN	https://prod-www.zebra.com/content/dam/support-dam/en/documentation/unrestricted/guide/software/zebranet-wired-wireless-ug-en.pdf#page=18
+HC100	V54.16.1ZB	服务包镜像，缺第二来源与构建级行为证明	UNKNOWN	https://manuals.plus/m/177cd54263fa3708eb95b8fcdd1352320bebe250023f1f4d0615af3559cc4358

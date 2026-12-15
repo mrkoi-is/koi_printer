@@ -41,6 +41,7 @@ export 'src/koi_template_engine.dart';
 export 'src/model/koi_printer_profile.dart';
 export 'src/preview/koi_preview_renderer.dart';
 export 'src/preview/koi_zpl_label.dart';
+export 'src/service/koi_compatibility.dart';
 export 'src/service/koi_hardware_status.dart';
 export 'src/service/koi_print_job_queue.dart';
 export 'src/service/koi_print_request.dart';

@@ -236,7 +236,7 @@ def summarize(file):
         reply = row['receipt']
         check(row['outputs'] == row['submitted'] == 1 and
               row['id'] == reply['requestId'] and reply['status'] == 'transferred' and
-              reply['protocolVersion'] == 1 and reply['phase'] == 'transferred' and
+              reply['protocolVersion'] == 2 and reply['phase'] == 'transferred' and
               reply['confirmationLevel'] == 'transport' and reply['mayHavePrinted'] is True and
               reply['bytesSent'] == row['outputBytes'] > 0,
               f"Invalid job {row['id']}")

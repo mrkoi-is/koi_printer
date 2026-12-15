@@ -1,0 +1,81 @@
+listing	model	firmware	relation	manual	prior	menulock	export	response
+Alpha-3R	Alpha-3R	V2.05.013 EZC	exact	18:2:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+Alpha-4L (Bluetooth module)	Alpha-4L	V2.05 EZC	option	18:3:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+Alpha-4L (Wi-Fi module)	Alpha-4L	V2.05 EZC	option	18:3:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA200	DA200	A2.11 EZD	exact	16:24:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+DA210/DA310	DA210	A2.19_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA210/DA310	DA310	A2.19_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA241	DA241	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA241	DA241HC	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA241	DA341	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA241	DA341HC	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+DA300	DA300	A2.11 EZD	exact	16:24:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+DH220E Series	DH220E	A2.19_EZD	family?	18:8:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+DH220E Series	DH320E	A2.19_EZD	family?	18:8:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+DL240	DL240	A2.19_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+MB240 Series	MB240	A2.17_EZD	related	17:11:A	0	ok	unsupportedFirmware	unknownFirmware
+MB240 Series	MB240T	A2.17_EZD	related	17:11:A	0	ok	unsupportedFirmware	unknownFirmware
+MB240 Series	MB340	A2.17_EZD	related	17:11:A	0	ok	unsupportedFirmware	unknownFirmware
+MB240 Series	MB340T	A2.17_EZD	related	17:11:A	0	ok	unsupportedFirmware	unknownFirmware
+ME240	ME240	V8.13 EZD	exact	17:10:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+ME340	ME340	V8.13 EZD	exact	17:10:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+MH240 Series	MH240	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH240P	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH240T	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH340	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH340P	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH340T	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH640	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH640P	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MH240 Series	MH640T	A2.12 EZD	related	17:20:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+ML240/ML340	ML240	A2.18 EZD	exact	17:13:A	0	ok	ok	unknownFirmware
+ML240/ML340	ML340	A2.18 EZD	exact	17:13:A	0	ok	ok	unknownFirmware
+ML240P_ML340P	ML240P	A2.17_EZD	related	17:13:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+ML240P_ML340P	ML340P	A2.17_EZD	related	17:13:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+MX240 Series	MX240	A1.87 EZ	related	17:17:A	0	unknownFirmware	unsupportedFirmware	unknownFirmware
+MX240 Series	MX340	A1.87 EZ	related	17:17:A	0	unknownFirmware	unsupportedFirmware	unknownFirmware
+MX240 Series	MX640	A1.87 EZ	related	17:17:A	0	unknownFirmware	unsupportedFirmware	unknownFirmware
+MX240P Series	MX240P	A2.12 EZD	related	17:18:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MX240P Series	MX340P	A2.12 EZD	related	17:18:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+MX240P Series	MX640P	A2.12 EZD	related	17:18:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+PEX-1100 Series	PEX-1000	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1100 Series	PEX-1120	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1100 Series	PEX-1130	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1100 Series	PEX-1160	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1101 Series	PEX-1001	A2.17_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1101 Series	PEX-1121	A2.17_EZD	related	17:25:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1101 Series	PEX-1131	A2.17_EZD	related	17:25:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1101 Series	PEX-1161	A2.17_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1200 Series	PEX-1000	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1200 Series	PEX-1220	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1200 Series	PEX-1230	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1200 Series	PEX-1260	B1.02 EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1201 Series	PEX-1001	A2.17_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1201 Series	PEX-1221	A2.17_EZD	related	17:25:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1201 Series	PEX-1231	A2.17_EZD	related	17:25:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+PEX-1201 Series	PEX-1261	A2.17_EZD	related	17:25:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+TC200	TC200	A2.18 EZD	exact	17:7:A	1	ok	ok	unknownFirmware
+TC300	TC300	A2.18 EZD	exact	17:7:A	1	ok	ok	unknownFirmware
+TDP-244	TDP-244	V8.13 EZD	exact	16:23:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+TDP-244CE	TTP-244CE	V8.13 EZD	conflict	17:6:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+TDP-247	TDP-247	V8.13A.15_EZD	exact	16:23:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+TDP-345	TDP-345	V8.13A.15 EZD	exact	16:23:V	0	unknownFirmware	unknownFirmware	unknownFirmware
+TE200	TE200	A2.19_EZD	exact	17:1:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+TE241	TE241	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+TE241	TE341	B1.28.013_EZD	unmatched	-	0	unknownFirmware	unknownFirmware	unknownFirmware
+TE300	TE300	A2.19_EZD	exact	17:1:A	0	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-225	TTP-225	V8.13A.6 EZD	exact	17:5:V	1	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-2410M Pro Series	TTP-2410M Pro	V7.08 EZ	related	16:18:V	0	unknownFirmware	unknownFirmware	unsupportedFirmware
+TTP-2410MT Series	TTP-2410MT	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-2410MT Series	TTP-346MT	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-2410MT Series	TTP-644MT	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-2410MU Series	TTP-2410MU	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-2410MU Series	TTP-346MU	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-2410MU Series	TTP-644MU	A2.12 EZD	related	17:16:A	0	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-243 Pro	TTP-243 Pro	V8.13 EZD	exact	16:21:V	1	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-244 Pro	TTP-244 Pro	V8.13A.15_EZD	exact	16:22:V	1	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-244M Pro	TTP-244 M Pro	V7.08 EZ	alias?	-	0	unknownFirmware	unknownFirmware	unsupportedFirmware
+TTP-246M Pro	TTP-246M Pro	V8.13 EZD	exact	17:15:V	1	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-247	TTP-247	V8.13A.15_EZD	exact	16:25:V	1	unknownFirmware	unknownFirmware	unknownFirmware
+TTP-2610MT	TTP-2610MT	A2.12 EZD	exact	17:22:A	1	unsupportedFirmware	unsupportedFirmware	unknownFirmware
+TTP-268M	TTP-268M	V7.08 EZ	exact	16:19:V	1	unknownFirmware	unknownFirmware	unsupportedFirmware

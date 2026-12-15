@@ -402,13 +402,18 @@ void main() {
         ),
         profile: _profile,
       );
-      expect(invalid.diagnostics.single.property, 'copies');
+      expect(
+        invalid.diagnostics.map((d) => (d.code, d.property, d.isError)),
+        [('unverifiedRaw', 'type', false), ('unsupported', 'copies', true)],
+      );
       expect(_writes(adapter), isEmpty);
       final result = await queue.submit(
         KoiPrintRequest(documents: [document], options: _zpl),
         profile: _profile,
       );
       expect(result, isA<KoiPrintSuccess>(), reason: '${result.diagnostics}');
+      expect(result.diagnostics.single.code, 'unverifiedRaw');
+      expect(result.diagnostics.single.isError, isFalse);
       expect(_writes(adapter), [raw]);
     },
   );

@@ -66,6 +66,76 @@ void main() {
       expect(state.elements.length, greaterThan(5));
     });
 
+    testWidgets('ticket raw bytes validate and commit as one undoable edit', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(1440, 1300));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final state = EditorState()
+        ..loadManifest(
+          const KoiTemplateManifest(
+            id: '1',
+            name: 'Bytes',
+            document: KoiTicketDocument(elements: []),
+          ),
+        );
+      addTearDown(state.dispose);
+      await tester.pumpWidget(
+        ChangeNotifierProvider.value(
+          value: state,
+          child: const MaterialApp(
+            home: Scaffold(
+              body: Row(
+                children: [
+                  Expanded(child: LeftPalette()),
+                  RightInspector(),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('原始指令 (Raw)'));
+      await tester.pumpAndSettle();
+      state.selectElement(state.elements.single.id);
+      await tester.pumpAndSettle();
+      List<int> bytes() =>
+          (state.elements.single.element as KoiRawBytesElement).bytes;
+      expect(bytes(), isEmpty);
+      await tester.tap(find.text('编辑十六进制字节'));
+      await tester.pumpAndSettle();
+      final field = find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(TextField),
+      );
+      for (final bad in ['', '0', '00 0Z', '1 B', '-1', '0xff']) {
+        await tester.enterText(field, bad);
+        await tester.tap(find.text('应用字节'));
+        await tester.pumpAndSettle();
+        expect(find.textContaining('每个字节需'), findsOneWidget);
+        expect(bytes(), isEmpty);
+      }
+      final expected = List.generate(256, (i) => i);
+      await tester.enterText(
+        field,
+        '0001\n${expected.skip(2).map((b) => b.toRadixString(16).padLeft(2, "0")).join(" ")}',
+      );
+      await tester.tap(find.text('应用字节'));
+      await tester.pumpAndSettle();
+      expect(bytes(), expected);
+      state.undo();
+      expect(bytes(), isEmpty);
+      state.redo();
+      expect(bytes(), expected);
+      final manifest = KoiTemplateManifest.fromJson(state.manifest.toJson());
+      final doc = manifest.document as KoiTicketDocument;
+      expect((doc.elements.single as KoiRawBytesElement).bytes, expected);
+      expect(
+        const KoiEscPosRenderer().render(doc).chunks.single.sublist(5),
+        expected,
+      );
+    });
+
     testWidgets('Label loop edits and expands its own children', (
       tester,
     ) async {

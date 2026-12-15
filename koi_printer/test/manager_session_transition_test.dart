@@ -32,12 +32,13 @@ class _SlowStatus extends MockPrinterAdapter {
   final started = Completer<void>();
 
   @override
-  Future<List<int>> sendAndReceive(
+  Future<KoiDeviceReply> sendAndReceive(
     List<int> bytes, {
+    bool strict = false,
     Duration timeout = const Duration(seconds: 2),
   }) {
     if (!started.isCompleted) started.complete();
-    return response.future;
+    return response.future.then(KoiDeviceReply.new);
   }
 }
 

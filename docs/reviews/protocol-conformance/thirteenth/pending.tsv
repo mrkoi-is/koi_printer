@@ -1,0 +1,380 @@
+id	route	command	framing	source	rule	cases
+cca1fe001f44d456cd27fc3f	cpcl	! DEFINE-FORMAT	-	23	文件名与会话关键字同行，文件内容或替换字段另发	cpcl/! DEFINE-FORMAT/97be70ae4212c2c17f1f
+4297cf6284f98d5227242415	cpcl	! DF	-	23	文件名与会话关键字同行，文件内容或替换字段另发	cpcl/! DF/09afd2fe22425f3a8abc
+8c9c8c1a597f6bc7e3702204	cpcl	! U1 DO	-	284–285	显式空参数的指令入口	cpcl/! U1 DO/b5391633d350a1f58f7b
+b9a8ff3b98247889aa79e422	cpcl	! U1 PERSIST	-	138	单项工具会话开启标签缓冲保留	cpcl/! U1 PERSIST/f77a5f2e06ca4a00bc78
+cc72192e56612a26dce09172	cpcl	! U1 PERSIST	-	138	工具会话指定参数 OFF	cpcl/! U1 PERSIST/c068fe6ada8a3dbc1f01
+2f66208e8791ec6189e2534c	cpcl	! U1 SET	-	278–280	替换宏以结束引号终止，无行尾	cpcl/! U1 SET/63941bf7d862df8876ea
+116e95ccb51519828977df1a	cpcl	! U1 SET <bytes>	-	278–280	替换宏含控制字符和高位字节，以结束引号终止	cpcl/! U1 SET <bytes>/3dc0b6e64a25ab04ad79
+76094a8858971b759c65e5da	cpcl	! UF	-	23	文件名与会话关键字同行，文件内容或替换字段另发	cpcl/! UF/6b9961e89543ba48fe05
+282bf7d55d23945ef40daa3a	cpcl	! UF <fields>	-	309–310	存储格式的三个替换字段保留中间空行	cpcl/! UF <fields>/01cd0761c6e71c03d37e
+44a1b5491c022dd8f7ded0bd	cpcl	! USE-FORMAT	-	23	文件名与会话关键字同行，文件内容或替换字段另发	cpcl/! USE-FORMAT/ff8b7f33b69208ae6b1f
+6f1743faf1aac54c2ff14571	cpcl	! USE-FORMAT <fields>	-	309–310	存储格式的三个替换字段保留中间空行	cpcl/! USE-FORMAT <fields>/4307d20d849d7fb48219
+13afe1304e151a36e3b15caa	cpcl	<ESC>JRU	-	294	用户标签计数，裸控制字节不附加换行	cpcl/<ESC>JRU/8439e408b21f90e616c3
+5c3b95f8a5574b21a0e9241a	cpcl	<ESC>}R1	-	293	当前会话键，裸控制字节不附加换行	cpcl/<ESC>}R1/4ac238d7d51a98a57bd4
+e8cc273bfd472e6738d2781c	cpcl	ABORT	-	255	放弃当前标签	cpcl/ABORT/a859cd4ddce5aac863bc
+d64ff0f8efdd5801d20d330e	cpcl	CAPTURE	-	22,258	单项工具会话，打印或关闭记录	cpcl/CAPTURE/f3350d3ec74e2d59f5ed|cpcl/CAPTURE/05b7b4613f932c5497e7
+675b07927bb8e1d6c8156646	cpcl	CAPTURE	-	258	单指令工具会话，开始记录输入	cpcl/CAPTURE/931c1483444493f58ebf
+81c38006f5a9ca1b54593bce	cpcl	CC	-	260	单行工具会话 CC 与应答约定	cpcl/CC/9be8c3757caa0d4d2426
+c732feed4cf3f41833c60fa5	cpcl	DELAYED-ACTIONS	-	261	单指令工具会话，延迟执行存储文件	cpcl/DELAYED-ACTIONS/e8d24630082219e9ef2d
+c60ead9bff1e1a9d15849c06	cpcl	DELAYED-ACTIONS	-	261	第 2 项取 0	cpcl/DELAYED-ACTIONS/6c3048809334892b8aa4
+e8472e33327a06253c62afa2	cpcl	DELAYED-ACTIONS	-	261	第 2 项取 65535	cpcl/DELAYED-ACTIONS/8e77e725d3aae1de4bcc
+cf6e627c4de66130a948697e	cpcl	DO	-	284–285	执行空字符串参数保留双引号	cpcl/DO/8b53b215779cfccb6aca
+dd603303e6427c2a9aebe30c	cpcl	DO <session>	-	284–285	执行空字符串参数保留双引号	cpcl/DO <session>/e7f39d9064ca13d36992
+4481807b740a34a0123a7f91	cpcl	DUMP	-	264	单行工具会话 DUMP 与应答约定	cpcl/DUMP/9dc552192eeb06fa9aed
+013d6b71236352a952556b02	cpcl	DUMP <session>	-	264	当前会话打印捕获的数据	cpcl/DUMP <session>/2f9790a288fb908dc292
+be36f28263fe1fc8dd434d01	cpcl	LP-LF-EQUALS-CRLF	-	168	LF 保持单独换行语义	cpcl/LP-LF-EQUALS-CRLF/fb277b48a1e2198adf07
+8b06a9b67a2622bb710ed78b	cpcl	LP-LF-EQUALS-CRLF	-	168	单指令工具会话，换行同时回车	cpcl/LP-LF-EQUALS-CRLF/8c9ca31f161261b15688
+d15c4c13de444a7fb52ee1c0	cpcl	PERSIST	-	138	保留标签缓冲区	cpcl/PERSIST/d651e41463a48d48bc80
+3c87ff215928dabeba6826d7	cpcl	PERSIST	-	138	关闭标签缓冲保留	cpcl/PERSIST/de39cb26b8e4bd7e1ff7
+a0585f0c07b5494632c532a9	cpcl	R	-	142	允许端点 0	cpcl/R/abee29ad3efab6d0dc52
+64376ac48e68b5ccd8b7d8e2	cpcl	R	-	142	允许端点 65535	cpcl/R/75c31087f1cfd80dcb1d
+848c81d99f548ea8b8f3a88b	cpcl	R	-	142	逆时针旋转角度	cpcl/R/3d8ae16eaef034b53a25
+60a7861f2bb6dce8ac6483f5	cpcl	RE-RUN	-	277	再次执行当前文件	cpcl/RE-RUN/0b1871354962d48e634e
+355c0d9ad7b91192e8db7375	cpcl	SET	-	278–280	替换宏以结束引号终止，无行尾	cpcl/SET/76c34cd8af6e271e00d9
+aa3ba729df7309ca3c98ee98	cpcl	SET <bytes>	-	278–280	替换宏含控制字符和高位字节，以结束引号终止	cpcl/SET <bytes>/d0e877529cad74c91a49
+f829d0402888de744689d632	cpcl	SET-VERSION	-	283	单指令工具会话，版本字符串	cpcl/SET-VERSION/af251a8ff65059b0783d
+00a7ca905cf0232681026911	cpcl	SETLF	-	175	单指令工具会话，每个 LF 移动的点数	cpcl/SETLF/d6f8e5582c71fc196c2c
+59eb2a09149e3f93678605c6	cpcl	SETLF	-	175	单行工具会话允许端点 0	cpcl/SETLF/2c5f1a435464417a5daa
+9dc84e6feab86d4332c79576	cpcl	SETLF	-	175	单行工具会话允许端点 32767	cpcl/SETLF/f3af321d5f6e2cd3ddcb
+39efb8dfe18fcb9fb56b5235	cpcl	SETLF	-	20,175	行间距允许用当前单位指定小数值	cpcl/SETLF/03d93764bab35238d4ce
+f28e2c51c73e77968d580eac	cpcl	do	-	284–285	执行空字符串参数保留双引号	cpcl/do/4d01cddb544b0dac8ea8
+66653fb5a97479ef15f76bf5	cpcl	do <session>	-	284–285	执行空字符串参数保留双引号	cpcl/do <session>/3b60344327e9694ee61d
+7a4a9beabd7834e0f2a14e87	cpcl	setvar	-	232–233,284	SGD 直写允许零，区别于 SETFF	cpcl/setvar/1288c00bcacbf68d6c8d
+e457ad87e22d6b4a7de97f8d	cpcl.sgd	do device.print_2key	batch	744	syntax	cpcl/sgd/do device.print_2key/951b07d3bcf651b72cbc
+b0f89732f7899809818b3e4b	cpcl.sgd	do device.print_2key	crLf	744	syntax	cpcl/sgd/do device.print_2key/5b5885442ef98e70538e
+5064e306c48fae5892f34635	cpcl.sgd	do device.print_2key	space	744	syntax	cpcl/sgd/do device.print_2key/8d6e0c4828ebb463ded7
+e564e3256221543f924e321f	cpcl.sgd	do device.reset	batch	983	supplement	cpcl/sgd/do device.reset/844a419c4826e0e206c7
+32c468c58dd24db7814a444c	cpcl.sgd	do device.reset	crLf	983	supplement	cpcl/sgd/do device.reset/537982d9221dfdbece4d
+21ebfb87946c4a2d101f2f09	cpcl.sgd	do device.reset	space	983	supplement	cpcl/sgd/do device.reset/af45969e7f34d65af520
+76ace7290d4287e8717894de	cpcl.sgd	do device.restore_defaults	batch	757	syntax	cpcl/sgd/do device.restore_defaults/25c9432ce19688c2209b|cpcl/sgd/do device.restore_defaults/9dc9f7c37eb918844c37|cpcl/sgd/do device.restore_defaults/c9d365b0d1773c80e017
+f1fce97a523534708ee358aa	cpcl.sgd	do device.restore_defaults	crLf	757	syntax	cpcl/sgd/do device.restore_defaults/0922f2a6d9bad5c68a43|cpcl/sgd/do device.restore_defaults/3e9146171ea6e3435666|cpcl/sgd/do device.restore_defaults/d9bf3a6fb66583258877
+2963b05283c39450fcdcc7e5	cpcl.sgd	do device.restore_defaults	space	757	syntax	cpcl/sgd/do device.restore_defaults/c07777a68edbde4d3883|cpcl/sgd/do device.restore_defaults/d87ac0a56a2d668f18f7|cpcl/sgd/do device.restore_defaults/f233d8d815dbc1a18c9c
+afce6b1beea399dfd35fb35b	cpcl.sgd	do file.capture_response.begin	batch	825	syntax	cpcl/sgd/do file.capture_response.begin/54010673671b17ca45c6
+f22b3b8e8de625a8d16ff59a	cpcl.sgd	do file.capture_response.begin	crLf	825	syntax	cpcl/sgd/do file.capture_response.begin/37dc9a1dae03a540e1b8
+97343547c5b4003e463b5278	cpcl.sgd	do file.capture_response.begin	space	825	syntax	cpcl/sgd/do file.capture_response.begin/9496e89ebfca112635c7
+dc70f2654dd0457e7b7ce6e3	cpcl.sgd	do file.capture_response.end	batch	827	syntax	cpcl/sgd/do file.capture_response.end/b6addb1f8637c718fefe
+daab204ca0e3d910eedd4ba5	cpcl.sgd	do file.capture_response.end	crLf	827	syntax	cpcl/sgd/do file.capture_response.end/4a08e10b81366758110c
+3ac0161a3f255a405eadab70	cpcl.sgd	do file.capture_response.end	space	827	syntax	cpcl/sgd/do file.capture_response.end/4903d70c1b81d42df083
+260fb2b68fa0739f88254a59	cpcl.sgd	do file.run	batch	834	syntax	cpcl/sgd/do file.run/754909665c370b6f8174
+8b113b0fe20e826ccaefae5b	cpcl.sgd	do file.run	crLf	834	syntax	cpcl/sgd/do file.run/00b7f66c5ee150344632
+cdbddf44898c3e5080963b85	cpcl.sgd	do file.run	space	834	syntax	cpcl/sgd/do file.run/5195d50eab8815c76242
+194b4e0fc8f6cab5c8f5a67c	cpcl.sgd	do ip.mirror.fetch	batch	1292	syntax	cpcl/sgd/do ip.mirror.fetch/4aeb1806d9c84eb56cd3
+e09e29f212b7b567012a3dfd	cpcl.sgd	do ip.mirror.fetch	crLf	1292	syntax	cpcl/sgd/do ip.mirror.fetch/87998cbf00251e3807c3
+eeaebf81bab17530c2742960	cpcl.sgd	do ip.mirror.fetch	space	1292	syntax	cpcl/sgd/do ip.mirror.fetch/85a72b67139e300cd669
+70d65edd9ec5a2818bc4a202	cpcl.sgd	do power.shutdown	batch	961	syntax	cpcl/sgd/do power.shutdown/629f03b503d7b2328d00
+759103e6376529ab50ec951b	cpcl.sgd	do power.shutdown	crLf	961	syntax	cpcl/sgd/do power.shutdown/b67da164504f8f4f2f91
+b35f299b334d877e96e17f1a	cpcl.sgd	do power.shutdown	space	961	syntax	cpcl/sgd/do power.shutdown/8fc1710d0896690cc40e
+e1751748fdb9bdd4c7358143	cpcl.sgd	do usb.mirror.fetch	batch	1055	syntax	cpcl/sgd/do usb.mirror.fetch/eb62f58aaf88d5d101f3
+31d11de2939d73b98c286c97	cpcl.sgd	do usb.mirror.fetch	crLf	1055	syntax	cpcl/sgd/do usb.mirror.fetch/1427903b3df654486859
+f2cba732de387a8efd7cbed8	cpcl.sgd	do usb.mirror.fetch	space	1055	syntax	cpcl/sgd/do usb.mirror.fetch/7de8be990535ba4c5101
+50c8210faa5482dd0f39eb21	cpcl.sgd	do weblink.restore_defaults	batch	1370	syntax	cpcl/sgd/do weblink.restore_defaults/ddf4b6b90e10468415d6|cpcl/sgd/do weblink.restore_defaults/e8315b3ffadcd053d872
+ebb0c9b2a3ee82fbd0cdc782	cpcl.sgd	do weblink.restore_defaults	crLf	1370	syntax	cpcl/sgd/do weblink.restore_defaults/bab6dcb4c3af144ed5bc|cpcl/sgd/do weblink.restore_defaults/fbb1c50305ffa456328a
+386cca489468e39c66c31934	cpcl.sgd	do weblink.restore_defaults	space	1370	syntax	cpcl/sgd/do weblink.restore_defaults/90ec972211d0bd205c90|cpcl/sgd/do weblink.restore_defaults/c719e811a4b9b57c499a
+852424f81b280b95242e6c8c	cpcl.sgd	setvar apl.enable	batch	635	manual/choice	cpcl/sgd/setvar apl.enable/a0e403a4e066501ceb24|cpcl/sgd/setvar apl.enable/e2a101ee76c537531d9b|cpcl/sgd/setvar apl.enable/9ce9ebc62d7cc9614705|cpcl/sgd/setvar apl.enable/7ad286f8e0a3a066988f|cpcl/sgd/setvar apl.enable/1b7e7bb16e342ae03657|cpcl/sgd/setvar apl.enable/0fb7295c45f6ed5e170a|cpcl/sgd/setvar apl.enable/cfbe1fbc130c14b47e5b|cpcl/sgd/setvar apl.enable/c4487b223ed89854e083
+3195c715c79d3447f17cd24c	cpcl.sgd	setvar apl.enable	batch	635	syntax	cpcl/sgd/setvar apl.enable/1dd8abf36a21cb4722c4|cpcl/sgd/setvar apl.enable/69f41e41418858ef5b03
+ccf9b7849f03ddbe15f9d0ff	cpcl.sgd	setvar apl.enable	crLf	635	manual/choice	cpcl/sgd/setvar apl.enable/07458ab4424522278230|cpcl/sgd/setvar apl.enable/15dfc9a41e76353ad464|cpcl/sgd/setvar apl.enable/b4b709622a6ed619d4c6|cpcl/sgd/setvar apl.enable/5741b6b5c556f604b8f6|cpcl/sgd/setvar apl.enable/9abb1da210410a3bcbd4|cpcl/sgd/setvar apl.enable/4caee26a206705e3014f|cpcl/sgd/setvar apl.enable/87d160cf981ebeb57bfd|cpcl/sgd/setvar apl.enable/3a9ce53810ee486317fc
+d6a5e4170a184dfe6fe23913	cpcl.sgd	setvar apl.enable	crLf	635	syntax	cpcl/sgd/setvar apl.enable/d712f3dece67cf37996d|cpcl/sgd/setvar apl.enable/fb1d05e0f5b2844749a1
+dd7f2954dcd3fc03c55f8a1d	cpcl.sgd	setvar apl.enable	space	635	manual/choice	cpcl/sgd/setvar apl.enable/a39cd6b650aefa26d8dc|cpcl/sgd/setvar apl.enable/106ab100da25db823fdf|cpcl/sgd/setvar apl.enable/8791685ca1fd34e9010b|cpcl/sgd/setvar apl.enable/7304e6d9f3c6f263315c|cpcl/sgd/setvar apl.enable/8d3db35772c9b21fdae6|cpcl/sgd/setvar apl.enable/5355f4d58e2da8126a8b|cpcl/sgd/setvar apl.enable/c048d3ba981a901a2cf1|cpcl/sgd/setvar apl.enable/3f2002ff3c448b21e152
+2ff6b15da1c7566febccae7e	cpcl.sgd	setvar apl.enable	space	635	syntax	cpcl/sgd/setvar apl.enable/593f59ed39271c9d57b6|cpcl/sgd/setvar apl.enable/89f9c3ee60bdcb711aa0
+a6be3d55ccf9387ab20db7ae	cpcl.sgd	setvar apl.settings	batch	637	syntax	cpcl/sgd/setvar apl.settings/83028fcf9b56746e9689|cpcl/sgd/setvar apl.settings/906e55f64b60a05ad264|cpcl/sgd/setvar apl.settings/bf1ebae2e288d81d0685|cpcl/sgd/setvar apl.settings/f4d065e334f5cef1a71c
+46c5b0662001b4ae6e63dfe2	cpcl.sgd	setvar apl.settings	crLf	637	syntax	cpcl/sgd/setvar apl.settings/219894a0676e4d2a231d|cpcl/sgd/setvar apl.settings/21ae4d180257792e4a05|cpcl/sgd/setvar apl.settings/92b23291f1b70047813e|cpcl/sgd/setvar apl.settings/c6acb051ad593bf712e9
+c40bfc47889c2440145a9d0e	cpcl.sgd	setvar apl.settings	space	637	syntax	cpcl/sgd/setvar apl.settings/62f1c29dc69a63ff1a23|cpcl/sgd/setvar apl.settings/ba910e2687e7db0dbb32|cpcl/sgd/setvar apl.settings/c4548aed35f61598ec92|cpcl/sgd/setvar apl.settings/d0720f3dfe32e279b0f8
+42fb62e5e07769536ed771a6	cpcl.sgd	setvar capture.channel1.delimiter	batch	649	syntax	cpcl/sgd/setvar capture.channel1.delimiter/2a2ccf77ea920d78be85|cpcl/sgd/setvar capture.channel1.delimiter/c06417aced3135407f6f
+c5eb8cbb60aa82e12e1e9d2b	cpcl.sgd	setvar capture.channel1.delimiter	crLf	649	syntax	cpcl/sgd/setvar capture.channel1.delimiter/4b71bf56d61e37101f52|cpcl/sgd/setvar capture.channel1.delimiter/5d4b4ca9dc2cb6939ce5
+a3e70f71786ff566f763dd57	cpcl.sgd	setvar capture.channel1.delimiter	space	649	syntax	cpcl/sgd/setvar capture.channel1.delimiter/61858c8faac5d93e26f9|cpcl/sgd/setvar capture.channel1.delimiter/bc1d7c10b4fee8aa4765
+4b72237426402bfed12ad3fc	cpcl.sgd	setvar device.command_override.active	batch	684	syntax	cpcl/sgd/setvar device.command_override.active/2f631c42230010f80dea|cpcl/sgd/setvar device.command_override.active/8876e85779b44c70c045
+56fa797b978492ef1f091b0c	cpcl.sgd	setvar device.command_override.active	crLf	684	syntax	cpcl/sgd/setvar device.command_override.active/58dff475631c492df0ae|cpcl/sgd/setvar device.command_override.active/5a07d0a3c01301c1efba
+66df09b5c6d18b26a8cd5776	cpcl.sgd	setvar device.command_override.active	space	684	syntax	cpcl/sgd/setvar device.command_override.active/0452ae83f22206d0c613|cpcl/sgd/setvar device.command_override.active/75a9ff1a7f3ae6ef2041
+e7d4453affc246ba7ebe09b6	cpcl.sgd	setvar device.command_override.add	batch	685	syntax	cpcl/sgd/setvar device.command_override.add/7e494aea93474ac101fe|cpcl/sgd/setvar device.command_override.add/7ef88897f9d269f08af4|cpcl/sgd/setvar device.command_override.add/84a4d8dd020099e14625|cpcl/sgd/setvar device.command_override.add/98bf6912cb8c1b2c5196|cpcl/sgd/setvar device.command_override.add/b20917c85698ff3ab0e5
+7f83ffc625c5eab3c090e65b	cpcl.sgd	setvar device.command_override.add	crLf	685	syntax	cpcl/sgd/setvar device.command_override.add/0e5ac21427f7d745eb27|cpcl/sgd/setvar device.command_override.add/38c38504b9dd1e3db479|cpcl/sgd/setvar device.command_override.add/54de011f3a6df9f963e0|cpcl/sgd/setvar device.command_override.add/8ea038539988983ed2ed|cpcl/sgd/setvar device.command_override.add/eb40499c3cecf344466d
+4d7550b0976be4fa0aec4537	cpcl.sgd	setvar device.command_override.add	space	685	syntax	cpcl/sgd/setvar device.command_override.add/0bb1178f09e4b5f009a9|cpcl/sgd/setvar device.command_override.add/1df0005281b1c357de35|cpcl/sgd/setvar device.command_override.add/6174481aa2ec87375eb5|cpcl/sgd/setvar device.command_override.add/dd977b39eb2f84092c01|cpcl/sgd/setvar device.command_override.add/efad071e5cf3853445a5
+de74dd4132e19274b37369aa	cpcl.sgd	setvar device.command_override.clear	batch	686	syntax	cpcl/sgd/setvar device.command_override.clear/306b99cc7b6be838a257
+efd72178c3395e36f3bab59b	cpcl.sgd	setvar device.command_override.clear	crLf	686	syntax	cpcl/sgd/setvar device.command_override.clear/943a11bbb0c71ab07345
+a77284b664d5cfd1c10dbd53	cpcl.sgd	setvar device.command_override.clear	space	686	syntax	cpcl/sgd/setvar device.command_override.clear/8476a1de83c72ba317b3
+c1c1a5acdce1593ba3860693	cpcl.sgd	setvar device.cpcl_synchronous_mode	batch	690	syntax	cpcl/sgd/setvar device.cpcl_synchronous_mode/6cb16f3e7aed48232f20|cpcl/sgd/setvar device.cpcl_synchronous_mode/742f93dae7a6595b5110
+dc25b9ee0a3f23e21cdb4e3d	cpcl.sgd	setvar device.cpcl_synchronous_mode	crLf	690	syntax	cpcl/sgd/setvar device.cpcl_synchronous_mode/50a3d34b531c9e89c0da|cpcl/sgd/setvar device.cpcl_synchronous_mode/94f7f9cef108c42cb011
+beff56f43a8b7e2df68d3ab3	cpcl.sgd	setvar device.cpcl_synchronous_mode	space	690	syntax	cpcl/sgd/setvar device.cpcl_synchronous_mode/3251a67044ff71148062|cpcl/sgd/setvar device.cpcl_synchronous_mode/8d1deaf39aea27faf7ca
+8429f0e01748c456b8e51392	cpcl.sgd	setvar device.epl_legacy_mode	batch	694	syntax	cpcl/sgd/setvar device.epl_legacy_mode/54c9dd34cbcbcf1d9173|cpcl/sgd/setvar device.epl_legacy_mode/bab51a5586b9b9c11eb6|cpcl/sgd/setvar device.epl_legacy_mode/bf5dbdaf4b7387fd75e5|cpcl/sgd/setvar device.epl_legacy_mode/cfa688afb160af369bed|cpcl/sgd/setvar device.epl_legacy_mode/eae9978f3c2d30dbab07
+856679a433d78e6da18724b8	cpcl.sgd	setvar device.epl_legacy_mode	crLf	694	syntax	cpcl/sgd/setvar device.epl_legacy_mode/2dbeb8d5dfc4cc2fd804|cpcl/sgd/setvar device.epl_legacy_mode/6e18ecde4aac4cd00e9f|cpcl/sgd/setvar device.epl_legacy_mode/849ea6ca3a0cf0b76a34|cpcl/sgd/setvar device.epl_legacy_mode/9632565b04f50118c825|cpcl/sgd/setvar device.epl_legacy_mode/a6fca76838aaa59f189e
+91a2fb9149417a13d1561cfe	cpcl.sgd	setvar device.epl_legacy_mode	space	694	syntax	cpcl/sgd/setvar device.epl_legacy_mode/0608940f9dd71a65ab3e|cpcl/sgd/setvar device.epl_legacy_mode/5aaa4e39cb732448e012|cpcl/sgd/setvar device.epl_legacy_mode/9ccd6a600d070ce9a4bb|cpcl/sgd/setvar device.epl_legacy_mode/b2b6ebda59a36ffc47a5|cpcl/sgd/setvar device.epl_legacy_mode/e45f3c8e7ba623f9d1a3
+21036c8285f0e34f27054147	cpcl.sgd	setvar device.frontpanel.key_press	batch	708	syntax	cpcl/sgd/setvar device.frontpanel.key_press/2144c26e0dcb7a9d560d|cpcl/sgd/setvar device.frontpanel.key_press/6df25b6af852a8c4da3d|cpcl/sgd/setvar device.frontpanel.key_press/75022869c35484484e6f|cpcl/sgd/setvar device.frontpanel.key_press/88446d29b1154f7fd190|cpcl/sgd/setvar device.frontpanel.key_press/8b722a10d72836870b62|cpcl/sgd/setvar device.frontpanel.key_press/925160a46b32ff3400de|cpcl/sgd/setvar device.frontpanel.key_press/a5fb7d63e8c3678f7c7b|cpcl/sgd/setvar device.frontpanel.key_press/db11acc0da39918d4d42|cpcl/sgd/setvar device.frontpanel.key_press/e6b9f9735f6c3dd3a281
+75966caf1cdb490949efebf8	cpcl.sgd	setvar device.frontpanel.key_press	crLf	708	syntax	cpcl/sgd/setvar device.frontpanel.key_press/0caf94f67e65c95a9ba4|cpcl/sgd/setvar device.frontpanel.key_press/14f4bf0bde9be7df58c4|cpcl/sgd/setvar device.frontpanel.key_press/2150d10086faaed73060|cpcl/sgd/setvar device.frontpanel.key_press/56350a73a0a1936fa15a|cpcl/sgd/setvar device.frontpanel.key_press/9c451ce551288153e0f3|cpcl/sgd/setvar device.frontpanel.key_press/abd73cac522913c26884|cpcl/sgd/setvar device.frontpanel.key_press/b46de3bee8ce495fa014|cpcl/sgd/setvar device.frontpanel.key_press/c4dedfa0a4b46dc4925c|cpcl/sgd/setvar device.frontpanel.key_press/f56d0df38a09a4b553a3
+deea6799d6bd95fe0efbc690	cpcl.sgd	setvar device.frontpanel.key_press	space	708	syntax	cpcl/sgd/setvar device.frontpanel.key_press/05495821d4a70d5d0d69|cpcl/sgd/setvar device.frontpanel.key_press/0a5807e179264cc4ce53|cpcl/sgd/setvar device.frontpanel.key_press/0c934c4038a42cf9789d|cpcl/sgd/setvar device.frontpanel.key_press/2826b51734807d01c867|cpcl/sgd/setvar device.frontpanel.key_press/4f60d500cb1f693121ff|cpcl/sgd/setvar device.frontpanel.key_press/7eb4dfc7262edfa26e5b|cpcl/sgd/setvar device.frontpanel.key_press/92af20a055d554e42314|cpcl/sgd/setvar device.frontpanel.key_press/94079f2ee9eca70648ca|cpcl/sgd/setvar device.frontpanel.key_press/b9affffe71d4588bd02f
+be5af4cde4106ac2f4676e1e	cpcl.sgd	setvar device.idle_display_format	batch	718	manual/choice	cpcl/sgd/setvar device.idle_display_format/40866f79dfdbdde06794|cpcl/sgd/setvar device.idle_display_format/4f6377e954692166504d|cpcl/sgd/setvar device.idle_display_format/202958f65604b1921cec|cpcl/sgd/setvar device.idle_display_format/98b2adabf2171b36c854|cpcl/sgd/setvar device.idle_display_format/eba9aaf1534fe980514e
+5cf4b50ad366727dc0fd1474	cpcl.sgd	setvar device.idle_display_format	batch	718	syntax	cpcl/sgd/setvar device.idle_display_format/292dee883271c21da732
+e0ecaf1ce61977078dfcbb69	cpcl.sgd	setvar device.idle_display_format	crLf	718	manual/choice	cpcl/sgd/setvar device.idle_display_format/a409ca302a388da4d282|cpcl/sgd/setvar device.idle_display_format/56378575f91789f7e77c|cpcl/sgd/setvar device.idle_display_format/71221137001c5ea4d35d|cpcl/sgd/setvar device.idle_display_format/83e26512258b21f11385|cpcl/sgd/setvar device.idle_display_format/a5f0e99d8952626357b7
+27f1939cdddbad5245ceed10	cpcl.sgd	setvar device.idle_display_format	crLf	718	syntax	cpcl/sgd/setvar device.idle_display_format/0305c5c85d2aaf654207
+d843178e15a60614a0d47fba	cpcl.sgd	setvar device.idle_display_format	space	718	manual/choice	cpcl/sgd/setvar device.idle_display_format/351eb6d172643b06de8a|cpcl/sgd/setvar device.idle_display_format/79ed8210f4cea48984f6|cpcl/sgd/setvar device.idle_display_format/f911a9d9b54bec633e92|cpcl/sgd/setvar device.idle_display_format/863a3b5edf9f3c930785|cpcl/sgd/setvar device.idle_display_format/c2ddb8e5d64b1058e5ee
+8d62d3cf0b56fda9aa39c4f0	cpcl.sgd	setvar device.idle_display_format	space	718	syntax	cpcl/sgd/setvar device.idle_display_format/2db7460b0e4a89f3e4da
+2a60fa173855e30f7c01b988	cpcl.sgd	setvar device.languages	batch	723	syntax	cpcl/sgd/setvar device.languages/0e91c19f9ccf4d239f54|cpcl/sgd/setvar device.languages/4234b74a1197e027e48c|cpcl/sgd/setvar device.languages/591806b27b23c124e576|cpcl/sgd/setvar device.languages/65424557c4cba46803c9|cpcl/sgd/setvar device.languages/673b5a71c55844ac4e80|cpcl/sgd/setvar device.languages/6ca0f83e3432b038cf81|cpcl/sgd/setvar device.languages/a4618746b7c1add11ec9|cpcl/sgd/setvar device.languages/a99c97c92b8499642930|cpcl/sgd/setvar device.languages/fc74900d0d9ede6a0ab2
+9dfd1e78d031203eb7ba4801	cpcl.sgd	setvar device.languages	crLf	723	syntax	cpcl/sgd/setvar device.languages/020d4bbfdca843911356|cpcl/sgd/setvar device.languages/47795c9fb61a9e4e761c|cpcl/sgd/setvar device.languages/616dfbbb2cd7b2e241b6|cpcl/sgd/setvar device.languages/6e1e8554f73bf6833e7c|cpcl/sgd/setvar device.languages/7a7f0de320703b5cd206|cpcl/sgd/setvar device.languages/8d7f3040202e0b6f8b0c|cpcl/sgd/setvar device.languages/ad41b692d930f59622fa|cpcl/sgd/setvar device.languages/cc369c39854b1f741c91|cpcl/sgd/setvar device.languages/ea55313ddaf59335172e
+984ebdace6de591a27e67ba9	cpcl.sgd	setvar device.languages	space	723	syntax	cpcl/sgd/setvar device.languages/0cb394abe377c43efe83|cpcl/sgd/setvar device.languages/215c72ce2b27c6171a55|cpcl/sgd/setvar device.languages/3021486e062888f355ee|cpcl/sgd/setvar device.languages/72dc1cc49f39714afbcf|cpcl/sgd/setvar device.languages/73bc70808f01fa8ca380|cpcl/sgd/setvar device.languages/73d395072947e1eb8a47|cpcl/sgd/setvar device.languages/7cd72b2f64d9b98f87a6|cpcl/sgd/setvar device.languages/f2b7d3ee463faf1d49f9|cpcl/sgd/setvar device.languages/f4d2d2c381ffd7b848c7
+26d6fa23314845aa55493586	cpcl.sgd	setvar device.pnp_option	batch	738	syntax	cpcl/sgd/setvar device.pnp_option/75db623a0f34204ba66e|cpcl/sgd/setvar device.pnp_option/86bf8e6beb763a005951
+95ea2578ec9411e05185739e	cpcl.sgd	setvar device.pnp_option	crLf	738	syntax	cpcl/sgd/setvar device.pnp_option/6d0a143126b36b033940|cpcl/sgd/setvar device.pnp_option/aa60656cae41c6aab351
+ff135fb22d0c1b33a6a50392	cpcl.sgd	setvar device.pnp_option	space	738	syntax	cpcl/sgd/setvar device.pnp_option/ca18a02f7ac7d8fbbf5e|cpcl/sgd/setvar device.pnp_option/cbd85e752154017bd044
+235d0279d44225bfd13478fb	cpcl.sgd	setvar device.print_2key	batch	744	syntax	cpcl/sgd/setvar device.print_2key/a8975163c2177777602a
+95fc0a8461c4842f93884403	cpcl.sgd	setvar device.print_2key	crLf	744	syntax	cpcl/sgd/setvar device.print_2key/17af2b628ab68cc3f296
+3d6e89f10c56166850218f53	cpcl.sgd	setvar device.print_2key	space	744	syntax	cpcl/sgd/setvar device.print_2key/28576a11fae66acf2d71
+2c1e610b4287973e58e2e499	cpcl.sgd	setvar device.print_reprogram_2key	batch	745	syntax	cpcl/sgd/setvar device.print_reprogram_2key/78c1d65c9f60fa89b746|cpcl/sgd/setvar device.print_reprogram_2key/9786858cb626c2986abb
+8d54cf331b886421f80f5e20	cpcl.sgd	setvar device.print_reprogram_2key	crLf	745	syntax	cpcl/sgd/setvar device.print_reprogram_2key/1cfa040583c30001e5a5|cpcl/sgd/setvar device.print_reprogram_2key/8eaece87149881e13610
+53210443d8879492519f205b	cpcl.sgd	setvar device.print_reprogram_2key	space	745	syntax	cpcl/sgd/setvar device.print_reprogram_2key/4065b1001ed483269b43|cpcl/sgd/setvar device.print_reprogram_2key/bf0548036c19b5afb54a
+c98cc8fb3eafa1d59a305633	cpcl.sgd	setvar device.prompted_default_network	batch	751	syntax	cpcl/sgd/setvar device.prompted_default_network/89c533492c8fc81a0519|cpcl/sgd/setvar device.prompted_default_network/a7e78c820abe3be7532f
+3b52d67e469b52fd1049392b	cpcl.sgd	setvar device.prompted_default_network	crLf	751	syntax	cpcl/sgd/setvar device.prompted_default_network/260090e85177dbe2e90d|cpcl/sgd/setvar device.prompted_default_network/545fb46ab4e491e0fbd0
+bde75021fa2360866fe7cb57	cpcl.sgd	setvar device.prompted_default_network	space	751	syntax	cpcl/sgd/setvar device.prompted_default_network/7fbbf592fe2bfaa53556|cpcl/sgd/setvar device.prompted_default_network/f4720e868617a7dba20f
+c059416b4824f9375aba1a7e	cpcl.sgd	setvar device.prompted_network_reset	batch	750	syntax	cpcl/sgd/setvar device.prompted_network_reset/824e3590478e8380700a|cpcl/sgd/setvar device.prompted_network_reset/90d3b1f8d62107db5904
+e9fd66d8fa24ab81fd6c357f	cpcl.sgd	setvar device.prompted_network_reset	crLf	750	syntax	cpcl/sgd/setvar device.prompted_network_reset/048b64e44634681923c6|cpcl/sgd/setvar device.prompted_network_reset/a79bc159f28c7118c1c7
+4d4f33f27b1f0ec8380f3088	cpcl.sgd	setvar device.prompted_network_reset	space	750	syntax	cpcl/sgd/setvar device.prompted_network_reset/7e8707937841d95e054c|cpcl/sgd/setvar device.prompted_network_reset/b02bc362e5c55b4da722
+1e13529e46112a10514ad3af	cpcl.sgd	setvar device.prompted_reset	batch	752	syntax	cpcl/sgd/setvar device.prompted_reset/8deeba2ed9c0dbf2581a|cpcl/sgd/setvar device.prompted_reset/a5eb0008b0c6d3274d92
+cc54b37e3410930aca600379	cpcl.sgd	setvar device.prompted_reset	crLf	752	syntax	cpcl/sgd/setvar device.prompted_reset/7360e075049c41d2c65a|cpcl/sgd/setvar device.prompted_reset/b05ce5e2c52a1c6e58ec
+073c3e297668033a8f9c21a0	cpcl.sgd	setvar device.prompted_reset	space	752	syntax	cpcl/sgd/setvar device.prompted_reset/81da129d73ddf83d169a|cpcl/sgd/setvar device.prompted_reset/a5175f1fc76b0fc552a8
+262f321b908cbccacca10487	cpcl.sgd	setvar device.reset	batch	755	syntax	cpcl/sgd/setvar device.reset/11a66c994daa2b3a9c8e
+7a1e3ca4a090189c47671934	cpcl.sgd	setvar device.reset	crLf	755	syntax	cpcl/sgd/setvar device.reset/9121fbd4eceaf65d0648
+76b392339054d843c038788e	cpcl.sgd	setvar device.reset	space	755	syntax	cpcl/sgd/setvar device.reset/287ebd25eea21330aba9
+59442dce52dc69bf04c4ddde	cpcl.sgd	setvar device.restore_defaults	batch	693	manual/choice	cpcl/sgd/setvar device.restore_defaults/4e82f6b93e651975b046
+bebb226ad132fd1d4589e19e	cpcl.sgd	setvar device.restore_defaults	batch	757	syntax	cpcl/sgd/setvar device.restore_defaults/cb535382608f24b481e8|cpcl/sgd/setvar device.restore_defaults/cd8964df41dfef62ea86|cpcl/sgd/setvar device.restore_defaults/e652642060c12688224c
+7e87c82932f735bd7b42d5fb	cpcl.sgd	setvar device.restore_defaults	crLf	693	manual/choice	cpcl/sgd/setvar device.restore_defaults/9fba3e349f3cf1eade07
+36fcf3ec8173839ccc65b9b4	cpcl.sgd	setvar device.restore_defaults	crLf	757	syntax	cpcl/sgd/setvar device.restore_defaults/19c316bd67098ea3de15|cpcl/sgd/setvar device.restore_defaults/2a7fb02e1e1d16188eda|cpcl/sgd/setvar device.restore_defaults/5cd1b4b303af547872f9
+9d6b756b8ab81c22fb92fec0	cpcl.sgd	setvar device.restore_defaults	space	693	manual/choice	cpcl/sgd/setvar device.restore_defaults/ed9805138d581be33742
+c5ecdbb9d02818491123657c	cpcl.sgd	setvar device.restore_defaults	space	757	syntax	cpcl/sgd/setvar device.restore_defaults/24f6fe3048a5b9b7e2b1|cpcl/sgd/setvar device.restore_defaults/78b3c5eb387a883bcd72|cpcl/sgd/setvar device.restore_defaults/8bd4b3c7dc61a5ccbd6b
+6f368a48e5f42efba8720edb	cpcl.sgd	setvar device.save_2key	batch	759	syntax	cpcl/sgd/setvar device.save_2key/440913c153b49c4716ac|cpcl/sgd/setvar device.save_2key/c99ed7e83f21046925f9|cpcl/sgd/setvar device.save_2key/dfcb40d97eb4fc9f2627
+a50d0948e8eb374d9f8bfa99	cpcl.sgd	setvar device.save_2key	crLf	759	syntax	cpcl/sgd/setvar device.save_2key/e146918bc6f1328a6950|cpcl/sgd/setvar device.save_2key/eb99f8d2f2dee6e3876d|cpcl/sgd/setvar device.save_2key/f0becd03f61fac913f1f
+7e9cd810d1184cf5fc1a9c56	cpcl.sgd	setvar device.save_2key	space	759	syntax	cpcl/sgd/setvar device.save_2key/989cf82da49d6664dc41|cpcl/sgd/setvar device.save_2key/bd0a20375de8ab834858|cpcl/sgd/setvar device.save_2key/e0cab65d28aa662ae5cc
+2d8bb6de6f07600a56bcdd31	cpcl.sgd	setvar device.xml.enable	batch	799	syntax	cpcl/sgd/setvar device.xml.enable/56ed5bc02e9f52c66d33|cpcl/sgd/setvar device.xml.enable/ff677994027a31ac59a5
+750c89659717d701f40d9932	cpcl.sgd	setvar device.xml.enable	crLf	799	syntax	cpcl/sgd/setvar device.xml.enable/29f2d60161ef1663ca7f|cpcl/sgd/setvar device.xml.enable/a577458b4ba7bae618f3
+2cfa1ca7fe2ec2040532eca5	cpcl.sgd	setvar device.xml.enable	space	799	syntax	cpcl/sgd/setvar device.xml.enable/54869f3a9cf547aea704|cpcl/sgd/setvar device.xml.enable/e8714534af53c6fc52c3
+371165f1116f93b8d5eb20e6	cpcl.sgd	setvar file.capture_response.destination	batch	826	syntax	cpcl/sgd/setvar file.capture_response.destination/6e9e5ce73d634adfd40a|cpcl/sgd/setvar file.capture_response.destination/ff720de9bf94f8b3084e
+c3bcf0ee34b4d1fe95b94911	cpcl.sgd	setvar file.capture_response.destination	crLf	826	syntax	cpcl/sgd/setvar file.capture_response.destination/da2e241602d8a80ca96b|cpcl/sgd/setvar file.capture_response.destination/f5be523e1d37c5b57ec3
+5b7b051bfa75b4e13c05e5e8	cpcl.sgd	setvar file.capture_response.destination	space	826	syntax	cpcl/sgd/setvar file.capture_response.destination/b0cf34b182ce46bd6b7e|cpcl/sgd/setvar file.capture_response.destination/e61bbfb3cb8ff62360a5
+90c7c33db35123cdd28abd7d	cpcl.sgd	setvar file.run	batch	834	syntax	cpcl/sgd/setvar file.run/636b2a160c9be7597fb2
+cc69ae87785d770233f48064	cpcl.sgd	setvar file.run	crLf	834	syntax	cpcl/sgd/setvar file.run/124e42d03773eb2e8dfd
+878f77a443996b67457aed83	cpcl.sgd	setvar file.run	space	834	syntax	cpcl/sgd/setvar file.run/351cc289c6a32c2455d2
+893ce7266d68c19baff255ff	cpcl.sgd	setvar input.capture	batch	842	syntax	cpcl/sgd/setvar input.capture/53a14b70c69a8c6b29a5|cpcl/sgd/setvar input.capture/d8b3abdbaa2edb28038b|cpcl/sgd/setvar input.capture/dddebb36b8495e3b8f25|cpcl/sgd/setvar input.capture/eb1d35010494b6fde4d5
+5641cebab402f22376d4e5bf	cpcl.sgd	setvar input.capture	crLf	842	syntax	cpcl/sgd/setvar input.capture/26a497f40e469a1e42a6|cpcl/sgd/setvar input.capture/9f3984306e52512d50c9|cpcl/sgd/setvar input.capture/c17a40e4ad7c3afd0513|cpcl/sgd/setvar input.capture/cd81f030143052144e33
+71b51d3f479d87ad266104e0	cpcl.sgd	setvar input.capture	space	842	syntax	cpcl/sgd/setvar input.capture/439b071aeccc1d7fc2d4|cpcl/sgd/setvar input.capture/7071e60cc3e4b5def3d2|cpcl/sgd/setvar input.capture/9816eae9618d4ac397bb|cpcl/sgd/setvar input.capture/b007b5b8df9905ff0ec1
+2a2cb36711eca21608f586c1	cpcl.sgd	setvar mqtt.restore_defaults	batch	896	syntax	cpcl/sgd/setvar mqtt.restore_defaults/2b25979341d76bddf677
+4079bac81cbe268353659a82	cpcl.sgd	setvar mqtt.restore_defaults	crLf	896	syntax	cpcl/sgd/setvar mqtt.restore_defaults/677b3697a04d14f8ff46
+569da613021bc5b2cab160b2	cpcl.sgd	setvar mqtt.restore_defaults	space	896	syntax	cpcl/sgd/setvar mqtt.restore_defaults/2695187123a1ebe23c72
+ba655acb044e1d2be8d35e5e	cpcl.sgd	setvar weblink.restore_defaults	batch	1370	syntax	cpcl/sgd/setvar weblink.restore_defaults/117cd505d34072f5e05e|cpcl/sgd/setvar weblink.restore_defaults/5a33570744e1f62e484c
+0fdbbf34e596dcb68c1dc57b	cpcl.sgd	setvar weblink.restore_defaults	crLf	1370	syntax	cpcl/sgd/setvar weblink.restore_defaults/835eaae2dbcef2c7b5e8|cpcl/sgd/setvar weblink.restore_defaults/f5821ef4e6357879abe1
+5e688ea768c3c848e9f5d7fc	cpcl.sgd	setvar weblink.restore_defaults	space	1370	syntax	cpcl/sgd/setvar weblink.restore_defaults/9844fe998e2e70564ef5|cpcl/sgd/setvar weblink.restore_defaults/e2791fe1749ad0c62deb
+1c071d9aee3259fbb7789e9e	cpcl.sgd	setvar zbi.control.break	batch	1063	syntax	cpcl/sgd/setvar zbi.control.break/526db5eba08bc5659998
+33917a2b42db53ca5de74859	cpcl.sgd	setvar zbi.control.break	crLf	1063	syntax	cpcl/sgd/setvar zbi.control.break/7b671a69e32733e4c550
+450c56caaed957799df997c4	cpcl.sgd	setvar zbi.control.break	space	1063	syntax	cpcl/sgd/setvar zbi.control.break/e1784391c01d37079920
+133dcc2a5118b97a3c11c745	cpcl.sgd	setvar zbi.control.restart	batch	1067	syntax	cpcl/sgd/setvar zbi.control.restart/52a8729137b14f6f8322
+bbabfdf7ba277e527bb3c28e	cpcl.sgd	setvar zbi.control.restart	crLf	1067	syntax	cpcl/sgd/setvar zbi.control.restart/f084919b5714719cab6c
+7cfb262da839497858f57711	cpcl.sgd	setvar zbi.control.restart	space	1067	syntax	cpcl/sgd/setvar zbi.control.restart/f959bac1753e45b8feb3
+58df7e2981c252c7a7a0221e	cpcl.sgd	setvar zbi.control.run	batch	1068	syntax	cpcl/sgd/setvar zbi.control.run/211a848d7bf55907b609
+ca0e710d6ca01608afcc9709	cpcl.sgd	setvar zbi.control.run	crLf	1068	syntax	cpcl/sgd/setvar zbi.control.run/8c7c034ba8b59c8295eb
+e831250bb478034b4f4e043a	cpcl.sgd	setvar zbi.control.run	space	1068	syntax	cpcl/sgd/setvar zbi.control.run/345423e930c34c8dfb7c
+08feffa980bd17e8926f6334	cpcl.sgd	setvar zbi.control.step	batch	1069	syntax	cpcl/sgd/setvar zbi.control.step/aa13ec5bdf3107d86c06
+c07fb024617a8736dd3f9267	cpcl.sgd	setvar zbi.control.step	crLf	1069	syntax	cpcl/sgd/setvar zbi.control.step/cb6a2554b6d7f8f28766
+856b4d89532b4fa823388105	cpcl.sgd	setvar zbi.control.step	space	1069	syntax	cpcl/sgd/setvar zbi.control.step/ebb36da54298e87cb67a
+1d972ec77e37cff7585da667	cpcl.sgd	setvar zbi.control.terminate	batch	1070	syntax	cpcl/sgd/setvar zbi.control.terminate/66dbf018a406e20d668c
+8d79de2675b6ae659ffff079	cpcl.sgd	setvar zbi.control.terminate	crLf	1070	syntax	cpcl/sgd/setvar zbi.control.terminate/c2b79758a8b9bc9ac460
+f2cef730458387331734280b	cpcl.sgd	setvar zbi.control.terminate	space	1070	syntax	cpcl/sgd/setvar zbi.control.terminate/0a794dc0e40eaa4207d6
+0a9b74c2ce22eaa2fcea2985	cpcl.sgd	setvar zbi.enable	batch	1073	syntax	cpcl/sgd/setvar zbi.enable/7f00bb89462667146368|cpcl/sgd/setvar zbi.enable/826248276a39142cf6c8
+0a69727c5a44efcd9a9a0d92	cpcl.sgd	setvar zbi.enable	crLf	1073	syntax	cpcl/sgd/setvar zbi.enable/25436bed2316b8aa8a7c|cpcl/sgd/setvar zbi.enable/98866a51bd0b0c5df083
+5a438c5523ef6c0470d9f8f1	cpcl.sgd	setvar zbi.enable	space	1073	syntax	cpcl/sgd/setvar zbi.enable/30c9ced469ae1d877b0c|cpcl/sgd/setvar zbi.enable/5f0c36f9356505d0f478
+a83633a7e08fc3f47d33f56e	cpcl.sgd	setvar zbi.start_info.execute	batch	1081	syntax	cpcl/sgd/setvar zbi.start_info.execute/279913f4efdb50dd966c
+7f5c2926f174e13395aefbbb	cpcl.sgd	setvar zbi.start_info.execute	crLf	1081	syntax	cpcl/sgd/setvar zbi.start_info.execute/9f59d72f7cb0542128a9
+6e4e80eceb341a589f70deba	cpcl.sgd	setvar zbi.start_info.execute	space	1081	syntax	cpcl/sgd/setvar zbi.start_info.execute/75a2cdb16b09ddaeb38f
+104f5d6cfb41496fa23bb0f9	cpcl.sgd	setvar zbi.start_info.file_name	batch	1082	syntax	cpcl/sgd/setvar zbi.start_info.file_name/1414d1184979a281a840
+002f27d3068daa800524a818	cpcl.sgd	setvar zbi.start_info.file_name	crLf	1082	syntax	cpcl/sgd/setvar zbi.start_info.file_name/b49995ac4c720ed28ada
+f55042aa5931da7a71665b58	cpcl.sgd	setvar zbi.start_info.file_name	space	1082	syntax	cpcl/sgd/setvar zbi.start_info.file_name/72d3be792166ef5b3f13
+dae091c938e708033536eefa	cpcl.sgd	setvar zpl.caret	batch	1086	syntax	cpcl/sgd/setvar zpl.caret/54dc1894757d702cf84c|cpcl/sgd/setvar zpl.caret/98bc3fd7351a0b9c8c3d
+8375e26f888e2660cc3e9006	cpcl.sgd	setvar zpl.caret	crLf	1086	syntax	cpcl/sgd/setvar zpl.caret/42b92245e66ba2737b91|cpcl/sgd/setvar zpl.caret/d67f8e918281e671b075
+306a9b3f157b20a9611c763e	cpcl.sgd	setvar zpl.caret	space	1086	syntax	cpcl/sgd/setvar zpl.caret/1b15b18eb95ff1b61c20|cpcl/sgd/setvar zpl.caret/a0dfcc18783c2a4032a2
+d7748fc0b12eaa38b52a0570	cpcl.sgd	setvar zpl.control_character	batch	1087	syntax	cpcl/sgd/setvar zpl.control_character/c0b450af0f44ca134582
+1fd3bd9b93a55f0cdc49ec66	cpcl.sgd	setvar zpl.control_character	crLf	1087	syntax	cpcl/sgd/setvar zpl.control_character/692ca7a338152547b0e9
+a859196e267199db50a2e579	cpcl.sgd	setvar zpl.control_character	space	1087	syntax	cpcl/sgd/setvar zpl.control_character/9bdbadb77f22b18f40c3
+1a44e6825e2452928ee49f94	cpcl.sgd	setvar zpl.delimiter	batch	1088	syntax	cpcl/sgd/setvar zpl.delimiter/01dd45a8088762e4ee33|cpcl/sgd/setvar zpl.delimiter/8b6226b19731ea66499d
+51eef84d5d9176aaeb43e41d	cpcl.sgd	setvar zpl.delimiter	crLf	1088	syntax	cpcl/sgd/setvar zpl.delimiter/314de49d1824363f371a|cpcl/sgd/setvar zpl.delimiter/7b4b50f262db39696204
+741c401e593b4b7469cc2b7e	cpcl.sgd	setvar zpl.delimiter	space	1088	syntax	cpcl/sgd/setvar zpl.delimiter/8bb67b251f20181a1209|cpcl/sgd/setvar zpl.delimiter/8e979e851ff2fd8f775e
+bccaea0ea9c57234346c6897	cpcl.sgd	setvar zpl.format_prefix	batch	1089	syntax	cpcl/sgd/setvar zpl.format_prefix/706c881e7c7b51b9e919
+49668afaca6b50a0100e4880	cpcl.sgd	setvar zpl.format_prefix	crLf	1089	syntax	cpcl/sgd/setvar zpl.format_prefix/6d24fd0fef5b2e8013cb
+1ff5deded6bac386f7275479	cpcl.sgd	setvar zpl.format_prefix	space	1089	syntax	cpcl/sgd/setvar zpl.format_prefix/5e5ebc78c4d19dae96c6
+397890a0b499b0e6d115b898	cpcl.sgd	setvar zpl.zpl_mode	batch	1100	syntax	cpcl/sgd/setvar zpl.zpl_mode/097ce464a6a3a4909e47|cpcl/sgd/setvar zpl.zpl_mode/b1eb0aa6c88cb2288b77
+b81d9e78bc2fae0273ab6991	cpcl.sgd	setvar zpl.zpl_mode	crLf	1100	syntax	cpcl/sgd/setvar zpl.zpl_mode/c4558ca4268640509c7a|cpcl/sgd/setvar zpl.zpl_mode/fd3522e7ad354edbbbf4
+0c132cacf3dee7bea0f47c05	cpcl.sgd	setvar zpl.zpl_mode	space	1100	syntax	cpcl/sgd/setvar zpl.zpl_mode/b1511467e2189db9859f|cpcl/sgd/setvar zpl.zpl_mode/f7c728853f56263219b5
+0200027e570ebe2054670195	cpcl.sgd	setvar zpl.zpl_override	batch	1101	syntax	cpcl/sgd/setvar zpl.zpl_override/423f1553597f256e989e|cpcl/sgd/setvar zpl.zpl_override/54f3fd8ca236fbda0a77
+cd1078dd771429d6f78b6618	cpcl.sgd	setvar zpl.zpl_override	crLf	1101	syntax	cpcl/sgd/setvar zpl.zpl_override/6ac491f7fa76fb3f2850|cpcl/sgd/setvar zpl.zpl_override/f738605e81f8d7b8c007
+b4e6050636caeb79b6e18877	cpcl.sgd	setvar zpl.zpl_override	space	1101	syntax	cpcl/sgd/setvar zpl.zpl_override/324a65d69ef74becebce|cpcl/sgd/setvar zpl.zpl_override/53f48e94dee57190976a
+98c14dedb3229b6f32cc12b3	zpl	^JB	-	252	存储盘标识，取值 A	zpl/^JB/d168fce4964b55c2eb4c
+d26dbe12527a3a309b4313b5	zpl	^JB	-	252	存储盘标识，取值 B	zpl/^JB/ff06fc84289b197d89d8
+bb093c6fe0a069642ec769a8	zpl	^JB	-	252	存储盘标识，取值 E	zpl/^JB/524d78a65ac679c5bcf6
+d0b45b39a9c77ff846ccee33	zpl	^JI	-	263	ZBI 内存，第 4 位 1024，范围 20–1024	zpl/^JI/c4828d08ce23a17e5d07
+479b7c49fbd0e245cb8f8647	zpl	^JI	-	263	ZBI 内存，第 4 位 20，范围 20–1024	zpl/^JI/e30fdf1109ad3c7c7445
+916ab40b800700fdc031af99	zpl	^JI	-	263	启动 ZBI，控制台返回版本头，关回显	zpl/^JI/6005f1c033df0423ce1f
+10a835f6cae629b7b4a5054a	zpl	^JU	-	278	显式开关及空位的逗号语法	zpl/^JU/9ef1805b8a225af39017
+4eea3055b31801aec3282193	zpl	^JU	-	278	配置加载与保存，取值 F	zpl/^JU/c06b3d3fe02311cc3378
+8138cdf3c2fc1cf4dad0a67f	zpl	^JU	-	278	配置加载与保存，取值 N	zpl/^JU/48ab75749afc754798af
+acd56bfdeb069e4f7c580d4e	zpl	^JU	-	278	配置加载与保存，取值 R	zpl/^JU/325dd4b01778cf2c2345
+afdeeca72960df6bbd68d315	zpl	^XF	-	372	调用已存格式，驱动器 A 和文件类型 ZPL	zpl/^XF/6622b34c39d38672654f
+d7c22c726fb9feda6e5bd969	zpl	^XF	-	372	调用已存格式，驱动器 B 和文件类型 ZPL	zpl/^XF/2e71abea4619fc66c2fa
+43edba5e06d8f68c57536860	zpl	^XF	-	372	调用已存格式，驱动器 E 和文件类型 ZPL	zpl/^XF/76ea1414a9d2c4858943
+56f703ffa895d1d81907d78d	zpl	^XF	-	372	调用已存格式，驱动器 R 和文件类型 ZPL	zpl/^XF/9d476331b0bf8694da35
+f4f11336e7b0297129c16448	zpl	~JB	-	253	可选存储复位，仅校验请求	zpl/~JB/53872a340b69e8f26ce5
+ab271f5451df8ebdebfa1916	zpl	~JD	-	255	启用诊断，仅校验请求	zpl/~JD/18466cbe2e4bfee5729f
+3130381725d1f9600bd37f7b	zpl	~JE	-	256	结束诊断，仅校验请求	zpl/~JE/6e2f54b55a06ccf1712b
+8b0dd5faabb2cb92aba3e15b	zpl	~JI	-	265	立即启动解释器，控制台返回版本头	zpl/~JI/f1c6befcbc64ac836bd2
+a9e0e4c38871bdaa28f55f64	zpl	~JR	-	274	软件复位，仅校验请求	zpl/~JR/b2705161dbeb188bbb97
+cb247150e1dc91a9ce05ceb0	zpl.sgd	do device.print_2key	batch	744	syntax	zpl/sgd/do device.print_2key/7a8e01fd93427ba5d3e5
+76ab86c4843812e8c426da34	zpl.sgd	do device.print_2key	crLf	744	syntax	zpl/sgd/do device.print_2key/e534b7839e58e9f87a2e
+f1cd7a480ab2f4f12eadd698	zpl.sgd	do device.print_2key	space	744	syntax	zpl/sgd/do device.print_2key/e2b07d667e3760b6856b
+b71eebd0469b38b062215dc0	zpl.sgd	do device.reset	batch	983	supplement	zpl/sgd/do device.reset/2059747c951551534dd2
+bde8c4d4fccb8672d9a2ca49	zpl.sgd	do device.reset	crLf	983	supplement	zpl/sgd/do device.reset/ce0523ce63e179d6d608
+b262513ad57a187851c9b14c	zpl.sgd	do device.reset	space	983	supplement	zpl/sgd/do device.reset/7dacde44812d1aa6ffbf
+6b645ee8d72f2c993e54b016	zpl.sgd	do device.restore_defaults	batch	757	syntax	zpl/sgd/do device.restore_defaults/00f31b74b61777756aa6|zpl/sgd/do device.restore_defaults/24a14dc94018bf844622|zpl/sgd/do device.restore_defaults/5ecc64039a5d1488e43b
+fa8d0acc5be69b7f8fd19343	zpl.sgd	do device.restore_defaults	crLf	757	syntax	zpl/sgd/do device.restore_defaults/246fbb60f0dcebc27aa3|zpl/sgd/do device.restore_defaults/3fbff67098ed1154b11c|zpl/sgd/do device.restore_defaults/4c991cba7945c6f2ed7d
+cb9144f53a49ce6cf32930ae	zpl.sgd	do device.restore_defaults	space	757	syntax	zpl/sgd/do device.restore_defaults/cea75e5e9556d02ce4e0|zpl/sgd/do device.restore_defaults/d9e4d95494e5a07c8e3e|zpl/sgd/do device.restore_defaults/ea90cbfc1b7cd3709024
+d667435899167ae0fe31bd04	zpl.sgd	do file.capture_response.begin	batch	825	syntax	zpl/sgd/do file.capture_response.begin/474f69a88c8587a6d1b9
+7de56898cc67cf299a199162	zpl.sgd	do file.capture_response.begin	crLf	825	syntax	zpl/sgd/do file.capture_response.begin/32a950118f819910b9c8
+17374d590fbe25d764edff03	zpl.sgd	do file.capture_response.begin	space	825	syntax	zpl/sgd/do file.capture_response.begin/44cc93ca274bb39385cb
+7e0034d25205ab0a62a35de8	zpl.sgd	do file.capture_response.end	batch	827	syntax	zpl/sgd/do file.capture_response.end/7f81e8180524bdc91440
+8190dfe9ceb8a8e094cfad04	zpl.sgd	do file.capture_response.end	crLf	827	syntax	zpl/sgd/do file.capture_response.end/70e43574a206e481f6df
+33f7974cfcff911a04635052	zpl.sgd	do file.capture_response.end	space	827	syntax	zpl/sgd/do file.capture_response.end/7450ac2fd33cbeeb99f6
+857a5bc06ff3d078ec6fe989	zpl.sgd	do file.run	batch	834	syntax	zpl/sgd/do file.run/479167c025ff0c1814bd
+a49aa0ad718a106e9475d3a4	zpl.sgd	do file.run	crLf	834	syntax	zpl/sgd/do file.run/63518e782e810adcb06a
+16e3b0c8fabce2ba0bb71fd4	zpl.sgd	do file.run	space	834	syntax	zpl/sgd/do file.run/697a32fb717295dcba77
+d8c24915c51168f915bac0f1	zpl.sgd	do ip.mirror.fetch	batch	1292	syntax	zpl/sgd/do ip.mirror.fetch/61e251e20ecf9a9bc562
+2b1f6f14ad3a853ff13e5296	zpl.sgd	do ip.mirror.fetch	crLf	1292	syntax	zpl/sgd/do ip.mirror.fetch/a09e68e1ef3abd0d2a97
+16fc37891e2808f8895a28aa	zpl.sgd	do ip.mirror.fetch	space	1292	syntax	zpl/sgd/do ip.mirror.fetch/a9d4b72b23eefe9aacc4
+eb57cca3e1004352f5ad7640	zpl.sgd	do power.shutdown	batch	961	syntax	zpl/sgd/do power.shutdown/aaba7f37ab221c24ae95
+1828ec6c622cd5e58c305442	zpl.sgd	do power.shutdown	crLf	961	syntax	zpl/sgd/do power.shutdown/95dadeed9a22c3839f68
+793fbb3e6b3f595fce7e3e64	zpl.sgd	do power.shutdown	space	961	syntax	zpl/sgd/do power.shutdown/6a6a4e62c7744506f89b
+059ebf084c9ae6c85684666d	zpl.sgd	do usb.mirror.fetch	batch	1055	syntax	zpl/sgd/do usb.mirror.fetch/723255389b4cb18bdc87
+d5cbd71a1b4d69c60ef4720b	zpl.sgd	do usb.mirror.fetch	crLf	1055	syntax	zpl/sgd/do usb.mirror.fetch/b0e1aa75bce152d7f7cc
+8ca5b19149764385ecc87fbf	zpl.sgd	do usb.mirror.fetch	space	1055	syntax	zpl/sgd/do usb.mirror.fetch/19b450d3a0a0272fff68
+e75b08be60f2a3582ec1fcd5	zpl.sgd	do weblink.restore_defaults	batch	1370	syntax	zpl/sgd/do weblink.restore_defaults/4f019a3630ef69da8c4d|zpl/sgd/do weblink.restore_defaults/a6114babc9224ffaa075
+9fb3f3d5b5e065e63aedbe72	zpl.sgd	do weblink.restore_defaults	crLf	1370	syntax	zpl/sgd/do weblink.restore_defaults/01f07e70d59f97df4e9e|zpl/sgd/do weblink.restore_defaults/24f3b8fab263ee17bca7
+01358657b5c175888eea6b85	zpl.sgd	do weblink.restore_defaults	space	1370	syntax	zpl/sgd/do weblink.restore_defaults/b7570522661274b8bcf1|zpl/sgd/do weblink.restore_defaults/efefee7aa5dd1eb001b9
+5620713595cb11ff20ae5e1d	zpl.sgd	setvar apl.enable	batch	635	manual/choice	zpl/sgd/setvar apl.enable/cac80408a5657a821bc9|zpl/sgd/setvar apl.enable/baec547ce7714e5f282e|zpl/sgd/setvar apl.enable/3e47aa698d26a16b5a32|zpl/sgd/setvar apl.enable/476e29fd6b7b7a362b89|zpl/sgd/setvar apl.enable/eb4825315786aa65926d|zpl/sgd/setvar apl.enable/d50b83f722e686287c4b|zpl/sgd/setvar apl.enable/776cd2b55ffd269ef665|zpl/sgd/setvar apl.enable/9d5a1b66a27f0d5ceca6
+0deecea3bfb1c96bd48e08da	zpl.sgd	setvar apl.enable	batch	635	syntax	zpl/sgd/setvar apl.enable/30e21c682f50416a30fc|zpl/sgd/setvar apl.enable/4ffeeb3cd8253c6c2bc6
+4d7e9e38808dfd278e6d8d81	zpl.sgd	setvar apl.enable	crLf	635	manual/choice	zpl/sgd/setvar apl.enable/55d85ec1c65e01d77e8c|zpl/sgd/setvar apl.enable/f5453ba9cb5acaa3506d|zpl/sgd/setvar apl.enable/0c132e910b9aec447470|zpl/sgd/setvar apl.enable/3a135dbccf03d960a9d4|zpl/sgd/setvar apl.enable/55df680e8f1e4b34a225|zpl/sgd/setvar apl.enable/d0bab234f6872deecb8c|zpl/sgd/setvar apl.enable/0500a1656bd4db9ed282|zpl/sgd/setvar apl.enable/020e0300765e952d9b5d
+2a85c4de4122534967b07b5f	zpl.sgd	setvar apl.enable	crLf	635	syntax	zpl/sgd/setvar apl.enable/82d7bb4f3aaa7fd3c324|zpl/sgd/setvar apl.enable/b3ece073a376c3573a3d
+7f224921e5de7e3cca4d96a7	zpl.sgd	setvar apl.enable	space	635	manual/choice	zpl/sgd/setvar apl.enable/ed54d578699ed56888bc|zpl/sgd/setvar apl.enable/c8104bb074c4e17a7a6d|zpl/sgd/setvar apl.enable/250589569f6909fb3d9e|zpl/sgd/setvar apl.enable/3b6f359452525bfe42b7|zpl/sgd/setvar apl.enable/de907e64a5f51d5ec647|zpl/sgd/setvar apl.enable/1bf761101a807442da28|zpl/sgd/setvar apl.enable/cdf716b1dc5123567202|zpl/sgd/setvar apl.enable/069e2d09a7b26aff904d
+c40bfaf9d1846cd09c39220a	zpl.sgd	setvar apl.enable	space	635	syntax	zpl/sgd/setvar apl.enable/09f9bcc70e45e5add9df|zpl/sgd/setvar apl.enable/9d267cd23b0433f266b4
+878361e9047a08f37922b1a2	zpl.sgd	setvar apl.settings	batch	637	syntax	zpl/sgd/setvar apl.settings/927e42834e74e8c890f5|zpl/sgd/setvar apl.settings/cc8336ca4dc6ad4df5b0|zpl/sgd/setvar apl.settings/eef8bb806c8c325afeaf|zpl/sgd/setvar apl.settings/fc6e61763284ca01fc35
+21267d5a841a1ac8fbc4c111	zpl.sgd	setvar apl.settings	crLf	637	syntax	zpl/sgd/setvar apl.settings/4c381e3aae9130e880e5|zpl/sgd/setvar apl.settings/4c905a27d6ee1eb72eef|zpl/sgd/setvar apl.settings/f79ddc6c8f5d0e90923d|zpl/sgd/setvar apl.settings/f86f9689b3ae8f685dd3
+d4f5e820d0c781eadc40d2eb	zpl.sgd	setvar apl.settings	space	637	syntax	zpl/sgd/setvar apl.settings/6f8d9e00696a6b5aadb7|zpl/sgd/setvar apl.settings/8184f81b701661214e32|zpl/sgd/setvar apl.settings/c8a80a9fc73da77180ff|zpl/sgd/setvar apl.settings/e99fc44ffca8997b54d1
+50813c4102c14576ebead5d1	zpl.sgd	setvar capture.channel1.delimiter	batch	649	syntax	zpl/sgd/setvar capture.channel1.delimiter/25705d0de3dae854d5c2|zpl/sgd/setvar capture.channel1.delimiter/ba15a657146ffe81e7ed
+8cf327602e08de9a74bef135	zpl.sgd	setvar capture.channel1.delimiter	crLf	649	syntax	zpl/sgd/setvar capture.channel1.delimiter/894f11cc33b63d09cd73|zpl/sgd/setvar capture.channel1.delimiter/ff9d68864a0d2da5f375
+6fdf96708fbd4ee39a81aef2	zpl.sgd	setvar capture.channel1.delimiter	space	649	syntax	zpl/sgd/setvar capture.channel1.delimiter/0186c2acadc849a47d9b|zpl/sgd/setvar capture.channel1.delimiter/119def0764897bea55ce
+f141e97db4d83942c21b6093	zpl.sgd	setvar device.command_override.active	batch	684	syntax	zpl/sgd/setvar device.command_override.active/472991d969a3b5d49aa5|zpl/sgd/setvar device.command_override.active/f95eacb10067f1c6b148
+5441e495eed8ff4f49ba1cc6	zpl.sgd	setvar device.command_override.active	crLf	684	syntax	zpl/sgd/setvar device.command_override.active/2cd974a92d12157a4425|zpl/sgd/setvar device.command_override.active/79acb71f9ab6710541a8
+b4b18fdb1fbe5749334c43ac	zpl.sgd	setvar device.command_override.active	space	684	syntax	zpl/sgd/setvar device.command_override.active/69b27298d878ebae01b6|zpl/sgd/setvar device.command_override.active/76acb81a2b0a582922ab
+388e36bf1e7918f447b208d7	zpl.sgd	setvar device.command_override.add	batch	685	syntax	zpl/sgd/setvar device.command_override.add/13af432a463b82c42210|zpl/sgd/setvar device.command_override.add/52c8511fc2fe4342e6a6|zpl/sgd/setvar device.command_override.add/7df92c8019d2c16e0886|zpl/sgd/setvar device.command_override.add/e0b55e76ba713c7fd154|zpl/sgd/setvar device.command_override.add/faa2b261165f20bab9f5
+5d733df96df8a0b4098e798d	zpl.sgd	setvar device.command_override.add	crLf	685	syntax	zpl/sgd/setvar device.command_override.add/3eb5db8e3a69a6ba8afa|zpl/sgd/setvar device.command_override.add/4450467332f856ab2116|zpl/sgd/setvar device.command_override.add/7a8945403fb68f4f4a29|zpl/sgd/setvar device.command_override.add/96769f6945c9dc1ccf13|zpl/sgd/setvar device.command_override.add/bc84e5338719a81de36b
+156980e68ce99fe6dbd15122	zpl.sgd	setvar device.command_override.add	space	685	syntax	zpl/sgd/setvar device.command_override.add/3aacec09f952bdb0f539|zpl/sgd/setvar device.command_override.add/6912f53aea52d35177de|zpl/sgd/setvar device.command_override.add/7490d3df79250d398ecb|zpl/sgd/setvar device.command_override.add/a606723dfb319933ae7b|zpl/sgd/setvar device.command_override.add/a611b8b49dcdc3e11104
+7c61ccc794f84f23e04021d0	zpl.sgd	setvar device.command_override.clear	batch	686	syntax	zpl/sgd/setvar device.command_override.clear/996eaa1295a426030f4f
+d7c64fc93cce588c0af65174	zpl.sgd	setvar device.command_override.clear	crLf	686	syntax	zpl/sgd/setvar device.command_override.clear/47c7d9d716ccf7a9f772
+ee576d307553998d3840ea9a	zpl.sgd	setvar device.command_override.clear	space	686	syntax	zpl/sgd/setvar device.command_override.clear/a7414bf9c7601b8943f1
+1ca739995efefcb5648a1549	zpl.sgd	setvar device.cpcl_synchronous_mode	batch	690	syntax	zpl/sgd/setvar device.cpcl_synchronous_mode/15e3a60d37902625d45c|zpl/sgd/setvar device.cpcl_synchronous_mode/42d0bf36e5aba1f1ad26
+1aaf5eef78ad0c3c073dda5c	zpl.sgd	setvar device.cpcl_synchronous_mode	crLf	690	syntax	zpl/sgd/setvar device.cpcl_synchronous_mode/2fd85f6cda4048d7f305|zpl/sgd/setvar device.cpcl_synchronous_mode/712bf4eb71c00926509b
+47ff801e3b376a8aa848dd10	zpl.sgd	setvar device.cpcl_synchronous_mode	space	690	syntax	zpl/sgd/setvar device.cpcl_synchronous_mode/871e99d8242459be8b05|zpl/sgd/setvar device.cpcl_synchronous_mode/cd1554100cde777fb4bf
+1ee3e539a469922bfc0e33a0	zpl.sgd	setvar device.epl_legacy_mode	batch	694	syntax	zpl/sgd/setvar device.epl_legacy_mode/5f906789665141caf760|zpl/sgd/setvar device.epl_legacy_mode/9b911edaf14bb903589f|zpl/sgd/setvar device.epl_legacy_mode/da5d7341f62c9251cd7c|zpl/sgd/setvar device.epl_legacy_mode/e184b58973382b9e9b4b|zpl/sgd/setvar device.epl_legacy_mode/f68e9b7b045feb126daa
+c3c041a6058ece3eb3752f23	zpl.sgd	setvar device.epl_legacy_mode	crLf	694	syntax	zpl/sgd/setvar device.epl_legacy_mode/07fb7ae6a33d49c60356|zpl/sgd/setvar device.epl_legacy_mode/532998156c9a3ca2fea9|zpl/sgd/setvar device.epl_legacy_mode/85034510f126bcc46b27|zpl/sgd/setvar device.epl_legacy_mode/e856ba9fdd4c0af2ac5c|zpl/sgd/setvar device.epl_legacy_mode/e9c7c66b123a9f7d5f05
+8f63e4d337b9a1e8b77b5d15	zpl.sgd	setvar device.epl_legacy_mode	space	694	syntax	zpl/sgd/setvar device.epl_legacy_mode/1c03baa1a0d32e98d8e8|zpl/sgd/setvar device.epl_legacy_mode/62abfa5d140295daacec|zpl/sgd/setvar device.epl_legacy_mode/a9be55a2f34fcf66854a|zpl/sgd/setvar device.epl_legacy_mode/cbc7c9e9d9b27acf00dc|zpl/sgd/setvar device.epl_legacy_mode/f3d3877a161cf5b6ce6b
+f473c4fad219828f11155e5a	zpl.sgd	setvar device.frontpanel.key_press	batch	708	syntax	zpl/sgd/setvar device.frontpanel.key_press/0749dffd771e75dffc83|zpl/sgd/setvar device.frontpanel.key_press/3f9b85213dd9f19a6927|zpl/sgd/setvar device.frontpanel.key_press/5bc8df4b9988091c991c|zpl/sgd/setvar device.frontpanel.key_press/6caa734a6eeae3316177|zpl/sgd/setvar device.frontpanel.key_press/7fe61da9a4a5b2690a20|zpl/sgd/setvar device.frontpanel.key_press/83a992f8f91984398506|zpl/sgd/setvar device.frontpanel.key_press/b7db4200bdceccc6b8d7|zpl/sgd/setvar device.frontpanel.key_press/e82cc05b758ea8c6cd3a|zpl/sgd/setvar device.frontpanel.key_press/fe4d674298a3da49fdcb
+d5ca5cee3451a361396735bf	zpl.sgd	setvar device.frontpanel.key_press	crLf	708	syntax	zpl/sgd/setvar device.frontpanel.key_press/1095f3a0192764715df0|zpl/sgd/setvar device.frontpanel.key_press/44e8c477e5100cb900a6|zpl/sgd/setvar device.frontpanel.key_press/51a3531aa06bee1aa259|zpl/sgd/setvar device.frontpanel.key_press/5d730789ec5a43ea40e1|zpl/sgd/setvar device.frontpanel.key_press/7068c0f1446120a30eab|zpl/sgd/setvar device.frontpanel.key_press/7a68be2c0b0613485370|zpl/sgd/setvar device.frontpanel.key_press/95b731cb9dcdf3d88d7b|zpl/sgd/setvar device.frontpanel.key_press/9b7e68d608640ccaa05a|zpl/sgd/setvar device.frontpanel.key_press/b0bec419a6b0bc798667
+8c7af0e3867844459418dc29	zpl.sgd	setvar device.frontpanel.key_press	space	708	syntax	zpl/sgd/setvar device.frontpanel.key_press/00c24e87c99cc3e75cb1|zpl/sgd/setvar device.frontpanel.key_press/1498b37bf55beb22cf60|zpl/sgd/setvar device.frontpanel.key_press/1da0142b6eb2f32ab7f7|zpl/sgd/setvar device.frontpanel.key_press/20a3b819fa9ea37162dc|zpl/sgd/setvar device.frontpanel.key_press/72fd8567b057fbb99b0e|zpl/sgd/setvar device.frontpanel.key_press/7a314fd4e43e7b8b7b7f|zpl/sgd/setvar device.frontpanel.key_press/acfc8443e0e65e98020a|zpl/sgd/setvar device.frontpanel.key_press/c40371bc7062eb8b6bf8|zpl/sgd/setvar device.frontpanel.key_press/db234d8564f98196bbbd
+7033e03fafed87e79a926921	zpl.sgd	setvar device.idle_display_format	batch	718	manual/choice	zpl/sgd/setvar device.idle_display_format/6a53a3148046f832f876|zpl/sgd/setvar device.idle_display_format/843106ab26d653c2b6b5|zpl/sgd/setvar device.idle_display_format/ff84fe11fea986c1667a|zpl/sgd/setvar device.idle_display_format/cb55f37ff606805b1cd6|zpl/sgd/setvar device.idle_display_format/8f4de507e2ce005b80ca
+cba6884f49b125f43735d0b7	zpl.sgd	setvar device.idle_display_format	batch	718	syntax	zpl/sgd/setvar device.idle_display_format/54916b2b7b8a26c8d094
+13c203c97062c0cdb3ec9075	zpl.sgd	setvar device.idle_display_format	crLf	718	manual/choice	zpl/sgd/setvar device.idle_display_format/77297c6c44fcad0064db|zpl/sgd/setvar device.idle_display_format/0fae246b2572419dc60e|zpl/sgd/setvar device.idle_display_format/21f10f49695354c152a0|zpl/sgd/setvar device.idle_display_format/5c68793eb31cce3a61ec|zpl/sgd/setvar device.idle_display_format/c0b6fb1cc702756d0b61
+4d35197cbd34b72e1bce35d5	zpl.sgd	setvar device.idle_display_format	crLf	718	syntax	zpl/sgd/setvar device.idle_display_format/9423e4fabb6f1a41515c
+cba4a260d571062b2f03951d	zpl.sgd	setvar device.idle_display_format	space	718	manual/choice	zpl/sgd/setvar device.idle_display_format/b059531e578e12c21dd7|zpl/sgd/setvar device.idle_display_format/50f31309777bb31b82c1|zpl/sgd/setvar device.idle_display_format/a424f40e6e4a5b347213|zpl/sgd/setvar device.idle_display_format/77d0286b3eb4ff3ec5f5|zpl/sgd/setvar device.idle_display_format/f33b60adccb174cbfca7
+adbe293b3d7677d7970eac8e	zpl.sgd	setvar device.idle_display_format	space	718	syntax	zpl/sgd/setvar device.idle_display_format/bbf41b91cd21280a25cd
+8b37b678e69b14e9c6ca0704	zpl.sgd	setvar device.languages	batch	723	syntax	zpl/sgd/setvar device.languages/08d5113fa66e7f9eb794|zpl/sgd/setvar device.languages/2ae8f74c65d4d37c3515|zpl/sgd/setvar device.languages/45e0fa4d9b9cdab99244|zpl/sgd/setvar device.languages/5567d1611c2aa5d834ae|zpl/sgd/setvar device.languages/78aa7ec87bff4f7927b4|zpl/sgd/setvar device.languages/79dd3da4899955f86bc3|zpl/sgd/setvar device.languages/9cd66dee4acc5a97955d|zpl/sgd/setvar device.languages/a4600d0011329fac4180|zpl/sgd/setvar device.languages/fe6cf47125f2521e7f01
+3b3d24ff40557b00e39810a2	zpl.sgd	setvar device.languages	crLf	723	syntax	zpl/sgd/setvar device.languages/37a0fddca79430a2c36c|zpl/sgd/setvar device.languages/4cc3067c72d9ad0fc64c|zpl/sgd/setvar device.languages/7bf44ce486e3e69a989e|zpl/sgd/setvar device.languages/8b470603cfe761d4217c|zpl/sgd/setvar device.languages/c5f747c7ef9ef6ef1c2d|zpl/sgd/setvar device.languages/da184eaf8e1d1c82c313|zpl/sgd/setvar device.languages/debc47dcfaac8a2c196e|zpl/sgd/setvar device.languages/fdc5d34b86300ee1e525|zpl/sgd/setvar device.languages/fddbc03bcda90a2096e9
+931f1aa6392907ce7b69566f	zpl.sgd	setvar device.languages	space	723	syntax	zpl/sgd/setvar device.languages/43d521ee40396a80e627|zpl/sgd/setvar device.languages/509a11c86ff5ad446225|zpl/sgd/setvar device.languages/552e60da4821105add91|zpl/sgd/setvar device.languages/76000b7cc5ba7131ef90|zpl/sgd/setvar device.languages/867a82bb7a64137f2dd2|zpl/sgd/setvar device.languages/9f0a015a80458497e77d|zpl/sgd/setvar device.languages/ca77c26ec9123ba824af|zpl/sgd/setvar device.languages/d559453990b8c019740b|zpl/sgd/setvar device.languages/eda96c1fb18636e59ec6
+19a76c016ff3b3c22ba9b044	zpl.sgd	setvar device.pnp_option	batch	738	syntax	zpl/sgd/setvar device.pnp_option/7d472778c3000405ebc9|zpl/sgd/setvar device.pnp_option/8081a37a03e2d1d74477
+c3a95b06f074be0fbea75f11	zpl.sgd	setvar device.pnp_option	crLf	738	syntax	zpl/sgd/setvar device.pnp_option/0c082873b917954525f4|zpl/sgd/setvar device.pnp_option/6c52614458b87cf7fc0b
+d12f4610472add6db70e0f98	zpl.sgd	setvar device.pnp_option	space	738	syntax	zpl/sgd/setvar device.pnp_option/ab9acf1587b7134cb0b9|zpl/sgd/setvar device.pnp_option/fa240b8829e179c5f8f7
+04d2be9eeabeb75a949e3700	zpl.sgd	setvar device.print_2key	batch	744	syntax	zpl/sgd/setvar device.print_2key/a10fa289e2da20cd36f6
+96a27e2ea69670908c6f78b0	zpl.sgd	setvar device.print_2key	crLf	744	syntax	zpl/sgd/setvar device.print_2key/e929c20434ea794b812a
+16e4eb974be1e3267809ce2c	zpl.sgd	setvar device.print_2key	space	744	syntax	zpl/sgd/setvar device.print_2key/f66c8e00ef7407a8f700
+f1c720f5e0cbc60361642b73	zpl.sgd	setvar device.print_reprogram_2key	batch	745	syntax	zpl/sgd/setvar device.print_reprogram_2key/613247a88ee907a014ce|zpl/sgd/setvar device.print_reprogram_2key/df4e613963232e8cf840
+820fbdbdc4e33b877f41c759	zpl.sgd	setvar device.print_reprogram_2key	crLf	745	syntax	zpl/sgd/setvar device.print_reprogram_2key/d23e9aec8111063fef40|zpl/sgd/setvar device.print_reprogram_2key/e23b203a347c08411b24
+9727b3449fd446042533e375	zpl.sgd	setvar device.print_reprogram_2key	space	745	syntax	zpl/sgd/setvar device.print_reprogram_2key/39e4812271db511d2cd0|zpl/sgd/setvar device.print_reprogram_2key/d67bad106b24a21f7a7f
+20be0e96292cc3a9a93570a8	zpl.sgd	setvar device.prompted_default_network	batch	751	syntax	zpl/sgd/setvar device.prompted_default_network/55316bc42e4827010588|zpl/sgd/setvar device.prompted_default_network/a1581ed53a491fc3a099
+14c0195f1c5aef0dc1c9ce9e	zpl.sgd	setvar device.prompted_default_network	crLf	751	syntax	zpl/sgd/setvar device.prompted_default_network/66d6cb8a72465a8e14ce|zpl/sgd/setvar device.prompted_default_network/7ee8475bafb3ac79f320
+beecf477f7fbb625bb78eabd	zpl.sgd	setvar device.prompted_default_network	space	751	syntax	zpl/sgd/setvar device.prompted_default_network/3fd433444e78ca2de0a6|zpl/sgd/setvar device.prompted_default_network/c191e44221354d776d7d
+451fe954c4610d5f69ebba4f	zpl.sgd	setvar device.prompted_network_reset	batch	750	syntax	zpl/sgd/setvar device.prompted_network_reset/75954bf2f2b69119d504|zpl/sgd/setvar device.prompted_network_reset/7d77fea24d1f39b10e46
+9ed5ef2ad8ae73cc4002cb84	zpl.sgd	setvar device.prompted_network_reset	crLf	750	syntax	zpl/sgd/setvar device.prompted_network_reset/71220363abebf637efe0|zpl/sgd/setvar device.prompted_network_reset/968af90f833a5ebb4294
+4148a1a8029d568de695ad97	zpl.sgd	setvar device.prompted_network_reset	space	750	syntax	zpl/sgd/setvar device.prompted_network_reset/0ed89afef0a065733c6b|zpl/sgd/setvar device.prompted_network_reset/12533210970f4da107ea
+dd62766861ba87ec06b7d805	zpl.sgd	setvar device.prompted_reset	batch	752	syntax	zpl/sgd/setvar device.prompted_reset/200a7db8d82ab9b61e8d|zpl/sgd/setvar device.prompted_reset/ce662ee9d738dc86b83c
+680ee012c47b5a916d376019	zpl.sgd	setvar device.prompted_reset	crLf	752	syntax	zpl/sgd/setvar device.prompted_reset/754af639dc9854acb9ec|zpl/sgd/setvar device.prompted_reset/c7201d6d172b83bf78a2
+0efd7357dc9513779f699daf	zpl.sgd	setvar device.prompted_reset	space	752	syntax	zpl/sgd/setvar device.prompted_reset/9c151757fafae6829117|zpl/sgd/setvar device.prompted_reset/dbd6b61b3906f1ea7e66
+cd784e2939402886fabb3858	zpl.sgd	setvar device.reset	batch	755	syntax	zpl/sgd/setvar device.reset/a22e11c6d5829676526d
+5cb33d0632a8945fd5b2a459	zpl.sgd	setvar device.reset	crLf	755	syntax	zpl/sgd/setvar device.reset/02e50711b5ab45ed0e53
+15fbcacae4be2d01a1681406	zpl.sgd	setvar device.reset	space	755	syntax	zpl/sgd/setvar device.reset/f083e50b92e64fecff74
+613d7567a72c2c3ac4342628	zpl.sgd	setvar device.restore_defaults	batch	693	manual/choice	zpl/sgd/setvar device.restore_defaults/1a954170a9fdfc48cc66
+95e24b10d26ea9a0ade0491a	zpl.sgd	setvar device.restore_defaults	batch	757	syntax	zpl/sgd/setvar device.restore_defaults/28a6158871f5c2ac08a0|zpl/sgd/setvar device.restore_defaults/451a0e2728dbcab1cd64|zpl/sgd/setvar device.restore_defaults/bf1eafca58f5a3ce4e9e
+2d7b5a38b0ab6c801f43b070	zpl.sgd	setvar device.restore_defaults	crLf	693	manual/choice	zpl/sgd/setvar device.restore_defaults/1e9f62fcd3b56b14ea10
+3a6c3f1ef898e847cad3dece	zpl.sgd	setvar device.restore_defaults	crLf	757	syntax	zpl/sgd/setvar device.restore_defaults/574d5c1efdd973016bb4|zpl/sgd/setvar device.restore_defaults/6e237ff53f7c0c0448f5|zpl/sgd/setvar device.restore_defaults/799ae4ac541c0ace52f2
+52f7128b259612531ae1dcb8	zpl.sgd	setvar device.restore_defaults	space	693	manual/choice	zpl/sgd/setvar device.restore_defaults/8c1cdc6a70ae282ec429
+24d957309b77ec15160312f6	zpl.sgd	setvar device.restore_defaults	space	757	syntax	zpl/sgd/setvar device.restore_defaults/6659418a7b34491c3479|zpl/sgd/setvar device.restore_defaults/e85fc2d81636666efdd2|zpl/sgd/setvar device.restore_defaults/f7a82d0b08277eb60b7e
+4026300c3b1a4a408fc2f64f	zpl.sgd	setvar device.save_2key	batch	759	syntax	zpl/sgd/setvar device.save_2key/108fda065364ca4f7917|zpl/sgd/setvar device.save_2key/292f151c6bd386e48f52|zpl/sgd/setvar device.save_2key/6e640a12fc9cbab23564
+e28ab66063bf3a695ec80142	zpl.sgd	setvar device.save_2key	crLf	759	syntax	zpl/sgd/setvar device.save_2key/06721035dedeb1dc20e0|zpl/sgd/setvar device.save_2key/3578095631b43370af8b|zpl/sgd/setvar device.save_2key/845380bd0f4cee3ca41e
+25d2fc0bdc4ef7e02fc245ce	zpl.sgd	setvar device.save_2key	space	759	syntax	zpl/sgd/setvar device.save_2key/2c239154d46d3dd52355|zpl/sgd/setvar device.save_2key/5e0d0b7af8c3b85b7d2f|zpl/sgd/setvar device.save_2key/90862e95fbce1ebfa5cf
+f3ac1366699d51751afabd05	zpl.sgd	setvar device.xml.enable	batch	799	syntax	zpl/sgd/setvar device.xml.enable/36282a730d8fad7e9580|zpl/sgd/setvar device.xml.enable/c8c91176cd28471fffa9
+86701848f45dbb61534744a8	zpl.sgd	setvar device.xml.enable	crLf	799	syntax	zpl/sgd/setvar device.xml.enable/2d78412e1635afbfcc2f|zpl/sgd/setvar device.xml.enable/fdb1142f027cff51d452
+bd5c00dc8a49143c57dc15b0	zpl.sgd	setvar device.xml.enable	space	799	syntax	zpl/sgd/setvar device.xml.enable/b1bfc295322537e24e70|zpl/sgd/setvar device.xml.enable/e8e4464ebecc3727e827
+d4c869d6eb7bac1c5c7170d2	zpl.sgd	setvar file.capture_response.destination	batch	826	syntax	zpl/sgd/setvar file.capture_response.destination/1e7a9bf4cd6761e75551|zpl/sgd/setvar file.capture_response.destination/dbe2a9160fe4387ef38c
+36ac9aea113d25b3fc60a655	zpl.sgd	setvar file.capture_response.destination	crLf	826	syntax	zpl/sgd/setvar file.capture_response.destination/c2f1e382d41f9a14fef1|zpl/sgd/setvar file.capture_response.destination/fa3596099bab3d2f7ee4
+432081f450b84e22906c6112	zpl.sgd	setvar file.capture_response.destination	space	826	syntax	zpl/sgd/setvar file.capture_response.destination/247f2a79d00a2d57763a|zpl/sgd/setvar file.capture_response.destination/d13619205a0a7d158b61
+792c04858d51430491fa195c	zpl.sgd	setvar file.run	batch	834	syntax	zpl/sgd/setvar file.run/99865ece62f21d6111d5
+d4da59a8775d69dee1c752da	zpl.sgd	setvar file.run	crLf	834	syntax	zpl/sgd/setvar file.run/14dfbf9c4b5f5260ae30
+6393d9a67027e8c9af94004c	zpl.sgd	setvar file.run	space	834	syntax	zpl/sgd/setvar file.run/70b1fafaa19be4fa1019
+6f900f78cfabb4c3a7877e56	zpl.sgd	setvar input.capture	batch	842	syntax	zpl/sgd/setvar input.capture/3ac2d26ff7f27c684abe|zpl/sgd/setvar input.capture/60c346be8762c06667d6|zpl/sgd/setvar input.capture/cf0f6d250a720eb4c4f8|zpl/sgd/setvar input.capture/f89b0a00f788d71ac305
+13d96906385c50c24f32d3c5	zpl.sgd	setvar input.capture	crLf	842	syntax	zpl/sgd/setvar input.capture/51ede1e0a7ce79749dc7|zpl/sgd/setvar input.capture/535e173cf4a617e1796f|zpl/sgd/setvar input.capture/610d679b83f3418e4e51|zpl/sgd/setvar input.capture/cd9d27ffb950c74764f8
+e21f225f8edb61d5834d9edf	zpl.sgd	setvar input.capture	space	842	syntax	zpl/sgd/setvar input.capture/6063392cc4e536f126bd|zpl/sgd/setvar input.capture/725bc38e2e2e0e388db5|zpl/sgd/setvar input.capture/d2803468d7ccbad400f3|zpl/sgd/setvar input.capture/ed61c1d3e799b72b6e45
+d9200575035d7de573e424b1	zpl.sgd	setvar mqtt.restore_defaults	batch	896	syntax	zpl/sgd/setvar mqtt.restore_defaults/94f6628d0308dde2b51c
+deedb833eb6eb72b508805c6	zpl.sgd	setvar mqtt.restore_defaults	crLf	896	syntax	zpl/sgd/setvar mqtt.restore_defaults/0ff2d14e613bcb5021bb
+854a118d71bab65a46b8e61b	zpl.sgd	setvar mqtt.restore_defaults	space	896	syntax	zpl/sgd/setvar mqtt.restore_defaults/cbf12fea1d19ae6d7102
+a40814cd1225125d398a4cd4	zpl.sgd	setvar weblink.restore_defaults	batch	1370	syntax	zpl/sgd/setvar weblink.restore_defaults/0e04baf554d76d4b3605|zpl/sgd/setvar weblink.restore_defaults/e5bb24795e28189a25cb
+a2a3b62f6956607f550d0dfe	zpl.sgd	setvar weblink.restore_defaults	crLf	1370	syntax	zpl/sgd/setvar weblink.restore_defaults/304ef9dd5fcc994938eb|zpl/sgd/setvar weblink.restore_defaults/6c991e6d402cfb65f358
+5855e8649275fc17831fc867	zpl.sgd	setvar weblink.restore_defaults	space	1370	syntax	zpl/sgd/setvar weblink.restore_defaults/9b8f3844d2228db17cfe|zpl/sgd/setvar weblink.restore_defaults/f15927d0fe59dc57d6bf
+405ae9fca99d120f45d122ac	zpl.sgd	setvar zbi.control.break	batch	1063	syntax	zpl/sgd/setvar zbi.control.break/3fb1a5c905fa3e34cb2a
+e7936831ba5396844a7e72ea	zpl.sgd	setvar zbi.control.break	crLf	1063	syntax	zpl/sgd/setvar zbi.control.break/7cffc45047b8817c873d
+f3ff23c74bfb644f48d35832	zpl.sgd	setvar zbi.control.break	space	1063	syntax	zpl/sgd/setvar zbi.control.break/8950b0c9dc731805d5f8
+bc42ad9f6e86f27f9cd4ca12	zpl.sgd	setvar zbi.control.restart	batch	1067	syntax	zpl/sgd/setvar zbi.control.restart/a3777b51fae81f427cb5
+6a95949fe8f511aa077f58ba	zpl.sgd	setvar zbi.control.restart	crLf	1067	syntax	zpl/sgd/setvar zbi.control.restart/5a1a1e037b23b2054f5e
+e43c50682ccc35438bb40e7e	zpl.sgd	setvar zbi.control.restart	space	1067	syntax	zpl/sgd/setvar zbi.control.restart/d7a4fc8f72b64526c82d
+a6a02ccaf76de48185cee1be	zpl.sgd	setvar zbi.control.run	batch	1068	syntax	zpl/sgd/setvar zbi.control.run/297074e70e2430a3f7ba
+7c568f468ba922459d4568dc	zpl.sgd	setvar zbi.control.run	crLf	1068	syntax	zpl/sgd/setvar zbi.control.run/d33f6742298d7da0c5ac
+6425f8229319fbb7a0e68405	zpl.sgd	setvar zbi.control.run	space	1068	syntax	zpl/sgd/setvar zbi.control.run/b04e87e1deeb209f0ded
+459b316cd2ea99cad7c2937a	zpl.sgd	setvar zbi.control.step	batch	1069	syntax	zpl/sgd/setvar zbi.control.step/c30cc0f212fb03ec0971
+c73bfbb76ff75cde150f1d46	zpl.sgd	setvar zbi.control.step	crLf	1069	syntax	zpl/sgd/setvar zbi.control.step/b22fce55d03b6e14cc67
+7e3b1f7d0fbb3d35cb81a789	zpl.sgd	setvar zbi.control.step	space	1069	syntax	zpl/sgd/setvar zbi.control.step/1dcea8f5007722afe048
+3dc4b82215c4d5ba3874651a	zpl.sgd	setvar zbi.control.terminate	batch	1070	syntax	zpl/sgd/setvar zbi.control.terminate/1a391ca6fbc313e8b1ae
+ba7f010d37edc97f4477f3c8	zpl.sgd	setvar zbi.control.terminate	crLf	1070	syntax	zpl/sgd/setvar zbi.control.terminate/18bfd57a22db6feadfb5
+ad18249d53ae09573eb9a301	zpl.sgd	setvar zbi.control.terminate	space	1070	syntax	zpl/sgd/setvar zbi.control.terminate/26f5cabc11dfd43042a3
+d41833dbfe6ac7153ded2c74	zpl.sgd	setvar zbi.enable	batch	1073	syntax	zpl/sgd/setvar zbi.enable/4282859d7c1da5959b42|zpl/sgd/setvar zbi.enable/bc7de1f94567b7e6ff6f
+38adbc65bb47dabde28a7b1a	zpl.sgd	setvar zbi.enable	crLf	1073	syntax	zpl/sgd/setvar zbi.enable/3fcc8093bd5eed28bd53|zpl/sgd/setvar zbi.enable/d7664c821f639f449682
+79134f352da50354d6de59a1	zpl.sgd	setvar zbi.enable	space	1073	syntax	zpl/sgd/setvar zbi.enable/26be632e9b8357e8c55e|zpl/sgd/setvar zbi.enable/38a6ebedb49d2453c541
+6091b19fed77028ac6385dd0	zpl.sgd	setvar zbi.start_info.execute	batch	1081	syntax	zpl/sgd/setvar zbi.start_info.execute/0471e061a8c6d82dbf81
+55936c5990c69e849c553684	zpl.sgd	setvar zbi.start_info.execute	crLf	1081	syntax	zpl/sgd/setvar zbi.start_info.execute/05bb2e2345e0340ae66f
+4586b57aa40b202cbf6e575f	zpl.sgd	setvar zbi.start_info.execute	space	1081	syntax	zpl/sgd/setvar zbi.start_info.execute/e73457b97fc90bc1a80c
+08671a91d9554d5379755659	zpl.sgd	setvar zbi.start_info.file_name	batch	1082	syntax	zpl/sgd/setvar zbi.start_info.file_name/f4ec3880620fd750a0c1
+95701beea5b50d60436cb0a9	zpl.sgd	setvar zbi.start_info.file_name	crLf	1082	syntax	zpl/sgd/setvar zbi.start_info.file_name/4f7d79a37ccc4c38fea8
+f9054793324e59681a9fc112	zpl.sgd	setvar zbi.start_info.file_name	space	1082	syntax	zpl/sgd/setvar zbi.start_info.file_name/bf735e0333fff8426fc2
+96dc096b78e05a715c3b68f4	zpl.sgd	setvar zpl.caret	batch	1086	syntax	zpl/sgd/setvar zpl.caret/6d2fe72276509268362e|zpl/sgd/setvar zpl.caret/6d397264ef0ec811bc0d
+5f4346c08c2d2e29ed2d76e9	zpl.sgd	setvar zpl.caret	crLf	1086	syntax	zpl/sgd/setvar zpl.caret/d5c1f4fda51dd5c9d6d4|zpl/sgd/setvar zpl.caret/f1b6f86f65a3a8732398
+048319d2c90a05015b36bd10	zpl.sgd	setvar zpl.caret	space	1086	syntax	zpl/sgd/setvar zpl.caret/1c44520df3eec926618a|zpl/sgd/setvar zpl.caret/eec6628810f17e7200ea
+a9da75f1f5b7a79ebfff013f	zpl.sgd	setvar zpl.control_character	batch	1087	syntax	zpl/sgd/setvar zpl.control_character/462039eb469a7cb2cebc
+a4816a0b1c385684156000f4	zpl.sgd	setvar zpl.control_character	crLf	1087	syntax	zpl/sgd/setvar zpl.control_character/cd94a0472d02a18ac6d5
+06d3b5604c518e2a000ae4c5	zpl.sgd	setvar zpl.control_character	space	1087	syntax	zpl/sgd/setvar zpl.control_character/661186c052e66d102afa
+9f52ebaeb88c1fbfc10229b2	zpl.sgd	setvar zpl.delimiter	batch	1088	syntax	zpl/sgd/setvar zpl.delimiter/75c347daa464ccae02bd|zpl/sgd/setvar zpl.delimiter/8d1c2273d81cdbc702d7
+cc991489f7d1014dcd1ccbd3	zpl.sgd	setvar zpl.delimiter	crLf	1088	syntax	zpl/sgd/setvar zpl.delimiter/41322b14ae4322b1f317|zpl/sgd/setvar zpl.delimiter/95b8c9232740c730de02
+2e20bf15510a40edde329878	zpl.sgd	setvar zpl.delimiter	space	1088	syntax	zpl/sgd/setvar zpl.delimiter/655f37b4069aac6598ee|zpl/sgd/setvar zpl.delimiter/ccd0f05ebcd11370a706
+da5eb02eb60c66b827d949f6	zpl.sgd	setvar zpl.format_prefix	batch	1089	syntax	zpl/sgd/setvar zpl.format_prefix/657ae54b177378853233
+7e3ac9bd0749fb59c5cc24ff	zpl.sgd	setvar zpl.format_prefix	crLf	1089	syntax	zpl/sgd/setvar zpl.format_prefix/3c2f372ba42f465ba82e
+81289d4e20dbae0c8e0b0c2f	zpl.sgd	setvar zpl.format_prefix	space	1089	syntax	zpl/sgd/setvar zpl.format_prefix/cd60e682c20baf3ec868
+eb991151071860e198c4f67c	zpl.sgd	setvar zpl.zpl_mode	batch	1100	syntax	zpl/sgd/setvar zpl.zpl_mode/8ed990039c7338f88466|zpl/sgd/setvar zpl.zpl_mode/f4f36c7d54a1453d1b29
+600f349feef67c0493386edd	zpl.sgd	setvar zpl.zpl_mode	crLf	1100	syntax	zpl/sgd/setvar zpl.zpl_mode/66530ac10a9c15346440|zpl/sgd/setvar zpl.zpl_mode/7a87ef3e150ac2a6285a
+a289b444b80a12df184c1909	zpl.sgd	setvar zpl.zpl_mode	space	1100	syntax	zpl/sgd/setvar zpl.zpl_mode/372a1fa58d292004a84f|zpl/sgd/setvar zpl.zpl_mode/e38e43a7519de36546c9
+1744e8cc4793cc61f4e25b0a	zpl.sgd	setvar zpl.zpl_override	batch	1101	syntax	zpl/sgd/setvar zpl.zpl_override/4b5f16e5459fde6611b5|zpl/sgd/setvar zpl.zpl_override/974ff77226e36734990c
+ece14e0c849a2eb2123a3d5b	zpl.sgd	setvar zpl.zpl_override	crLf	1101	syntax	zpl/sgd/setvar zpl.zpl_override/2c11eab1550fb78b6ee5|zpl/sgd/setvar zpl.zpl_override/99f2b7a9c4b6f70dfe42
+7a1f783c39f9024886129ccf	zpl.sgd	setvar zpl.zpl_override	space	1101	syntax	zpl/sgd/setvar zpl.zpl_override/483f364fe7141c499d93|zpl/sgd/setvar zpl.zpl_override/fe33f8017a7aea17bb82

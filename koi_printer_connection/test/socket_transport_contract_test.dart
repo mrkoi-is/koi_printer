@@ -42,7 +42,9 @@ void main() {
           port: server.port,
         ),
       );
-      expect(await adapter.sendAndReceive([0x10, 0x04, 0x02]), [0x12]);
+      expect((await adapter.sendAndReceive([0x10, 0x04, 0x02])).rawBytes, [
+        0x12,
+      ]);
       await adapter.sendChunks([
         [1, 2],
         [3, 4],

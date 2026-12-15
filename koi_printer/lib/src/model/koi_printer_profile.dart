@@ -280,7 +280,15 @@ class KoiPrinterProfile {
         'profile.escPosCapabilities: invalid image or feed limits',
       );
     }
+    final model = data['apg1013'];
+    final contract = KoiEpsonApg1013.values
+        .where((e) => e.model == model)
+        .firstOrNull;
+    if (model != null && contract == null) {
+      throw const FormatException('Unknown Epson APG 10.13 model');
+    }
     return KoiEscPosCapabilities(
+      apg1013: contract,
       codePageSlots: Map.unmodifiable(slots),
       barcodeWidths: Map.unmodifiable(widths),
       imageModes: imageModes == null
@@ -313,6 +321,7 @@ class KoiPrinterProfile {
     if (capabilities.cutModes case final modes?)
       'cutModes': modes.map((mode) => mode.name).toList(),
     'maxImageWidthDots': ?capabilities.maxImageWidthDots,
+    'apg1013': ?capabilities.apg1013?.model,
     'maxRasterRows': ?capabilities.maxRasterRows,
     'cutFeedLines': ?capabilities.cutFeedLines,
     if (capabilities.selectQrModel2) 'selectQrModel2': true,

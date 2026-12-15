@@ -1,0 +1,12 @@
+analyze.log
+No issues found!
+catalog.log
+02:05 +1: All tests passed!
+editor.log
+00:05 +24: All tests passed!
+trace.log
+00:08 +64: All tests passed!
+Rejected 7 corrupted inputs
+Counter({'ESC !': 256, 'ESC SP': 256, 'GS B': 256, 'ESC -': 6, 'GS !': 5, 'ESC E': 4, 'ESC G': 4, 'ESC @': 1})
+total	86751	58595	0	25137	3019	67.54
+NOT ACCEPTED: historical data, SGD, parser, device, editor, preview, storage and replies

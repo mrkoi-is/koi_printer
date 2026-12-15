@@ -245,7 +245,7 @@ void main() {
         cancel: (_) async {},
       );
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'requestId': 'deleted-root',
         'type': 'print',
         'manifest': state.manifest.toJson(),

@@ -1,3 +1,5 @@
+import 'package:koi_printer/koi_native_program.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
 
 /// Overrides are nullable so defaults do not overwrite a document's settings.
@@ -5,6 +7,8 @@ class KoiPrintOptions {
   /// Creates a [KoiPrintOptions] instance.
   const KoiPrintOptions({
     this.copies = 1,
+    this.previewDifferencesConfirmed = false,
+    this.compatibility = KoiCompatibilityMode.compatible,
     this.executionTimeout = const Duration(seconds: 120),
     this.protocol,
     this.paperSize,
@@ -13,6 +17,12 @@ class KoiPrintOptions {
     this.cutBehavior,
     this.rasterizeLabelChinese,
   });
+
+  /// Operator approval of display differences for this job only.
+  final bool previewDifferencesConfirmed;
+
+  /// Handling of unknown model and firmware capabilities.
+  final KoiCompatibilityMode compatibility;
 
   /// Positive number of job copies; independent of low-level PRINT quantity.
   final int copies;
@@ -42,6 +52,8 @@ class KoiPrintOptions {
   /// Copies explicit overrides, preserving auto-resolution when omitted.
   KoiPrintOptions copyWith({
     int? copies,
+    bool? previewDifferencesConfirmed,
+    KoiCompatibilityMode? compatibility,
     Duration? executionTimeout,
     Object? protocol = _optionsUnchanged,
     Object? paperSize = _optionsUnchanged,
@@ -51,6 +63,9 @@ class KoiPrintOptions {
     Object? rasterizeLabelChinese = _optionsUnchanged,
   }) => KoiPrintOptions(
     copies: copies ?? this.copies,
+    previewDifferencesConfirmed:
+        previewDifferencesConfirmed ?? this.previewDifferencesConfirmed,
+    compatibility: compatibility ?? this.compatibility,
     executionTimeout: executionTimeout ?? this.executionTimeout,
     protocol: identical(protocol, _optionsUnchanged)
         ? this.protocol
@@ -78,6 +93,7 @@ class KoiPrintRequest {
   /// Creates a [KoiPrintRequest] instance.
   KoiPrintRequest({
     required this.documents,
+    this.program,
     this.data = const {},
     this.options = const KoiPrintOptions(),
     this.onTransferProgress,
@@ -89,6 +105,9 @@ class KoiPrintRequest {
 
   /// Stable identifier used by job results and remote status queries.
   final String jobId;
+
+  /// Exclusive native job. Documents must be empty for a native transfer.
+  final KoiNativeProgram? program;
 
   /// Ordered documents preflighted together before the first write.
   final List<KoiPrintDocument> documents;

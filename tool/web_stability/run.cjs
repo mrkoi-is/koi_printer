@@ -72,8 +72,8 @@ function editor(page) {
         const read = key => JSON.parse(localStorage.getItem('flutter.koi_' + key));
         return {
           last: read('last_remote_ip'),
-          pending: read('pending_remote_job'),
-          scope: JSON.parse(read('pending_remote_scope')),
+          pending: read('v2_pending_remote_job'),
+          scope: JSON.parse(read('v2_pending_remote_scope')),
         };
       });
       log('snapshot', { name, storage, ui: await page.locator('body').ariaSnapshot() });
@@ -120,14 +120,14 @@ async function test(context, fixture) {
 
   // Prove that the browser bridge actually takes the cross-tab lock.
   await b.page.evaluate(() => new Promise(ready => {
-    navigator.locks.request('koi_pending_remote_job', () => new Promise(resolve => {
+    navigator.locks.request('koi_v2_pending_remote_job', () => new Promise(resolve => {
       window.releaseHistoryLock = resolve;
       ready();
     }));
   }));
   await a.click('发送打样');
   await a.page.waitForFunction(async () => (await navigator.locks.query()).pending
-    .some(lock => lock.name === 'koi_pending_remote_job'));
+    .some(lock => lock.name === 'koi_v2_pending_remote_job'));
   assert.equal(frames.length, 0);
   await b.page.evaluate(() => window.releaseHistoryLock());
   const first = await fixture.request('print');

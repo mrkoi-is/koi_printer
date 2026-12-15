@@ -21,6 +21,6 @@ Future<T> withRemotePrintLock<T>(Future<T> Function() action) async {
     return result.then<JSAny?>((_) => null, onError: (Object _) => null).toJS;
   }
 
-  await locks.request('koi_pending_remote_job', run.toJS).toDart;
+  await locks.request('koi_v2_pending_remote_job', run.toJS).toDart;
   return result;
 }

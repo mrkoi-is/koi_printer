@@ -210,7 +210,7 @@ void main() {
       );
       final responses = <Map<String, dynamic>>[];
       await controller.handle({
-        'protocolVersion': 1,
+        'protocolVersion': 2,
         'type': 'print',
         'requestId': 'cpcl-wide-qr',
         'manifest': const KoiTemplateManifest(
@@ -280,7 +280,10 @@ void main() {
     );
     for (final result in [legacy, modern]) {
       expect(result, isA<KoiPrintSuccess>());
-      expect(result.diagnostics.single.code, 'cutOmitted');
+      expect(
+        result.diagnostics.map((d) => (d.code, d.isError)),
+        [('unverifiedRaw', false), ('cutOmitted', false)],
+      );
     }
     expect(writes(), hasLength(2));
     expect(

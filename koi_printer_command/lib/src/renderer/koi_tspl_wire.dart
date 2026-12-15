@@ -74,6 +74,45 @@ int koiTsplDefaultBarWidth(String type, int narrow) => switch (type) {
 int koiTsplLabelBarcodeWide(String type, int narrow, int wide) =>
     narrow == 2 && wide == 2 ? koiTsplDefaultBarWidth(type, narrow) : wide;
 
+/// TSPL/TSPL2 3.0 pp. 58–59. Limits apply to BARCODE, not composite
+/// symbols. Unlisted symbologies retain their existing ratio constraints.
+int? koiTsplNarrowLimit(String type) => switch (type) {
+  'POST' => 1,
+  'CPOST' => 3,
+  'EAN13' ||
+  'EAN13+2' ||
+  'EAN13+5' ||
+  'EAN8' ||
+  'EAN8+2' ||
+  'EAN8+5' ||
+  'EAN14' ||
+  'UPCA' ||
+  'UPCA+2' ||
+  'UPCA+5' ||
+  'UPCE' ||
+  'UPCE+2' ||
+  'UPCE+5' ||
+  'UPA+5' ||
+  'UPE+5' => 8,
+  '128' ||
+  'EAN128' ||
+  'EAN128M' ||
+  '25' ||
+  '25C' ||
+  '25S' ||
+  '25I' ||
+  '39' ||
+  '39C' ||
+  '93' ||
+  'CODA' ||
+  'MSI' ||
+  'MSIC' ||
+  'PLESSEY' ||
+  'ITF14' ||
+  '11' => 10,
+  _ => null,
+};
+
 /// Checks the ratio for a native TSPL symbology.
 bool koiTsplBarWidthValid(String type, int narrow, int wide) {
   if (_tsplSingleRatio.contains(type)) return narrow == wide;

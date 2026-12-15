@@ -24,6 +24,10 @@ class KoiTsplRenderer implements KoiCommandRenderer {
     this.maxWidthDots,
   });
 
+  /// Largest documented narrow bar width for the structured label type.
+  static int? barcodeNarrowLimit(String type) =>
+      koiTsplNarrowLimit(koiTsplLabelBarcodeType(type));
+
   /// Fallback encoder when the document has no code page declaration.
   final Encoding textEncoding;
 

@@ -4,8 +4,10 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 
 import 'package:barcode_widget/barcode_widget.dart';
+import 'package:koi_printer/koi_native_program.dart';
 import 'package:koi_printer/src/model/koi_printer_profile.dart';
 import 'package:koi_printer/src/preview/koi_zpl_label.dart';
+import 'package:koi_printer/src/service/koi_compatibility.dart';
 import 'package:koi_printer/src/service/koi_document_preflight.dart';
 import 'package:koi_printer/src/service/koi_print_request.dart';
 import 'package:koi_printer_command/koi_printer_command.dart';
@@ -13,6 +15,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 
 part 'koi_tspl_preview.dart';
+part 'koi_esc_pos_trace.dart';
 
 /// Ready-to-display pages plus errors and warnings with print job paths.
 typedef KoiPreviewPreparation = ({
@@ -33,6 +36,106 @@ typedef KoiPreviewPreparation = ({
 class KoiPreviewRenderer {
   const KoiPreviewRenderer._(); // coverage:ignore-line
 
+  /// Simulate syntax, pause and requested speed, never actual paper output.
+  static List<String> nativeTrace(
+    KoiNativeProgram program, {
+    KoiFirmwareBinding? firmware,
+  }) {
+    String state(KoiZplSyntax z, KoiCpclSyntax c) => switch (program.protocol) {
+      KoiCommandProtocol.zpl =>
+        'ZPL ${z.formatPrefix}/${z.controlPrefix}/'
+            '${z.delimiter} ${z.measurementUnit.name}',
+      KoiCommandProtocol.cpcl => 'CPCL ${c.startKey} ${c.lineMode.name}',
+      _ => '未模拟设备状态',
+    };
+    var before = state(program.zpl, program.cpcl);
+    final textMode = program.protocol == KoiCommandProtocol.escPos
+        ? _EscPosTextTrace()
+        : null;
+    String? pause;
+    String? speed;
+    final result = <String>[];
+    for (final (index, step) in program.steps.indexed) {
+      final request = step.request;
+      final after = state(request.zplSyntax, request.cpclSyntax);
+      final count = program.verificationLength(index);
+      final previous = pause;
+      final id = step.command.id;
+      var deviation = textMode?.apply(id, request.bytes.lastOrNull ?? 0);
+      if (program.protocol == KoiCommandProtocol.zpl &&
+          program.framing == null) {
+        if (id != '^PR') {
+          deviation = firmware?.zplDeviation(id, step.values, index)?.message;
+        }
+        if (id == '^PR') {
+          speed = firmware?.ignoresZplPrintRate == true
+              ? 'HC100 忽略调速'
+              : _requestedSpeed(step.values);
+        } else if (id.startsWith('^JU') || id == '~JR') {
+          speed = null;
+        }
+      }
+      final operation =
+          program.framing == null &&
+              program.protocol == KoiCommandProtocol.cpcl &&
+              const {
+                'do',
+                'setvar',
+                'getvar',
+                'do <session>',
+                'setvar <session>',
+                'getvar <session>',
+              }.contains(id.toLowerCase())
+          ? '${id.toLowerCase().split(" ").first} '
+                '${step.values.firstOrNull?.toLowerCase()}'
+          : id;
+      pause = switch (operation) {
+        'do device.pause' || 'setvar device.pause' || '~PP' => '暂停',
+        'do device.unpause'
+            when program.framing != null ||
+                const {'', 'now'}.contains(step.values.elementAtOrNull(1)) =>
+          '解除暂停',
+        '~PS' => '解除暂停',
+        'setvar device.unpause' => '未知',
+        _ when operation.startsWith('getvar ') => previous,
+        _ => previous == null ? null : '未知',
+      };
+      final reply = request.reply == null
+          ? '无直接回包'
+          : program.ambiguousReplies
+          ? '整批回包，归属未知'
+          : count != null
+          ? '预期字段 $count 字节'
+          : '等待设备回包';
+      if (program.protocol == KoiCommandProtocol.escPos && deviation != null) {
+        result.add('模拟 · $deviation · $reply');
+        continue;
+      }
+      result.add(
+        '模拟 · ${before == after ? after : "$before → $after"} · $reply'
+        '${speed == null ? "" : " · $speed"}'
+        '${deviation == null ? "" : " · $deviation"}'
+        '${pause == null ? "" : " · 暂停状态 ${previous ?? "未知"} → $pause"}',
+      );
+      before = after;
+    }
+    return result;
+  }
+
+  // ZPL pp.326–327. A blank slot uses the command default, not the
+  // prior requested speed. Hardware-specific clamping is not observable.
+  static String _requestedSpeed(List<String> values) {
+    const defaults = ['A', 'D', 'A'];
+    const aliases = {'A': '2', 'B': '3', 'C': '4', 'D': '6', 'E': '8'};
+    String slot(int i) {
+      final input = values.elementAtOrNull(i) ?? '';
+      final rate = input.isEmpty ? defaults[i] : input;
+      return aliases[rate] ?? rate;
+    }
+
+    return '请求速度（英寸/秒） 打印 ${slot(0)} · 走纸 ${slot(1)} · 回退 ${slot(2)}';
+  }
+
   /// Expands a document and validates the same pages as a queued print.
   ///
   /// Tickets are available synchronously. Label pages can require host font
@@ -44,6 +147,7 @@ class KoiPreviewRenderer {
     Map<String, dynamic> data = const {},
     KoiPrintOptions options = const KoiPrintOptions(),
     KoiPrinterProfile? profile,
+    KoiFirmwareBinding? firmware,
     bool allowUnresolved = false,
   }) {
     try {
@@ -52,6 +156,7 @@ class KoiPreviewRenderer {
         data: data,
         options: options,
         profile: profile,
+        firmware: firmware,
         allowUnresolved: allowUnresolved,
       );
       if (document is KoiLabelDocument) return _prepareLabels(plan);
@@ -702,6 +807,8 @@ class KoiPreviewRenderer {
         width: image.widthDots * scale,
         height: image.heightDots * scale,
         fit: BoxFit.contain,
+        // Do not blend adjacent modules when scaling a one-bit dot grid.
+        filterQuality: FilterQuality.none,
         color: inkColor,
         colorBlendMode: inkColor == null ? null : BlendMode.srcIn,
       );
@@ -878,15 +985,19 @@ class KoiPreviewRenderer {
         .whereType<KoiLabelSetupElement>()
         .firstOrNull;
     final dpi = setup?.dpi ?? 203;
-    final zpl = protocol == KoiCommandProtocol.zpl;
+    // CPCL sessions also use integral media dimensions. Scaling against
+    // fractional dots shifts the last row and column into the paper clip.
+    final integerGrid =
+        protocol == KoiCommandProtocol.zpl ||
+        (protocol == KoiCommandProtocol.cpcl && setup != null);
     final dotsPerMm = switch (protocol) {
       KoiCommandProtocol.zpl => koiZplDotsPerMillimeter(dpi),
       KoiCommandProtocol.tspl => KoiLayoutPlanner.tsplDotsPerMillimeter(dpi),
       _ => dpi / 25.4,
     };
     final rawWidth = (setup?.widthMm ?? 80) * dotsPerMm;
-    final scale = labelWidth / (zpl ? rawWidth.round() : rawWidth);
-    if (zpl && setup != null) {
+    final scale = labelWidth / (integerGrid ? rawWidth.round() : rawWidth);
+    if (integerGrid && setup != null) {
       labelHeight = (setup.heightMm * dotsPerMm).round() * scale;
     }
 
@@ -905,7 +1016,9 @@ class KoiPreviewRenderer {
           )
           .toList(),
     );
-    if ((zpl || protocol == KoiCommandProtocol.tspl) && setup != null) {
+    if ((protocol == KoiCommandProtocol.zpl ||
+            protocol == KoiCommandProtocol.tspl) &&
+        setup != null) {
       if (setup.referenceX != 0 || setup.referenceY != 0) {
         fields = Transform.translate(
           offset: Offset(setup.referenceX * scale, setup.referenceY * scale),
@@ -1206,14 +1319,26 @@ class KoiPreviewRenderer {
               e.data.length == 6
           ? '0${e.data}'
           : e.data;
-      final runs = const {'93', 'CODE93'}.contains(e.type.toUpperCase())
-          ? koiBinaryBarcodeRuns(
-              KoiBarcodeType.code93,
+      final binary = switch (e.type.toUpperCase()) {
+        '93' || 'CODE93' => KoiBarcodeType.code93,
+        '39' when protocol == KoiCommandProtocol.tspl => KoiBarcodeType.code39,
+        '25' ||
+        'I2OF5' ||
+        'ITF' when protocol == KoiCommandProtocol.tspl => KoiBarcodeType.itf,
+        'CODABAR' || 'CODA' when protocol == KoiCommandProtocol.tspl =>
+          KoiBarcodeType.codabar,
+        _ => null,
+      };
+      final runs = binary == null
+          ? const <int>[]
+          : koiBinaryBarcodeRuns(
+              binary,
               data,
               narrow: e.narrow,
-              wide: e.narrow,
-            )
-          : const <int>[];
+              wide: binary == KoiBarcodeType.code93
+                  ? e.narrow
+                  : KoiTsplRenderer.barcodeWideDots(e),
+            );
       if (runs.isEmpty) {
         barcode = base;
         width = _barcodeWidth(barcode, data, e.narrow);

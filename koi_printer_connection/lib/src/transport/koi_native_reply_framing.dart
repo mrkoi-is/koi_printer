@@ -7,10 +7,12 @@ extension KoiNativeQuery on KoiFramedPrinterAdapter {
   /// An explicit [framing] overrides the catalog frame. Epson block
   /// acknowledgements retain priority. Use sendChunks for commands with no
   /// direct reply. A NAK is only meaningful in an existing block exchange.
-  Future<List<int>> queryNative(
+  Future<KoiDeviceReply> queryNative(
     KoiNativeRequest request, {
     Duration timeout = const Duration(seconds: 2),
     KoiReplyFraming? framing,
+    bool strict = false,
+    int? expectedPayloadBytes,
   }) async {
     final reply = request.reply;
     if (reply == null || reply == KoiNativeReplyFormat.escPosRetry) {
@@ -23,9 +25,14 @@ extension KoiNativeQuery on KoiFramedPrinterAdapter {
     return sendAndReceive(
       request.bytes,
       timeout: timeout,
+      strict: strict,
       framing: reply is KoiEscPosHandshake
           ? null
-          : framing ?? koiReplyFramingForNativeRequest(request),
+          : framing ??
+                koiReplyFramingForNativeRequest(
+                  request,
+                  expectedPayloadBytes: expectedPayloadBytes,
+                ),
     );
   }
 }
@@ -35,27 +42,37 @@ extension KoiNativeQuery on KoiFramedPrinterAdapter {
 /// For an in-job query such as ^HV or RFID READ pass this frame with the
 /// complete job to [KoiFramedPrinterAdapter.sendAndReceive]. Writes, NAK and
 /// Epson handshakes have no standalone frame.
-KoiReplyFraming? koiReplyFramingForNativeRequest(KoiNativeRequest request) =>
-    switch (request.reply) {
-      null || KoiEscPosHandshake() => null,
-      final KoiNativeReplyFormat format => _fixedFraming(format),
-      final KoiEscPosSymbolFamily family => _symbolFraming(family),
-      final KoiEscPosGraphicsCapacityKind kind => _graphicsFraming(kind),
-      KoiEscPosSelectedReply(:final field, :final value) => _selectedFraming(
-        field,
-        value,
-      ),
-      KoiEscPosProcessReply(:final id) => _processFraming(id),
-      KoiSgdReply(:final name) => _sgdFraming(name),
-      final KoiZplCalibrationReply markers => _zplCalibrationReply(markers),
-      KoiZplVerificationReply(
-        :final header,
-        :final trailer,
-        :final count,
-        :final perLabel,
-      ) =>
-        _verificationFraming(header, trailer, count, perLabel: perLabel),
-    };
+/// [expectedPayloadBytes] must come from independently known field data,
+/// never from the maximum count in a verification request.
+KoiReplyFraming? koiReplyFramingForNativeRequest(
+  KoiNativeRequest request, {
+  int? expectedPayloadBytes,
+}) => switch (request.reply) {
+  null || KoiEscPosHandshake() => null,
+  final KoiNativeReplyFormat format => _fixedFraming(format),
+  final KoiEscPosSymbolFamily family => _symbolFraming(family),
+  final KoiEscPosGraphicsCapacityKind kind => _graphicsFraming(kind),
+  KoiEscPosSelectedReply(:final field, :final value) => _selectedFraming(
+    field,
+    value,
+  ),
+  KoiEscPosProcessReply(:final id) => _processFraming(id),
+  KoiSgdReply(:final name) => _sgdFraming(name),
+  final KoiZplCalibrationReply markers => _zplCalibrationReply(markers),
+  KoiZplVerificationReply(
+    :final header,
+    :final trailer,
+    :final count,
+    :final perLabel,
+  ) =>
+    _verificationFraming(
+      header,
+      trailer,
+      count,
+      perLabel: perLabel,
+      exact: expectedPayloadBytes,
+    ),
+};
 
 KoiReplyFraming? _fixedFraming(KoiNativeReplyFormat format) => switch (format) {
   KoiNativeReplyFormat.escPosRetry => null,
@@ -288,8 +305,13 @@ KoiReplyFraming _verificationFraming(
   List<int> trailer,
   int count, {
   required bool perLabel,
+  int? exact,
 }) {
+  if (exact != null && (exact < 0 || exact > count || perLabel)) {
+    throw ArgumentError.value(exact, 'expectedPayloadBytes');
+  }
   return KoiReplyFraming(
+    verifiesIntegrity: exact != null,
     maxBytes: perLabel
         ? _unframedDeviceData.maxBytes
         : count + header.length + trailer.length,
@@ -300,6 +322,11 @@ KoiReplyFraming _verificationFraming(
       }
       if (reply.isEmpty || reply.length < header.length + trailer.length) {
         return _incomplete;
+      }
+      if (exact != null) {
+        final payload = reply.length - header.length - trailer.length;
+        if (payload < exact) return _incomplete;
+        if (payload > exact) return _invalid;
       }
       for (var i = 0; i < trailer.length; i++) {
         if (reply[reply.length - trailer.length + i] != trailer[i]) {

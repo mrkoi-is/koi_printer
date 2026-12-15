@@ -314,7 +314,7 @@ class KoiTicketImageElement extends KoiTicketElement {
 
   /// 阈值二值化的临界值 (0-255)。
   /// 阈值及抖动模式共同决定规范化图像。
-  /// 默认 128。值越低打印越深，值越高打印越浅。
+  /// 默认 128。简单阈值模式仅打印亮度低于该值的像素，调高会增加黑点。
   final int threshold;
 
   /// Copies all properties; nullable properties can explicitly be cleared.
@@ -958,7 +958,7 @@ class KoiLabelImageElement extends KoiLabelElement {
 
   /// 阈值二值化的临界值 (0-255)。
   /// 阈值及抖动模式共同决定规范化图像。
-  /// 默认 128。值越低打印越深，值越高打印越浅。
+  /// 默认 128。简单阈值模式仅打印亮度低于该值的像素，调高会增加黑点。
   final int threshold;
 
   /// Copies all properties; nullable properties can explicitly be cleared.

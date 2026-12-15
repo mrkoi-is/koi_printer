@@ -25,7 +25,7 @@ KoiRemoteReceipt _record(
     reservedAt: at,
     expiresAt: expiry,
     response: {
-      'protocolVersion': 1,
+      'protocolVersion': 2,
       'requestId': id,
       'status': terminal ? 'transferred' : 'accepted',
       'phase': terminal

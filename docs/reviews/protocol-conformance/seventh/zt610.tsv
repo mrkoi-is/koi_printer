@@ -1,0 +1,16 @@
+model	build	7.3-pages	7.2-pages	Link-OS	release-date	calibration
+ZT610	V96.21.38Z	6	-	7.3	March 28, 2025	introduced
+ZT610	V96.21.37Z	10	6	7.2	January 10, 2025	before
+ZT610	V96.21.34Z	13	9	7.1	October 04, 2024	before
+ZT610	V96.21.33Z	17	12	7.0	July 30, 2024	before
+ZT610	V96.21.30Z	29	24	6.9	11 April 2024	before
+ZT610	V96.21.27Z	32	27	6.8.1	20 December 2023	before
+ZT610	V96.21.26Z	34	29	6.8 Release 2	23 October 2023	before
+ZT610	V80.20.29Z	43	38	6.7 Release 4	17 November 2022	before
+ZT610	V80.20.27Z	45,47	40,42	6.7 Release 3 | 6.7 Release 2	23 August 2022 | 30 June 2022	before
+ZT610	V80.20.25Z	50	45	6.7	24 June 2022	before
+ZT610	V80.20.24Z	59	54	6.6	4 February 2022	before
+ZT610	V80.20.23Z	65	60	6.4	3 September 2021	before
+ZT610	V80.20.22Z	72	67	6.3	31 August 2020	before
+ZT610	V80.20.21Z	75	70	6.2	03 March 2020	before
+ZT610	V80.20.20Z	78	73	6.1	8 November 2019	before

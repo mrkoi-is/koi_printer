@@ -638,8 +638,13 @@ class KoiEscPosRenderer implements KoiCommandRenderer {
     final graphics = mode == KoiImageRenderMode.graphics;
     final rowsPerBlock = math.min(
       graphics ? (65535 - 10) ~/ widthBytes : 65535,
-      capabilities.maxRasterRows ?? 65535,
+      graphics
+          ? capabilities.maxRasterRows ?? 65535
+          : capabilities.rasterRowLimit,
     );
+    if (rowsPerBlock <= 0) {
+      throw const FormatException('Image mode unavailable on this model');
+    }
     for (var y = 0; y < image.height; y += rowsPerBlock) {
       final rows = math.min(image.height - y, rowsPerBlock);
       final band = rasterData.sublist(y * widthBytes, (y + rows) * widthBytes);

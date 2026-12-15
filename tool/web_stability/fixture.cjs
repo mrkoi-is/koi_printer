@@ -61,7 +61,7 @@ async function startFixture(web, log) {
       const item = frames[next++];
       const { frame } = item;
       assert.equal(frame.type, type);
-      assert.equal(frame.protocolVersion, 1);
+      assert.equal(frame.protocolVersion, 2);
       assert.equal(frame.receiverId, receiverId);
       if (type === 'print') {
         assert.match(frame.requestId, /^proof_[0-9a-f]{32}$/);
@@ -92,7 +92,7 @@ const receiverId = 'receiver-A';
 
 function receipt(status, overrides = {}) {
   return {
-    protocolVersion: 1,
+    protocolVersion: 2,
     receiverId,
     status,
     phase: status,

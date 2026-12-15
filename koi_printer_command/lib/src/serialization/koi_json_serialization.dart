@@ -478,11 +478,16 @@ KoiLeftMarginElement _leftMarginFromJson(Map<String, dynamic> j) =>
 // ── Raw Bytes ──
 Map<String, dynamic> _rawBytesToJson(KoiRawBytesElement e) => {
   'type': 'rawBytes',
-  'bytes': e.bytes,
+  'bytes': List<int>.of(e.bytes),
 };
 
-KoiRawBytesElement _rawBytesFromJson(Map<String, dynamic> j) =>
-    KoiRawBytesElement((j['bytes'] as List).cast<int>());
+KoiRawBytesElement _rawBytesFromJson(Map<String, dynamic> j) {
+  final bytes = j['bytes'];
+  if (bytes is! List || bytes.any((b) => b is! int || b < 0 || b > 255)) {
+    throw const FormatException('rawBytes.bytes 必须是 0 至 255 的整数数组');
+  }
+  return KoiRawBytesElement(List<int>.unmodifiable(bytes));
+}
 
 // ── Ticket ForEach ──
 Map<String, dynamic> _ticketForEachToJson(KoiTicketForEachElement e) => {

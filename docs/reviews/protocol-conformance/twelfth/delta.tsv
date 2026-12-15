@@ -1,0 +1,2404 @@
+id	before	after	stage	check	route	command	subject	rule
+0010493febf701fc80391db8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 D，暂停开关 N
+0031fbb8e6c57a075643b5e0	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	X 类型 HEX，行宽留空，限传输封装
+004b0ab5c14af1908d526502	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 A，暂停开关 N
+006df65db564c23da9266aa1	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1
+00c004d42be9ef1920b4c7c9	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	缩放字号以磅指定，原始高位字节保持不变
+00d9d60f905d2aabb39ecef0	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.manual_calibration	816	syntax
+01216cd006606f62a6e7b25f	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.enable	956	syntax
+0122d24ac4a83cfb791c4557	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 3、格式 H、认证 S
+0173f1f3a884af188595a32e	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.tear_off	824	syntax
+017fd9ae1904d57fc7b0e611	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 A，暂停开关 N
+01818d5d9f085fde7fca347b	OPEN	PASS	P4	parser	zpl	~HU	238	告警配置表应答类型
+01aa64d8b9949b7ab4874cb2	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 3，省略末尾形参
+01bf9ac2b8c3a6b900cc2095	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 C，暂停开关 N
+02039632dbd7942644cbdf4f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 A，暂停开关 N
+02082ab967d334d901bd8772	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_method	819	syntax
+020ba08dabc44676db341228	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1
+0219759fd977117b8058dd2a	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 2、格式 H、认证 S
+021c230eba1694f3aeef87ef	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 4 项取 65535
+022d34af3befce68d64c8220	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 C，暂停开关 N
+0256961e2ac8926015a07a11	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_blink_rate	948	syntax
+025a35a59e01487e9501dfc5	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 E，暂停开关 N
+025aa33799165f98d7aa833e	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.fn_field_data	1037	syntax
+026d9d9b0b7b5cfdfe683554	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/numeric-spelling
+02cf70645956fe013d05032c	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.path	1058	domain/model
+03394b6a74ec7dc5ffe29f2d	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 2 项取 10
+03961783c304390df6acdca2	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.head_close_action	813	syntax
+03ecafaf409fb9abbe90f123	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3,4,5
+04558e6f355a6deeb7fdff45	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 F，暂停开关 Y
+04684372eea1d4e3470ef4c4	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+047763e3f0a4aabe073183d1	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	C 类型 HEX，行宽留空，限传输封装
+0482e47fda60bebd13b503b2	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	syntax
+04ae51b41a0fe7dcf1154ed2	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 E，暂停开关 N
+04ee3217e286e4f73c85dba9	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.manual_calibration	816	syntax
+059db3077d941ed62d2820a0	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	manual/choice
+05a068000c65a11842bae4ab	OPEN	PASS	P4	parser	zpl	^NC	380	有线或无线主服务，取值 2
+05b2a88b7abf5a2fc1602a0c	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.pnp_option	658	syntax
+05b995562571730e0a805564	OPEN	PASS	P4	parser	cpcl	SPEED	234	允许端点 0
+05bc52b2b822d954feed2c5d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 A，暂停开关 Y
+05bfe38b23caa47bbd35c046	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 5 项取 65535
+05d3ac42a5921824d2fe0312	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.head_close_action	813	syntax
+0628e0ceb6d6919cfff502b0	OPEN	PASS	P4	parser	zpl.sgd	setvar parallel_port.mode	945	syntax
+0661f74e0e5a521dd004b4d3	NEW	UNKNOWN	P1	build	escPos	动态状态页二维码	TM-P20 Wi-Fi/1.01 ESC/POS	受 SimpleAP 和 USB 连接状态限制，未证实等价指令
+0681713057e6a2015e590b50	OPEN	PASS	P4	parser	cpcl	PCX90	134	第 2 项取 0
+069ec7033e39069fc56d68d5	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 F，暂停开关 Y
+06a68c7e97583931ce48c1c0	OPEN	PASS	P4	parser	zpl	^RS	434–437	作废速度前保留未使用参数位置
+06a95959ec88f62692f4e4f0	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 2,3，省略末尾形参
+06ada576887b74de213be34c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 *，暂停开关 Y
+06b0189c0554b4f23eaee4e5	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,5，省略末尾形参
+06f4ee2b45a78aea16ae7c00	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.appl_path	1048	domain/syntax
+0720407cbe3e011373016688	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label_calibration	823	syntax
+0726261bbcc393b5d08b773b	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_width	820	syntax
+0732e11429805fa8c5ccd493	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label_calibration	823	syntax
+07418be52505fc60521d153b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 D，暂停开关 N
+074986ed6ea7a0dfb317bc11	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	缩放字号以磅指定，正文按 ASCII 发送
+075491dc28aa377d79831925	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 4 项取 0
+0788be1d19afd4aaf64125c6	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 2 项取 0
+07baf90e2110abae961019d4	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 4,5
+07c7bf542a917bf614808b78	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 *，暂停开关 Y
+07d6cd290ceef9e5bd01587a	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,4
+07e6c2dab3e88cc3fce7349c	OPEN	PASS	P4	parser	zpl	^CI <remap>	157	256 对重映射，包含字节上下界
+07efa2a4ba9273466b94b3ee	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 无
+080a21f6bfdbb307a4e50b2c	OPEN	PASS	P4	parser	zpl	^KP <level>	287	面板参数固定四位，仅测试编码
+0825878a026ff42c7dd12265	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 E，暂停开关 N
+0829beadb0bfd71e6b0f93c4	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,5，省略末尾形参
+083340ca389f179891c76b15	OPEN	PASS	P4	parser	cpcl	VCG	94	第 3 项取 65535，点单位行数乘行字节数
+083c208c7b17e241aec3f1a3	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 F 目的地的可选字段
+0852d011977bfc3bca45ca7c	OPEN	PASS	P4	parser	cpcl	ROTATE	142	允许端点 65535
+085aa75a7b62f1d2a030747d	OPEN	PASS	P4	parser	zpl	^NS	388	超时，第 7 位 9999，范围 0–9999
+086f433495c22daef5c2b128	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	manual/choice
+0889fe0673a5069664f79ed6	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 1、格式 H、认证 S
+0891c3b0d507118742767cce	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.mode	1029	syntax
+08c40630904362671081c4c5	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 3 项取 1450
+08d5d1f37efe8484c85677c1	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	syntax
+08ec4e5e1dc58947fcb757e9	OPEN	PASS	P4	parser	cpcl	RL	114	第 2 项取 0
+08f007b526cbff4f40abf33f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 A，暂停开关 Y
+091d5db1b4202ee6faee90f9	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 4、格式 H、认证 S
+0933710a21301d9e893f5501	OPEN	PASS	P4	parser	zpl	~DG	175,1602–1604	四行二字节图像 B64
+095cbb1bc4580c4185b68067	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.dtr_power_off	955	syntax
+09740ffdd62b1daeb0bf1b11	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 F4
+098113a632d667e72b10cc0f	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 C 目的地的可选字段
+099d7eaa99b08657ec8881ef	OPEN	PASS	P4	parser	cpcl	PCX270	134	第 1 项取 0
+09b1fcacee8cbc1201b6b516	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	T 类型 HEX，行宽留空，限传输封装
+09bd5ac2cb7343e981b5c3f9	OPEN	PASS	P4	parser	zpl	^CV	167	条码内容校验，取值 N
+09f221e60b9b438b151d32c7	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 1、格式 S、认证 S
+09f46a1f662a194d94ee12ea	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 无
+09f9c9847083ef668122fb81	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/numeric-spelling
+0a0d2d8606badd54b5fbf428	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 34
+0a11fb8298ed5245ecd69f80	OPEN	PASS	P4	parser	cpcl	RL	114	两个端点在前，最后一项为线宽
+0a4cdf79d2f7d56795bb3b13	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 B，暂停开关 Y
+0a52e6d0c7e1d29babec2697	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,4
+0a5d89af5e7a14b31a1c6df7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 A，暂停开关 N
+0a75fdf86e9f37c1be9d1579	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 D，暂停开关 N
+0a8a0c99ad2618760fbbb014	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 B，暂停开关 Y
+0a9df2eb5142d50459760a55	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 E，暂停开关 Y
+0ac73ad1f12293ea892bfe96	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.stop_bits	659	syntax
+0ad2e1c290c3c70388975150	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 D 目的地的可选字段
+0ae9033155029f0b2e652505	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 E，暂停开关 N
+0aeae011876d580d167d55f2	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 C 目的地的可选字段
+0aec5079e3002a4808818820	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 1、格式 H、认证 O
+0b38f470843b33e0f475a6cd	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 2，设备 1
+0b3c5d518d650ae382bcfd8f	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1,2,3
+0b70d699782c329da0f08b49	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 3 项取 10
+0ba2456f7214186c160a6d40	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 C，暂停开关 N
+0baf809b6502ac34167419bd	OPEN	PASS	P4	parser	zpl	~DT	179,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装
+0bf2a6414368d2f87f5ddb73	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 B
+0c1b65b9349cb7b977328c1a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 F 目的地的可选字段
+0c1fe97af6131abe65482e9a	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.timeout	957	syntax
+0c5ab5091573071d67496e4b	OPEN	PASS	P4	parser	cpcl	getvar	269–270	读取名称带引号，保留动词大小写
+0c5bf6803cdaed066e544deb	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 4 项取 65535
+0c82dc58d93b8be071e88bfd	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_width	820	syntax
+0c9087c2cd29ef5dd10f1c25	OPEN	PASS	P4	parser	zpl	^NC	380	有线或无线主服务，取值 1
+0cc4a9fead4e7bdf15e13ea6	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3,4
+0cdaaa415413ce7a8d0fc9f4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 A，暂停开关 N
+0d09797606d13a3289ee487b	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.power_up_action	818	syntax
+0d23d6761a70298bdc4e1282	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	syntax
+0d33c92752c91cc58934d76f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 *，暂停开关 N
+0d524cdb85d6ce65b5366ad0	OPEN	PASS	P4	parser	cpcl	CONTRAST	213	会话正文，浓度等级
+0d57b72e4a4e968fcfae6979	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 E，暂停开关 N
+0d7c5e422980e4915d4d3641	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/numeric-spelling
+0daa0fe6d1a5425149071179	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 F 目的地的可选字段
+0db8836b2c6782f41aded4c0	OPEN	PASS	P4	parser	cpcl	PCX270	134	位置后发送整份 PCX 文件，末尾 CR/LF
+0dc2cd545939bb8d8fefbbc8	OPEN	PASS	P4	parser	zpl	^SX	352–353	串并口告警仅指定四项，省略目的地址与端口
+0dd3a9ccf35c7cacac9c55a7	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.handshake	662	syntax
+0de1f865c54def8ce16d8659	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 JT
+0e33213229b2601d79cbcf37	OPEN	PASS	P4	parser	cpcl	SETSP	154	第 1 项取 999
+0e4209b779d6d96eeec2751b	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 3 项取 65535
+0e7e677a34eb4a2b6145e978	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.error_retry	1051	domain/syntax
+0ebab5ae90cd27841c5ab4b0	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+0ebc9ca6c64cc912e2944f86	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 1 项取 9
+0eee6a2dfaccf652fd5d1f53	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 4 项取 65535
+0ef58a6e949b43e4d480c7a8	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 2、格式 S、认证 O
+0f0b95124c08af4aecd87cb0	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/tone-tenths
+0f0cd00d43cc9df4e51d20c3	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.appl_path	1048	syntax
+0f276ea8c6a5fc47727b8885	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.pnp_option	658	syntax
+0f550ce6849b040938f0b9f1	OPEN	PASS	P4	parser	cpcl	VCG	94	第 3 项取 0，点单位行数乘行字节数
+0f5652411b02aa1567a86e06	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2
+0f58d02579e572d96ee73500	OPEN	PASS	P4	parser	zpl	^FE	191	拼接符或默认值，取值 #
+0f6a2edc043ac19f995c6286	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 2 项取 65535
+0f76c85d67a9adbd34c6de50	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 B，暂停开关 Y
+0f96afbefcbc238479bae9b9	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	T 类型 B64，行宽留空，限传输封装
+0fbd48a450905306e5e1836b	OPEN	PASS	P4	parser	cpcl	X	289	X标签会话预设坐标
+0fc903505550d627b2a3f06e	OPEN	PASS	P4	parser	cpcl	CENTER	92	允许端点 65535
+0ff97a9172df950d8eef8101	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 26
+10180418da4cb2173afecb68	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	NRD 类型 HEX，行宽留空，限传输封装
+1020dd959bb2c9b679005bf9	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 17
+105031e0345b9c6543c0369f	OPEN	PASS	P4	parser	cpcl	PCX270	134	第 2 项取 0
+10666698c8bc3663acbc34e6	OPEN	PASS	P4	parser	cpcl	LMARGIN	166	单行工具会话允许端点 0
+1084c2b0144938431c037059	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 A 目的地的可选字段
+109880476a3445585f41f956	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，支持小数的机型，取值 12.3
+10a0a9e19e195c3a14f2bc62	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 E 目的地的可选字段
+10c2589548d91a2220e86914	OPEN	PASS	P4	parser	cpcl	RXY	173	行打印相对移动使用工具会话
+10f85f1cefea35b4f940bd60	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list	1043	syntax
+110922136670f32c669e11e7	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 A 目的地的可选字段
+1145deedee4e4941a8571cad	OPEN	PASS	P4	parser	zpl	^HW	240	目录通配符与返回格式 c
+114a31916f8458c2521d1ed7	OPEN	PASS	P4	parser	zpl	^JZ	281	错误后再印，取值 N
+11528e9574c178a6b13a4208	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+11996addf68378d30d293378	OPEN	PASS	P4	parser	cpcl	RXY	173	第 1 项取 32767
+11bfc55b3795fe814594b7d4	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.parity	657	syntax
+11c1a43c6c7c1e34528cc1ec	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	syntax
+11d58b214ce22780bc70a5dc	OPEN	PASS	P4	parser	zpl	^HV <binary>	193,239	回执边界按字节转义
+11e3475dfa76e6460026fa76	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1,3
+11e4a3c56d4f401e45bae225	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 7
+11fbb64358bf8d9731481b53	OPEN	PASS	P4	parser	zpl	^KN	285	设置名称和说明
+1200d9fe68aca8684e0342f8	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.cancel	849	syntax
+122b602a89b370f3caebf89a	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label_calibration	823	syntax
+1259ba84f367816abdc3e490	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 2 项取 65535
+1260e9c8ebc803d6441325f3	OPEN	PASS	P4	parser	zpl	^JW	279	碳带张力，取值 H
+127a56cd636f10590aeda43c	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 D 目的地的可选字段
+1290953de799f2ed2a44fe01	OPEN	PASS	P4	parser	zpl	^SP	344	起始点行，第 1 位 0，范围 0–32000
+1292711cec84817cd2b5b68d	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	manual/choice
+12b1230ed8af6b01aaaec2f0	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 E 目的地的可选字段
+12b4d025a853cd146d3b1d95	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 1 项取 9
+12d7c506a8d4ad79548e5724	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.mode	656	syntax
+13107d3162b08dad8d57e9c8	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 H 和写入功率 H
+13714e6a79dafdd1bf4e5373	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 *，暂停开关 N
+139c33be145b1ce0a91897da	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 2 项取 65535
+13a5ef79b629c0ed7fff8b3e	OPEN	PASS	P4	parser	zpl	^RF <write>	426–429	ASCII 写入含前缀数据
+13b95caefb62ccbac070f794	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	159	横纵点数均取合法边界
+13d933f0918dfb254921faee	OPEN	PASS	P4	parser	zpl	^NS	388	ARP 间隔，第 8 位 30，范围 0–30
+1403b761f30020b18961497c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 *，暂停开关 Y
+1409cf1079344f34121524d9	OPEN	PASS	P4	parser	cpcl	STF	146	适配矩形宽度与高度，正文按 ASCII 发送
+1419ddc59b304392885c10c9	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_sensor	815	domain/syntax
+14262f27ba3069ee3be7b900	OPEN	PASS	P4	parser	zpl	^NT	390	保留测试地址，二级域名
+1426925e60cbcfaa48ee3913	OPEN	PASS	P4	parser	cpcl	VST	144	第 5 项取 65535
+1434d0142b08dcaf3c8b6cc0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 C，暂停开关 N
+1435873eba0246a327906613	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,4
+144bbbad077e05380356a0c0	OPEN	PASS	P4	parser	zpl	^RW	441–442	功率参数表，实际范围受打印机限制
+14693d43778a3ef8bdf8a301	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 4 项取 0
+1475488b6da6be19cf6aa074	OPEN	PASS	P4	parser	zpl	^RB	424	四个分区合计 96 位
+14793480ecf1ba5d403d850b	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 B
+147d9b2cd09cd1a261684171	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 A 和文件类型 PNG
+14bce5cb25f64cca4632fb3f	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	syntax
+14e9dfbb1ee2e232739a4154	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 3 项取 0
+14fb23eaeca591058bc0d135	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 3
+151485b6a40afa2794b9970f	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 B 和文件类型 ZPL
+158ae5a042e766d13d415ca6	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 1 项取 65535
+159d6b91777603a0f481cf94	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 B，暂停开关 Y
+15af0893f849c8dd2fc8d389	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 D，暂停开关 Y
+15ba8fc32dcd1b94dedf06ff	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.halt	655	syntax
+15c4ac9d059e3b1c5270547c	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 3 项取 65535
+15e9e52245a1da4a6d23e444	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2,3,4
+15f8533eae8cd4dcd5225310	OPEN	PASS	P4	parser	zpl	~DU	180,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装
+161f6ed1357405050f7a06a6	OPEN	PASS	P4	parser	zpl.sgd	setvar parallel_port.mode	945	syntax
+16265cf65b5f6a7f7f13082f	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	一般对象入口，P 扩展名与 A 格式，单色 PNG 文件
+16364ce5e037763844ef3d8d	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+163bd5e3dd59cf59a32b015a	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 2 项取 65535
+164eeadb3a3040733bec7bf5	OPEN	PASS	P4	parser	zpl	^ND	382–383	ARP 间隔，第 9 位 30，范围 0–30
+16607ae4f3e768f5d5213850	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 F，暂停开关 Y
+166bb8a9782154e5f6112e7e	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 3、格式 S、认证 S
+168fa262d145a58458323ff9	OPEN	PASS	P4	parser	zpl.sgd	setvar print.legacy_compatibility	970	syntax
+16943fe128a55ecbb6da32ce	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 4 项取 65535
+169986b41fdf985b151e40c7	OPEN	PASS	P4	parser	zpl	^LR	295	反色，取值 N
+16a160a7cbceb307088a26a8	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 14
+16a5d48448a9b614e558ee20	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3,5，省略末尾形参
+16aa077904360f9c305c68cd	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 2
+16ef8549acbcec119d91844d	OPEN	PASS	P4	parser	cpcl	LMARGIN	166	单指令工具会话，行打印左边距
+17017372c762ca69eac13e72	OPEN	PASS	P4	parser	zpl	^CF	154	字体标识数字和大写字母，机型可能没有相应字库
+17021afa5fd79e624eef12c6	OPEN	PASS	P4	parser	zpl	^CP	165	移出、回收或使用 ^KV，取值 2
+17280320c702961da93e108a	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 2 项取 0
+174a1a90221f5cc95d88127a	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 5 项取 65535
+1776e9df9fd5d49d875e8a99	OPEN	PASS	P4	parser	zpl.sgd	setvar power.hold_cur	957	syntax
+1785b78adf1915ca69d87d28	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 A
+179dca9ef52e111f9a0c115e	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 2，省略末尾形参
+17c21f27c7d445cda885e4ea	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 C，暂停开关 Y
+17c3fe75d0c2250cc2f4fd23	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 无
+17ebfcd6fbee40564c0c7b4c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 *，暂停开关 Y
+180466854d655a2ce5c4e6cf	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 E，暂停开关 N
+182f44f813e6099b3a0f5ead	OPEN	PASS	P4	parser	zpl	^PN	321	KR403 送出长度，第 1 位 255，范围 0–255
+18352030b1fc8ef030041a74	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.mode	656	syntax
+1866bf90fbdf01078eac7c1b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 C 目的地的可选字段
+1870c8f2edfabe8dfa6d472f	OPEN	PASS	P4	parser	zpl	^WR	400	开关与替代值
+1873e7b7e92685c72cd8c1ef	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	按参数表接收 10 或 26 个字母数字字符
+1876b6fc4ecc7a23951c9b0b	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 3 项取 65535
+1879eeefdee93ef2758d7649	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3
+18b94c7cc069c5a535c5c796	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 F，暂停开关 Y
+18bbc9a761eb70d1f815a75b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 E，暂停开关 Y
+18cf23ac251aea7eae9522ff	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 4
+18ece85ab9ea156b7f6f97d2	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 D 目的地的可选字段
+18f9669ab756030c4a5132a1	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	syntax
+18fbf85a5a095418814b81ad	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 5 项取 0
+19026498541e3c6934b78500	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.device_unique_id	1027	syntax
+192c5d654c44eb86d872e861	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,4,5，省略末尾形参
+193135910a1cd6dffdae8865	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2
+1935cc57bb55fce91e3a5c23	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 2 项取 65535
+19376c060a5784fffa2063d3	OPEN	PASS	P4	parser	cpcl	PCX180	134	第 2 项取 65535
+193fe54e7f4ad4c0e4a3a2b0	OPEN	PASS	P4	parser	zpl	^WE 40	395	旧格式使用示例默认占位，测试串
+19474dba6d4c77116f017558	OPEN	PASS	P4	parser	cpcl	Y	289	Y恢复显式坐标
+1948658d84c1b8959aebff12	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.mode	1029	syntax
+1955a0ffd49f8b1dea8ecfe2	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.cancel	849	syntax
+19635154ae38ce28c69138fb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 A，暂停开关 N
+19661852b43c187df4042563	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,4,5
+1975d24b0debfd0af28b48e6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 B，暂停开关 N
+199d0aecaa77d8c9a60e4314	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.manual_calibration	816	syntax
+19dac29e81e3e0c424c80b8d	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 4 项取 0
+19f0020ddfc62f008e4b7960	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 F，暂停开关 N
+1a4ba4d11876f68fefeb0369	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2,3,4，省略末尾形参
+1a4d1da681a68e66fa820bdd	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 A，暂停开关 Y
+1a702dc638ca71bf9356b0a0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 E，暂停开关 N
+1a9baf08ec402006fb383784	OPEN	PASS	P4	parser	zpl	^WX 12	410	按 WPA EAP-FAST 的独立短格式发出参数
+1aa97f490304afc14de027ea	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_method	819	syntax
+1ac53777dfa5423ed9a675e8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 A，暂停开关 Y
+1ac84b78d424c27e0359d3c1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 A，暂停开关 N
+1aca2487983da0d4a98b1a49	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 *，暂停开关 N
+1ae5da0d7a9ed82c083a0c00	OPEN	PASS	P4	parser	zpl	^FE	191	拼接符或默认值，取值 
+1ae75e00f9b50554b5ac6701	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 *，暂停开关 Y
+1b1426f849435ebddce34b5c	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，第 1 位 30，范围 -30–30
+1b1dea09825b7f88b2716f23	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	manual/choice
+1b362c2a0380e907af520d5c	OPEN	PASS	P4	parser	cpcl	STF	146	第 3 项取 65535
+1b38876f5908dc737fdb8d56	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 A 和文件类型 ZPL
+1b45797053e3bd0bdda4984e	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.halt	655	syntax
+1b5dccaf85b260c5711cb055	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,4,5，省略末尾形参
+1b6b5e7feb5c820e45af8946	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 E，暂停开关 Y
+1b6c18662e3d09c11406798e	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	syntax
+1b71d6e78873adb0f50415b2	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 R
+1b79835f6373c0320a662765	OPEN	PASS	P4	parser	zpl	~DY <raster>	181–183	单行完整载荷，行字节数等于总字节数
+1b8a62d413accbe118d93e58	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 1,2，省略末尾形参
+1bb1be03fa94c93b63472deb	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 4 项取 0
+1bbafaed9161ec410627e299	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1,2
+1bc535ff643408ea5a53fb59	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 *，暂停开关 Y
+1bd5273e6646b4456e922796	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.halt	1035	syntax
+1bf424b5c95aa0c5d978434f	OPEN	PASS	P4	parser	zpl	^CW	168	字母标识绑定 TTF
+1c01d2a514539c679f116142	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 24
+1c0f4777a0f765ef1d870526	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 A 目的地的可选字段
+1c41531d92a70c70e62099f1	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 E
+1c469f32070cdc14e9d42823	OPEN	PASS	P4	parser	zpl	^XG	373	图形放大，第 2 位 1，范围 1–10
+1c8d95253ba4df99d22d7997	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 R 和文件类型 PNG
+1c940bbc3a0490c89c80311e	OPEN	PASS	P4	parser	cpcl	GETVAR	269–270	读取名称带引号，保留动词大小写
+1c98c2ec99789c7e732943e6	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 C 目的地的可选字段
+1cc78a99287ef2929df35b57	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 B 和文件类型 PNG
+1cdf130997a3d09023eeeaa2	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+1cfa80155ed33c980a6d45e4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 *，暂停开关 Y
+1d09312edd733ee855bab32a	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 4 项取 0
+1d1dce727815eba86cbf4c21	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT	85	第 3 项取 999
+1d1f2c21fb9e8d8ed33f9b5e	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 3 项取 65535
+1d21951796be79c4f863cd98	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 A 和文件类型 PNG
+1d349a6aaa94b063e9f439aa	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 2 项取 10
+1d38f5a92d7c9aa3b203c5be	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 2 项取 65535
+1d3df2c3e21d1dee64242204	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 A 目的地的可选字段
+1d4eae932106e53d4de34017	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 A
+1d71bd30f2903b20e25cb1a6	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	syntax
+1d7db01653b6465abfe68b93	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.appl_path	1048	syntax
+1d8a492e6f4de2ea802b76d5	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	手动或默认校准
+1d965be320261895cf6b5b89	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 4 项取 0
+1da770dcac3a1e46fa06906f	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 4,5，省略末尾形参
+1dadc3c842b0cd730569ac44	OPEN	PASS	P4	parser	zpl	^HZ	243	XML 设置或状态，取值 L
+1dc799aa103ad8e8cd146250	OPEN	PASS	P4	parser	zpl	^CP	165	移出、回收或使用 ^KV，取值 1
+1dc9c9043db407c0dd4a8f4c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 F，暂停开关 N
+1dd9c6d6dff5c15e4b2cd0c3	OPEN	PASS	P2	grammar	escPos	GS !	-	适用性与全部分支复核
+1de37ce9421d6f495f973798	OPEN	PASS	P4	parser	cpcl	PATTERN	130	允许端点 0
+1de541a3f2926bd96001f7eb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 *，暂停开关 Y
+1e028bb6b8574a291fcc0de9	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 4 项取 65535
+1e0ea595293780d29ae48068	OPEN	PASS	P4	parser	zpl	^WX	408	安全类型 01
+1e1f4be163a7fe6970647708	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+1e2ab254607647009dd53485	OPEN	PASS	P4	parser	zpl	^KD	283	日期时钟格式，取值 1
+1e31d8eaeff961f11bc195f2	OPEN	PASS	P4	parser	cpcl	VEG	104	第 2 项取 0，点单位行数乘行字节数
+1e34e5282e63287ef8cbba78	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	158–159	已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本
+1e60ef3bba2dbfbbec35a485	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_sensor	815	syntax
+1e90ee4b25747b8e8b9bec76	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 D，暂停开关 N
+1e93f1f6ce12ec9a6f9fc411	OPEN	PASS	P4	parser	zpl	^JT <range>	277	间隔四位，首末元件同号
+1eaa292565c86f60a509392c	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 3
+1eb36e5848c6e3511dc075cf	OPEN	PASS	P4	parser	cpcl	X (Line Print)	181	单行工具会话允许端点 32767
+1f0452c6cbb8533acfa40b66	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.tear_off	824	domain/syntax
+1f0ade5e9b5ead60e42e5d56	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 C，暂停开关 Y
+1f2ec6521f0832c7e6dba8d9	OPEN	PASS	P4	parser	zpl	~DG	175,1602–1604	四行二字节图像 Z64
+1f4316d7a882f11099e3979a	OPEN	PASS	P4	parser	cpcl	ST	144	第 2 项取 65535
+1f90a2a4e0165e469704bfcf	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 B2
+1fa1cfbaddad04bb6335d317	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+1fba50cc37d3dbe2f2009547	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.enable	956	syntax
+1fd5318022a2836d2dcd010f	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+1ff4900b574495f1518b3157	OPEN	PASS	P4	parser	cpcl	FG	107	字体组下界
+1ffcc47842a41313a332e855	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 8
+2042bb1fd4b4bda21125249c	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.error_retry	1051	domain/syntax
+204ce586aa5e111999864c3e	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 3 项取 1450
+2076d85d44782672c39342c3	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 4 项取 0
+20852ffbe1ae2420b39ebfd3	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_sensor	815	syntax
+2098c0214eb5e3abbba69202	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 3 项取 10
+2099798ccf6b41f0653a963e	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.enable	1050	syntax
+20db32f4e439977147e40c2b	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.arp_interval	1151	review
+20fbdf63778118cb0f82493c	OPEN	PASS	P4	parser	zpl	^PF	316	跳过行数，第 1 位 32000，范围 0–32000
+2137bfe16f3fd3edc03634c0	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 R
+213d2817a3aba5cfa0a59cbe	OPEN	PASS	P4	parser	cpcl	T90 FG	158	已定义字体组编号后接水平和垂直坐标，保留数据中的空格
+215a932bf5bdfbde8dabfaca	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 B0
+2163abb6e12537abbb8576c1	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 3 项取 0
+2164a421a4d0f96a0d6c279c	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 38400
+2168f63364ac87977539cc94	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,4，省略末尾形参
+21826decb745c8bb2b162d3e	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 C 目的地的可选字段
+21851d8d0800c3266150ce96	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 B 目的地的可选字段
+21a15601509e42892d36233f	OPEN	PASS	P4	parser	zpl	^WX 06	409	按 EAP-FAST 的独立短格式发出参数
+2204ab02d0340842e367736b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 B，暂停开关 N
+2225166fb1fde102b2345923	OPEN	PASS	P4	parser	zpl	^HG	221	上传图形，驱动器 A 和文件类型 GRF
+229fb3581d12657a3feb16fb	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 R，发射天线 L
+22a36a80729c6c744a51f747	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 2、格式 S、认证 S
+22e495bea3c5430eeded4e27	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 D，发射天线 L
+22e541a5fd0e091519dcdc05	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 A，暂停开关 Y
+22e775d174a85e1b8059e3a1	OPEN	PASS	P4	parser	zpl	^FX	209	注释内多个空格，显式终止字段
+2306ce358b9f7b13f573d797	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 A 目的地的可选字段
+230ed2acbda4c20409ddb07b	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 ES
+237619d7a70d63883f00e79f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 F，暂停开关 N
+237e84b144e4aa2a9c930426	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 M 和写入功率 30
+23c497360b8a55ee45993031	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	syntax
+23e8626df4fdc380a9cb4879	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 4
+2410b4208cbb7bbcb3a99299	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 8
+2414feecdae9dac493359a5d	OPEN	PASS	P4	parser	cpcl	RL	114	第 1 项取 0
+241bb4299a2fc5f2fe24cc32	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 *，暂停开关 N
+24354b6314420d990c71f66f	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 2 项取 65535
+245f315810c7080e1dc2cd21	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 E，暂停开关 Y
+245f77dd22215ee9696d47d7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 *，暂停开关 N
+24943b8e49ac8774da51ac84	OPEN	PASS	P4	parser	cpcl	RXY	173	第 2 项取 32767
+24e6339cb6543f0c5fc417e5	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 3 项取 65535
+24ee31401cd7fb580b4da93a	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.legacy_compatibility	970	syntax
+24efd08e5ff1ef5e59b1f11e	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 4 项取 0
+24f1c0ac6ca1905b7a8434a8	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	两字节宽、两行，图像以二进制表示
+24fce328ff22e1de826c3ca5	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 5 项取 65535
+251fa2c80a08c5ce268de618	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	syntax
+252101e519694a8d56d6f5ad	OPEN	PASS	P4	parser	zpl	^TB	294,356	单点与大幅标签文字块，限编码
+252ad747c1f1e9e4107c9b48	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3,4
+25423fdbdf6a4718c96a2ee4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 D，暂停开关 N
+25508688c2ce04d32a34e22a	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，支持小数的机型，取值 -29.9
+257f3e777bfd1a20c0b8eff0	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	syntax
+25cd028ef6126e047098aac5	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 MA
+26732c6b3d9067761551eca7	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 3、格式 S、认证 O
+267b4492dcdb66f3375350eb	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list	1043	syntax
+26b623655683faff2946b668	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 C
+26ca423707c011b5c54bf2bd	OPEN	PASS	P4	parser	cpcl	PCX90	134	位置后发送整份 PCX 文件，末尾 CR/LF
+26d226fcc4e517138bdf19d3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 F，暂停开关 Y
+26fd73095f52c6aaa4c5f9f7	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 D 目的地的可选字段
+27018b5dbb36b5c47661ac6e	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 无
+27180c4d217d2596fc047850	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号旋转
+271b08ab81aff7f5641a6ab0	OPEN	PASS	P4	parser	zpl	~WC	359	打印配置信息，仅校验请求
+2731bf2c7f8cd6f146ca125d	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	syntax
+273e6561e799d7da1552a317	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 3 项取 1450
+273fa3c725b065ce68fe35b5	OPEN	PASS	P4	parser	cpcl	BT	85	第 2 项取 0
+274195b9925c5a681eab4e60	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 3 项取 65535，点单位行数乘行字节数
+2752c778c9da0308cfc8fa94	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.enable	1050	syntax
+275d965d8a18b4783b4f7a97	OPEN	PASS	P4	parser	cpcl	RIGHT	140	允许端点 0
+276ae1e9c4ef8eb37e7f2d3c	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 7
+277563c2f7038d4f064ee8b9	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 9
+2780449f8128b99fe4a28885	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 B 目的地的可选字段
+278b9c5e1058e46eceedc2f1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 A，暂停开关 Y
+27aa86ac1b98d0ea37fa63f7	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.parity	657	syntax
+27aaf66aedcb1b17ce5997bf	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 L 和写入功率 0
+27bbbd522012fa5436e37f10	OPEN	PASS	P4	parser	zpl	^RF	426–429	只核对操作前缀，标签和分区依赖另验
+27c14c61746cad4f6a24d25c	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	高分辨率机型十分位绝对浓度 30.0
+27e69823f2a7a615506e5053	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 A，暂停开关 N
+27e8f7cb8be45272dab70a81	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 3 项取 0，点单位行数乘行字节数
+2827dd0631836a946166317f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 B，暂停开关 Y
+286767a2255ee264da5dbf51	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号方向、高度、宽度
+28b046ba59867f4fe0cbd096	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 14400
+28de3f890d0ae1e8a6988c51	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 A，暂停开关 N
+28eb6d3868d5d61f07b288ba	OPEN	PASS	P4	parser	zpl	^NS	388	超时，第 7 位 0，范围 0–9999
+29412a457a10c360cf3297ac	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list_print_delay	1044	domain/syntax
+2943d159521c1213dc433a9a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 A 目的地的可选字段
+29494398388fc009f7b8773b	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 PP
+29550854078ac95442b29207	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 2，省略末尾形参
+29d0e1b43a52fdbb29f45fba	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3,4
+29db0d904198fbac5e7ab4a5	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label	822	review
+29fc543db0f0135bc3648245	OPEN	PASS	P4	parser	zpl	~DS	178,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装
+2a27a77c0ae1ca0d8bf7c741	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list	1043	syntax
+2a62dcc5d33d43c66e4d511a	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 2 项取 10
+2aa1e7438814f6ddf1701d40	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.troubleshooting_label_print	972	syntax
+2ab814900b9dd292d2c3418f	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3,4,5
+2ac0be11e4d8609d99232f2e	OPEN	PASS	P4	parser	cpcl	XY (Line Print)	181	第 1 项取 32767
+2add634b3a429d3828b37072	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.handshake	662	syntax
+2b155e7c2d9d3b15427e63fe	OPEN	PASS	P4	parser	zpl	^CF	154	仅指定字体宽度
+2b31d02460bba1ec18629300	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 100 mW
+2b340d8ac445cb6078dbf045	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3
+2b61334f55b3f32f91368c0f	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 0，设备 2
+2b7a4ffbe1d2d2bde1bb3c93	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 16
+2baa1cf41c32790c9c06a4df	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+2bc430d52987b6ecea33c463	OPEN	PASS	P4	parser	cpcl	VEG	104	第 1 项取 999，点单位行数乘行字节数
+2be2e1f0d11352118730195f	OPEN	PASS	P4	parser	cpcl	RX	173	单行工具会话允许端点 -32767
+2be5c825f233d7690959f061	OPEN	PASS	P4	parser	cpcl	BT	85	条码说明文字使用预缩放字体、字号、偏移量
+2c37ff9b526d58b0ad95b57d	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 14
+2c8df41f1258de9afa728ab4	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	单天线自动校准的功率上下界及内部省略
+2c96d5da86e5935405ca965c	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.handshake	662	syntax
+2cb3caa983a5d2d51ec7454f	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 4,5
+2cc81cfd31f25fc8ba6c7e83	OPEN	PASS	P4	parser	cpcl	VEG	104	两字节宽、两行，图像以十六进制 ASCII表示
+2cce63895895f2b9448200ee	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 C，暂停开关 Y
+2cce66634375776102758371	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3,5
+2cd21db17ed95f87cee47a4e	OPEN	PASS	P4	parser	zpl.sgd	setvar print.troubleshooting_label_print	972	syntax
+2ce238a764ceb3750aee4d02	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3,4,5
+2ce2566a6ae67900e972bd81	OPEN	PASS	P4	parser	cpcl	BT	85	第 3 项取 0
+2cf6476c01b7c8c1b3a08566	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 30 和写入功率 0
+2d34006e54216ff9c772766d	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 4,5，省略末尾形参
+2d573c8d05f71128d74c3f2e	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 19
+2d593eff11cf296a20619cf0	OPEN	PASS	P4	parser	cpcl	T90	158	预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格
+2d64bdff0f05864ada13a139	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 2 项取 0
+2d6d91dc00b74294ce7b0c52	OPEN	PASS	P4	parser	zpl	^HT	237	链接字体清单
+2d9d73a2641b013ced56a3e6	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 R，发射天线 D
+2dc52553be74d43297aaccae	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 3 项取 65535
+2dc5d95765e59de6167e7409	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.power_up_action	818	syntax
+2e1541c3be74c9b0b16066bd	OPEN	PASS	P4	parser	cpcl	CENTER	92	允许端点 0
+2e1ef423dc2a92138516febd	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 A 目的地的可选字段
+2e20f596a4d3638d1034969f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 B，暂停开关 N
+2e32e64cd98daa0d741ff060	OPEN	PASS	P4	parser	zpl	~DY <ar>	181–183	BAR-ONE AR 的 t 取展开后长度，限外层封装
+2e36524fbd39d9be0b384477	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 R，发射天线 R
+2e4f0c39bf5da18c146d7fb7	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 3 项取 999
+2e5560bc9dc4d27a1187a33c	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 2，设备 3
+2eb188bd4cb7c5b5adc72f15	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 F，暂停开关 Y
+2eb2fdc374856e8381534a79	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 2 项取 65535
+2eba6b94f78caa64ace74853	OPEN	PASS	P4	parser	cpcl	RX	173	行打印相对移动使用工具会话
+2f19debd18f2371e2465236f	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 1
+2f41a6201bc348ad63a19376	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 F，暂停开关 Y
+2f5b7f065392d729f5a10955	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 5
+2f68b0a98665acd84558194c	OPEN	PASS	P4	parser	zpl	^HG	221	上传图形，驱动器 B 和文件类型 GRF
+2f8259d122480ea5d7f5c145	OPEN	PASS	P4	parser	cpcl	PCX90	134	第 1 项取 0
+2fb0046f58c916589d89676c	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 0
+2fc5ce1ddbe98b4e28ce001e	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.manual_calibration	816	syntax
+2fe71bd0bcd8b2763f35cd7c	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 3 项取 0
+3079eb7611b7fc91ee1c42dc	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,4,5
+30acbb73ec093cf7ab3ce1ec	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 C，暂停开关 N
+30f6829ff961c10581195437	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 D，暂停开关 Y
+3120edd147bf8a9fb87cfd3b	OPEN	PASS	P4	parser	zpl	^RS	434–437	使用 Gen 2 默认配置
+3138c6a92af99b7b409979f9	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 4
+314a6011478016331b77e49f	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 D
+316abce9474a134cacdb77fb	OPEN	PASS	P4	parser	cpcl	XY	289	X标签会话预设坐标
+317b69b813248a1bcd6e03f4	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，支持小数的机型，取值 -0.1
+3198154bbfdb174b35b17f3c	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.keyboard_input	1040	syntax
+31dd8a5a6d85d325f40698a7	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 6
+321266e382182e72d8e65edb	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/numeric-spelling
+3213993307c4f81359809c64	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 JT 字段
+3233906456c2ba9e883e9e14	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 D，暂停开关 N
+3242262f8b8dd91822d35177	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	TTF 两个点数与偏移量分开
+32438a0ea3f01c0e2e5586fc	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 F 目的地的可选字段
+324691b514fd61ffd3ca1f27	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 C，暂停开关 Y
+32657c94048a2209122b8f0d	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 115200
+32797500196d684454eec7c6	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 3 项取 65535
+32a24bca755169b33bc2be56	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.stop_bits	659	syntax
+32a4707ae827f24e8e0ca63f	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.dtr_power_off	955	syntax
+32bb5150bd0b298ca6cb5e19	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 5 项取 65535
+32bd8ee336c1dbaba78b1146	OPEN	PASS	P4	parser	cpcl	VCG	94	第 4 项取 65535，点单位行数乘行字节数
+32be4bdc71e03e5169c73af2	OPEN	PASS	P4	parser	zpl	^CM	160–161	普通盘符交换和手册列明的三种多别名
+32c373df41705a47ae091269	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 D 目的地的可选字段
+32da621251ebdc8d98d8a1c9	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.baud	654	syntax
+32de9f9e3c4bb462119f710e	OPEN	PASS	P4	parser	zpl	^JJ	266–267	开关与替代值
+32eb84a35a4d75aba893dbcf	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 13
+330d59b0b76b4673b1890e74	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 B，暂停开关 Y
+331094c5f6ec920ffa1a0866	OPEN	PASS	P4	parser	zpl	^RB	424	最大 16 个分区
+331c9129fdb650491eac29d5	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/numeric-spelling
+332f4c4f49de29a31f403d7b	OPEN	PASS	P4	parser	zpl	~HL	413	立即读取标签日志
+333daa0b54a3a99b929f62df	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1
+3357822d53a22fcd52b81d7a	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1,2,3，省略末尾形参
+335f3b1f4131b7dac81f8537	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 3，设备 2
+33ab7faea7f01c522803720f	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 4、格式 H、认证 S
+33c677ff21c9fdbc035a3cd3	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 2 项取 999
+33eba71e67deb5cb8e9d6b51	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 18
+3437be329d4501c2569dc68a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 F，暂停开关 Y
+34729f0a6ab174edb8166e21	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 D，暂停开关 Y
+3488aea9d0ecb7a8499607c8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 D，暂停开关 Y
+34cf6be823c3cb989e57e333	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 C 目的地的可选字段
+34efe2a0178f2578f3ff93af	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 R 和文件类型 GRF
+34fd31794a01947869ca236c	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,5，省略末尾形参
+350bb917b573d00be3abdbf7	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,4,5
+35199750b9309f3bb612ecc4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 F，暂停开关 N
+35202dbcdfe749f14b54c227	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,5
+352fc67f01ce82741604dd6a	OPEN	PASS	P4	parser	cpcl	PAGE-WIDTH	127	标签宽度使用当前单位
+35b67e6bead52d9a98b76671	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 *，暂停开关 N
+35d0fc4a64c7cc3579f616c9	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.legacy_compatibility	970	syntax
+35d11ec58f01219e4f6deea8	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,3,4，省略末尾形参
+35f5fb037b12f0f3cf90fae9	OPEN	PASS	P4	parser	zpl	^PQ	324	显式无暂停、暂停间隔与序列号复印数两端
+3600359183ec95afc1f2b51b	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+36101d3115ac746428283964	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 2 项取 0
+3622f44eac91106e08588666	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	syntax
+3652196d1c16e0e2494d5e95	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 2 项取 0
+365371b0842a0f5ca9e928fe	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,4,5，省略末尾形参
+3677dad9c0c3e6b25ce58c16	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 5 项取 0
+36920036ae369a9022e8ec50	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	syntax
+36a1ff07c3c564cc06831342	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT	85	第 2 项取 999
+36a6caabaa632809ed8617cc	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.auto	1049	syntax
+36ac52a0c5bc2f27577b8a11	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 C
+36b7bff5146059d247a3ac10	OPEN	PASS	P4	parser	zpl	^ST	351	24 小时制，按字段独立继承设备当前日期时间
+36bb1d4be0ed157af372eb04	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 D，暂停开关 N
+370b51703ba4b5f1d13f4839	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 E
+37263660598f6ed59a451f4e	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本
+3730c236c5e36d3d170fde40	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 18
+37314f2fd1651e63717a24cb	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+37472dc0f1b8dd7498604803	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 2
+37677088d0da7a3ff1a2c617	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本
+379037ea246ac2b9c1b18d44	OPEN	PASS	P4	parser	zpl	^HF	220	按手册实例读取标签格式，驱动器 B 和文件类型 ZPL
+37c116a422db7755308843ed	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 3、格式 H、认证 O
+37df8bf1b63e25a57951b01f	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	NRD 类型 B64，行宽留空，限传输封装
+37e645444e9c00fe132ef209	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+380854f8f5774df609d84131	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 3 项取 0
+3846e7923ebb696e495125bf	OPEN	PASS	P4	parser	zpl	^SN	341	十二位数增减量，留空时默认递增一
+38673f31b731c44642aecd44	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.cancel	849	syntax
+38967f4471c7504086d5998b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 A，暂停开关 Y
+38c3e77e530e233e6a24d605	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 C，暂停开关 Y
+38f24e7faa31dbd0d4d1fe96	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 C 目的地的可选字段
+38f3530d1fdd6863fff4a947	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.enable	956	syntax
+39051a5772e1ffb680c4676b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 *，暂停开关 N
+395a5529b7a22606b066bf1d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 A 目的地的可选字段
+395d88d2843ecf19d8ee9b6b	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 2 项取 65535
+3968f08222153c1c7e24df41	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.tear_off	824	syntax
+39bb39fd1ad3d7ba79cda9c3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 A，暂停开关 Y
+39d61ee1d65527ca4a8cf4ab	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 10
+39f1edc50f5a01fa9d364230	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list_print_delay	1044	syntax
+3a00fef53a262e1dfff826af	OPEN	PASS	P4	parser	cpcl	REVERSE	230	允许端点 0
+3a2877db818c571af552a3a2	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	B 类型 HEX，行宽留空，限传输封装
+3a2dd6ef7aa5a10292edeb95	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3,5
+3a40d7c0f5b7ee6a53190127	OPEN	PASS	P4	parser	cpcl	FONT-GROUP	107	两组字体字号平铺在同一行
+3a84568b11842fc0679ff421	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+3aace8d9dae073b78353e579	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2
+3abd1fe074c420bd03158d02	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 E 目的地的可选字段
+3ac97b17df7de0aa5d4aed39	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 2,3，省略末尾形参
+3acca53200153cb8b723d253	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 B 和文件类型 PNG
+3ad70956ec839f7cea4e5511	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 E 和文件类型 GRF
+3adcf8c87b7b81995b287238	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 B 目的地的可选字段
+3b1ca10e2f9834565471632b	OPEN	PASS	P4	parser	zpl	^CP	165	移出、回收或使用 ^KV，取值 0
+3b2b3476872b882ba843c363	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,4,5，省略末尾形参
+3b488f7f820f996ba7cce48d	OPEN	PASS	P4	parser	cpcl	RL	114	第 1 项取 65535
+3b5c4bdfc721da27ae5da164	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	按参数表接收 10 或 26 个字母数字字符
+3b682361a75c8384c96ff417	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 A 和文件类型 ZPL
+3b7fce24c11e494968c94810	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 4
+3ba5bee6e6f76abf05c14c52	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 30
+3bbc32066e273fb3981ebb0c	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 R 和文件类型 ZPL
+3bc1dbc00db23b51e0b7499c	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.cancel	849	syntax
+3bc67cd29529d10772d12fe0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 D，暂停开关 N
+3bc706431abdf0cb0dee589a	OPEN	PASS	P4	parser	cpcl	STF	146	第 4 项取 65535
+3bc89bd71fcbe85cb8138087	OPEN	PASS	P4	parser	cpcl	SETBOLD	148	允许端点 999
+3be8bad4a12d64634ceb3c41	OPEN	PASS	P4	parser	cpcl	SETSP	154	第 1 项取 0
+3c0c35d29771ae9b0c26ff67	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本
+3c15fe2279fdcadc137edba0	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3,5
+3c358c4b332ce33b40ad517e	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.halt	1035	syntax
+3c462f3dc1d84d9c8e873bae	OPEN	PASS	P4	parser	zpl	^XS	374	开关与替代值
+3c576163b1a9a01d1e939f54	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 R
+3c6f3a825c22b04eb0b314cc	OPEN	PASS	P4	parser	zpl	^MC	300	清除位图，取值 Y
+3c856585ef680a897d655cd9	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 E 和文件类型 GRF
+3c938c91624c29e0ddd8c4e9	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 5 项取 0
+3ca57b3d0303074b93865c00	OPEN	PASS	P4	parser	zpl	^SL	339	时钟容差，第 1 位 0，范围 0–999
+3cb92df7cd7759328c4ae1fa	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 30 mW
+3cba3cabd7b4612a034dc713	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 2 项取 0，点单位行数乘行字节数
+3cd7316bbc3aaac94234e486	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 3、格式 S、认证 S
+3ce51895fb94d853a924f7ae	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 B 和文件类型 ZPL
+3cff04137685fe3016127a78	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 3 项取 65535
+3d102135b34181af81549429	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	syntax
+3d13438fc618418a6c37fe75	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 HA 字段
+3d3183ed08f2684f48503776	OPEN	PASS	P4	parser	cpcl	RL	114	第 4 项取 65535
+3d32f785ccaefec40a03d4b8	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 10
+3d3c18b8ac2d18759e2090cf	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.head_close_action	813	syntax
+3d4e4999fca1ab3c3c6830ce	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 4 项取 65535
+3d50846e7c194ec9e23f1527	OPEN	PASS	P4	parser	zpl	^PQ	324	标签总数，第 1 位 99999999，范围 1–99999999
+3d6bd2cbae1acbb4673c0dfc	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 无
+3d6df33a7752202be1d86be8	OPEN	PASS	P4	parser	cpcl.sgd	setvar parallel_port.mode	945	syntax
+3da987c9a505d092f62ce6d0	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 C
+3dab0d311f8013d3c9dcc8a5	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 B，暂停开关 Y
+3dacb6ef5e98d699f057feaa	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3,5
+3db6a214b5e633905e29fe4b	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 0 和写入功率 30
+3df148a6760b5dc55755abff	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 2 项取 65535
+3e062491ec3895521bab2380	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 C 目的地的可选字段
+3e125c3a284fc968a3113df7	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 B 目的地的可选字段
+3e1c8689042be798c3a55122	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 R 和文件类型 GRF
+3e3a1445f359ce5150538727	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 2,3
+3e5704dec6d6bc315a7a85d1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 B，暂停开关 Y
+3e70beae01b50bfb4d1bc9c2	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 5 项取 65535
+3e786821e658864ec2059fa8	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.write_list	1047	syntax
+3e7b9dc6e38fbf524a61f0db	OPEN	PASS	P4	parser	zpl	^XG	373	图形放大，第 3 位 10，范围 1–10
+3e86670782233148775cedac	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 3
+3ebe226a099fd66e952205de	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 C，暂停开关 Y
+3ec2106a9e55a5d08dd51252	OPEN	PASS	P4	parser	zpl	~DG	175–176	单行完整载荷，行字节数等于总字节数
+3f0450d32501b5046b57bee3	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.appl_path	1048	syntax
+3f1497e1426a7081fb72297a	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.auto	1049	syntax
+3f23c177d95e192e1278f29f	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 4 项取 65535
+3f421191f7dc13b975d8c36e	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 4 项取 65535
+3f6c631067e660a4d56adb7e	OPEN	PASS	P4	parser	cpcl	Y (Line Print)	181	单行工具会话允许端点 32767
+3f7ee8cece72bb8f9fce2796	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 3 项取 0
+3f821e1f449f55a007121861	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1,3
+3fa231aa6f2dbccbff57d25b	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 3 项取 0
+3fc4c2e466cdee6ab9a313c1	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+3fd081315a8611fb623a975f	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	manual/choice
+404ada02b31b4b69890e84d8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 A，暂停开关 N
+404aef382d3bbcb24f05ddc0	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 2、格式 H、认证 S
+40599bc90b573cbaaed3d969	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 E，暂停开关 Y
+4062d4e5a1822189ff059b7f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 A，暂停开关 N
+4084293549f6e9f7b8e24e50	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 B，暂停开关 Y
+408a37d5535addc92e17e2db	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 4、格式 H、认证 S
+409b4842bce0f1e49dd36f95	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 2、格式 S、认证 S
+40b26f593daab42d8432a756	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 A，暂停开关 Y
+40c7db3fa6a6eebf88a69046	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.lock_out	1041	syntax
+40c9faa22609b3753622f356	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 B 目的地的可选字段
+40f284d36807053bc1894224	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 D 目的地的可选字段
+411522b3818d8af075bf775f	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 D 目的地的可选字段
+41548dd6019b0df935724156	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3,4,5，省略末尾形参
+415eaf0cec92231453c41634	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 3 项取 65535
+4199b1e3e15bb14582568734	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 D 目的地的可选字段
+41aa92e54b31e38143e97c4e	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 4 项取 65535
+41cbafe98478c98ccd85a5ff	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3
+41dcdb422be44ac09c08e017	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 D，暂停开关 Y
+41ed0b0baee01f9c0933a446	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 300
+41ed58b7ddaf91493a98a805	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 9600
+4204369d596af4af509ad550	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 E，暂停开关 N
+4213784845fe4c53ab196636	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 *，暂停开关 N
+422ffdc4e42b8728fd3cc367	OPEN	PASS	P4	parser	cpcl	X	289	X恢复显式坐标
+4240f0103a2c8b609c2c1f1d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 C，暂停开关 N
+425230e7deb03ad2cc4172e4	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158	TTF 横纵点数后接水平和垂直坐标，保留数据中的空格
+42701a085177354a1aa12ef0	OPEN	PASS	P4	parser	zpl	^NN	385	第 6 项长度上界 20
+4282aa862b915cd762d37f7d	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3,4
+42a1e770c870d007f2222245	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 H 和写入功率 30
+42b8eddb673e0cdd21ae690f	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.timeout	957	domain/syntax
+42c60be89fd353edf2e05f56	OPEN	PASS	P4	parser	zpl	^SQ	346–347	针对全部目的地，缺省暂停告警
+42ed4c4e6345c41d844b7fea	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 4 项取 0
+434fa7e0fd188fb00bd19a52	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 C 目的地的可选字段
+4364472161319d51450fecfe	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 4,5
+436f867a64c73b4d044e14a0	OPEN	PASS	P4	parser	cpcl	SETBOLD	148	允许端点 0
+437fea89eab61b2100c0a707	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 2
+438707511ad3b5f2db57576d	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 3，设备 0
+43d2882e4fab6b8e861615c0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 F，暂停开关 Y
+43d9a123c913c0f05c6a497a	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.label_queue.shutdown	959	syntax
+43e8bcaaa5cae9b0da2a0381	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	syntax
+43f004ed0e638b670a8fcdfc	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.error_retry	1051	syntax
+43f4b8f2354caa7ae2953345	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 D 目的地的可选字段
+442ef4655e06d647d1a3ab14	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 H 和写入功率 L
+44614bef7fed6f0e9481ab4f	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 E 目的地的可选字段
+4499773d9fd6cd725eb991ff	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	PAC 类型 B64，行宽留空，限传输封装
+44cc65921fe983792f4ab6c8	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.halt	655	syntax
+44effaed7cee8ecf84ab7437	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 D，暂停开关 N
+450a186a35c0df5dc3132576	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 28
+4524ea408355278aaa8ecb43	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 E，暂停开关 N
+452f75760b96e4eff7ee991c	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 2、格式 H、认证 O
+454e2e40b05133e3b9d451fe	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 E 目的地的可选字段
+45586c7ec7aca4ce65833357	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 B，暂停开关 Y
+45636983b60dfedc57d13f3d	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 3 项取 65535
+45a5c5b2a0e7e7ed65f24e26	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 D，暂停开关 Y
+45bd03018dc8bbf4c48c9705	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	manual/choice
+45bed99509cd1d8f1a0fc989	OPEN	PASS	P4	parser	zpl	^NN	385	使用默认 GET、SET 和 TRAP 团体名
+45da4f5b43b36fe14de2f2e1	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+460c9a02005939104b00da32	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 5
+462133a51fcfc36add3b999a	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 1 项取 0
+4663d8bcc208ae230452fb47	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 P
+4665cdf5f2201bb58e95090f	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1
+46774325f1d1376ba886c00f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 F，暂停开关 N
+4699445bb96db29d1e9b92d4	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 无
+469ac4b7a0f02cf7d520c261	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.arp_interval	1151	review
+46ad6280e645ba4182c7da27	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_width	820	syntax
+46e6ea5a1566043dc000296c	OPEN	PASS	P4	parser	zpl	^SO	343	显式开关及空位的逗号语法
+46fe8ba194f28e3872a9efb5	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.pnp_option	658	syntax
+47078da2d65405e4305643ac	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 2、格式 H、认证 O
+4714b93e7fc291801ed6a67b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 B 目的地的可选字段
+47242d572fbc6e7b3ca58385	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 20 mW
+47250219846922635374253b	OPEN	PASS	P4	parser	zpl	^SC	332	数据位、奇偶校验、停止位、流控及 Zebra 协议组合
+47305354a9dbb6e88d26126d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 E 目的地的可选字段
+477b5b0314d57580d8dc6774	OPEN	PASS	P4	parser	zpl	^KP	287	四位面板代码，范围 0–9999
+4781d80f512c7207afb57e9f	OPEN	PASS	P4	parser	cpcl	VCG	94	第 4 项取 0，点单位行数乘行字节数
+47a0060bc3cf8e68d0fef636	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3,4
+47d88a41f58123f1e04dc594	OPEN	PASS	P4	parser	cpcl	DISPLAY T	262	显示屏整行消息保留内部空格
+480757ecabbd3c888c2f7f7b	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 MI 字段
+482051f567e7193f230cf273	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.arp_interval	1151	review
+48233a14bfd2f782432bb8e2	OPEN	PASS	P4	parser	zpl	^LH	293	标签原点，省略一轴或两轴
+482d14bc989894e40f4f37f5	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3
+483ebb901db5cf675a4977ca	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 2 项取 65535
+486262e0e8403f233f41b9c8	OPEN	PASS	P4	parser	zpl	^FE	191	拼接符或默认值，取值 !
+4865be0575c4cbe8f668d0ea	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	manual/choice
+487065c8a16a1d1a26cec6fa	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+48c81da9a8fdd200ce238412	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	syntax
+48d688259f3459a006825e65	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	manual/choice
+49157efe0aeeba36be5b8ff0	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 2,3，省略末尾形参
+492212017d712e0ec3307ab1	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+4930caa8c0a695d0419db58d	OPEN	PASS	P4	parser	cpcl	IN-INCHES	112	设为英寸
+493b9c02a76e202fc11ca9a2	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 D
+494320849a481c8cbafc7a22	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2
+49568ebc250860606fe2281b	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 7
+498c9d54bad9967fd17f9c05	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.halt	1035	syntax
+4996730bc827742f8ddfd360	OPEN	PASS	P4	parser	zpl	^JZ	281	错误后再印，取值 Y
+49b4565506d7b66ef74e7d69	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.arp_interval	1151	review
+49b7f4bc893f2202c79d977d	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 4 项取 999
+49c194f084b24915a0f1d908	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 2 项取 0
+49e879448e35651d2f137ef8	OPEN	PASS	P4	parser	zpl	^KV	288	超时秒数，第 4 位 300，范围 0–300
+49eb66b975423ff6930c4b27	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.hold_cur	957	syntax
+49f5cfec2762455ba4174cc8	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 2 项取 0
+4a4bdf4ebd326818b71c7f70	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list	1043	syntax
+4a856a393969798226e0ef56	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 2 项取 0
+4a992e7990323f5743ab0e4a	OPEN	PASS	P4	parser	cpcl	REVERSE	230	允许端点 4000
+4abf9a74206e761e90e7dff4	OPEN	PASS	P4	parser	zpl	^IS	249	保存图像后打印选项 N
+4ac270aa4654f249af9dd598	OPEN	PASS	P2	grammar	escPos	ESC @	-	适用性与全部分支复核
+4ad782b2175d1eba629b63ab	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+4ae0278fd9d2f276b725536f	OPEN	PASS	P4	parser	zpl	^JT <range>	277	完整手动范围
+4af291594bea107905e8cd8d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 D，暂停开关 N
+4b01f5769b25b8d896b7dc02	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 1 项取 999，点单位行数乘行字节数
+4b1120ead147dd6c15b7f04b	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.halt	1035	syntax
+4b9c0595c711d2b05c1a3537	OPEN	PASS	P4	parser	zpl	^HV <binary>	193,239	二进制首尾标记，缺省回传长度 64
+4ba96a987d16df792cc22236	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 E，暂停开关 N
+4bad1fdba2cd49fc876cea24	OPEN	PASS	P4	parser	zpl	^MI	303	清洁提示文案
+4bd31b72ed447f0ca1528093	OPEN	PASS	P4	parser	cpcl	SETMAG	151	第 1 项取 16
+4bddd3e174bfafc769f422c6	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 F 目的地的可选字段
+4bff7d59d55c271b93ef990e	OPEN	PASS	P4	parser	cpcl.sgd	setvar parallel_port.mode	945	syntax
+4c0de1342605b3b3cea09957	OPEN	PASS	P4	parser	zpl	^KC	378	使用 MAC 地址，省略接口与两段自定义值
+4c3f976927ad0cd27d3ce2df	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1,2,3，省略末尾形参
+4c848d598179303d193f87b9	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	缩放字号以磅指定，正文按 ASCII 发送
+4c85050c167c0d3e6c13ca91	OPEN	PASS	P4	parser	cpcl	RIGHT	140	允许端点 65535
+4cbb86d64094bf64a3e5e2aa	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 1
+4cdd28ac845accdeb9db4959	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 E1
+4ce0bfa75a6b6af7088d5e9e	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	syntax
+4d0a918e767b945ab878f3e7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 D，暂停开关 Y
+4d17d2fbdd7bc30e85eec7d6	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 3
+4d1801edd6653892c8daa068	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+4d660366ca16b8d5df0f9a7e	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 1
+4d7128fedc6af51dbddcb375	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 L，发射天线 D
+4da0235eba0520f1b5d2c8cd	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,4,5
+4db30431d9f79301d90b9dfc	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.fn_field_data	1037	syntax
+4dc8e4cae606ebdf41bd98eb	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 4 项取 65535
+4dcfc5c4fc58919b124c7507	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 2 项取 10
+4dd9a4510c5fc2a0678501c2	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 3 项取 1450
+4e1a4d22456138fd2fe7eb1b	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3,4,5，省略末尾形参
+4e46f6ad7b82e735c5fd7c0a	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,5
+4e6b34b9e413ac7389a06490	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 D 目的地的可选字段
+4e8b695c2120760d7a3bc5ac	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_sensor	815	domain/syntax
+4e963d7166559f22e714afa8	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_print_amount	1046	syntax
+4eca6d341c71fd21b82afcfb	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	syntax
+4ecb5b9c108cf21e214fa5e5	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 5 项取 65535
+4edc3c9546237c1c441f1c70	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 5 项取 0
+4ee7dc3294fa86545a180d2a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 D 目的地的可选字段
+4f23288e0c41ed80cfe09728	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 4 项取 65535
+4f256be86ad8536f702d1fe3	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 3 项取 1450
+4f4210c864b1d418f397cbf1	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	H 类型 HEX，行宽留空，限传输封装
+4f4da8e8dd2aa0a9ab673e40	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	manual/choice
+4f618ee6d372f12485d9cfe7	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	syntax
+4f6b215bfe9fefc3d3fd2ee7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 *，暂停开关 Y
+4f747387cb7158f73e45c081	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 E，暂停开关 Y
+4f7f5c6165078e6000d429ff	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 29
+4f850e1670267b783dc838a1	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 F 目的地的可选字段
+4f9535279b7681c65b1fa8f8	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.power_up_action	818	syntax
+4fa2f025e1d00bff660caa4a	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 3 项取 0
+4fac9400eb284f85c6b19c69	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.baud	654	syntax
+4fcc2580af8974f15cf29da6	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2
+4fd87db17fdb63a81d599b04	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+4fe25658c6eb2269eff66e82	OPEN	PASS	P4	parser	zpl	^KC	378	按默认值停用客户端标识
+4feef7adedd23abad2a3f1d4	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 5 mW
+4ff8c5def6a98b65e1123814	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 1 项取 9
+4ffab039397e067286d15d9b	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 L 和写入功率 30
+4ffb54f76df82f9d386d94da	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/tone-tenths
+4ffc703ee7f5ac4b41505627	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 1、格式 S、认证 O
+5004f9e3a82d890e68878c96	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 5 项取 0
+50050d3be131b1d9fed470eb	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.keyboard_input	1040	syntax
+500a83fa3e497c85f815ea5f	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+502b556d4d682d241ead96a5	OPEN	PASS	P4	parser	cpcl	VST	144	第 3 项取 0
+503936dc0f42384597713b4d	OPEN	PASS	P4	parser	cpcl	COUNT	101	递减计数保留负号
+507ff892bfa7f61f1fdeaa8f	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.lock_out	1041	syntax
+50866f163eeede504acd8f23	OPEN	PASS	P4	parser	zpl	^RU	439	二进制前缀 38 位，替换字符 默认
+50874cef6c6a8306b5c5507e	OPEN	PASS	P4	parser	zpl	^WX 10	410	按 WPA EAP-TLS 的独立短格式发出参数
+508f72cc1b5d7be110600a2b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 A，暂停开关 N
+50ca949c6fc7d0d0b89d858e	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 5 项取 65535
+50d89177e67ff05f4cc5a45f	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2,3
+50db2c1044b5db937e0544a4	OPEN	PASS	P4	parser	zpl	^NP	386	地址分配时的标识来源，取值 M
+50ece5ba9b926b62f17f7606	OPEN	PASS	P4	parser	zpl	^HV <binary>	193,239	最大字段号，单字节读取，按标签逐张返回
+5109bf325437e63e012a4c57	OPEN	PASS	P4	parser	zpl	^WS	402–403	在线信号间隔，第 5 位 300，范围 5–300
+513ff2d1bdc3f6bfd10b4c4c	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 D 目的地的可选字段
+51414135b2b172251b80c3a4	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 3 项取 1450
+51446aa7f9398d2d993e5f70	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1,2,3
+51458ded0465ba2057509ddb	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	TTF 横纵点数后保留当前代码页原始字节，不转写为十六进制文本
+514a140b4869f1b52c37a5ec	OPEN	PASS	P4	parser	zpl	^HL	413	读取标签日志
+51cf9e0c1870356177d02641	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 2 项取 65535
+51dd402a5ccda61af94a051e	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	X 类型 B64，行宽留空，限传输封装
+51e10de119e5dde3a63bb543	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 C，暂停开关 N
+524d8eba6b6fa459970e8421	OPEN	PASS	P4	parser	cpcl	CENTER	92	文字围绕指定范围居中
+5252cd11dc853b595de25056	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 A，暂停开关 Y
+5288d8b5464b934ae6011834	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 2 项取 0
+52e9e7200e4737f7fdda07d3	OPEN	PASS	P4	parser	cpcl	LEFT	117	允许端点 65535
+52f81bc069e324bfbda9bb0f	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	syntax
+5302ce1c55f21891aeef5e21	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,5
+530a2b587b0d9c274f1477b9	OPEN	PASS	P4	parser	cpcl	VCG	94	第 1 项取 999，点单位行数乘行字节数
+533f3e1547d194777a5b7c4a	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 2 项取 0
+535693bb53313660762f15ad	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 3 项取 0
+539881d0fb556d47de1b7a3e	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 B 目的地的可选字段
+53a4a7712b4a3b15e77e2aa2	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_sensor	815	syntax
+53d128d1a7b9485049c0fe6d	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 4、格式 S、认证 O
+53d6cea5d6e042f2047c02be	OPEN	PASS	P4	parser	zpl	^WL	396	旧版关闭 LEAP
+53defec2476cd04b2f03865b	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.keyboard_input	1040	syntax
+53eec6fda6e3660b7ac5f141	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	缩放字号以磅指定，原始高位字节保持不变
+540cc3c11ff8d45939cd96e6	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3
+5430854ab499eea8b946a735	OPEN	PASS	P4	parser	zpl	^RF <write>	426–429	写入载荷的语法封装，不涉及标签权限及可写性
+54337a7f91fffdd350e82101	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 3 项取 65535
+543ad81862a680532b11c689	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 *，暂停开关 Y
+5447219b79149f56c27774c7	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 2 项取 65535
+545c2024e11c0c85581080e8	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+545cd344095e340fc23aa3e7	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.power_up_action	818	syntax
+546907290aee9d2dd8ac9abe	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 *，暂停开关 N
+548e012d01a0d3718634a05f	OPEN	PASS	P4	parser	zpl	^LF	292	打印字体链接
+549e234d68de258a8b477b26	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.cancel	849	syntax
+54df18627102f3441c163e8a	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 2 项取 0
+5506558c6891e84280321b74	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	syntax
+5529b1b1f663554371313e2a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 C 目的地的可选字段
+553c082dc0e9ce560f14190b	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 2
+555d7477d6e2e283e15483d3	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3
+5564351a3911387b184e210a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 B，暂停开关 Y
+5586fbac9d055d642bd6dae4	OPEN	PASS	P4	parser	cpcl	XY	289	后续标签指令可省略相应坐标
+55cc54f9ef30ef25a2be4f0d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 E 目的地的可选字段
+55f22ecdafc8156493315e8c	OPEN	PASS	P4	parser	cpcl	VEG	104	第 3 项取 0，点单位行数乘行字节数
+563696599f534ec3cfca6176	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3,5，省略末尾形参
+566a8f1df8e54071d858073a	OPEN	PASS	P4	parser	zpl	^NN	385	第 2 项长度上界 50
+568f5fe50d75381352745d64	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 A，暂停开关 Y
+569136bc02428d279a958d74	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 2 项取 0
+56b18ee10f509d4436527c15	OPEN	PASS	P4	parser	zpl	^JT <range>	277	测试周期补位，手动区间
+56be5b82515b2b90e8cc12d8	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 3 项取 0
+56d1b8519367b46b6b0f973d	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.sleep.cradle	965	syntax
+570ec5c6e2046a7c6c226e04	OPEN	PASS	P4	parser	zpl	^MA	298–299	清洁阈值与重复距离上界
+5737791bcc27ad58aeac7dde	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 5，省略末尾形参
+5740b95eed0319d44b5dee87	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 2
+5761d4c5fd917a465ef0f3d4	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.reprint_mode	821	syntax
+57775a3af43eba4a924e5d89	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	缩放字号以磅指定，原始高位字节保持不变
+5785bba50ae02112f9901f17	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	高分辨率机型十分位绝对浓度 9.5
+578d703a78631064335d8659	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 2 项取 0
+5798cbf44f89443b8d8f5f30	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	syntax
+5798dbb5c0489fea1056e15b	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 30 和写入功率 M
+57b928af67c5373bc27fa87b	NEW	UNKNOWN	P1	build	escPos	蓝牙状态页可打印	TM-P20 Bluetooth/1.01 ESC/POS	面板功能不外推为状态查询指令
+57dd322f0c6b1f7eb3a72965	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.reprint_mode	821	syntax
+57e9b442398dfff5c72a74c7	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,4
+57f8c82916f8a4643cc5624c	OPEN	PASS	P4	parser	zpl	^RLB	431–432	首段一个区段
+580888bdee19a850e8532cb8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 B 目的地的可选字段
+5808c1a9ddd367c6eff7da80	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 4、格式 H、认证 O
+5811c857190c4489bae6e1da	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 C 目的地的可选字段
+583fb857bc1c4bed739af01b	OPEN	PASS	P4	parser	zpl	^HZ <object>	243–244	省略长文件名选项
+585d04db5b2b0ec88deb30d0	OPEN	PASS	P4	parser	zpl	^SL	339	显式开关及空位的逗号语法
+5882cf4ca07394a97d014185	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 无
+589904918ec177ff4f9c5f1c	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 31
+589b6232e0619739df5c3e8b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 *，暂停开关 N
+58a0a39d7c04cd0bfc03658b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 F，暂停开关 Y
+58ba00c29f880e6d7c2b23db	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.device_unique_id	1027	syntax
+58bd09a9f16cd5326f05e204	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 2 项取 1450
+58bfd77175f13b97d1e016f4	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 3 项取 0
+58c9cbcdf413ad662a8f6716	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 C，暂停开关 N
+58f6dd0de445fe2ccf67ed29	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 F，暂停开关 N
+58fd7f258494c557ec3f5c76	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.write_list	1047	syntax
+5914c443911b107acde28686	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+593cc093a9818d6987c0173a	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	高分辨率机型十分位绝对浓度 0.1
+5943227f5e3481f7abac590a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 F，暂停开关 N
+599228774ff688379d007cb8	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 27
+599b2abcb2c4946145a4af9a	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.stop_bits	659	syntax
+5a0e47601659fb3dab42e391	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label	822	review
+5a1d5d5e1702c07b71f92520	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 2 项取 1450
+5a4409d2a12382530480bea9	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 1
+5aa10b2121ba799bc25fb812	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,5
+5aad5b7a6d0b96aeb3998755	OPEN	PASS	P4	parser	zpl	^RS	434–437	作废长度以标签长度为限，尝试次数 1 至 10
+5ab8a02ce7de419412ba6851	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 2
+5abef8004715206198b26430	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 2、格式 H、认证 S
+5acedb9c49b0c5e4b636071d	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.legacy_compatibility	970	syntax
+5ad69ca4f7b44796bc2cee97	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 3 项取 0
+5aedcff65002870982070d3c	OPEN	PASS	P4	parser	zpl	^SE	334	选择编码映射表，驱动器 B 和文件类型 DAT
+5b10b521e2e97b25aaf004a6	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1
+5b118757451fe3a72ce0e308	OPEN	PASS	P4	parser	zpl	~DB	170–171	两字模独立尺寸，计数 2
+5b27e27310f4cbc788198827	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 4、格式 S、认证 O
+5b495076fb5b364406717ee2	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 5 项取 0
+5b718c38b3d36c656d2c3037	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 C，暂停开关 Y
+5b7b49f6b5f5831f52dc6252	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	domain/syntax
+5b899221ebcff7ce5bdf6746	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158	TTF 横纵点数后接水平和垂直坐标，保留数据中的空格
+5bb99064bd18ba3bfde4b8c9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 F，暂停开关 Y
+5bce3e2ccb587b26a87a7186	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 B，暂停开关 N
+5bdb832dec6a1a96f2ff3913	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 16
+5be732cfc6a155c6cb14ad23	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 8
+5c016804baf6fc48edbf55a7	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3,5，省略末尾形参
+5c1fa71ff4ca8f788561cc09	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	manual/choice
+5c4140c01dede5360265915f	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 A 和文件类型 GRF
+5c5f84e349a8a2580dda0d85	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.tear_off	824	syntax
+5c638f2ca27f4fd3b99c54f4	OPEN	PASS	P4	parser	zpl	^TO	357	跨设备复制并更名
+5c646038f8f2366b6ccb4d65	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 F 目的地的可选字段
+5c92ebf0577c98f6cd59c688	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	159	横纵点数均取合法边界
+5c9d8798119d27dd1885c8cf	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 12
+5cc4fb2d9829b8979073e2cb	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 6
+5cd364880bdddb19c1add5a8	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 2 项取 1450
+5d055f5ab08b163bb950c7d7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 F，暂停开关 Y
+5d0b3a3c54dfdb18b53516bb	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 2 项取 0
+5d28dad31d6b9a67649daeb8	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 4 项取 0
+5d2974c8b80147fe45f8928c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 B，暂停开关 N
+5d5af25d0eec4c07e982b488	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,4
+5d78751e984e547dd0a35988	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_method	819	syntax
+5d9d1324022782bce8da2d55	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+5db5219750c57d0d1ed979e8	OPEN	PASS	P4	parser	cpcl	VBOX	89	两个端点在前，最后一项为线宽
+5db5fdcfc8a9c01f7ceb0b75	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 3 项取 65535
+5dc70813c6caece6a487446a	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 3
+5dd9b49355039dbdc8af49b6	OPEN	PASS	P4	parser	cpcl	FG	107	两组字体字号平铺在同一行
+5e0b45b327ed2ecb0425d0cd	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.tear_off	824	syntax
+5e16ef6ea4352642df709649	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 2
+5e5c9c86c6531fcc6626854a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 D，暂停开关 Y
+5e7584a69c349628f18e394c	OPEN	PASS	P4	parser	cpcl	SETSP	154	字符额外间距
+5ebc9b8902135440a75a2034	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_print_amount	1046	syntax
+5ebf0bd33b6b2f9e814fa767	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.error_retry	1051	syntax
+5ec85ba9131dd04e190ae861	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 C，暂停开关 N
+5ed88fcd4023575e7a6a4a32	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 *，暂停开关 N
+5eea7b19dbc8c277244734b5	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 A 目的地的可选字段
+5f167a3605be6b6b170be637	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 1,2，省略末尾形参
+5f31fad2239161cd72590393	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 F 目的地的可选字段
+5f38201a3e4ff90052ddceb7	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 4 项取 0
+5f45d6554888f83b7b3e2332	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 W
+5f6f44fa2526ef48c9b477dc	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 5 项取 0
+5fe3c316d5bdca7eab9fcf00	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,4
+601b52d395fce60cc8b4ee77	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 3，省略末尾形参
+60456a9e20da36e641e876c3	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+605e1330b49a8cc854657251	OPEN	PASS	P4	parser	zpl	^CF	154	默认字体尺寸，显式零与省略分开
+608af1c1079141863c4a768c	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3
+60980024980e12879a8e169e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 C，暂停开关 N
+60abb93d3361011d66d125ac	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 R 和文件类型 PNG
+60b4539142f80a95753e5502	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 3、格式 H、认证 S
+60ca8b25d103d5e2c116925b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 D 目的地的可选字段
+60cc57fe653a64f087009dfe	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,4
+60cfd49ac5e6ecc5f5c9cc91	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 3 项取 0
+60eb4e9833af4655f5f17b7c	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 PP 字段
+612365cb3b746ca0e7e51f12	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 F 目的地的可选字段
+612c48d016d24c99baaeca40	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 0，设备 1
+619ce4ff576821bf8981ff73	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 B，暂停开关 Y
+61a8a762859962bac3392262	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 4 项取 65535，点单位行数乘行字节数
+61d254ebca13621d58360ed8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 C 目的地的可选字段
+61e08ab9d4e3b9211acb4795	OPEN	PASS	P4	parser	zpl	^RB	424	沿用存储的 EPC 分区
+61ead2da95acff642049499b	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 3
+620e3aa1ae50ea0b68a4e261	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_list	1045	review
+62363cddb5f05f4393c87a84	OPEN	PASS	P4	parser	zpl	^XZ	375	结束标签，仅校验请求
+624012da20f24edb7dcc1c1d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 F，暂停开关 N
+624e4ce455d7e3a79652ec41	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 0
+628949159776c24f15c4b160	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1
+62beef62ae8da5793fa7de29	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 B 和文件类型 PNG
+62ef01d87658e02192e64321	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 A，暂停开关 Y
+6310478b4ff8aa07872a03c3	OPEN	PASS	P4	parser	cpcl	getvar <session>	269–270	读取名称带引号，保留动词大小写
+632054c89c13bd69258b1a37	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 E 目的地的可选字段
+632e76f506c1db2b3524e139	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 C 目的地的可选字段
+633cbba6ae42ab22ec7011c7	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.mode	1029	syntax
+635b1c41f2f5b3138a066710	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 1
+635c03d2da62310fda55f4eb	OPEN	PASS	P4	parser	zpl	^JH	259–262	PAX 碳带长度表
+636659d4d5f0525fa1f32729	OPEN	PASS	P4	parser	zpl.sgd	setvar power.label_queue.shutdown	959	syntax
+637f7cfac757e433ba6c78d2	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 E，暂停开关 Y
+63c522bca66860950b46436a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 E，暂停开关 Y
+63c5f27d516d4f71b0820016	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 4 项取 0，点单位行数乘行字节数
+63f4d39ed11976b59de3d6e3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 *，暂停开关 Y
+64596c996113a42a4fb6ed91	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,4,5，省略末尾形参
+64a9a644dda85c9d760e439a	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1
+64adce3675b822bb1a011b08	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3,5
+64c5d77f979229d686bb3d61	OPEN	PASS	P4	parser	cpcl	LMARGIN	166	单行工具会话允许端点 999
+64de6f9dfab49c3b22e9b770	OPEN	PASS	P4	parser	cpcl	GET-DATE	267	单行工具会话 GET-DATE 与应答约定
+656c4c68f9fa6d94517f25e0	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 A 目的地的可选字段
+65d40fcfca7ebcc3f134e528	OPEN	PASS	P4	parser	zpl	^RLB	431–432	指定起始区段和连续区段数
+65f3896f943ad905dd694d43	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 E 和文件类型 PNG
+65f8ffd358ddf035b6879867	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 E，暂停开关 N
+660a21bf4b20068815cde42b	OPEN	PASS	P4	parser	cpcl	XY	289	X恢复显式坐标
+66105b26cec55d80f8829625	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	按参数表接收 10 或 26 个字母数字字符
+6618ebb462ff554927e10691	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 C，暂停开关 Y
+6618f4acab2ed7325d53a2e1	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	manual/choice
+661adf37885c1d219f528027	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3,4,5，省略末尾形参
+666f67f89f000778f2c3dd16	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.media_type	817	syntax
+66b0800d055863b3006a215f	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1,2
+66c0e9207ee790eed3dc21aa	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 1、格式 S、认证 S
+66c79d94f92f047fd60c71d4	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 3 项取 65535
+66d51761259097bf10248f54	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.front_sensor	969	syntax
+66d7375294b81f79ef083127	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+66e706f76632a3511ae9002d	OPEN	PASS	P4	parser	zpl.sgd	setvar power.dtr_power_off	955	syntax
+66faf456ad4d7c356bfd9ff2	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3,5，省略末尾形参
+66fbc782a6f00d30cda419af	OPEN	PASS	P4	parser	cpcl	LEFT	117	允许端点 0
+6705a8a11f03ef0334caae60	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 B 目的地的可选字段
+672c0b64e266f17b9f77a395	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 F 目的地的可选字段
+673b5d916467fac7313ea952	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 *，暂停开关 N
+67478359a159cf5350f55727	OPEN	PASS	P4	parser	zpl	^SO	343	第二时钟仅设小时偏移
+675b3a5cf39e1214261ee64d	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 11
+6760b751fbb10490349a9391	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 *，暂停开关 N
+676c03ffbb20cffe829716e3	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 3、格式 S、认证 O
+6775eced86b2c6ee78a0307c	OPEN	PASS	P4	parser	cpcl	STF	146	第 2 项取 65535
+67b94de6fac91c2b5f41dd67	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 C，暂停开关 Y
+67cab3bf6f5860a6645d8889	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 C 目的地的可选字段
+67e0e855611749984b1f4b29	OPEN	PASS	P4	parser	zpl	^WE 128	395	仅激活已有密钥索引，省略其余字段
+681025e7e24333c4ee1c6b3a	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 4、格式 H、认证 O
+6810f2e996bd26ab73b359a7	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 4 项取 0
+6872e5c0bcb8a2fe2085d297	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 5
+68884065091ce743bbf8ac7f	OPEN	PASS	P4	parser	cpcl	BT OFF	85	短命令关闭条码文字
+68ac852fe1e5ff813c901396	OPEN	PASS	P4	parser	cpcl	ST	144	第 3 项取 65535
+68b35c5690397fccb2838802	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 2,3
+68dce6885bcad742fadc3379	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 B，暂停开关 Y
+68e668e4da543912fb4863b8	OPEN	PASS	P4	parser	zpl	~DE	172,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装
+69356ca375ced1c3a92617b5	OPEN	PASS	P4	parser	cpcl.sgd	setvar parallel_port.mode	945	syntax
+6975c8aaf362efa60e6495d3	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1,2,3
+697cf68fad24f9cb14ca1937	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 2 项取 65535
+69940e97b298bab50ee70636	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 F，暂停开关 N
+69bac43652b5024117922b30	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 4 项取 0
+69d5c5121891e66bb1f19fe2	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_blink_rate	948	syntax
+69f7a21716c7904358d6798c	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.type	660	syntax
+69fa6eff51eb2be41ce488b9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 A，暂停开关 Y
+69fe7e5a325b5adc149bc263	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 E，暂停开关 Y
+69fe8b0dcc22055a5812bfb7	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	syntax
+6a0a5890ca5a9b377bc9981a	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list_print_delay	1044	domain/syntax
+6a2871ce347f9a0b20742d46	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 D，暂停开关 N
+6a428a5f49afbbf74a2d6bca	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	syntax
+6a4f220afe9fd3c450fa6a7d	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 3 项取 65535
+6a57af2fa3141602fdb36476	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	syntax
+6a5b3b15b2910538a293eed0	OPEN	PASS	P4	parser	cpcl	ST	144	第 4 项取 0
+6aa4c2167d0789b533bfe7a3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 B，暂停开关 N
+6aec1160d99606bd5822f762	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 D 目的地的可选字段
+6afcac3e8f20a5c814a73d8d	OPEN	PASS	P2	grammar	escPos	ESC SP	-	适用性与全部分支复核
+6b055035e281c586d399efb4	OPEN	PASS	P4	parser	zpl.sgd	setvar print.front_sensor	969	syntax
+6b0d660513fa623aa93bbf4d	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 2 项取 0
+6b0e8caacfd05e948eea4a45	OPEN	PASS	P4	parser	zpl	^MW	314	打印头低温提示，取值 N
+6b4de1efd611fb4f30de9109	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 H 和写入功率 M
+6b67d8cfaa2ee97df73ad4f3	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 3 项取 65535
+6bb27550d18cbd0e533c5559	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 PH
+6bb8d81fd8aef8fe7102a852	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 4 项取 65535
+6bd960a203c44c145ac7a9bf	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.timeout	957	syntax
+6c0657c2554832da0f15871e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 D，暂停开关 Y
+6c2c956149861f588ffd51ea	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 R 和文件类型 GRF
+6c4c3870301fafbfea6e4303	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 5 项取 0
+6ca7e82b75834ca2ef3cfc76	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 5 项取 0
+6cab1c433a41b207bb62ab04	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3,5
+6cae120f0ae50a6516733882	OPEN	PASS	P4	parser	cpcl	RL	114	第 4 项取 0
+6cb0f07d27fc436d32c45e0c	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_print_amount	1046	domain/syntax
+6cc1322834f07240a2154188	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 M 和写入功率 L
+6cc56702212f1100cb96ce86	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 B，暂停开关 N
+6cfa226b9b84e554fa077b81	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,4,5
+6d08b19590e26641a8bec297	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 C，暂停开关 Y
+6d134324b6b7ea415f7a8f98	OPEN	PASS	P4	parser	zpl	^PQ	324	开关与替代值
+6d792a830ed0e96a778a6702	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 E 目的地的可选字段
+6d84d63c7c25db4e94613d67	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	相同天线起止，ZE5xx 或 ZT4xx
+6d8ffd2217f5211c69deaca8	OPEN	PASS	P4	parser	zpl	^WX 14	411	按 WPA LEAP 的独立短格式发出参数
+6daa2f6083d44bd2d73a8a42	OPEN	PASS	P2	grammar	escPos	ESC E	-	适用性与全部分支复核
+6db7e7e1aaec0602adf77815	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 4 项取 65535
+6dbdc2a41a23f6241e6bd2f5	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.media_type	817	syntax
+6dc829ff8de3e872e26ca8ac	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 5 项取 65535
+6dfb9cab8d031b1a4ef55f9b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 B，暂停开关 Y
+6e46f9bcd1eb82c330afc126	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.halt	655	syntax
+6e496c74002b3ea8752ddac2	OPEN	PASS	P4	parser	cpcl	SETMAG	151	第 2 项取 127
+6e50832e599771c16f730989	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 B 和文件类型 GRF
+6e770372829f4724c9ce0f05	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 17
+6e7b3a61b3fa291e08822ea4	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3,4
+6e8fed2f63c3090d844255c9	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 B 目的地的可选字段
+6ef1e84369bd70ae81307d34	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 D，暂停开关 Y
+6f074eca9f605df758f6c192	OPEN	PASS	P4	parser	cpcl	ST	144	第 3 项取 0
+6f5697c4a6ce8ba9df509df7	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 3 项取 0，点单位行数乘行字节数
+6f5a7f27176502d4069fa87f	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 1
+6f638b9f00e4f7168a4a4b8b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 C，暂停开关 Y
+6f8bae9c970ff6d39473f5ba	OPEN	PASS	P4	parser	cpcl	PW	127	标签宽度使用当前单位
+6fc2420a2c6cee7262ea4298	OPEN	PASS	P4	parser	zpl	^RF <write password>	427,429	按密码类型保留相应槽位
+6fc63ef4da6e1dc97afe533d	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.auto	1049	syntax
+6fd2a9058a80629badc4eb1b	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3,4,5
+6fe6cdb0233f0fe7e338df29	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	syntax
+7000e92e025c179c0701f1c8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 A 目的地的可选字段
+700ee3ad441b62ddb8701421	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 5 项取 0
+70174745127211f20a5b3513	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 15
+704468a9f5c99ba6de0261c8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 B 目的地的可选字段
+704ba233a7b01042f4842eac	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	syntax
+706d042d5fdda429b64ff569	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list_print_delay	1044	syntax
+707df47f58af9d5fa18f40a4	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+7082f635adec9fa63ae136a3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 E，暂停开关 Y
+70bb46b7ee85e4c33f24c939	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.device_unique_id	1027	syntax
+70cebaea3901430b6bd31edb	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.tear_off	824	domain/syntax
+70e6efd1108f07f27df9bc9e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 B，暂停开关 Y
+710c5ee152b4fe543b171159	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 D，暂停开关 Y
+713049ee997f14d72a08aa8e	OPEN	PASS	P4	parser	cpcl	X (Line Print)	181	行打印绝对坐标使用工具会话
+714885fd8d14b34e2d856798	OPEN	PASS	P4	parser	zpl	^ST	351	上界年份及下午时制
+716fc30703ff8b7078733b47	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_blink_rate	948	syntax
+71726f7973432118f9afab18	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 无
+7181c491de0ebf2e65557bcb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 E，暂停开关 N
+71a336057ece63ab09464ed0	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 M 和写入功率 0
+71c1bc9ba89889c187d603ce	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 15
+71ed29c25f58c41281ebdf97	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+722c8e4f17b9360863eb136a	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 P
+724afc10916ce071acb1830c	OPEN	PASS	P4	parser	zpl	~DU	180,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装
+727c96544ffd99419e8f996d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 D，暂停开关 N
+727f85436de9f1ffd55eba4c	OPEN	PASS	P4	parser	zpl	^PH	317	格式末送纸
+72887712300d65a6c5278913	OPEN	PASS	P4	parser	zpl	~HB	218	电池状态应答类型
+728cbf0ae2604b434bb228d6	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 D1
+728f91998bece7497b4e967f	OPEN	PASS	P4	parser	cpcl	STF	146	第 2 项取 0
+72ba633da745bdca2cdb4362	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 4 项取 65535
+72d89ede10c795e35788db43	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2,3
+72da7a1e411afed4b9fb5b7c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 B，暂停开关 N
+72e512e88fbc794db1eb2211	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	manual/choice
+7342108fa48a1cbcca691964	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+737d2c2d12d50e4e471ff51e	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 14
+7383970cbc03b4e385e59921	OPEN	PASS	P4	parser	cpcl	VST	144	缩放字号以磅指定，正文按 ASCII 发送
+7386fdbc3fb5695b2df830ac	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 D，暂停开关 N
+73986808951c8054407cabd7	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 4 项取 0
+7399fa3ebcda8d4907e11667	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 1，设备 1
+73a6600b0231db874915074f	OPEN	PASS	P4	parser	zpl.sgd	setvar print.legacy_compatibility	970	syntax
+73a6831f0f633cb0e7283ba4	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 B 和文件类型 GRF
+73b89ea1e1bbe97d601133f0	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 1 项取 9
+73c001bda8398ee7c53abb42	OPEN	PASS	P4	parser	zpl	^SO	343	第三时钟与负偏移
+73c9ac9a62b3515065694d83	OPEN	PASS	P4	parser	zpl	^HV <binary>	193,239	缺省回送频率
+73d3832844aee472a3af2d7c	OPEN	PASS	P4	parser	zpl	^HF	220	按手册实例读取标签格式，驱动器 R 和文件类型 ZPL
+73d52c23c9aa7dfe17f4963c	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 SN
+73ff3b88e6b0ab00ca9f152c	OPEN	PASS	P4	parser	cpcl	SET-DATE	281	有效日期或时刻 12-31-2089
+73ffe9ff462391b0aee76535	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警开关与目的地址
+7417d2313831533b897c3c5c	OPEN	PASS	P4	parser	cpcl	RIGHT	140	省略对齐范围
+7418df77a2ef0f4745afdf00	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 E 目的地的可选字段
+7443dcf195e14d5ad28b821e	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.enable	956	syntax
+745f784abfd18be4dc2297bf	OPEN	PASS	P4	parser	cpcl	TONE	235	会话正文，打印浓度调节
+749bf99bba73cfcd74d908a2	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 3 项取 0
+74ab09370308b4b45e01e423	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 SN 字段
+74d1c43ec07aef9cc3116c35	OPEN	PASS	P4	parser	zpl	^WX 15	411	按 Kerberos 的独立短格式发出参数
+74d4686a84d72aebd2436889	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 F，暂停开关 N
+74e07ccc48722e765c9aee96	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 C，暂停开关 Y
+74e9e53cdd6c247c03f12030	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.auto	1049	syntax
+75b631c97befa45e654c3847	OPEN	PASS	P4	parser	cpcl	PCX90	134	第 2 项取 65535
+75f7fa0bf2f2ffa0560e1698	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.baud	654	syntax
+75fdba11c942794abc5a8f56	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 1
+764716fd418f6d430dc64bbe	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	PAC 类型 Z64，行宽留空，限传输封装
+765c3d6c0eeccdcc8fc65014	OPEN	PASS	P4	parser	zpl	^SX	352–353	沿用设备的告警开关默认值
+7670c6092af121e61daba08c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 *，暂停开关 N
+769393a7d4a93a54fa12fc02	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 F 目的地的可选字段
+769947d023e018d2b1e3f1fd	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 E，暂停开关 Y
+76ea51311512d55960a15637	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+76ed061292c2cd8c3f4f8094	OPEN	PASS	P4	parser	zpl	^ST	351	显式开关及空位的逗号语法
+76f2e5a9512a7f21cd13d178	OPEN	PASS	P4	parser	zpl	^WS	402–403	在线信号间隔，第 5 位 5，范围 5–300
+7700c4d72720b9da1dfac77c	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 4 项取 65535
+770644f3321c6b2f678de1aa	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 4、格式 H、认证 O
+7751ebf4449dd8a301854e61	OPEN	PASS	P4	parser	zpl	^HZ	243	XML 设置或状态，取值 F
+77a185b37040d0a8c6a3561b	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 3 项取 65535
+77a7056cfa603fc40412460e	OPEN	PASS	P2	grammar	escPos	ESC !	-	适用性与全部分支复核
+77ae2e2dcbba72a2edb5d6d3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 D，暂停开关 Y
+77dc9108b37b8d72dda13250	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 4 项取 65535
+780249d90802b95775b9490c	OPEN	PASS	P4	parser	zpl	^JW	279	碳带张力，取值 M
+7848102fa47244c0c42335ad	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	syntax
+78554f7f74f96df02a3ef8d7	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3,4,5
+7867e6cd52b4fcbc01b308ef	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 2 项取 65535
+78855f8618206c1187bf35d5	OPEN	PASS	P4	parser	cpcl	PAGE-WIDTH	127	允许端点 65535
+7892c37d7455b43f15c33825	OPEN	PASS	P4	parser	zpl	^SQ	346	显式开关及空位的逗号语法
+78a1b7553d30adf993e92199	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 10
+78c5477c40ad37f8c146dc35	OPEN	PASS	P4	parser	zpl	^SE	334	选择编码映射表，驱动器 E 和文件类型 DAT
+78d4076364fa8a1480dee25a	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	159	横纵点数均取合法边界
+78eab4944830904514fbb30d	OPEN	PASS	P4	parser	zpl	^MA	298–299	更换提醒，省略首次提醒距离和单位
+791a7822577131aadc0ec555	OPEN	PASS	P4	parser	zpl	^SI	338	透射传感器基准，第 2 位 0，范围 0–196
+795821b413f6b40bb401bd11	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	F 类型 Z64，行宽留空，限传输封装
+7987894ee5685e6e734e8fe2	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 15
+79dfff3eb0ea2f9b340f1794	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 2
+79eb731a8945b7364ea92689	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3
+79fc006be1b9dd4fe96d7981	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 L，发射天线 L
+7a59a7de5310e1e910fa6ac8	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 4，省略末尾形参
+7a7415cd6f4ad1abf8c8a586	OPEN	PASS	P4	parser	zpl	^HV	239	回传字段号、定长与响应频率
+7a7c3bf7e353bae2f210b6a3	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 F 目的地的可选字段
+7a89bf4657b572fd40d40572	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 3 项取 0
+7ac965b19035b0a09809008d	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	syntax
+7afafd6795b79ebdb3831d03	OPEN	PASS	P4	parser	cpcl	SETMAG	151	横纵倍率分开
+7afde97dcb7ed453c1e36623	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_method	819	syntax
+7b034ac06cbc6cb67154b46e	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 2 项取 0
+7b142659933d867c1c1d92b3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 F，暂停开关 Y
+7b3a7747117220421ceb12e7	OPEN	PASS	P4	parser	zpl	^NI	384	串行网络编号，范围 1–999
+7b4b70e3c90d5773b593faba	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	syntax
+7b7d8fe7d464527a74e338e1	OPEN	PASS	P4	parser	cpcl	STF	146	第 5 项取 65535
+7ba9fc57831c18f052c6e5fa	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 C，暂停开关 N
+7bafd7ce21feb18f3af337e3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 E，暂停开关 Y
+7bb2e15f05de71576f8c02f6	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 2 项取 65535
+7bbe0319273994b28e1ba6d2	OPEN	PASS	P4	parser	zpl	~DY <ar>	181–183	有符号整型声明长度的编码探测，非手册容量上限，未验证解压
+7bc3a370ac1a6cd266fe4059	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	TTF 两个点数与偏移量分开
+7be9a6931fd3ab3a5a9497e6	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 C 目的地的可选字段
+7c0d2155c6a0fa7476b3df5f	OPEN	PASS	P4	parser	zpl	^KC	378	显式开关及空位的逗号语法
+7c413ee2490aa6f9914878f6	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 0，设备 0
+7c67433038497cafd2bc7d6d	OPEN	PASS	P4	parser	cpcl	CENTER	92	省略对齐范围
+7c88b5e13323574a5c989c2f	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label	822	domain/review
+7c926b1ce4660d7305d3c8d0	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.lock_out	1041	syntax
+7cb86bcee76508c3155a32be	OPEN	PASS	P4	parser	zpl	^SI	338	透射传感器亮度，第 2 位 0，范围 0–196
+7ce1c69018e9ecf3a87325c0	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 P
+7ce295f546c46cb0719c59ef	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 3 项取 65535
+7ce77bc6cfde507a7f42e5bf	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 1
+7d14d95d14b0f7f39b620b86	OPEN	PASS	P4	parser	zpl	^KP <level>	287	S4M 密码级别 4
+7d1e30733f89cc7e34459643	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 2 项取 0
+7d27ffcefd51fdb44412c0a1	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 4 项取 65535
+7d3fce69fffc3c44742d8ab9	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.device_unique_id	1027	syntax
+7d49ea021e0e1b4d364eac3b	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 A 和文件类型 GRF
+7d4f7d56bf5b40050f222ed8	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+7d5f853a40fbce580bceb8ad	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT OFF	85	关闭条码文字
+7d6b136d996c2daf96ada1ae	OPEN	PASS	P4	parser	cpcl	SET-DATE	281	有效日期或时刻 01-01-1990
+7d72e3e3089479aee72bb6d8	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,4
+7d9905a5e152c0f7c4f19689	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.troubleshooting_label_print	972	syntax
+7da8b4dea95a01982de39a0d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.appl_path	1048	syntax
+7dbe43dc9400e13af5f6fa28	OPEN	PASS	P4	parser	zpl	^SN	341	默认前导零策略
+7dbf00d6ebf6e32d48a0ef5c	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 3，设备 1
+7dc0e3516b1cf8b9ae9e26f0	OPEN	PASS	P4	parser	cpcl	X	289	后续标签指令可省略相应坐标
+7e2eb394bd9cc1870a038579	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 R 和文件类型 DAT
+7e3f4913f1062084b1812594	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	domain/syntax
+7e40e8000a9ac885906c5b80	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	B 类型 B64，行宽留空，限传输封装
+7e5cdef175c682c379e9e665	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 C 目的地的可选字段
+7eae8f2d52de79494cee5d11	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 F，暂停开关 Y
+7ee1fcfa083cfe73f969898e	OPEN	PASS	P4	parser	zpl	^WP	399	面板无线参数定长，左补零
+7eeb80ad59b4ee52d2b32999	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.mode	656	syntax
+7f00b328ee86ca65bc89dbdd	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 9
+7f1542af72c1de6a267cd105	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 4、格式 H、认证 S
+7f1baf291b495428f3721c5d	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 C
+7f5cce3a4cc5ca2b70f4de3e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 C，暂停开关 Y
+7f7b6de18eb45aaf2d276598	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.timeout	957	domain/syntax
+7f8c1ac80826c7e4f8a43dd2	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 A，暂停开关 N
+7f8e125d77f4b40263fd7c68	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 36
+7f96d8478610645d4ade9343	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 3
+7f9e565946fca4fc48abbab8	OPEN	PASS	P4	parser	zpl	^HZ	243	XML 设置或状态，取值 R
+7fa73ec8aa4614f26ead28d2	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 12
+7fe51091aa3a26fb7007a747	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 PH 字段
+7feb03a1e7e0791b395a0046	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 2 项取 0
+8008553a76f29d021104e025	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 B30
+802569cd44832ccf0cb0293d	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,3,4,5，省略末尾形参
+8078661fc24b5faeee748d1e	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 A 和文件类型 PNG
+81026240afbfb9b1f72baa3b	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 5 项取 65535
+810f0d91653b26bed9001a10	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 0
+8121ccb903d233884957a256	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_print_amount	1046	syntax
+8134417c3e67b686fdbd209f	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 A1
+81387f3f9fc989b5834711f6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 C，暂停开关 N
+814223d1cf6b6a932a2e506d	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 5 项取 65535
+81486c4bcea2707a09ba6ab8	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 4 项取 65535
+814e1e6643280acab8330df9	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	E 类型 Z64，行宽留空，限传输封装
+81a55092a3eddd52bad37a78	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 1 项取 0
+81aa41ce40d6a17fd28e1aec	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3,4,5
+81c43c6e90687931544ef538	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 P
+81c64f8b33868bac25ec0d04	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 3 项取 0
+821a8f8ee07560a9f10dd3fc	OPEN	PASS	P4	parser	zpl	~DS	178,1602–1604	Z64 数据，计数按文件原始 8 字节，限外层封装
+822f5618394a9fa6d522a04b	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 G
+826e1203e9e6101dd1173621	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 D 目的地的可选字段
+82d3a6cb310ae368d862ab6f	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3,5
+82e8bcc1f0e863c92927b6bc	OPEN	PASS	P4	parser	zpl	^ST	351	闰年日期与 24 小时时制
+82ec3828ee1654777f6a52f1	OPEN	PASS	P4	parser	zpl	^PF	316	跳过行数，第 1 位 0，范围 0–32000
+82f048be35b5cde45e4c883c	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 P
+83056fa2f803e7aaca29d23b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 E，暂停开关 N
+830c031c85e4da83e39f9fdb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 A，暂停开关 Y
+8316588cccee552bcb444a17	OPEN	PASS	P4	parser	cpcl	Y	289	Y标签会话预设坐标
+831f0accfc5d98548894e453	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+8332515bd01edbe52e742608	OPEN	PASS	P4	parser	zpl	~HD	219	打印头诊断应答类型
+833b3317031b2e64ba68f17e	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 110
+83478ebb004a67da83948013	OPEN	PASS	P4	parser	cpcl	XY (Line Print)	181	第 2 项取 32767
+836125883a401f5d24aae6bc	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.power_up_action	818	syntax
+8367dc866c2855f867c6f917	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	syntax
+83a6424a5fd98bdb1208dbd6	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 E 和文件类型 DAT
+83cc03fa0f9902eaafe9b17c	OPEN	PASS	P4	parser	cpcl	PCX90	134	第 1 项取 65535
+83d2ffff1d67b70464842ed0	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 2、格式 S、认证 O
+842c1ec82a6c7487fd880888	OPEN	PASS	P4	parser	zpl	^RF <write>	429	EPC 十进制各段，前序示例采用 ^RB96,8,3,3,20,24,38
+846c93341c3f3f010be11258	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 3,4，省略末尾形参
+847444f68ee849abdab411c3	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/numeric-spelling
+8489866e8a2aa1bc597a3b11	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.mode	1029	syntax
+848ff8654bcb22b0abc6fcbf	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 4 项取 0
+849129b3debd596e40acb8a8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 B 目的地的可选字段
+84b6b8c29e92f4e3650153ac	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 4 项取 65535
+84c8a1dc698b762a2d781981	OPEN	PASS	P4	parser	cpcl	RL	114	第 5 项取 0
+84d33e8a9ac9c46f209ca1a9	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,4,5，省略末尾形参
+852c0174ad37c4f35e1b6d9f	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 4 项取 65535
+8580f9632dc3a6c8585348f8	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 3 项取 65535
+85e019353789741395673ada	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 3 项取 999
+8617156964c3330a70a52570	OPEN	PASS	P4	parser	cpcl	BT	85	第 3 项取 999
+8640d55c7c2142bbc5602b82	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 B 和文件类型 DAT
+8654643b9236cdac927f38a7	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 E 目的地的可选字段
+8658609911ddd079987a1821	OPEN	PASS	P4	parser	zpl	^PQ	324	标签总数，第 1 位 1，范围 1–99999999
+865908d3b014c1ec4ed6c8fe	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3
+868bfe9d15806de718180a9a	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	syntax
+868ca72bffcaecaf05b9bd67	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 3 项取 65535
+869f98bb29df773353390ed5	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 0 和写入功率 M
+86cd9c66010650985f450be2	OPEN	PASS	P4	parser	cpcl	ST	144	第 5 项取 0
+86e8c39f8048322588998aea	OPEN	PASS	P4	parser	zpl	^SZ	354	ZPL 版本，取值 2
+86f5c8de7f0ead2fb2b5a7e0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 F，暂停开关 N
+8710022a2c5f2d1c98efd0d8	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 4、格式 H、认证 O
+8713f5b09087db20ed667abd	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 1，设备 3
+873be36af1442c9627d9d901	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	syntax
+8750aae809467b7d0e06385e	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/tone-tenths
+8792da9cc73952eea9575607	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 *，暂停开关 Y
+87a22b2e09c5c531bcdca0d7	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 1、格式 H、认证 O
+87b04ac8ae8a1889580ebc3d	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 5 项取 0
+87bdb24cba5f63e19b8f81c5	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,4,5，省略末尾形参
+87dafaa3e495971185b64e56	OPEN	PASS	P4	parser	zpl	^TO	357	从非易失存储到 RAM
+87f28c9a3bc68569243b0f4a	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本
+87fd5e50a7b8a53ad036e6f9	OPEN	PASS	P4	parser	cpcl	CHAR-SET	205	代码页映射名称
+87fdece227d48765be4221fb	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 3 项取 0
+88185c628a918c82f8a39fa1	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 F 目的地的可选字段
+881edb1d0c3de8f3bfe15a14	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.pnp_option	658	syntax
+88504e0c1562bb9e2b65b419	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 5 项取 0
+8858b58f0e97c5208bfc650d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 B 目的地的可选字段
+888599c39302cc2798a28b9d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 A，暂停开关 Y
+88b1d3c6bfb0e9f3e57fabea	OPEN	PASS	P4	parser	zpl	^JH	259–262	每卷标签数、清洁间隔与寿命预警端点，型号支持范围不同
+88c3d20798a69428a20ff356	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 F，暂停开关 N
+88c4077a5bd389fc0f1f98f1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 A，暂停开关 N
+88c7fdb5c97a63a3a254fc70	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 2、格式 H、认证 O
+89006d64a0801bf24fdeb43f	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	syntax
+8902c32c2b95f11ac9eb7c44	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 E 和文件类型 GRF
+897ba5ce19ec3d02205d02af	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	manual/choice
+8994edbac54955afbb829c75	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 B 目的地的可选字段
+8a10dce63f945ba5abe44db4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 B，暂停开关 Y
+8a1fbb542684faa75ce85750	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 4
+8a2a217ccfb9b011311f54a4	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 X
+8a4da31b89db4f6a77ed5274	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 13
+8a503676987fd32de3e6bed4	OPEN	PASS	P4	parser	zpl	^RF <write>	426–429	十六进制写入用户区，按原始字节数
+8a70f94de5adcf223dba6696	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.path	1054	domain/syntax
+8a8acc2be4a01d5f6e70e4aa	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2,4，省略末尾形参
+8a90872e9f56a9c2607c7d22	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 A 目的地的可选字段
+8a9cd796aaf099fa7b919488	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 E 和文件类型 PNG
+8abcb851765825ccc180ab76	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.front_sensor	969	syntax
+8ac6ecc0b3c341ad4702ebff	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.write_list	1047	syntax
+8aea0b403dc9b9693bceccc4	OPEN	PASS	P4	parser	cpcl	IN-MILLIMETERS	112	设为毫米
+8b28e1f2c28907c6c0187176	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_method	819	syntax
+8b4013dfaede68ffe595292a	OPEN	PASS	P4	parser	zpl	^KD	283	日期时钟格式，取值 4
+8b7e013438c1527dcb71e458	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 E，暂停开关 N
+8b96014007ce4731a3363786	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 F，暂停开关 Y
+8ba058f675b2344d23a78f18	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 * 采用 A 目的地的可选字段
+8bc1909ee858d98c2ce7125c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 C，暂停开关 N
+8bea6aa435ba9dc1a29ba38d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 F，暂停开关 Y
+8bf51c8c6d308ed847a1e329	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 11
+8c0dcf927dd6421c8983ec0f	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 3、格式 H、认证 O
+8c45aa31ae70abb1eff269f2	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 5 项取 65535
+8c53a14e5936cc33044a87f1	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	适配矩形宽度与高度，原始高位字节保持不变
+8c6b24a686c46b9896233dc3	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 30 和写入功率 30
+8c78f7df47caae950deb6049	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 2、格式 S、认证 O
+8ca6c262184fb2cd87f610e7	OPEN	PASS	P4	parser	zpl	^MA	298–299	更换提醒，禁用打印
+8cbe70e22a9d1159265d7e4a	OPEN	PASS	P4	parser	zpl	^RS	434–437	只设置 Gen 2 标签类型
+8cea6f8f69669922e7e651c4	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 1 项取 0
+8d054c8cc48ad29af5e5b1a0	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 C
+8d0c95dc8199ba0f19281f33	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 *，暂停开关 Y
+8d194c809603af8368d889b8	OPEN	PASS	P4	parser	zpl	^LH	293	上界与原点
+8d531869571e5f4d0a126a1f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 *，暂停开关 N
+8d6b1c8548a285d22267d685	OPEN	PASS	P4	parser	cpcl	Y	289	后续标签指令可省略相应坐标
+8d726ce2718323f7de6a27c1	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3,4,5，省略末尾形参
+8d9090a8791889dcf6c888b5	OPEN	PASS	P4	parser	zpl	^RW	441–444	R110Xi4 可用天线位置
+8db0fb01920f3715d9508317	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 6
+8db7dc896c3bc066aacaef34	OPEN	PASS	P4	parser	cpcl	RL	114	第 3 项取 65535
+8db8d6afe286399f9938f886	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/tone-tenths
+8dbe7943768ed3dc39296f34	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 A
+8dd64ba25deef9d489f6ef3d	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3,4
+8de31afd79db0a1e351d42be	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 3 项取 0
+8df9fb4054829802e7852111	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	manual/choice
+8e07145929904cf342e10702	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1,2,3，省略末尾形参
+8e28287a91ab4d603dcb18f6	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 E 目的地的可选字段
+8e4333b330a1906f688765cc	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 B，暂停开关 Y
+8e46ba9dc68db71b6f4f13a8	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 5 项取 0
+8e50adf86f7dc4fdde223176	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.media_type	817	syntax
+8e57bfd4840c4f97ee77c553	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3,4,5，省略末尾形参
+8e6a372744f7722f8504b168	OPEN	PASS	P4	parser	zpl	~DU	180,1602–1604	Z64 数据，计数按文件原始 8 字节，限外层封装
+8e79d967d398bbe61349f5f8	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_list	1045	review
+8e7dbd247b06e7d0aeb31597	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.error_retry	1051	syntax
+8e92e89b8f655e22322ab012	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	高分辨率机型十分位绝对浓度 0.0
+8e971433c48e0486afa78744	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 30 和写入功率 L
+8ea57ec0b2c0634bec625336	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 Q 采用 E 目的地的可选字段
+8eb5dfa3b02333fe46349389	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 3 项取 65535
+8eb84cf1cda47e7e12186a96	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 D，暂停开关 N
+8ecb096235747859f07ad3f1	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 5 项取 0
+8eeed98190135757f95cae17	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 B 目的地的可选字段
+8efaea5c2e8611afe78f574e	OPEN	PASS	P4	parser	zpl	~DY <ar>	181–183	预压缩二进制封装，区分传输长度与声明的展开长度，未断言解压
+8f1f28f5aca59af440744d6f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 A，暂停开关 Y
+8f21fd202e077d224a131316	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_blink_rate	948	syntax
+8f58e01b4237c2cb99dd5dfb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 C，暂停开关 N
+8f6d937164af04133f04d5cf	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 E 和文件类型 ZPL
+8f9ccb1b1a16a835e03f2b17	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 *，暂停开关 Y
+8fb287b17705c132480febf6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 B，暂停开关 N
+8fcff82ac8a38628957efbfb	OPEN	PASS	P4	parser	zpl	^RB	424	分区总长为各段之和，最多十六段，空值继承
+8fd009494dacf7a335c6e460	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 B 和文件类型 GRF
+8ffb77e838a84723ed267e44	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3,4
+900e29bd840b9e3a1dc82358	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.type	660	syntax
+901cc9881e874dfe8721dd56	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 A 和文件类型 DAT
+9029573f08a72763c80377af	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+90982c24908aeeb36247787d	OPEN	PASS	P4	parser	zpl	^CW	168	下载字体绑定标识
+909c8e0fa47e74a4a1d856e4	OPEN	PASS	P4	parser	zpl	^WX 04	408	按 EAP-TLS 的独立短格式发出参数
+90ca9043b5996e8a14dcb83d	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 F2
+90fa969f410b7f3d2c79374e	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.write_list	1047	syntax
+912ca5dfb9935ed46e78deb8	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,5
+9133b545a3036a1816e9c263	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.fn_field_data	1037	syntax
+914bd4221353f221038653af	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.mode	656	syntax
+9159c633913f3b45c2b44ae0	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 1 项取 0
+91609f9f3ebc7b5e2e00db0b	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.front_sensor	969	syntax
+91c78a24fa66ae5737fe550a	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+91ca4b93ac60176c01f7553e	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1,2
+91e0d04d79435f030bb275b6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 F，暂停开关 N
+91fdbef68e47dc0c07a2f756	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	C 类型 Z64，行宽留空，限传输封装
+9222636cda318ebe4e089ff3	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 L 和写入功率 M
+925fa736964242b3f3fdc3d9	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 G
+927012aaeb18e82fcfc838af	OPEN	PASS	P4	parser	zpl	^NP	386	地址分配时的标识来源，取值 P
+92a244d29474d0b98d625b5d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 B，暂停开关 Y
+92aa53e79fadf2977c089abf	OPEN	PASS	P4	parser	zpl	^NW	392	管理页面超时分钟，第 1 位 0，范围 0–255
+92aa98567f5f75665de6e951	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 F 目的地的可选字段
+92d15f0640d40aa2895d94e4	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 B 目的地的可选字段
+92f0b921e75dcc4d92352b34	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 D，暂停开关 Y
+92f277e233b5fe49526baa23	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 3 项取 0
+9302702b92be9edfedc41990	OPEN	PASS	P4	parser	zpl	^PA	315	开关与替代值
+9303bbc5c885dd023aefab47	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	manual/choice
+93139bf87ad10002a6374289	OPEN	PASS	P4	parser	zpl	^XG	373	仅指定水平十倍，垂直沿用一倍
+934b5399d0c14f058ce5aa40	OPEN	PASS	P4	parser	zpl	~DS	178,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装
+934e7679880e3221aa1516f7	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.reprint_mode	821	syntax
+9350e347a7c65dc0d5203072	OPEN	PASS	P2	grammar	escPos	ESC -	-	适用性与全部分支复核
+935d6ffde891e0f5126b9b90	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 E，暂停开关 N
+93975d4576c37bd99578317c	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 2
+93a3be74b3ff6a562227b657	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,5，省略末尾形参
+93aa059a039efa2ba6f49acd	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,4,5，省略末尾形参
+93b8a010034aed8d7f3cb7f4	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_width	820	syntax
+93d685aa0fcf3a1c886cce6c	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.tear_off	824	syntax
+93d8f46cbcb20d75dd500c93	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 ES 字段
+93e23bd41c180be367990ce1	OPEN	PASS	P4	parser	zpl	^JW	279	碳带张力，取值 L
+93fa98a519bb9d57ea8a67d6	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label	822	domain/review
+94246849d9d8f8173f8f989d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.fn_field_data	1037	syntax
+9433c7bad40fd99c8a71ee5b	OPEN	PASS	P4	parser	zpl	^ND	382–383	超时，第 8 位 0，范围 0–9999
+9437752a8b39290058ad7f55	OPEN	PASS	P4	parser	zpl	^NB	379	启动时检查或跳过有线服务，取值 S
+943f27de457119477d125fc4	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 3 项取 0
+9493db5dcba95ac7130e30b9	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3,5，省略末尾形参
+94971529a9f67a631c1dbc4e	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 1、格式 H、认证 S
+94c29a12a774d468b3186c84	OPEN	PASS	P4	parser	cpcl	IN-CENTIMETERS	112	设为厘米
+94c5649dc6588b517548ef67	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.error_retry	1051	syntax
+94eb6bfc732e121d8d9b2d67	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	manual/choice
+9521d49f0580c518b05d3300	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 1 项取 65535
+9536bf88a849aed212bd8aa4	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 A 目的地的可选字段
+953d5c4aad5f83eacedde462	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.stop_bits	659	syntax
+954c92e36c4b8f64d42fcf01	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 D，发射天线 R
+95624361ba1181e56628be90	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158	TTF 横纵点数后接水平和垂直坐标，保留数据中的空格
+95746ba3479d0a2adad410aa	OPEN	PASS	P4	parser	zpl	^CN	162	立即切纸覆盖配置，取值 0
+9574f1a764af439f6305d42f	OPEN	PASS	P4	parser	cpcl	DISPLAY	262	单行工具会话 DISPLAY LCD-DBG INFO 与应答约定
+9593888e7911ef358346099f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 B，暂停开关 N
+95a77bd96392065d848ff052	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	适配矩形宽度与高度，正文按 ASCII 发送
+95c1ed3f5ace75dc6c46d602	OPEN	PASS	P4	parser	zpl	^MF	302	开机及关闭打印头后的介质动作
+95e8b4147d7545bf8df36658	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+95ee5ba0932fb24cded83f65	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 F 目的地的可选字段
+95f5fb65c4bd7e4b2f30e2cd	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2,4
+963ea384cc6cb6393de47d7a	OPEN	PASS	P4	parser	zpl	^HW	240	目录通配符与返回格式 默认
+965fafc12dad7954e619eac8	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.keyboard_input	1040	syntax
+968469be95eaac09141cf24d	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2,3,4，省略末尾形参
+96997d59557c3e5d506e06f0	OPEN	PASS	P4	parser	zpl	^RU	439	TID 前缀和序列号占位符缺省，省略位置 1,2
+96a11af78b6a6fa0d2064b8d	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 5 项取 65535
+96d075cfe9614d56b6072071	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 F，暂停开关 N
+96eed6606f3ef0615c6e8301	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.media_type	817	syntax
+97075c9f8ccbc86e525c72e0	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 OD 字段
+974fc5da6308b460dee4095d	OPEN	PASS	P4	parser	zpl.sgd	setvar power.wake.radio	968	syntax
+9761b46e6f83500443d31868	OPEN	PASS	P4	parser	zpl	^TB	356	文本框旋转
+979357afce738fcac72cd6a0	OPEN	PASS	P4	parser	zpl	^KD	283	日期时钟格式，取值 3
+97b41d2932d18f5fe32a3a64	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 F，暂停开关 Y
+97bb791b3348475895f3d6b4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 D，暂停开关 Y
+97eab5af4c568ff3421afbf4	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 E 目的地的可选字段
+97ff27beeb2f839715c13ee9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 F，暂停开关 N
+9801ad14124400dd4ac862d2	OPEN	PASS	P4	parser	cpcl	ST	144	第 4 项取 65535
+98211e4327da68c33025397f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 F，暂停开关 Y
+989814befa90a75537bff018	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 3,4
+98a355e2c49af092d7b62346	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 2
+98c9218ef46fe364a89dad68	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 4 项取 0
+98d09994ac3b1be87bf19bf1	OPEN	PASS	P4	parser	zpl.sgd	setvar parallel_port.mode	945	syntax
+98e24bf590fefd6f6c94d168	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 C3
+98e8611e71d8af8fff470afb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 E，暂停开关 Y
+98ff850a16b5dfaf38dfe4d8	OPEN	PASS	P4	parser	zpl	^NB	379	启动时检查或跳过有线服务，取值 C
+99029c5809d09734ff8c98e2	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.print_width	820	syntax
+9918b4b999b50b8afafc1e67	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 3、格式 S、认证 O
+993e779d1fb1a388b33883bc	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 2
+99550dfd8ce8d3e57e2900f1	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.type	660	syntax
+99609aeb2a312fa3d25f818c	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 4 项取 0
+999517cea9b207a95e3dbc89	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 2 项取 0
+99c4a12ef3b73c6e0e1e259e	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 B 和文件类型 GRF
+99ca430a3a41a0e6344d081a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 D，暂停开关 Y
+99cf8e5417a985e0131aa48f	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 16
+9a03b16924e0163972b7eb8c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 E，暂停开关 N
+9a05c7d769b2fecebf9019cb	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.mode	656	syntax
+9a3ddc483ebd47ed1bacc454	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+9a41848be0970a04943b4e20	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 C 目的地的可选字段
+9a528bf44b0cf02cb41b8e07	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 3、格式 H、认证 O
+9a5b08df381eeb8db80b7a0e	OPEN	PASS	P4	parser	zpl	^MA	298–299	第 299 页短格式示例，表内清洁阈值范围另有冲突
+9a5ee7e12e23eab8700380a3	OPEN	PASS	P4	parser	zpl	^FM	197	两组相反的坐标端点
+9a76730b6654c90f270f6b3a	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	bounds/tone-tenths
+9a876d55250a936e7cafd681	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 无
+9a8f7e44b2fcf9a49c98c42d	OPEN	PASS	P4	parser	zpl	~DB	170–171	单字符位图字库，计数 1
+9b006e963fa0e68e9a50d030	OPEN	PASS	P4	parser	cpcl	CHAR-COUNT	260	单行工具会话 CHAR-COUNT 与应答约定
+9b196be14aa5cc7769d09c0d	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 5 项取 65535
+9b5afb4ad965496a4aa3d5ea	OPEN	PASS	P4	parser	cpcl	RY	173	单行工具会话允许端点 32767
+9b6f5364e9210218bdc7ad7d	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,4,5，省略末尾形参
+9b7a96b201c245f24135a032	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 3 项取 10
+9b7cc262fbac178f671e134a	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.media_type	817	syntax
+9bb1c0efe66532a88b4feb12	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 E，暂停开关 N
+9bde538df9a21b10eaa6f652	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 3、格式 S、认证 S
+9c190742e9b44cfb16df15a2	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 4 项取 0
+9c3b91076aa599cdf04d52b7	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 3 项取 65535
+9c422bc2f639bef390cab145	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 C，暂停开关 N
+9c6924b8840c8ba942d221cf	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 F，暂停开关 N
+9c8fcb7e166f56177fc84f9a	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label	822	review
+9cd2f563966a9298c2f7626d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.auto	1049	syntax
+9cfd8bd894f987229cf4987e	OPEN	PASS	P4	parser	zpl	^XB	371	抑制进退纸，仅校验请求
+9d376d7b92ea7ca47a5918be	OPEN	PASS	P4	parser	zpl	^KD	283	日期时钟格式，取值 0
+9d3a061abc54b8b8748de13c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 B，暂停开关 N
+9d532021b3f5f6925949810c	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 4 项取 0
+9d818f9fd41a8033ab27a5df	OPEN	PASS	P4	parser	cpcl	XY	289	Y恢复显式坐标
+9d874a7040d176efa9ba8cf4	OPEN	PASS	P4	parser	zpl	^HV	239	定长主机校验，每张标签回复
+9d8a2c22a47ed594b7d666c4	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 3、格式 H、认证 O
+9d9215e1660a8f5a9110ead5	OPEN	PASS	P4	parser	zpl	^NN	385	第 1 项长度上界 17
+9db9616483aa3c0c104f5b58	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 R
+9dd0850cdb254bb4a17db1fb	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.parity	657	syntax
+9defd2969647647387504be1	OPEN	PASS	P4	parser	cpcl	VEG	104	第 2 项取 65535，点单位行数乘行字节数
+9dfde94eb67f6b9ad7072004	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 1、格式 H、认证 O
+9e1dcd9be3bdb95978c9fc17	OPEN	PASS	P4	parser	zpl	^RLB	431–432	假设十六位区段索引的十进制序列化，不推断芯片容量，仅离线检查
+9e5d11f663408242e66b4b49	OPEN	PASS	P4	parser	zpl	^SR	348	打印头阻值，范围 488–1175
+9e5dfd91d1ebfd6215d8164f	OPEN	PASS	P4	parser	zpl	^MW	314	打印头低温提示，取值 Y
+9ec5992d3a191e96602e9cd9	OPEN	PASS	P4	parser	cpcl	T180	158–159	第 3 项取 0
+9ec633c2d73caed6921aa2ae	OPEN	PASS	P4	parser	cpcl	PAGE-WIDTH	127	允许端点 0
+9ed60f427bd84fa675ee9a21	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 A，暂停开关 N
+9f091c6c8ecc097b6470e866	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 up
+9f495ae46b06d9f22df9cb49	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 2 项取 65535，点单位行数乘行字节数
+9f4c9876f766a2e3a39d9a3d	OPEN	PASS	P4	parser	cpcl	STF	146	第 5 项取 0
+9f6abee291438c6ba2826024	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 B 目的地的可选字段
+9f7a5208c7adeef7f3915f20	OPEN	PASS	P4	parser	cpcl	VST	144	第 4 项取 65535
+9f8488e5407a98dc189e9dc7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 F，暂停开关 Y
+9f87d8084278c48e0c458c11	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 F
+9f8b15008bd4ead08b241344	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.cancel	849	syntax
+9f8b5a38ec3c694cd13e18ed	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_blink_rate	948	domain/syntax
+9fa06cd593755f3be8da3b66	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	159	横纵点数均取合法边界
+9fc3b7d9e4e71e3e8221fcd9	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.timeout	957	syntax
+9fe4db67cc5927fec30fab97	OPEN	PASS	P4	parser	cpcl	SETMAG	151	第 2 项取 0
+a0030eb987c5f82b661db65d	OPEN	PASS	P4	parser	cpcl	VCG	94	第 2 项取 0，点单位行数乘行字节数
+a00c202c4f93faed0633906d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 A 目的地的可选字段
+a00d337a7b4c6224414ad7ea	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 *，暂停开关 Y
+a0146a0c7dc5eab36f729535	OPEN	PASS	P4	parser	cpcl	REVERSE (Utilities Command)	231	第 1 项取 0
+a0549b40f0c943b049f9df03	OPEN	PASS	P4	parser	zpl	~DY <ar>	181–183	封装不透明预压缩数据，保留逗号和换行
+a0688b9f4790524e816184e9	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	syntax
+a076f452e1059a375b1aa64e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 B，暂停开关 N
+a0af341d3685022977d3bfad	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 2，设备 0
+a0c49a880a03a95444aa95c9	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+a113781a81e27cb15af20ece	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 1
+a11457df02c5384eceaf249a	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.enable	1050	syntax
+a13e6374cd80f7463ca81ae6	OPEN	PASS	P4	parser	cpcl	VST	144	第 5 项取 0
+a15c7a73dfc46b0213e8e3f3	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	syntax
+a183f5db48b4e87ba84565fa	OPEN	PASS	P4	parser	cpcl	BEEP	257	允许端点 0
+a1c0eae4991f6ec9b40c5b4c	OPEN	PASS	P4	parser	zpl	^NN	385	第 5 项长度上界 19
+a1dfc28a955a4d32e79c1d7e	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.hold_cur	957	syntax
+a1fa5959a86dbc3c57eeb9f3	OPEN	PASS	P4	parser	zpl	^HW	240	目录通配符与返回格式 d
+a2243075cfa90ebccef9e355	OPEN	PASS	P4	parser	zpl	^NS	388	网络开关关闭，使用文档保留地址
+a22a39af2829793df2ec9882	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT	85	条码说明文字使用预缩放字体、字号、偏移量
+a22ea6c572af1548914cc6cc	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 B，暂停开关 N
+a23347c283dcb9b3fac9be1a	OPEN	PASS	P4	parser	zpl	~DY <png>	181–183,1602–1604	独立构造 1 位灰度 PNG，计算压缩编码和 CRC
+a23fcf65eaea6cb72530f54f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 E，暂停开关 Y
+a255d318d2c5dd6eb03141ac	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 L 采用 A 目的地的可选字段
+a25f6e3389535c8bdf752214	OPEN	PASS	P4	parser	zpl	^WP	399	四位数左补零
+a2a4b5764b0f44c7a01f7bf0	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.appl_path	1048	domain/syntax
+a2a7543520bfe7b46dd4696a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 F，暂停开关 N
+a2b005942d64a6a39df9b476	OPEN	PASS	P4	parser	cpcl	T180 FG	158	已定义字体组编号后接水平和垂直坐标，保留数据中的空格
+a2e66d41d7ac489fdf78a7e7	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 1，设备 0
+a30573585bad76a07e57f7d0	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 1,2，省略末尾形参
+a35fe2ee6418b2e687a764a8	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.appl_path	1048	syntax
+a36388c62e4bfab82e616f6d	OPEN	PASS	P4	parser	zpl	^WA	393	接收天线 D，发射天线 D
+a37280d7ccc9cf426583ef9b	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_print_amount	1046	domain/syntax
+a37fbad2451c748c7309e14b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 B 目的地的可选字段
+a38796840f0a8288918664a6	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 3 项取 65535
+a39bfe7213dde398f97d03e8	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3,4,5，省略末尾形参
+a3a9a1d8e5b0aacd7fdf09c5	OPEN	PASS	P4	parser	zpl	~DE	172,1602–1604	Z64 数据，计数按文件原始 8 字节，限外层封装
+a3c355eb0fc0ba8a7816673a	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	省略结束文本，返回默认标记
+a41057ab29a2daeaa0cc9dc2	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	manual/choice
+a4153122a303ce87fd559fad	OPEN	PASS	P4	parser	cpcl	SET-DATE	281	单指令工具会话，闰年日历日期
+a42c3bf57421ecf9a5e3f3f0	OPEN	PASS	P4	parser	zpl	^MA	298–299	清洁提醒单位厘米
+a441cd3c7c5880e8493cbb68	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 A 目的地的可选字段
+a445879806e971525f6cc5ce	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 E 目的地的可选字段
+a44bf5cc6cbd8206a089ccc7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 B，暂停开关 N
+a46157eb568320dac537fe06	OPEN	PASS	P4	parser	cpcl	VST	144	第 2 项取 0
+a4654b84d7a71b87a75c9c0e	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 2、格式 S、认证 O
+a4a5a8cb3318612adff52bbe	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,4,5
+a4bc112bf1ce628713f796e3	OPEN	PASS	P4	parser	zpl	^FL	195	解除或启用字体链接 1
+a4c639f776088e04ad3b1143	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 4、格式 S、认证 S
+a4c812c54ae9f6b3dbe5122a	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 2、格式 S、认证 S
+a4dd0ab32f25163d78fd77a0	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+a4eb1bca943347150ef0a319	OPEN	PASS	P4	parser	zpl	^SL	339	时钟容差，第 1 位 999，范围 0–999
+a4f4719cc958a518eaa2f1bf	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 4 项取 65535
+a4f9591faa73273a7f36a752	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 B，暂停开关 N
+a50ec5b9af76e7f7ecbb5fba	OPEN	PASS	P4	parser	zpl	^MC	300	清除位图，取值 N
+a50f8f5d0e151de6568d42c2	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 E，暂停开关 N
+a52d57ba8220c096eb4dbcf5	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 B，暂停开关 N
+a544b056aec6553b865f4b2f	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 2 项取 65535
+a54c36cca90bec52a755079d	OPEN	PASS	P4	parser	zpl	^WE	394	旧版关闭 WEP
+a555424a63b7ce6c22d36f3c	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 5 项取 0
+a5795c2291edcd276859947b	OPEN	PASS	P4	parser	cpcl	PATTERN	130	选择填充图案编号
+a5a1379dc7a82763843a53b0	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.path	1058	domain/model
+a5fae3b58f1257f3d5f35591	OPEN	PASS	P4	parser	cpcl	XY (Line Print)	181	行打印绝对坐标使用工具会话
+a60eac07c018b4337ab91952	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3,4,5，省略末尾形参
+a61ebbdd91b6e2d1f7f0e017	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 11
+a6411c41b0f912e5ef8242ba	OPEN	PASS	P4	parser	zpl	^WS	402–403	网络模式、前导、保持在线及国际模式组合
+a64174f3a1affc96843ebe65	OPEN	PASS	P4	parser	zpl	~DT	179,1602–1604	Z64 数据，计数按文件原始 8 字节，限外层封装
+a64b6249b603ca0346d4550b	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 1 项取 0，点单位行数乘行字节数
+a688ab9cbe2fb2acacca5253	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,5，省略末尾形参
+a68c4a15e8847d5322830f78	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+a692febde4fb77379853360e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 C，暂停开关 N
+a710ba0d2a46fc6259f4233b	OPEN	PASS	P4	parser	cpcl.sgd	setvar cradle.comm.baud	661	syntax
+a7275f57eff9cfd6fcf57e98	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 2 项取 10
+a72f5e5431055bbefc511d51	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 *，暂停开关 Y
+a73f3fa8bcab5ce5ad579f77	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 *，暂停开关 N
+a75ed0b6504ff56382a235c3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 F，暂停开关 Y
+a779ea160ee786fb0099a635	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.odometer	1053	domain/syntax
+a79917cfb3cd60c52473553a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 D，暂停开关 N
+a79ccb1b94f9442daebae164	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 D，暂停开关 Y
+a7a850eb1f1cf474b61cd89f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 A，暂停开关 Y
+a7c9e05dbdc5bcf6d52aac32	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 2 项取 65535
+a7d187ce69ceeb3a39c02ed3	OPEN	PASS	P4	parser	zpl.sgd	setvar mcr.out	852	syntax
+a7dcc0b56ee885dae13bf9ca	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3,4,5
+a82b72c5ec242c5c0f6897dc	OPEN	PASS	P4	parser	zpl	~DG	175,1602–1604	四行二字节图像 HEX
+a83d5086966e7d5fcf8acb17	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 10
+a87a8635c8ba40d8505f7acb	OPEN	PASS	P4	parser	cpcl	CONTRAST	213	允许端点 3
+a880a1d8b576feea530e437e	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 19200
+a8844b8b7532640c58a1381b	OPEN	PASS	P4	parser	cpcl	XY	289	两轴同时恢复显式坐标
+a891bd4c1eb63228ba2d7c92	OPEN	PASS	P4	parser	zpl	~HM	225	内存状态应答类型
+a89c6205dd8c525ec164cd43	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 2
+a8a5cd7ddf7daaed49448523	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.arp_interval	1151	review
+a8b9c01de98f14be24089e11	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3,4
+a8d800e212eefe884319640d	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.arp_interval	1151	domain/review
+a8eaf702d2f41d75b65849f0	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 4 项取 65535
+a915071a4c76ba8dabb6cb75	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 无
+a916aedbce87f6b5041f523d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list_print_delay	1044	syntax
+a9197537322ded26e343910e	OPEN	PASS	P4	parser	zpl	^NN	385	第 4 项长度上界 19
+a93e4b0c888105822ff06685	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 4 项取 65535
+a97448d448f123237270d0bc	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 4 项取 0
+a981681d4ca0f6a75e814d92	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 2 项取 0
+a987c0d9cd4daab0c6181a95	OPEN	PASS	P4	parser	zpl.sgd	setvar power.dtr_power_off	955	syntax
+a99520a3d31dcb93e80622ae	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 *，暂停开关 Y
+a99924e40d8bce94be1eb02f	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 2 项取 0
+a9f46aa44b80f6273f86f8dd	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	syntax
+aa0f223b5ab0ac5e258c9e31	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3,5
+aa23688333ccb2f527cd864a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 F，暂停开关 N
+aa290099b1ac8ad197a23c3b	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 4 项取 0，点单位行数乘行字节数
+aa42e3d3c1ae32802b0e01cc	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.odometer	1053	syntax
+aa483b0fb8b955d0a4e0072f	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	H 类型 B64，行宽留空，限传输封装
+aa49b63ffca27194b02357fe	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 2，省略末尾形参
+aa4c5373c901c7b814eeb208	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 5
+aa87c26820327ffda03348d2	OPEN	PASS	P4	parser	cpcl	FONT-GROUP	107	字体组下界
+aa89205be2b6f9bc42a9c10e	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	X 类型 Z64，行宽留空，限传输封装
+aac843a70c62a04d6fa8a763	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.fn_field_data	1037	syntax
+ab0bdccbdcb9fbeecc683641	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 OD
+ab4b572a34845dfd313b9a07	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1,2,3
+ab65aeb4a978aff34df9d88b	OPEN	PASS	P4	parser	zpl	^RB	424	指定总位数，沿用存储的 EPC 分区
+ab81902d17e3214732b2451f	OPEN	PASS	P4	parser	zpl	^JT	277	打印头测试周期，范围 0–9999
+abb7170de9f8e73d76904651	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 E 和文件类型 GRF
+abe83e98769c60b830831c0f	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 13
+abfbc85ab7355ff4a09d649d	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 E 和文件类型 GRF
+ac1588606be93b17ed394101	OPEN	PASS	P4	parser	zpl.sgd	setvar print.front_sensor	969	syntax
+ac97bbaf218dd365fbe7252a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 D 目的地的可选字段
+acf9119fec68f93cf5fa2991	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 V 采用 C 目的地的可选字段
+ad2123297633116a397a2fb8	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_blink_rate	948	domain/syntax
+ad3a46a09e39a296012c632b	OPEN	PASS	P4	parser	zpl.sgd	setvar print.legacy_compatibility	970	syntax
+ad6e73c6f65d167aaff20a31	OPEN	PASS	P4	parser	zpl	^HV	239	主机校验每个格式回复
+ad809049b2e39f27eaf25f94	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,3,5
+add79c87e9e7b7409ed69012	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	domain/syntax
+ade18ca3fb44fbec5276f0a6	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	适配矩形宽度与高度，原始高位字节保持不变
+adf71ba7e44e20a10fcfd918	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 1，设备 2
+ae08e21c3ee5dd9746684def	OPEN	PASS	P4	parser	zpl	^RL	431	整标签锁定请求，限字节构造
+ae3bc675b13995cf36d3abfb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 C，暂停开关 Y
+ae6c3b30ab02d59b57b6a8e9	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 M
+ae73941b04cbf9278a0775bf	OPEN	PASS	P4	parser	zpl	^SI	338	透射传感器亮度，第 2 位 196，范围 0–196
+ae77346e38b7ffdff158d3ee	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.parity	657	syntax
+ae7a16996f2e48dce60c7045	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_method	819	syntax
+ae937812a264fd785d4327ef	OPEN	PASS	P4	parser	zpl	^WE 128	395	旧格式使用示例默认占位，测试串
+aea888412e95c2a88e02ebed	OPEN	PASS	P4	parser	zpl	^XG	373	图形放大，第 3 位 1，范围 1–10
+aee2e9e253071a3dc400bc95	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 17
+aeef0ed50d39cf57780080d2	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 2,3，省略末尾形参
+aef576b839c219615bf5fd3f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 A，暂停开关 Y
+af1c5143d6d56ac046165929	OPEN	PASS	P4	parser	cpcl	VEG	104	第 4 项取 65535，点单位行数乘行字节数
+af38954bfb4aa8436bf33cae	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 G 采用 A 目的地的可选字段
+af4aff8df580b00be88b5761	OPEN	PASS	P4	parser	cpcl	PW	127	允许端点 0
+af5573b70d90ae2a6ad2f297	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 E，暂停开关 N
+af5a3f044dcbae3269f7c771	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list_print_delay	1044	syntax
+af68641e4d717066eae7fc19	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 4 项取 65535，点单位行数乘行字节数
+af7c0d477a5043422bf7f5e7	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.reprint_mode	821	syntax
+af80b1098132cebdcbcf87f1	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+af93eb5ab47a24bb6dc93275	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	syntax
+af94532b7c0702e55c519c6e	OPEN	PASS	P4	parser	zpl	^SF	335	十进制序列掩码和增量
+afc9f507fee19ea04e1fda04	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 3 项取 65535
+afd1a3e86993e3c738b4bb6f	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 A 目的地的可选字段
+afd79fd2419c8fa06950e2b2	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.handshake	662	syntax
+afdb4361daaa297e8ecbf5fc	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 9
+afdd99b5a683e1e72a963c30	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 F，暂停开关 N
+aff522f5450d71f21c61ff9f	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,5
+aff7798d9267ea78704fa6d6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 C，暂停开关 N
+aff7ee45cdd3d7e7df870b92	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 2 项取 0
+b00d8cf9b4d3135d30e6541f	OPEN	PASS	P4	parser	cpcl	RL	114	第 5 项取 65535
+b03c5a19b417737b1c409d31	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 F，暂停开关 Y
+b04cf17ea5dc8c2b1f86d490	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 F 目的地的可选字段
+b052d97a6d9eecda84b40399	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 2 项取 65535
+b073fa55d58f5d016c335f0f	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.baud	654	syntax
+b097d61902217c7c5669fce0	OPEN	PASS	P4	parser	zpl	^HF	220	按手册实例读取标签格式，驱动器 E 和文件类型 ZPL
+b0ab91b31a7f54b65aaf6ae9	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 M 和写入功率 M
+b0c885e2a971469ee3acb8e8	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT	146	第 2 项取 65535
+b0cd645222d8de8bdf6775c4	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.error_retry	1051	syntax
+b154edebf3940b7f86219684	OPEN	PASS	P4	parser	cpcl	STF	146	第 4 项取 0
+b1a541bccabae76936f5c7bb	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.halt	1035	syntax
+b1a90a976fcefda19db46ea3	OPEN	PASS	P4	parser	cpcl	T270 <TrueType> <bytes>	158–159	第 4 项取 65535
+b1b8b0e5de3813ca8f0a3835	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 4 项取 0
+b1c9d074ff0b02bfd65528c9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 B，暂停开关 N
+b1f88736d54a646546066894	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.odometer	1053	domain/syntax
+b218275d677bcf7c562410a9	OPEN	PASS	P4	parser	cpcl	PCX180	134	第 1 项取 0
+b231f326e722d6720d477aca	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 F，暂停开关 Y
+b2375e12c70b98ba6cba121a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 D，暂停开关 N
+b23be7ec0205766529784c0a	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+b2419df1fb056e50b55ba6c0	OPEN	PASS	P4	parser	zpl	^SE	334	选择编码映射表，驱动器 A 和文件类型 DAT
+b242374f052ef728e8e1eaf6	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.arp_interval	1151	domain/review
+b2759352f70b592cea1c0200	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 A 目的地的可选字段
+b27d5951b1672d40c57e98ad	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 3
+b29fca42c39edc1998fa0785	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.manual_calibration	816	syntax
+b2bc3f59c27a008471890272	OPEN	PASS	P4	parser	zpl	^XS	374	动态长度和阈值，增益为未来功能，省略位置 1,2
+b3117aff05c6a1553f0d9c54	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3,4,5，省略末尾形参
+b312d1cd9625160b234b406e	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 2 项取 0
+b31f4f22e1a6d0b921446332	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3
+b3341c0f620674f281d4a7fd	OPEN	PASS	P4	parser	zpl	^HH	222	回传打印机配置应答类型
+b3444e9144e4c9120bf6632f	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.hold_cur	957	syntax
+b367674942f5f4153c68b4dc	OPEN	PASS	P4	parser	zpl	^IM	248	移动图形到字段原点，驱动器 A 和文件类型 GRF
+b37442adaf22938cf88d14c2	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 3 项取 65535
+b3e74a7d7e763a503e7e67e6	OPEN	PASS	P4	parser	zpl.sgd	setvar print.front_sensor	969	syntax
+b3f7468e041073c08b3c607a	OPEN	PASS	P4	parser	zpl	^SX	352–353	TCP 路由使用文档示例网段，端口边界及缺省
+b40169f070d6a8ad73ae07e2	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 2 项取 0，点单位行数乘行字节数
+b421b604c10093529759dd38	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 G
+b48015d7e20c205525c833fa	OPEN	PASS	P4	parser	cpcl	RX	173	单行工具会话允许端点 32767
+b4fe0b2bf3678a8703c0b36a	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 B 目的地的可选字段
+b509bff24ddde3900180ca5a	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.head_close_action	813	syntax
+b524181c88a10911d4378554	OPEN	PASS	P4	parser	zpl	^XG	373	仅设纵向放大
+b528cc1b86a625e506bd7a13	OPEN	PASS	P4	parser	zpl	^HG	221	上传图形，驱动器 E 和文件类型 GRF
+b55d9d8437333d0c938bc728	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.type	660	syntax
+b5d040d8a0538846c266107b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 E 目的地的可选字段
+b5f01714ef3fec4ca0bfdfc8	OPEN	PASS	P4	parser	zpl	^KC	378	前缀与标识的最大长度
+b60752af1286fe0b4b27aff0	OPEN	PASS	P4	parser	zpl	^RU	439	二进制前缀 38 位，替换字符 #
+b61183ed541f18ab457d083d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 E 目的地的可选字段
+b62424d5f06f2845ec712768	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.baud	654	syntax
+b63a0da3a01f930639c07903	OPEN	PASS	P4	parser	cpcl	SPEED	234	会话正文，打印速度等级
+b6423a87cbe2ba48f1cbdfe4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 E，暂停开关 Y
+b67abf28cba22fe86d91f3ee	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 5 项取 65535
+b6dc183d18fdab7fbf61f0c3	OPEN	PASS	P4	parser	zpl	~DY <binary font>	181–183	二进制字体传输封装，保留控制字节
+b6ecdcff49e5a79ea59afb39	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 2 项取 65535
+b70b90ee9f3b67bfb2856ac2	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,5
+b728a0ce5502fd71c69af669	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 3，省略末尾形参
+b73d43450472fe20102aa1b9	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 P 采用 C 目的地的可选字段
+b747fa451d61031bba100ab8	OPEN	PASS	P4	parser	zpl	^MA	298–299	显式开关及空位的逗号语法
+b75a2cdc91f65ed8fd3a8f2b	OPEN	PASS	P4	parser	zpl	^LS	296	水平偏移，第 1 位 9999，范围 -9999–9999
+b778f5c4d50d9ee5a1d3c46b	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.timeout	957	syntax
+b7b08c61156faf4959fa30b1	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.timeout	957	syntax
+b7bc30fdd7ef59eae6b1397f	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 0 和写入功率 L
+b7d1e5834d86a92a57b5183c	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	B 类型 Z64，行宽留空，限传输封装
+b7e8c6d22727c625d20e98ab	OPEN	PASS	P4	parser	zpl	^WX 09	409–410	按 WPA PSK 的独立短格式发出参数
+b7fd614ea559200c4348879b	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	syntax
+b80beaeb3cb18d7699e0880c	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 S
+b80ef8761d3d10cef6a437b6	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	F 类型 B64，行宽留空，限传输封装
+b8167f9f0cb075d585c6790f	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3
+b81c8db6f0d202f98d1a3cca	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 F 目的地的可选字段
+b8578d274e726b3c683d1543	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 A 和文件类型 GRF
+b85d6ce350e19cea6b349d32	OPEN	PASS	P4	parser	zpl	^SO	343	六项时间偏移独立缺省，内部空位保留
+b8612109f880b021b1e41e07	OPEN	PASS	P4	parser	zpl	^HF	220	按手册实例读取标签格式，驱动器 A 和文件类型 ZPL
+b8c4e034f1ababb7406b63fc	OPEN	PASS	P4	parser	zpl.sgd	setvar power.label_queue.shutdown	959	syntax
+b8da5ce44974e71a0d4230c2	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 O 采用 B 目的地的可选字段
+b8e6530a2723c04a1621ee65	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 600
+b8ec0f7d02064dc0a7163a10	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 C，暂停开关 N
+b9012281a38542b211e4c267	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 A 目的地的可选字段
+b90c4707250094bfab335583	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 C，暂停开关 N
+b9168a8368774e343a3e90f0	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 E 和文件类型 ZPL
+b93d238f2274c896784da06e	OPEN	PASS	P4	parser	zpl	^LR	295	反色，取值 Y
+b9a1b3c177dc703927ef831c	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 1,2，省略末尾形参
+b9e093ecba93b7ffd44a3435	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 F 目的地的可选字段
+b9e163f0fce5dcdeafc4e8de	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 B，暂停开关 Y
+b9f4003aa98df28d3d15a000	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.write_list	1047	syntax
+ba485fd22c7401ea266706c4	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_print_amount	1046	syntax
+ba5a8e5502a60dfdc2eef544	OPEN	PASS	P4	parser	zpl	~WL	397	网络配置标签，仅校验请求
+ba6ce247f2d55b49c52de12f	OPEN	PASS	P4	parser	zpl	~EG	185	清除图形
+ba8cc7e70cb799071687dfca	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 3,4,5
+baa03d4e98a2b0dfc7072865	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.head_close_action	813	syntax
+baaf5a2cbf8e31c162ee7781	OPEN	PASS	P4	parser	zpl.sgd	setvar power.sleep.cradle	965	syntax
+bac0d7a5a443e07f0c069b01	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 5
+bae505eecc1636e255d714d8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 E，暂停开关 Y
+baf3b00b04e044f7e7c1cdeb	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 5，省略末尾形参
+bb043204771278696cda61ca	OPEN	PASS	P4	parser	zpl	^RS	326,434–437	作废速度取合法打印速度，保留空位
+bb28ebca2b8bd0a93d5e5687	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+bb9262b5e19bdcd458dca981	OPEN	PASS	P4	parser	zpl	^IL	247	加载已存图形，驱动器 R 和文件类型 PNG
+bb9d8f87b8ac1c9cd71d3321	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 5 项取 65535
+bbeced16efabd37bbd84468b	OPEN	PASS	P4	parser	zpl	^XG	373	图形放大，第 2 位 10，范围 1–10
+bc160e83f9efef3d730fea50	OPEN	PASS	P4	parser	cpcl	VST	144	第 4 项取 0
+bc2e3a50966a2a2b8eeb6446	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT <scalable font>	85	第 4 项取 999
+bc40a979428990de1f2e6324	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.reprint_mode	821	syntax
+bc47f201810403109e223a94	OPEN	PASS	P4	parser	zpl	^ND	382–383	RAW 端口，第 10 位 1，范围 1–65535
+bc4a06fed59bbf7c5fac2e6f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 A，暂停开关 N
+bcdf3a848af4de07c2f0afda	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 1、格式 S、认证 S
+bcdf44ef9cf20f2827726fa3	OPEN	PASS	P4	parser	zpl	^KP <level>	287	S4M 密码级别 1
+bce3e2e743bf9fde755acfe7	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+bd19b7a22270400dbdfc1934	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 1200
+bd28d23706debee2b4fe8ec0	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.sleep.cradle	965	syntax
+bd2af75e1ebb020c806ac51e	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+bd3049780187a78963d8a32b	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 1 mW
+bd5ccc899d5be7c32d70485b	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3,5
+bd5e01746f4cf1517a2531ab	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.auto	1049	syntax
+bd8799f896b80b91e2daa85b	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	适配矩形宽度与高度，原始高位字节保持不变
+bda991746c8c0b2a792053d6	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 2 项取 0
+bdb58a38a230252047647cec	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 UI 字段
+bdc6f1cb54844a9e3db76e72	OPEN	PASS	P4	parser	zpl	^ND	382–383	ARP 间隔，第 9 位 0，范围 0–30
+be342920f49feed7e3898d12	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 1、格式 S、认证 O
+be3c40cfd8384055c6bedfea	OPEN	PASS	P4	parser	cpcl	VCG	94	第 2 项取 65535，点单位行数乘行字节数
+be8b4b02b23559f7e5a78b66	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 D，暂停开关 N
+be8dd5415833a9be2a7ffa24	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 1 项取 0
+bea2bc70c2f83bad526250da	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 20
+beb9ac67c7a1a785ef98298c	OPEN	PASS	P4	parser	zpl	~DT	179,1602–1604	B64 数据，计数按文件原始 8 字节，限外层封装
+bedd9fe4732af3f2b876972a	OPEN	PASS	P4	parser	zpl	^ND	382–383	超时，第 8 位 9999，范围 0–9999
+bee291564c827c7f05dd8f51	OPEN	PASS	P4	parser	zpl	^WE 40	395	仅激活已有密钥索引，省略其余字段
+beeeb620732ee9eb52d0b4b1	OPEN	PASS	P4	parser	cpcl	RL	114	第 3 项取 0
+bf0a03e6baee0833769d1408	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 2,3
+bf1ccaf22bf422f137e1f0be	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 D 目的地的可选字段
+bf2bbbedffbb9bf8b455f32d	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,2,4
+bf45ccfe554733e4ba0d8aa2	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	NRD 类型 Z64，行宽留空，限传输封装
+bf5eaa47b65e3d37baf0fdca	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 D，暂停开关 N
+bf8f80f4045cebc69300a40b	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label_calibration	823	syntax
+bf98689a5abf5976def86034	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 4 项取 0
+bfa1d7aaf4e635590a54a172	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.tear_off	824	syntax
+c00bd4c3e8e9875e9d741188	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 E，暂停开关 Y
+c01f3b1949f8a57cf95f1ac6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 E，暂停开关 Y
+c030085c9d8f0394d4725a44	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	两字节宽、两行，图像以十六进制 ASCII表示
+c0401ede997e1a0cbd70cb70	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,5
+c05103e8c1d1faaad7c4ab6a	OPEN	PASS	P4	parser	cpcl	REVERSE (Utilities Command)	231	第 1 项取 4000
+c0618529e2647f9dee5f10ae	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 B，暂停开关 N
+c062551658df4af055e9254d	OPEN	PASS	P4	parser	cpcl	COUNTRY	205	代码页映射名称
+c0679549f67796f497860c5c	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 down
+c077649c7c2e460769ee2523	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 MI
+c08fd950fb61ad15b3ea9fd8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 *，暂停开关 N
+c09bcaf003889566283b766e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 E，暂停开关 Y
+c0bde25b2befd2afcf3a38fd	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 4 项取 65535
+c0faa63c282aed5b066d36ed	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	位置和倍率后发送整份 PCX 文件
+c1386f544475b2210b47eb6d	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 B 目的地的可选字段
+c16e811cecf08987300230f0	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,4,5
+c187ebc3dbbae8b84d27681b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 A，暂停开关 N
+c18e88583c3832a038631cf9	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 D 目的地的可选字段
+c18ee235604373f85777ae91	OPEN	PASS	P4	parser	cpcl	PCX270	134	第 2 项取 65535
+c191950bfb6b00f32060517d	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3,5，省略末尾形参
+c1c4d671864dabaad6dadab1	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.keyboard_input	1040	syntax
+c1c8218b79f8628ebc9e7ca2	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_list	1045	review
+c1da34b9c3b535297480dc86	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.type	660	syntax
+c1f850725cff479c29d009a0	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label_calibration	823	syntax
+c1fb05fbf634c32f13de391e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 C，暂停开关 Y
+c1ff74f43cc669b8eb82d429	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 3 项取 10
+c2043495e86b9c98bca4deb9	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	syntax
+c20c4fe48c37a3d8aa9c7f6c	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3,4,5，省略末尾形参
+c216b78b05b1d958b130bf96	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 *，暂停开关 N
+c21ae3842cb610bd7c4d894a	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT	144	第 4 项取 65535
+c220684202f1664530da3b2d	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 5 项取 0
+c22e5844d453825302d2910c	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 3 项取 0
+c22e5a168e397ec16d3a00f9	OPEN	PASS	P4	parser	cpcl	VST	144	第 2 项取 65535
+c2351fc2a901331b841cc211	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.config_info_to_usb	1036	syntax
+c24f8facce70603425e1e0f1	OPEN	PASS	P4	parser	zpl	~TA	355	撕纸位置至少三字符，含负号
+c2619372433308d6806eaaa1	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_print_amount	1046	syntax
+c26d41cce124171d1f0f2357	OPEN	PASS	P4	parser	zpl	^NS	388	ARP 间隔，第 8 位 0，范围 0–30
+c270889b0b577840bd58d181	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.type	660	syntax
+c27538fef4330fb2a61b9ee4	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.head_close_action	813	syntax
+c2ca5304d6d07459a2b68738	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 无
+c2ce293ee9222a3eea09f6a7	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.label_queue.shutdown	959	syntax
+c2d73b10b1f3e34f5c1c4bf3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 B，暂停开关 N
+c2e67420f40061e2b84b64ce	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 4 项取 0
+c2fd144c41235c6052e40345	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 C，暂停开关 N
+c300685d5903a3813da2dcff	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 A 目的地的可选字段
+c30a1755382f69ff597ec2bf	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 3
+c319139db3f3e5b0f8bdb67c	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 30 和写入功率 H
+c33c2d34d44a2bc0d4c72f93	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2,4，省略末尾形参
+c3725027504cf63ba35a0b10	OPEN	PASS	P4	parser	zpl	^JH	259–262	关闭预警，最低标签卷数量和维护开关
+c377da3d65736c35db7a30a3	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.baud	654	syntax
+c3a78e2c3af1e780a4c0edef	OPEN	PASS	P4	parser	cpcl	REVERSE (Utilities Command)	231	单指令工具会话，工具会话立即反向走纸
+c3b780a3b750f06011fa1aef	OPEN	PASS	P4	parser	zpl	^WL ON	396	两个字段均为 32 字符，离线占位
+c3eb304564c606ee2c8b8c5b	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+c3ec814b9df5a0fb41ccf10f	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label	822	review
+c3fe7ce9b15ef67766d4fe1d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 D，暂停开关 Y
+c408a8a4e50d72a33f41cd78	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	仅设起止文本，其他项默认
+c40b503341a04bb34747aa78	OPEN	PASS	P4	parser	zpl	^SE	334	选择编码映射表，驱动器 R 和文件类型 DAT
+c42231764a682a07a637e8bb	OPEN	PASS	P4	parser	zpl	^KV	288–289	KR403 全切与部分切纸，直出与环长区间
+c424d1e026b72b83e7f32c65	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 16
+c47865901b598322fbfde2c7	OPEN	PASS	P4	parser	cpcl	SET-TIME	282	有效日期或时刻 13:45:00
+c47e16232923111dd0159a38	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.appl_path	1048	syntax
+c4a03ec7cbb74ce7c270dd6c	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.pnp_option	658	syntax
+c4a5c75c684e157b66a76b0f	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 2 项取 0
+c4bb0798c9ec2b272cc5e617	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 U 采用 E 目的地的可选字段
+c4d7ed2e8bcdf4a6ab00c4fb	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 UI
+c51d77375b31e8fb26a71793	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 D，目的 D，暂停开关 N
+c51e8c4b703a3d07ef0ef691	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 3 项取 0
+c570cbc28fb53d3b53546089	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list	1043	syntax
+c605154cf5f9fee0214deeb8	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 F 采用 F 目的地的可选字段
+c63a1fa09f567b68b6161120	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 H 和写入功率 0
+c65bd73d07af499b3cf075a1	OPEN	PASS	P4	parser	zpl	~DE	172,1602–1604	HEX 数据，计数按文件原始 8 字节，限外层封装
+c6ce9fae922621934f306d24	OPEN	PASS	P4	parser	zpl	^JJ	266–267	显式开关及空位的逗号语法
+c6e70c8766e0ea294c11c5f8	OPEN	PASS	P4	parser	zpl	^WX 13	411	按 WPA PEAP 的独立短格式发出参数
+c702a894c595bcaa6143d1bd	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 35
+c7203758bf1c7992f41b21fe	OPEN	PASS	P4	parser	cpcl	RXY	173	第 1 项取 -32767
+c74ff7dd047ff9cf2c6ce2da	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 R，目的 C，暂停开关 Y
+c7889637e9564670e0c48a5e	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，支持小数的机型，取值 0
+c7ce612e6da2b8e52dd6abb7	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 E 和文件类型 PNG
+c80ee9aeec32392a493abdb0	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 E，暂停开关 Y
+c8224508f013ae31e9e51661	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 1、格式 S、认证 O
+c8322357cb0d920d588994b8	OPEN	PASS	P4	parser	zpl	^RW	441–444	只指定天线 D4
+c851e0975016a4fbc150bd6b	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 4 项取 65535
+c8756e11136366e07f92d64c	OPEN	PASS	P4	parser	cpcl	SET-DATE	281	有效日期或时刻 02-29-2000
+c89585188e8228f140660cb1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 C，暂停开关 N
+c8985c96ce68644293849ab1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 C，暂停开关 Y
+c8af268a4c8f30c16762f351	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 2、格式 H、认证 O
+c8c8b4740433ce3aa8925063	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	159	横纵点数均取合法边界
+c8cb465af87ae773ef01ec81	OPEN	PASS	P4	parser	cpcl	VEG	104	第 3 项取 65535，点单位行数乘行字节数
+c8ce5100688a97e3e49e2975	OPEN	PASS	P4	parser	cpcl	VCG	94	两字节宽、两行，图像以二进制表示
+c8ce5c895035ef13e3dbde5d	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 3 项取 0
+c91f5dd109e7218795acf4f7	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3,5，省略末尾形参
+c924c8b45ddefff1983e1d22	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,5，省略末尾形参
+c944406fc1169ad568a86c42	OPEN	PASS	P4	parser	cpcl	T270 <TrueType>	158–159	第 2 项取 1450
+c95362c437373366a32d96d2	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 4、格式 S、认证 O
+c96008dc10fa3ca9078ec2ab	OPEN	PASS	P4	parser	zpl	^WR	400	无线速率与功率 50 mW
+c96258960a4bb371a2b7e7d7	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 4 项取 0
+c969b23eb3b41bbcd44c94cd	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 57600
+c96c2cb3b143df7313404023	OPEN	PASS	P4	parser	cpcl	VCG	94	第 1 项取 0，点单位行数乘行字节数
+c975f334d25fd38950b2dd86	OPEN	PASS	P4	parser	cpcl	GETVAR <session>	269–270	读取名称带引号，保留动词大小写
+c98da10a1095b26ebe63383d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.auto	1052	syntax
+c99d652a95f06d593cd08962	OPEN	PASS	P4	parser	zpl	^HG	221	上传图形，驱动器 R 和文件类型 GRF
+c9b92a8415c2800a02b75323	OPEN	PASS	P4	parser	zpl	^FL	195	解除或启用字体链接 0
+c9d1e061ce6a28cad9e94753	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 A，暂停开关 N
+c9d99951c41ba4f22a0eb425	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 2 项取 10
+c9e90835d3472df13e410e5a	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3,4,5
+c9e9cece6f037dae3a229224	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.enable	1050	syntax
+c9ff31c126c96cf301a7952b	OPEN	PASS	P4	parser	zpl	^HZ <object>	243–244	允许长文件名
+ca2464d92650023a13ed94af	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 D 目的地的可选字段
+ca2f3cc7dad7700b05936e82	OPEN	PASS	P4	parser	zpl	^CO	163	启用字符缓存，附加空间以 KB 计
+ca587f71ab908421db387d50	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 4
+ca5d4185ac4281dbbdd4cd46	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2
+ca858f3e846af073a3a672f4	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+ca9a9a693a6693fda9a556bf	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 7
+cb0450d6e29e0a108d2a5fc9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 C，暂停开关 Y
+cb1351a6a78d192cba620cda	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 4
+cb31a5e44640581f2ff21e6a	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,4
+cb3424c98598c09916d02f5a	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 F0
+cb473683b9be8744a631faae	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 2 项取 1450
+cb5449109694e4cf277b11cb	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3,4,5，省略末尾形参
+cbf3254f81a71b2e5fcf1035	OPEN	PASS	P4	parser	cpcl	BEEP	257	允许端点 65535
+cc06fa22e6fe4f07300a2ddb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 C，暂停开关 N
+cc11a7a50c6ecc822d9b49f8	OPEN	PASS	P4	parser	cpcl	Y (Line Print)	181	行打印绝对坐标使用工具会话
+cc415ff4da70a1836ca8f878	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 2 项取 65535
+ccc018ff8c4e280a53a82dad	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 C，暂停开关 Y
+ccf64a25b8ea498f6ba9f55e	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,2,4,5
+cd278a043dccd4cbecff4403	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,4,5
+cd3dd6f10047432b73a2f8b2	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3
+cd3fbeedbea55f9f60da0dc2	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	E 类型 B64，行宽留空，限传输封装
+cd47f795f8645de53b97ab03	OPEN	PASS	P4	parser	zpl.sgd	setvar print.troubleshooting_label_print	972	syntax
+cdbbc2b9a3081d9d127f286e	OPEN	PASS	P4	parser	zpl	~DY <raster>	181–183,1602–1604	未压缩位图 HEX
+cdc0ebb46852b6ab0663a318	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_sensor	815	syntax
+cdfd018942cbed694f6e528c	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 B 采用 E 目的地的可选字段
+cdff73c0f95d128f05c8ec3c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 F，暂停开关 N
+ce13f3c3032881b99344d007	OPEN	PASS	P4	parser	zpl	~WQ	363	打印信息标签，取值 HA
+ce2fba6506ca878265c4d7a7	OPEN	PASS	P4	parser	zpl	^KP <level>	287	S4M 密码级别 3
+ce67974783cd65c56f0735a5	OPEN	PASS	P2	grammar	escPos	GS B	-	适用性与全部分支复核
+ce729c75f1d753a92ebb7440	OPEN	PASS	P4	parser	zpl.sgd	setvar power.energy_star.enable	956	syntax
+ceb64a3593c71ac37194ed8c	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 1,2
+cec32cd892bd1632bda4860f	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 5 项取 65535
+cef228e463c6b9bce68dc7e1	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 0，设备 3
+cf029d4a39f1766ae2c84c43	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	PAC 类型 HEX，行宽留空，限传输封装
+cf34ce91df7114cc214908f9	OPEN	PASS	P4	parser	zpl	~DY <png>	181–183,1602–1604	两行九点宽图案，复核 Z64 长度、CRC 与解压内容
+cf42d25c5c262379ce661a6d	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3,4,5
+cf733cadf7b45a0fbf075fbc	OPEN	PASS	P4	parser	zpl	^WX 11	410	按 WPA EAP-TTLS 的独立短格式发出参数
+cf7f2ae0689b55094fdcebca	OPEN	PASS	P4	parser	cpcl	TONE	235	允许端点 200
+cfb7f00c6978d59bd069792b	OPEN	PASS	P4	parser	zpl	^KN	285	名称与地点的保留长度
+cfc082db44410bacd37bf6e9	OPEN	PASS	P4	parser	cpcl	ROTATE	142	允许端点 0
+d02da24d0603c2fea80826f7	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_blink_rate	948	syntax
+d03dba9c645d428e684ddf71	OPEN	PASS	P4	parser	zpl	^JJ	266–267	贴标接口、脉冲和重印设置
+d044d9cafa8212562d4272db	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 F，暂停开关 N
+d06603369ee703a08c00d0f9	OPEN	PASS	P4	parser	cpcl	CONTRAST	213	允许端点 0
+d078dc0955434633acc5ee25	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 A，暂停开关 Y
+d08c677d4376b8e0c342fef5	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,5，省略末尾形参
+d119a70b2a0b83cdff7be0e9	OPEN	PASS	P4	parser	cpcl	T180 <bytes>	158–159	第 3 项取 0
+d12a7ed92899aa2cad605d2e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 E，暂停开关 N
+d1481d232992b07e7e6e2d59	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+d1529089474bc91e646b36c3	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 5 项取 65535
+d1b45e3a7585ff0b14c5c027	OPEN	PASS	P4	parser	cpcl	BEEP	257	会话正文，蜂鸣持续时间
+d1b7082a38e64941a8cb6bef	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 N，目的 D，暂停开关 Y
+d1d2361d149d77a3531ddeb9	OPEN	PASS	P4	parser	zpl	^ST	351	下界年份及上午时制
+d20e3fc727d3aa9eae2bc2fb	OPEN	PASS	P4	parser	zpl.sgd	setvar power.sleep.cradle	965	syntax
+d2114ffe7f296993940aadc1	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 1、格式 H、认证 S
+d21ef010781e099ae1ee3f04	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.write_list	1047	syntax
+d21ffa6b0b1ca42662fd18f9	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1
+d233239760a7a51572694a90	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	高分辨率机型十分位绝对浓度 29.9
+d25ce28a466f044efb84d116	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 2
+d266578491c6b69c478c94b5	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.path	1054	syntax
+d269b03639692a9be406fb0f	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 2 项取 65535
+d3745fa17a422f7ee3488aef	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1,3，省略末尾形参
+d37d84632bb54a807b551c91	OPEN	PASS	P4	parser	cpcl	T180	158	预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格
+d3972525bedc767b8ee1828e	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 3 项取 65535
+d3a876b6bfa8cb52cbd6be58	OPEN	PASS	P4	parser	cpcl	STF	146	第 3 项取 0
+d3ceaf0b7171c9e08b3645ad	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_list	1045	review
+d3d0d8dbe14efb91b552972c	OPEN	PASS	P4	parser	zpl	^MI	303	更换提示文案
+d3ea6afc484aa2f1213391d5	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 B 目的地的可选字段
+d4216886b2b409f903bb2f38	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label	822	review
+d42a766c11c846e142a5e0f8	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 E，暂停开关 Y
+d45a452b664a0f1a7b4c3b46	OPEN	PASS	P4	parser	cpcl.sgd	setvar mcr.out	852	manual/choice
+d49a9b8055c966ee716f13d4	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.dtr_power_off	955	syntax
+d49aa55beb4f12f3b52a06a3	OPEN	PASS	P4	parser	zpl	^CO	163	开关与替代值
+d4c65dbeac2c5bd4c34fbc0d	OPEN	PASS	P4	parser	cpcl	ST	144	缩放字号以磅指定，正文按 ASCII 发送
+d507101f60b98f01d3e00d33	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.enable	1050	syntax
+d507ea5f709d7f55693fa5b0	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	适配矩形宽度与高度，正文按 ASCII 发送
+d518599958074df0b3e1dcbb	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 8
+d522103af7a27549f9c89057	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+d539167ea7205b6ead98dd4f	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 5 项取 0
+d57bdb289e6af4a65936edf8	OPEN	PASS	P4	parser	cpcl	PCXMAG	136	第 2 项取 0
+d59bc5f443eba5d93cfc89d9	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	manual/choice
+d5dad9b1859a065dd72133da	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 D，暂停开关 Y
+d5df493fc699e944df69938b	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.halt	1035	syntax
+d5e19b7f64550ac8b514a743	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	C 类型 B64，行宽留空，限传输封装
+d620ac327d875f85ba86cf50	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 6
+d62ebbe877b7cba5e85d5476	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 14
+d66bf344fd217736881e4a2b	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.handshake	662	syntax
+d67d98c7d96fe2bb58db2a92	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.halt	655	syntax
+d685211117521d789d03f287	OPEN	PASS	P4	parser	zpl	^CW	168	字母标识绑定 TTE
+d694ce045456f98c3d36d587	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.print_width	820	syntax
+d6a1f6592ce710e3713fa591	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 4、格式 S、认证 S
+d6cfd13a17b83016cd9da484	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 *，暂停开关 N
+d6f8aec819c98c245561d219	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 A
+d740c821c2e856e1c8531678	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 4 项取 0
+d75e874810248e640c22667e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 C，暂停开关 Y
+d769c604803530ff03e9bae0	OPEN	PASS	P4	parser	zpl	^HZ <object>	243–244	短文件名，XML 对象
+d7711560dfea53a15ccbc307	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 5 项取 0
+d77353a400c510224e2170d2	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.halt	655	syntax
+d7740ff1be28ea831f457202	OPEN	PASS	P4	parser	zpl	^IS	249	保存图像后打印选项 默认
+d7be0ba522f6013ebb897bd0	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.keyboard_input	1040	syntax
+d7e060275199ac0590c11be9	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_sensor	815	syntax
+d7e468153e808c3ddb75b8af	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,5，省略末尾形参
+d7e99dab54a9cec047dd34eb	OPEN	PASS	P4	parser	cpcl	RIGHT	140	指定右对齐范围
+d7f7edf0304283031ec970fe	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,5
+d7fb79ffc14c964c44488d5e	OPEN	PASS	P4	parser	zpl	^MP	309	面板保护模式，取值 D
+d82493b1f340e1a4e1ab5b82	OPEN	PASS	P4	parser	zpl	~DY <raster>	181–183,1602–1604	未压缩位图 Z64
+d878aefadd80aa85a3e7609a	OPEN	PASS	P4	parser	zpl	^CV	167	条码内容校验，取值 Y
+d880956d50a9571dcfabc809	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.lock_out	1041	syntax
+d88671f97db79d3cb46d42cf	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_list	1045	review
+d89b02fab121056096e7420f	OPEN	PASS	P4	parser	cpcl	XY (Line Print)	181	第 2 项取 -32767
+d8a033b40246b0b8e526ed6f	OPEN	PASS	P4	parser	cpcl	STF <bytes>	146	第 4 项取 0
+d8bb512ae5f72a517cfd9b26	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1,3
+d8be3b14f1f9569c83fea0bc	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 A，暂停开关 Y
+d8c29636c8a781660c2b8742	OPEN	PASS	P4	parser	cpcl	T90 FG <bytes>	107,158–159	第 1 项取 0
+d93cb895380492d0b7733027	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 2 项取 0
+d93d14c3644318b265d863ed	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 C，暂停开关 N
+d95877f7afa147968185a033	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.tone	971	domain/syntax
+d95c118be4c017c62b4db589	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_blink_rate	948	syntax
+d99ed1171b8d9912e2cfe23a	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 4、格式 S、认证 S
+d9e5af534e626bf2f09a1213	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 3 项取 65535，点单位行数乘行字节数
+d9eb8a20aa7d6718faf737d5	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 0 和写入功率 H
+da1307987598301548d83efd	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.power_up_action	818	syntax
+da66a1d4d688f1b86cb5f091	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 A，暂停开关 N
+da6ed0d706d200a4911d072a	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 3 项取 10
+da6f072d87248750ed6d5d95	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 F，暂停开关 Y
+da7e7c9e8b6b26919d396102	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 I 采用 D 目的地的可选字段
+dab7d3c528966cddf0aaf115	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 A，暂停开关 N
+dac4af3f2cb8308f92967c17	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	syntax
+dac956a264dcd27c2aa2df08	OPEN	PASS	P4	parser	cpcl.sgd	setvar print.troubleshooting_label_print	972	syntax
+dacae8d947f41cd1c8d9cd74	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 E，暂停开关 Y
+dad36e1366c79b2b4d3758cf	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 D，暂停开关 N
+dad4c888dc38e385f26c3bd1	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 1 项取 9
+dae2564cb045c2d085d9ac4f	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 B
+daed79ed2fa9628bd6943f66	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	manual/choice
+daf537c2245711d9482f29a2	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3,4,5
+db3b9484cdee6fcf4ec1bbe9	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.reprint_mode	821	syntax
+db469bfb336ed6984edf278c	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,3,5，省略末尾形参
+db50cee361deadb1cfc1d68a	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	syntax
+db59f4a7650dea943779c42c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 D，暂停开关 N
+db66f1ac94eeb08ab38468df	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.device_unique_id	1027	syntax
+db72ac0edd5add8706ab4e22	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 M，目的 A，暂停开关 N
+dbb23524c8437a9e2488f5a1	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	syntax
+dbb5ed95038fdd1d57c5f80e	OPEN	PASS	P4	parser	zpl	^NS	388	RAW 端口，第 9 位 1，范围 1–65535
+dbd6e77b69b73a77933349ee	OPEN	PASS	P4	parser	zpl	^HZ	243	XML 设置或状态，取值 A
+dc2785b87a1726e56d6f8d97	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.wake.radio	968	manual/choice
+dc282b36c718577cff769109	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.lock_out	1041	syntax
+dc616eb23c750ba1894641ec	OPEN	PASS	P4	parser	zpl	^NN	385	第 3 项长度上界 50
+dc61df2c5f1ea572811ea4da	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 B，暂停开关 Y
+dc631ac4af9ba211cac5f3cc	OPEN	PASS	P4	parser	zpl	^NT	390	邮件网关和打印服务域名
+dc6d68ef45cfe7bf291de7a9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 A，暂停开关 Y
+dc85e5113d1e96196cb1e9f9	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.path	ZE511/521 p.115; guide p.1058	model
+dcb5986737c1a0c05da4566e	OPEN	PASS	P4	parser	zpl	^NS	388	RAW 端口，第 9 位 65535，范围 1–65535
+dcb79e30b91155773049b8c4	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_enable	949	manual/choice
+dcba5ac07b53b2b174efa809	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	E 类型 HEX，行宽留空，限传输封装
+dcbb0e9a69f41a21a2952a20	OPEN	PASS	P4	parser	zpl	^PM	319	镜像，取值 Y
+dcfa38d536de57e2fe5bc259	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 L 和写入功率 H
+dcfc8265779a489d3f0935cc	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 3
+dd238c504a4ccc2fa13846cb	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 13
+dd5bcd0b6ae67eab702381b6	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 2
+dd65ab303e9a47761fc88e16	OPEN	PASS	P4	parser	zpl	^WL ON	396	旧版启用 LEAP
+ddb5ac57164a2a78a343053e	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 28800
+ddb94fe6a7e9132f68f7c9e9	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 2、格式 S、认证 S
+ddd895e64f36f5fb74ea6691	OPEN	PASS	P4	parser	zpl.sgd	setvar power.hold_cur	957	syntax
+ddf4a1790c8a83604d283e17	OPEN	PASS	P4	parser	zpl	^HR <range>	415–417	自定义校准区间和结果标识
+ddf84064ba0a813981a47b30	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 2、格式 H、认证 S
+de0281bfef09ac7546b13c19	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 B，暂停开关 N
+de0d1ab47183247135115bcf	OPEN	PASS	P4	parser	zpl	^SP	344	起始点行，第 1 位 32000，范围 0–32000
+de2b86bb55a838fe90b44ccc	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.timeout	957	syntax
+de36ea6eb2498322ae9fe530	OPEN	PASS	P4	parser	cpcl	SCALE-TO-FIT <bytes>	146	第 5 项取 65535
+de49f20b0ac0b97d7185c8b0	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 3、格式 H、认证 S
+de7281ba8292ab95cf6bd02a	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,3
+de757210fb7b1f3877c817ad	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 R 采用 E 目的地的可选字段
+de887acc00a405f53b55b982	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 D，暂停开关 Y
+dead8880136c692ac5033769	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 U，目的 D，暂停开关 Y
+deaf45ad1c0771d2e2fd1209	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 E 采用 D 目的地的可选字段
+ded05a9828b33f2c142da64c	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 3、格式 S、认证 O
+dee1b52a490f6ec0084ab598	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	适配矩形宽度与高度，原始高位字节保持不变
+df22f877b643b2b03ea16a49	OPEN	PASS	P4	parser	cpcl	PCX180	134	第 2 项取 0
+df346b53f214e32073cfd6fa	OPEN	PASS	P4	parser	zpl	^SL	339	取时 S，语言 11
+df36c1eb0dcedc2796f551f6	OPEN	PASS	P4	parser	cpcl	RL	114	第 2 项取 65535
+df78abaeb60021c6153f0b72	OPEN	PASS	P4	parser	cpcl	SET-TIME	282	单指令工具会话，24 小时制最后一秒
+dfb47fc489ebe20bcede00ee	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 C 目的地的可选字段
+dfcec10e90c0f58736344ffa	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.device_unique_id	1027	syntax
+dfe6691f25f16ef705b10b94	OPEN	PASS	P4	parser	cpcl	Y (Line Print)	181	单行工具会话允许端点 -32767
+dff3c3985653f70067c8b615	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 E，暂停开关 N
+e00b9cdb56162f4f7a45486d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.template_list	1045	review
+e08244eff128fcbd025c3eda	OPEN	PASS	P4	parser	zpl	~HQ	226	查询类别 MA 字段
+e0852f9e3966c0592a8f5da2	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 R 和文件类型 ZPL
+e08a94f5f3db92b96449a296	OPEN	PASS	P4	parser	zpl	^KP <level>	287	S4M 密码级别 2
+e0c9eca596c02ff75ee8572b	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 1、格式 S、认证 S
+e0d7e0e6d42b5670470587ce	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+e0f8f79d653632a57e106f52	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 T 采用 F 目的地的可选字段
+e11a4df8d9bda597adb0aed7	OPEN	PASS	P4	parser	cpcl	T90 <TrueType>	158–159	第 5 项取 65535
+e123fa1191c533b03e4b539a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 *，目的 *，暂停开关 Y
+e1347ae378ae98e6e59f2b3b	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 5 项取 0
+e1a73c409513a70affabee00	OPEN	PASS	P4	parser	cpcl	SET-TIME	282	有效日期或时刻 00:00:00
+e1d8745491f3ab50ce2f464f	OPEN	PASS	P4	parser	cpcl	BT <scalable font>	85	第 2 项取 999
+e1ffe63efdf2744682661a85	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.mirror.feedback.path	1054	domain/syntax
+e21d709b9f11b9ad858f77b6	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 1,3，省略末尾形参
+e22e5833d3646bf88cf73742	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.label_queue.shutdown	959	syntax
+e23faf71a58a12a00ff4fbbe	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2
+e24e67f3a99bd9648c6927b3	OPEN	PASS	P4	parser	cpcl	GET-TIME	268	单行工具会话 GET-TIME 与应答约定
+e25bf68882d61ce87a0e617d	OPEN	PASS	P4	parser	cpcl	VEG	104	第 1 项取 0，点单位行数乘行字节数
+e26f8b2f8e72f21a9fb79611	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 R 和文件类型 GRF
+e2819abc536731b3a7ab1d48	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 1,3，省略末尾形参
+e2affacda54da6f6ffc281f9	OPEN	PASS	P4	parser	zpl.sgd	setvar power.hold_cur	957	syntax
+e2b4474ae9a4395b8c390978	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_sensor	815	syntax
+e2ff9bcd5a694be66f32340d	OPEN	PASS	P4	parser	cpcl	VSTF <bytes>	146	第 3 项取 0
+e30b5b2846a20a82d44c6456	OPEN	PASS	P4	parser	zpl	^WA	393	收发天线缺省采用分集，省略位置 2，省略末尾形参
+e31455f4f63e7464ab5fe1f7	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,3,4
+e31630938bb7a0fcc667d2b7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 *，暂停开关 Y
+e3219ecb337ab5e97f87cfdb	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 B，暂停开关 Y
+e33a0f01eac23ceb6289747a	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	按参数表接收 10 或 26 个字母数字字符
+e3878df418eb78e97f970d77	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 12
+e3a9cce5efa6519fc0d6ef40	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 3,4
+e3b880d96a9c5ecaca639235	OPEN	PASS	P4	parser	zpl	^WD	361	按设备与类型输出目录，驱动器 A 和文件类型 GRF
+e3cc0ff740ca0f062cab4c19	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.fn_field_data	1037	syntax
+e3e71fce7e3f6844b976ea2b	OPEN	PASS	P4	parser	cpcl	PCX270	134	第 1 项取 65535
+e40e6a92825bb47634002f53	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 O，目的 C，暂停开关 Y
+e4296e40c552dac1945ffc34	OPEN	PASS	P2	grammar	escPos	ESC G	-	适用性与全部分支复核
+e46310fb79316e35d37e092b	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 F，目的 *，暂停开关 Y
+e464de06127dcdd7f39c02bc	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 4、格式 S、认证 O
+e47ad13fde5fec732de56522	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 4800
+e4815fb4ce9ea511923a2fb5	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 F 目的地的可选字段
+e4c6cc3ddcb7bb033c5513a9	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	第 3 项取 0
+e4f9b59ff10d9b5a5e3c02c1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 *，暂停开关 N
+e50763d46648aed93cb2eed5	OPEN	PASS	P4	parser	cpcl	RY	173	单行工具会话允许端点 -32767
+e51b8cf2fc3e05044433ad2b	OPEN	PASS	P4	parser	cpcl	SETBOLD	148	加粗次数
+e5455bb2dea90510271bf9bf	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3,4,5，省略末尾形参
+e54fe771f9f7d5ac103d42eb	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 4 项取 0
+e5a98b95581c05eaec3c49a7	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 5 项取 65535
+e5d3d4e941596239a07265d4	OPEN	PASS	P4	parser	cpcl	PW	127	允许端点 65535
+e61ab7761a34322098db48d3	OPEN	PASS	P4	parser	cpcl	REVERSE-LINE	114	两个端点在前，最后一项为线宽
+e62f654a0b013ba3892aa56d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 E，暂停开关 N
+e642ccdeec1199376a71687a	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	预缩放字体号、字号后保留当前代码页原始字节，不转写为十六进制文本
+e6447b27a9dc2e149565b764	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.take_label	822	review
+e656556e316eb99c7a142d77	OPEN	PASS	P4	parser	cpcl	RY	173	行打印相对移动使用工具会话
+e657bd865a38efd07b3f66b3	OPEN	PASS	P4	parser	zpl	^HY	242	上传压缩或未压缩图形，驱动器 B 和文件类型 GRF
+e68241689ead9a06f80fcaf9	OPEN	PASS	P4	parser	zpl	^WX 08	409	按 LEAP 的独立短格式发出参数
+e6982c19534e8b7449ab7eb5	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 18
+e69b49c9d6fddeebd1b737f9	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 1、格式 H、认证 O
+e6c8e470edfb476ca1c75c80	OPEN	PASS	P4	parser	zpl	^RF <use password>	427,430	提供 8 位十六进制访问码
+e73366e63d380402115de659	OPEN	PASS	P4	parser	cpcl	SCALE-TEXT <bytes>	144	第 3 项取 0
+e746abfccb554cdde4260598	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 A 目的地的可选字段
+e747c359842f4a64ad34a7ce	OPEN	PASS	P4	parser	cpcl	ST <bytes>	144	第 3 项取 65535
+e7c3b259cac892773950202b	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 17
+e7edecb786eb9e0e540a0390	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 F 目的地的可选字段
+e8060f00820b9025c70274a6	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT	85	第 3 项取 0
+e8192b2e214ef48538803d6b	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 5 项取 0
+e838fbcfc9c9d09d1c77f85d	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_on_duration	951	bounds/integer
+e84c4e82a11aa2dcb3dcaf79	OPEN	PASS	P4	parser	cpcl	ROTATE	142	逆时针旋转角度
+e85ff22cec6dcad6d2f709f4	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 D，暂停开关 N
+e8618b586551ddb590f9abc9	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2,3,4
+e878324b199c7c36d212ceb5	OPEN	PASS	P4	parser	zpl	^HR	415	默认标签校准
+e8b8e1f702f2a659b0fa3d64	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	107,158–159	第 1 项取 0
+e8da7db6af526c0db2b982d3	OPEN	PASS	P4	parser	cpcl	PATTERN	130	允许端点 106
+e8dce83bbdf296974de8050c	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1,2
+e8f2b1992d57825a36cd308a	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 5 项取 65535
+e909446cdfa1e74f4aa7fce1	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+e93b8c617a86e47c57d20ab6	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 5，省略末尾形参
+e94b5b4efef274b6505acee6	OPEN	PASS	P4	parser	zpl	^CF	154	字体尺寸上下界
+e97f80dd747bd1685c18d0c7	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 E，暂停开关 N
+e9c5d213fca8b0ace0274e84	OPEN	PASS	P4	parser	cpcl	T180 FG <bytes>	158–159	已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本
+ea17b1c32ff33869d78178c2	OPEN	PASS	P4	parser	zpl.sgd	setvar power.label_queue.shutdown	959	syntax
+ea4242f842ed26452eec48e2	OPEN	PASS	P4	parser	zpl	^FX	209	非打印注释以字段结束符终止
+ea5f9addd0d9f82c1d9aa4b2	OPEN	PASS	P4	parser	cpcl	T270	158	预缩放字体号、字号后接水平和垂直坐标，保留数据中的空格
+ea676ebcf1af9e361e82dfdb	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 1，解析方式 D
+eaaa9016bf57d6a7a356eb0f	OPEN	PASS	P4	parser	cpcl	BARCODE-TEXT	85	第 2 项取 0
+eaae58154a1d56d8865128b4	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 2 项取 65535，点单位行数乘行字节数
+ead9ba6fd4fd8c360593fa2d	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.enable	1050	syntax
+eae4536e02d51c0abe81fa35	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 F，暂停开关 N
+eaffcceab1647427568c3656	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 *，暂停开关 N
+eb3e6c9dcb64369262e00858	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 T，目的 A，暂停开关 N
+eb4a0514bf5495b141a61ff9	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.device.mode	1029	syntax
+eb59da069eda3c49288f9b40	OPEN	PASS	P4	parser	zpl	^KD	283	日期时钟格式，取值 2
+eb7de89a3180de3c3b7625b8	OPEN	PASS	P4	parser	zpl	^PP	323	标签后暂停
+ebb43a775801b1d21a6609ff	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 B，暂停开关 N
+ebd1b81d9465184c743aba24	OPEN	PASS	P4	parser	zpl	^XA	370	开始标签，仅校验请求
+ebda03946e3e6ecc7f1062ad	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 1,3,4
+ebf246174033ecaef7f90e08	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	107,158–159	第 2 项取 65535
+ec010e36f7821f6556269f70	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 2 项取 65535
+ec10e0438d39243608a35b5b	OPEN	PASS	P4	parser	cpcl	XY (Line Print)	181	第 1 项取 -32767
+ec3eea7ebebc84a2f824ba02	OPEN	PASS	P4	parser	cpcl	BT	85	第 2 项取 999
+ec3fc020d3cea745be6b8bbe	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 3，解析方式 G
+ec469d09bd504d266aa3d0aa	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	缩放字号以磅指定，原始高位字节保持不变
+ec6ca6613ab71cdc3e95927b	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 5
+ec70fd0e14e67d41bc8ed53f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 *，暂停开关 N
+ec7e0d005ae271eb902f2b06	OPEN	PASS	P4	parser	cpcl	T90	158–159	第 4 项取 0
+ec8535e86768d774f63c92c8	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 12
+ec8f4736036ca1a96a68d288	OPEN	PASS	P4	parser	zpl	^CW	168	字母标识绑定 FNT
+ec9d5917f453c7754a54aa20	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3,5，省略末尾形参
+ecba87e3036cf0e12d935301	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 S 采用 C 目的地的可选字段
+ed1fa6b2c37d0c5f95544656	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 2 项取 0
+ed2bbb775d5b6b15b4efeb0e	OPEN	PASS	P4	parser	zpl	^SL	339	取时 T，语言 9
+ed3ccb23e99cd1798da89019	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.host.read_list_print_delay	1044	syntax
+ed3d3781e5f14c4d3e88d94c	OPEN	PASS	P4	parser	cpcl	LEFT	117	指定左对齐范围
+ed5eab87e127fba56a1dcb2f	OPEN	PASS	P4	parser	zpl	^KV	288–289	自助终端等待与出纸
+ed8687891d78a67b9d0a415d	OPEN	PASS	P4	parser	cpcl	LEFT	117	省略对齐范围
+eda2c1bc8ded696cd6d92488	OPEN	PASS	P4	parser	cpcl	ST	144	第 2 项取 0
+eda6cb3444d439f961a55352	OPEN	PASS	P4	parser	zpl	^PN	321	KR403 送出长度，第 1 位 0，范围 0–255
+edc36cdc9a3e04e7822d1b17	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.media_type	817	syntax
+edc45b4a039cccd8177d021c	OPEN	PASS	P4	parser	zpl	^JH	259–262	耗材及维护预警
+edc6332c635e57e0a6343f51	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 D，暂停开关 Y
+edd777fe974f2e594cb98f31	NEW	UNKNOWN	P1	build	escPos	蓝牙安全设置可变更	TM-P20 Bluetooth/1.01 ESC/POS	未证实等价的原生指令与各固件行为
+eddbdaa3918ad39ea78a19c8	OPEN	PASS	P4	parser	zpl	^JJ	266–267	关闭校验，结束信号低电平脉冲，启用碳带提示
+edeffdc4faee5d71597a2bf3	OPEN	PASS	P4	parser	cpcl	PCX180	134	位置后发送整份 PCX 文件，末尾 CR/LF
+ee356050913c5d397d4b7c42	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.energy_star.enable	956	syntax
+ee5965a4bd1bc6652ba449f2	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.stop_bits	659	syntax
+ee66b555971cd679b11345d5	OPEN	PASS	P4	parser	cpcl	XY	289	Y标签会话预设坐标
+eeaca764d018b31b4c67b90b	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.mirror.error_retry	1051	syntax
+eed233bce361a264f3b35c9c	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 L 和写入功率 L
+eee1ea75cb505ec831c7f6d6	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.handshake	662	syntax
+eee648a140b472abbd52e684	OPEN	PASS	P4	parser	zpl	^RF	426–429	十六进制读取，存储区标识 1
+ef01617bfd41ac026d92ae42	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3,4,5
+ef034e638363d622ba89a340	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 I，目的 C，暂停开关 Y
+ef04f456db28aa0d10a7ce91	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.config_info_to_usb	1036	manual/choice
+ef09c11621e5b284a4ac6d26	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 H，目的 *，暂停开关 Y
+ef4674c1dd5685efff9b3075	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 2，设备 2
+ef5be2ef4893b28d503dc3da	OPEN	PASS	P4	parser	zpl	^FC	189	实时时钟三种指示符，省略位置 1,2,3，省略末尾形参
+ef7ac711c8ba28114dc9a9dc	OPEN	PASS	P4	parser	cpcl	T180 <TrueType> <bytes>	158–159	第 4 项取 0
+ef7e039b96a7e13b02fad23f	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 Q，目的 *，暂停开关 N
+efb9184684f6e02f4d997fb2	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 1 项取 65535
+efbbe2d240c3e17536914497	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 2 项取 65535
+efd5a3090c36c74436e1e221	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 F999
+f0054b118231c8917cc61a5c	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 V，目的 B，暂停开关 Y
+f00ed3bd2cd31b013c5b8a3d	OPEN	PASS	P4	parser	cpcl	PCX180	134	第 1 项取 65535
+f08a5896b719c83c3d6d98ff	OPEN	PASS	P4	parser	cpcl	TONE	235	允许端点 -100
+f09866eba3526dcf2a86a550	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 1 项取 0
+f0b1b43e2a426cc0a56511bb	OPEN	PASS	P4	parser	zpl	^FM	197	中间排除一个条码位置
+f0c6531cd25cfd24babfebd6	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 无
+f166e1089c285dcf06186d2d	OPEN	PASS	P4	parser	zpl	^SF	335	单数字掩码
+f18b0b84afbacdf96ded76ae	OPEN	PASS	P4	parser	zpl	^RU	439	二进制前缀 38 位，替换字符 ?
+f1ac98ae1e65882660f213c3	OPEN	PASS	P4	parser	zpl	^LS	296	水平偏移，第 1 位 -9999，范围 -9999–9999
+f1b4ea6f16c628433cbb15f6	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 3,5，省略末尾形参
+f1bee2706f86776ceb20d8c1	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 J，目的 A，暂停开关 Y
+f1c2414dc4e50844c48a0e02	OPEN	PASS	P4	parser	cpcl	VEG	104	第 4 项取 0，点单位行数乘行字节数
+f1c7375710e183e61dc7cbcb	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 C 目的地的可选字段
+f1ca68f0b3cf3c67923335eb	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.lock_out	1041	syntax
+f1eab494909dcddbcaee05e1	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT	144	第 5 项取 0
+f1f0f08112b760e6cd3f48d8	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1,3
+f2046cb3e2f4f5dd2ca2f034	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 B，暂停开关 Y
+f21623524afa322692b6b309	OPEN	PASS	P4	parser	zpl	^SN	341	十二位上界，递增且不补零
+f22b050aa9b15d2dbaf869f9	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.take_label_calibration	823	syntax
+f23c776bd7a716d9d75100f5	OPEN	PASS	P4	parser	zpl.sgd	setvar print.tone	971	bounds/tone-tenths
+f2421e025cdac1c2ad3ce2b5	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	T 类型 Z64，行宽留空，限传输封装
+f24af08358469a00edbc207e	OPEN	PASS	P4	parser	cpcl	REVERSE	230	会话正文，标签会话下张标签前反向走纸
+f266f8474f05b11866ab09aa	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 N 采用 D 目的地的可选字段
+f27b816c6164676da3c14cda	OPEN	PASS	P4	parser	zpl	^CN	162	立即切纸覆盖配置，取值 1
+f28530c9577c9154bef117b3	OPEN	PASS	P4	parser	cpcl	ST	144	第 5 项取 65535
+f28912f2ace2b585ffd41cb3	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT	146	第 4 项取 65535
+f2abdf556c169166de357247	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 4,5，省略末尾形参
+f2f1ddde18c16d552509d2ec	OPEN	PASS	P4	parser	zpl	~SD	333	两位绝对浓度
+f30a082b16ebfebba59f0e14	OPEN	PASS	P4	parser	cpcl	T180 FG	107,158–159	第 1 项取 9
+f3126e4f9f841199e38fb799	OPEN	PASS	P4	parser	cpcl	VSTF	146	第 2 项取 0
+f3606bb0497256f29fa0a938	OPEN	PASS	P4	parser	cpcl.sgd	setvar usb.device.mode	1029	syntax
+f373f1d4ea0f1542e85d4161	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_enable	949	manual/choice
+f387553da56e002b9176f987	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	159	横纵点数均取合法边界
+f3aa296b47bd9f3a0e399de5	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 3、格式 H、认证 S
+f3b3b8f1d5b02131857add24	OPEN	PASS	P4	parser	zpl	^RS	434–437	仅设置编程位置 520
+f3e6ac9dd2f0ddfabf0481db	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 1,3,5
+f40da7c3ae844595e31e467e	OPEN	PASS	P4	parser	cpcl	T90 <TrueType> <bytes>	158–159	第 2 项取 1450
+f42f40a86e60ff1a6389ddcc	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 5
+f431084186c8c5aaa482b9b6	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 A，目的 B，暂停开关 N
+f44bd72c9de010d77ffcf177	OPEN	PASS	P4	parser	cpcl	VBOX	89	第 3 项取 65535
+f4bcbe53f4e606485a303957	OPEN	PASS	P4	parser	cpcl	VST	144	第 3 项取 65535
+f4c36a11dbb5a3e66574ff67	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 4 项取 0
+f4ccbc0e9429b2bb50dd07d4	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 H 采用 B 目的地的可选字段
+f4cf2b189e9140a33942b768	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	F 类型 HEX，行宽留空，限传输封装
+f4d0073d31a4f3186ad2aab8	OPEN	PASS	P4	parser	cpcl	VSCALE-TO-FIT <bytes>	146	第 2 项取 65535
+f4eedf6b9a4318922e9ac082	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 D，暂停开关 N
+f4fb054f3c0ea288064c89b9	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 E，暂停开关 Y
+f4fc05ee760a8c1f5ff80f8c	OPEN	PASS	P4	parser	zpl	^RF	426–428	Gen 2 读写字段缺省值，省略位置 2,3,5，省略末尾形参
+f50a97aa2e7d589b1c543cf3	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 D 采用 D 目的地的可选字段
+f51ac78508cef3638f1243f2	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.parity	657	syntax
+f5af3b42aae0666ebc8df2f5	OPEN	PASS	P4	parser	zpl	^KC	378	客户端标识来源 3，设备 3
+f5afd1ddfed2bd4a4425e115	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.mode	656	syntax
+f5bbdc20e499f7dcfb8be478	OPEN	PASS	P4	parser	zpl	^KV	288	超时秒数，第 4 位 0，范围 0–300
+f5ef43795ed00069bdfecb9f	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list	1043	syntax
+f6178528d9452be0a6648c46	OPEN	PASS	P4	parser	zpl	~DB	170–171,1602–1604	字模位图通用 ZB64 替换，未证明全部设备解释该结构
+f62d1e3e7be8dd9347eef511	OPEN	PASS	P4	parser	zpl	^SC	332	串口速率 2400
+f647aa8db23e462d36d16da6	OPEN	PASS	P4	parser	zpl	^NW	392	管理页面超时分钟，第 1 位 255，范围 0–255
+f66b7f16f2190793d515c714	OPEN	PASS	P4	parser	zpl	^CO	163	字体缓存与内置缓存，省略位置 1,3，省略末尾形参
+f6b49d717159039e5e8eb6f5	OPEN	PASS	P4	parser	zpl	^CM	160	互异别名及取消别名，未开启多别名
+f6ba2e2715a0efbfddad4861	OPEN	PASS	P4	parser	zpl	^WP	399	两个四位字段同时左侧补零
+f6c84f39880b31954c0ee947	OPEN	PASS	P4	parser	zpl	^ND	382–383	网络服务 2，解析方式 A
+f6ceb81173346096c2fe3fa1	OPEN	PASS	P4	parser	zpl	^LH	293	标签原点偏移
+f70cdd0fedb6b713a28e2f9f	OPEN	PASS	P4	parser	zpl.sgd	setvar power.sleep.cradle	965	syntax
+f71144aa33c09ee6c4ef7db1	OPEN	PASS	P4	parser	zpl	^PM	319	镜像，取值 N
+f736e436b08169186cbe0ad3	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 S，目的 *，暂停开关 Y
+f76f3c1420d3c54f4cbe0bd1	OPEN	PASS	P4	parser	cpcl.sgd	setvar ezpl.label_length_max	814	bounds/inches
+f773f19ab8d7081ade6f20fe	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 2,3,5，省略末尾形参
+f775b4edf7c9c16ee4f9079e	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 L，目的 A，暂停开关 N
+f77b9d96ddd5ac14509e16af	OPEN	PASS	P4	parser	cpcl	T270 <bytes>	158–159	第 3 项取 0
+f79f3d323f2a218511133403	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 W，目的 D，暂停开关 Y
+f7a1ca7e845cf392b84071fc	OPEN	PASS	P4	parser	zpl.sgd	setvar interface.network.active.arp_interval	1151	review
+f7bac9039a28da17a9a7de3c	OPEN	PASS	P4	parser	zpl	^MD	301	相对浓度，第 1 位 -30，范围 -30–30
+f7f355eeac7207a3a91ffc51	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,5，省略末尾形参
+f806f885bace3e4fbcaf5850	OPEN	PASS	P4	parser	zpl.sgd	setvar cradle.comm.baud	661	manual/choice
+f814b98b277719986eafb28f	OPEN	PASS	P4	parser	zpl	~SD <decimal>	333	十分位浓度的整值端点
+f86ffecb960e222674fe6ff2	OPEN	PASS	P4	parser	cpcl	T270 FG	107,158–159	第 1 项取 0
+f884b6da2579e68acb2e1636	OPEN	PASS	P4	parser	zpl	^WX 02	405–408	类型 02 维持四个槽位，槽 1、格式 S、认证 O
+f89144b964937efef7c9dc35	OPEN	PASS	P4	parser	zpl	^WE 128	394–395	旧版 128 位指定槽 4、格式 S、认证 S
+f8a33999c6dab299a95e8a5b	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 A 采用 E 目的地的可选字段
+f8c12cc43333dc198a37d61e	OPEN	PASS	P4	parser	cpcl	T90 <bytes>	158–159	第 3 项取 65535
+f8ca9c0aba4cbabe692e6a15	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 1,2
+f8f1e09a797d5b8bc7ee13a2	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 J 采用 C 目的地的可选字段
+f9140f6dcebdda490a0e5905	OPEN	PASS	P4	parser	zpl	^ND	382–383	RAW 端口，第 10 位 65535，范围 1–65535
+f92d15a2fb8572d47e8822d4	OPEN	PASS	P4	parser	cpcl	T180 <TrueType>	158–159	第 3 项取 10
+f93e84c1116d88d0047405d7	OPEN	PASS	P4	parser	zpl	^WX 05	409	按 EAP-TTLS 的独立短格式发出参数
+f9834d45eae407ae9d5494e2	OPEN	PASS	P4	parser	cpcl	IN-DOTS	112	设为点单位
+f9b4770c2cb52b5f8bf439f0	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 0 和写入功率 0
+f9c5c1f69f7fba3629f6f190	OPEN	PASS	P4	parser	zpl	~DB	170–171	单字模字库的四个尺寸声明
+f9e4780b5ddf8f3daf5f7c08	OPEN	PASS	P4	parser	cpcl.sgd	setvar power.sleep.cradle	965	syntax
+f9ef1edb6abd3d057efb7858	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 D
+fa252f519bdd0bd21091b046	OPEN	PASS	P4	parser	zpl	^MA	298–299	零值停用
+fa7ddbdda55a19769918d0ef	OPEN	PASS	P4	parser	zpl.sgd	setvar power.battery_led_off_duration	950	bounds/integer
+fa9c9e8dff2c802f7eb53937	OPEN	PASS	P4	parser	zpl	~HI	224	主机标识应答类型
+fab2c8b02a5298e18f6b38b3	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.parity	657	syntax
+fad464cda78c9818b6188865	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.template_print_amount	1046	syntax
+fad8492d2550fa0697af6e4c	OPEN	PASS	P4	parser	zpl	^CI <remap>	155–157	x.14 起字符集 0 可重映射
+faf50de263284674711e3476	OPEN	PASS	P4	parser	cpcl.sgd	setvar interface.network.active.wins_addr	1171	syntax
+fb44b8be8f829235b3c08723	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 2,3,5
+fb5de6b3e4b6e49491eac835	OPEN	PASS	P4	parser	zpl	^SI	338	透射传感器基准，第 2 位 196，范围 0–196
+fb5ef99ade3660d54d3c90f5	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.label_length_max	814	syntax
+fb83f3d462b2cf64bde97aac	OPEN	PASS	P4	parser	zpl	^ID	245	删除指定对象，驱动器 R 和文件类型 GRF
+fb934afaaf1e5119e9975761	OPEN	PASS	P4	parser	cpcl	VEXPANDED-GRAPHICS	104	第 1 项取 999，点单位行数乘行字节数
+fb96941e5c78abcd9bdd4fcd	OPEN	PASS	P4	parser	cpcl.sgd	setvar comm.stop_bits	659	syntax
+fbe0dc2ff16498aa04dc52ab	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 M 采用 E 目的地的可选字段
+fc12e26cdc16853741a187eb	OPEN	PASS	P4	parser	zpl	^MF	302	开机和关盖送纸，省略位置 1,2
+fc180838ab84982c9d57d08d	OPEN	PASS	P4	parser	zpl	^WX 03	405–408	类型 03 维持四个槽位，槽 1、格式 H、认证 S
+fc37f4229969924cf3f01205	OPEN	PASS	P4	parser	cpcl	T270 FG <bytes>	158–159	已定义字体组编号后保留当前代码页原始字节，不转写为十六进制文本
+fc492b4b72a2173d4f7b3ea3	OPEN	PASS	P4	parser	cpcl	VSTF	146	适配矩形宽度与高度，正文按 ASCII 发送
+fc5b320c6b26bc774bec4d77	OPEN	PASS	P4	parser	cpcl	T270	158–159	第 3 项取 0
+fcc2f19413892af1c071406d	OPEN	PASS	P4	parser	zpl.sgd	setvar ezpl.manual_calibration	816	syntax
+fcd13e8343e9c025958b3fc6	OPEN	PASS	P4	parser	zpl	^CI	156–157	选择手册列出的字符集，取值 33
+fcee58e3b77c0a5212461b4d	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号采用默认方向和尺寸，省略位置 2,3
+fd007b7b5385d160942b559e	OPEN	PASS	P4	parser	cpcl	VSCALE-TEXT <bytes>	144	第 2 项取 65535
+fd09a20b9716404b14667d89	OPEN	PASS	P4	parser	zpl	^NS	388	网络服务 默认，解析方式 B
+fd12eceb1876556931b5c021	OPEN	PASS	P4	parser	cpcl	SETMAG	151	第 1 项取 0
+fd218d62bb60e5852f8305b2	OPEN	PASS	P4	parser	zpl.sgd	setvar comm.pnp_option	658	syntax
+fd2b6e7b8de40ffe425aa698	OPEN	PASS	P4	parser	zpl	^GS	217	图形符号高宽反向取端点
+fd4889ba1a28dfa6d96b700e	OPEN	PASS	P4	parser	cpcl	DISPLAY TEXT	262	显示屏整行消息保留内部空格
+fd4ccbd52011449c2d0d8fc1	OPEN	PASS	P4	parser	zpl	^ND	382	网络开关关闭，使用文档保留地址
+fd72f6dfa2ce333580dcec37	OPEN	PASS	P4	parser	zpl	^SZ	354	ZPL 版本，取值 1
+fd79088d4dc88db6c727b0e9	OPEN	PASS	P4	parser	cpcl	RXY	173	第 2 项取 -32767
+fdaa8d88d3798b3562e0a5b4	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 C 采用 F 目的地的可选字段
+fdb3c22f524b0028e0c1d4f4	OPEN	PASS	P4	parser	zpl	^PQ	324	总量、暂停、重复及错误切纸，省略位置 4
+fdce648bde473232065132ee	OPEN	PASS	P4	parser	zpl	~DY	181–183,1602–1604	H 类型 Z64，行宽留空，限传输封装
+fdd84aac704e146e8af03024	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 K，目的 F，暂停开关 N
+fdf61babba08a581f8303eef	OPEN	PASS	P4	parser	zpl	^PA	315	默认字形、双向布局、整形和 OpenType，省略位置 2,4
+fdfb521c780b545024bb945d	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 E，目的 *，暂停开关 Y
+fe1c4f5c8c403af8f60bb871	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 C，目的 B，暂停开关 N
+fe2413fd72c62100de968fc1	OPEN	PASS	P4	parser	zpl	^RF <use password>	427,430	保留合成数据的前导零
+fe3737e2fe140c91d162a9e5	OPEN	PASS	P4	parser	zpl	^WE 40	394–395	旧版 40 位指定槽 3、格式 S、认证 S
+fe38897db27a26df728a2028	OPEN	PASS	P4	parser	zpl	^TB	356	文字块旋转及宽高，省略位置 3，省略末尾形参
+fe4acf2c283773465fc8277c	OPEN	PASS	P4	parser	cpcl	VST <bytes>	144	第 2 项取 0
+fe72cfd85a15d01aebeb03ac	OPEN	PASS	P4	parser	cpcl	VCOMPRESSED-GRAPHICS	94	第 1 项取 0，点单位行数乘行字节数
+fe8d6676dfb9437d1375fdcb	OPEN	PASS	P4	parser	cpcl	X (Line Print)	181	单行工具会话允许端点 -32767
+fe9f7fdb4a00e6fceb995cb7	OPEN	PASS	P4	parser	cpcl	T90 FG	107,158–159	第 3 项取 0
+fea8b45f9449dd50566530b1	OPEN	PASS	P4	parser	zpl.sgd	setvar power.dtr_power_off	955	syntax
+feb8613d5cc53154cfa01181	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 B，目的 A，暂停开关 Y
+fecfaa91374c622fa4a46e93	OPEN	PASS	P4	parser	zpl	^SX	352–353	告警 K 采用 E 目的地的可选字段
+fee4ba0ff94aae848f8bf774	OPEN	PASS	P4	parser	zpl.sgd	setvar print.troubleshooting_label_print	972	syntax
+fef18fea2408ca20c171426c	OPEN	PASS	P4	parser	zpl	^HV	239	字段回传标记和长度的默认值，省略位置 1,2,3,4
+fefef82b04b6840130aa97fe	OPEN	PASS	P4	parser	zpl	^KL	284	显示语言，取值 15
+ff314caf9e6d7941addffb98	OPEN	PASS	P4	parser	zpl	^SN	341	递减且保留前导零
+ff3811c292b898dfb7e5befc	OPEN	PASS	P4	parser	zpl	^RW	441–442	读取功率 M 和写入功率 H
+ff586436a04f50bfd9754236	OPEN	PASS	P4	parser	zpl	~DY <raster>	181–183,1602–1604	未压缩位图 B64
+ff6c7a53b81d72ec47cb592f	OPEN	PASS	P4	parser	zpl	^WX 07	409	按 PEAP 的独立短格式发出参数
+ff9f7b5f7eeccde8db2a6c63	OPEN	PASS	P4	parser	cpcl	T270 FG	158	已定义字体组编号后接水平和垂直坐标，保留数据中的空格
+ffb195a3fa7d3e1006efe80e	OPEN	PASS	P4	parser	zpl	^IS	249	保存图像后打印选项 Y
+ffde1c0e515c53abb385a86a	OPEN	PASS	P4	parser	zpl	^SQ	346–347	告警 G，目的 C，暂停开关 Y
+ffdfda9b39612862276d5727	OPEN	PASS	P4	parser	zpl	~HS	233	三行状态帧
+ffe9a5aca2dc3c65f0bcbc99	OPEN	PASS	P4	parser	zpl.sgd	setvar usb.host.read_list_print_delay	1044	syntax

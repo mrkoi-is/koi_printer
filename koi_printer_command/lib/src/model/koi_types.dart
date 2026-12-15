@@ -408,10 +408,10 @@ abstract interface class KoiDitherThreshold {
   /// 行业默认阈值 (128)。
   static const int defaultValue = 128;
 
-  /// 深色打印 (适合浅色原图)。
+  /// 历史预设，低阈值会减少黑点。
   static const int dark = 96;
 
-  /// 浅色打印 (适合深色原图)。
+  /// 历史预设，高阈值会增加黑点。
   static const int light = 160;
 }
 

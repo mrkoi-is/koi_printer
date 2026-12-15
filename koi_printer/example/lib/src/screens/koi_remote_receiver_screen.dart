@@ -11,7 +11,7 @@ class KoiRemoteReceiverScreen extends StatefulWidget {
     super.key,
     this.createServer = KoiRemotePrintServer.new,
     this.openReceiptStore,
-    this.receiptRetention = const Duration(days: 7),
+    this.receiptRetention = const Duration(days: 30),
   });
 
   final KoiRemotePrintServer Function(KoiRemotePrintController) createServer;
@@ -219,7 +219,7 @@ KoiRemotePrintController? createReceiverController(
   required bool label,
   required KoiCommandProtocol protocol,
   KoiRemoteReceiptStore? receiptStore,
-  Duration retention = const Duration(days: 7),
+  Duration retention = const Duration(days: 30),
 }) {
   final target = boundPrinter(manager, label: label);
   if (target == null || !target.isReady) return null;
@@ -254,7 +254,10 @@ KoiRemotePrintController? createReceiverController(
           !target.isReady) {
         return const KoiPrintFailure(error: '打印机连接已变更，请重新启动接收');
       }
-      if ((request.documents.first is KoiLabelDocument) != label) {
+      if ((request.program == null
+              ? request.documents.first is KoiLabelDocument
+              : request.program!.protocol != KoiCommandProtocol.escPos) !=
+          label) {
         return const KoiPrintFailure(error: '模板类型与接收目标不一致');
       }
       if (request.options.protocol != null &&
@@ -268,6 +271,7 @@ KoiRemotePrintController? createReceiverController(
       return manager.submit(
         KoiPrintRequest(
           jobId: request.jobId,
+          program: request.program,
           documents: request.documents,
           data: request.data,
           onTransferProgress: request.onTransferProgress,

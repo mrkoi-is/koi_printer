@@ -201,7 +201,7 @@ void main() {
     );
     final replies = <Map<String, dynamic>>[];
     await receiver.handle({
-      'protocolVersion': 1,
+      'protocolVersion': 2,
       'type': 'print',
       'requestId': 'wide',
       'manifest': state.manifest.toJson(),

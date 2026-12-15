@@ -148,7 +148,7 @@ async function stop(id, expected) {
 
 function message(id, copies=1) {
   return {
-    protocolVersion:1, type:'print', receiverId:receiver, requestId:id,
+    protocolVersion:2, type:'print', receiverId:receiver, requestId:id,
     manifest:{manifestVersion:1, id:'mobile', name:'Mobile label', document:{
       documentType:'label', elements:[
         {type:'labelSetup', widthMm:74, heightMm:45},
@@ -216,7 +216,7 @@ for (const phase of ['transferred','accepted','transmitting']) {
   await launch();
   const expected = phase === 'transferred' ? committed :
     {...committed, status:'unknown', phase:'unknown', mayHavePrinted:true};
-  const status = await exchange({protocolVersion:1, type:'status', receiverId:receiver, requestId:id}, true);
+  const status = await exchange({protocolVersion:2, type:'status', receiverId:receiver, requestId:id}, true);
   assert.deepEqual(status, expected);
   const replay = await exchange(req, true);
   assert.deepEqual(replay, status);

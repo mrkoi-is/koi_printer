@@ -179,7 +179,7 @@ void main() {
         expect(state, KoiReplyProgress.incomplete);
         current.add([fixture.current.last]);
         await current.flush();
-        final reply = await result;
+        final reply = (await result).data!;
         expect(reply, fixture.current);
         expect(fixture.decode(reply), fixture.expected);
         expect(requests, [fixture.query, fixture.query]);

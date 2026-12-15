@@ -64,9 +64,9 @@ Future<KoiHardwareStatus> _queryEscPosStatus(
   int session,
 ) async {
   try {
-    final offlineBytes = await adapter.sendAndReceive(
+    final offlineBytes = (await adapter.sendAndReceive(
       KoiEscPosStatusQuery.queryOfflineCause(),
-    );
+    )).data!;
     if (!adapter.isReady || adapter.sessionId != session) return _unknownStatus;
     if (!KoiEscPosStatusQuery.isStatusResponse(offlineBytes)) {
       return KoiHardwareStatus(
@@ -84,9 +84,9 @@ Future<KoiHardwareStatus> _queryEscPosStatus(
     if (status.errorOccurred) {
       faults.add('deviceError');
       try {
-        final errors = await adapter.sendAndReceive(
+        final errors = (await adapter.sendAndReceive(
           KoiEscPosStatusQuery.queryErrorStatus(),
-        );
+        )).data!;
         raw.addAll(errors);
         if (KoiEscPosStatusQuery.isStatusResponse(errors)) {
           final parsed = KoiEscPosStatusQuery.parseErrorStatus(errors.single);
@@ -95,7 +95,10 @@ Future<KoiHardwareStatus> _queryEscPosStatus(
           if (parsed.unrecoverableError) faults.add('unrecoverableError');
           if (parsed.autoRecoverableError) faults.add('autoRecoverableError');
         }
-      } on Object {
+      } on Object catch (error) {
+        if (error is KoiConnectionException && error.reply != null) {
+          raw.addAll(error.reply!.rawBytes);
+        }
         // The first reply already established a fault. Missing details do not
         // invalidate it.
       }
@@ -118,7 +121,7 @@ Future<KoiHardwareStatus> _queryStatusFrame(
   KoiHardwareStatus? Function(List<int>) decode,
 ) async {
   try {
-    final raw = List<int>.unmodifiable(await adapter.sendAndReceive(query));
+    final raw = (await adapter.sendAndReceive(query)).data!;
     return decode(raw) ??
         KoiHardwareStatus(state: KoiPrinterHardwareState.unknown, raw: raw);
   } on Object catch (error) {
@@ -127,6 +130,9 @@ Future<KoiHardwareStatus> _queryStatusFrame(
 }
 
 KoiHardwareStatus _statusReadFailure(Object error) => KoiHardwareStatus(
+  raw: error is KoiConnectionException
+      ? error.reply?.rawBytes ?? const []
+      : const [],
   state:
       error is KoiConnectionException &&
           error.code == KoiConnectionErrorCode.unsupported
@@ -143,7 +149,12 @@ KoiHardwareStatus? _decodeCpclStatus(List<int> raw) {
       if (status.paperOut) 'outOfPaper',
       if (status.headOpen) 'coverOpen',
     },
-    warnings: {if (status.batteryLow) 'batteryLow'},
+    warnings: {
+      if (status.batteryLow) 'batteryLow',
+      // ESC h bit 4 stays set until an explicit ESC N. A read must
+      // not acknowledge the reset on behalf of the caller.
+      if (status.resetPending) 'resetPending',
+    },
     busy: status.busy,
   );
 }
@@ -170,6 +181,7 @@ KoiHardwareStatus? _decodeTsplStatus(List<int> raw) {
       if (status.printheadOpen) 'coverOpen',
     },
     warnings: {
+      if (status.warningFlags & 0x14 != 0) 'deviceWarning',
       if (status.paperLow) 'paperLow',
       if (status.ribbonLow) 'ribbonLow',
       if (status.receiveBufferFull) 'receiveBufferFull',

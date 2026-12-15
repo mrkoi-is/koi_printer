@@ -1,0 +1,6 @@
+包	套件	测试	命中行	可测行
+koi_printer_command	48	800	11432	11450
+koi_printer_connection	18	202	1756	1831
+koi_printer	36	508	3619	3895
+koi_printer_editor	29	269	3263	3457
+sdk-example	4	32	-	-

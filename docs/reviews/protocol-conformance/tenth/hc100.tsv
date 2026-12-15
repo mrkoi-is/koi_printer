@@ -1,0 +1,15 @@
+command	page	check	status
+~JC	254	忽略校准指令	OPEN
+~JG	258	不校准但打印传感器图	OPEN
+~JS	276	忽略回退顺序	OPEN
+^LL	294	忽略标签长度	OPEN
+^LT	297	偏移量 0 至 120	OPEN
+^ML	304	忽略最大长度	OPEN
+^MM	306	忽略打印模式	OPEN
+^MN	308	忽略介质跟踪	OPEN
+^MN <mark>	308	忽略带标记参数的介质跟踪	OPEN
+^MT	311	忽略打印介质类型	OPEN
+^PO	322	方向参数 N 不支持，需复核	OPEN
+^PR	327	忽略速度，两种模式均阻止发送	PASS
+^PW	329	忽略打印宽度	OPEN
+^SS	350	忽略传感器设置	OPEN

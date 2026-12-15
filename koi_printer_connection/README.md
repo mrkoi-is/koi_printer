@@ -38,6 +38,17 @@
 无直接回复的指令使用写入接口。组合作业可用 `koiReplyFramingForNativeRequest(request)`
 取得对应的收包规则。原始字节入口继续支持推断与显式规则，Epson 分块传输沿用专用握手。
 
+`sendAndReceive` 和 `queryNative` 返回 `KoiDeviceReply`。读取 `data` 前先处理空值。
+`strict: true` 时，完整性未知的响应仅保留 `rawBytes`、诊断与会话信息。
+兼容模式允许读取带警告的单条响应，整批未归属数据只用于诊断。
+对于 `^HV`，`expectedPayloadBytes` 应来自独立核实的目标字段。SDK 可在单个格式内
+按唯一编号匹配多个字面量字段中的一个。重复编号、动态字段或多标签结果应保留未知长度。
+请求中的计数只是上限。
+
+传输异常时捕获 `KoiConnectionException`。如果 `reply` 有值，可读取其 `rawBytes`
+和会话编号供诊断，此时 `data` 为空。异常回包最多保留前 2 MiB，`truncated` 为真
+表示还有字节未保存。写入可能已开始时应先核对原作业，避免因超时重复打印。
+
 BLE 仅支持读取特征值时，可以读取一次就能完整验证的回复。
 需要多段通知或握手的查询会在写入前被拒绝。
 

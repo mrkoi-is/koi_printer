@@ -160,13 +160,8 @@ class _ComponentsTab extends StatelessWidget {
           _PaletteItem(
             icon: Icons.code,
             label: '原始指令 (Raw)',
-            dragElement: const KoiRawCommandElement(
-              'SIZE 40 mm,30 mm\nGAP 2 mm,0 mm',
-            ),
-            onAdd: () => _addNode(
-              context,
-              const KoiRawCommandElement('SIZE 40 mm,30 mm\nGAP 2 mm,0 mm'),
-            ),
+            dragElement: const KoiRawBytesElement([]),
+            onAdd: () => _addNode(context, const KoiRawBytesElement([])),
           ),
         ],
       );
@@ -482,6 +477,9 @@ class _LayerTreeTab extends StatelessWidget {
         } else if (el.element is KoiLabelForEachElement) {
           icon = Icons.list_alt_rounded;
           label = '标签循环 (${(el.element as KoiLabelForEachElement).listKey})';
+        } else if (el.element case KoiRawBytesElement(:final bytes)) {
+          icon = Icons.code;
+          label = '原始字节 (${bytes.length} B)';
         } else if (el.element is KoiRawCommandElement) {
           icon = Icons.code;
           label = '原始指令 (Raw)';
